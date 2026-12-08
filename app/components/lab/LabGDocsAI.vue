@@ -15,7 +15,7 @@ const term = [
 
 <template>
   <div class="relative">
-    <div v-reveal class="g-panel relative aspect-[696/712] w-full max-sm:aspect-[4/5]" role="img" aria-label="바로빌 개발자 문서 화면 위에 AI 에이전트가 llms.txt와 문서를 읽고 코드를 작성하는 터미널 창">
+    <div v-reveal class="g-panel g-tone-sky relative aspect-[696/712] w-full max-sm:aspect-[4/5]" role="img" aria-label="바로빌 개발자 문서 화면 위에 AI 에이전트가 llms.txt와 문서를 읽고 코드를 작성하는 터미널 창">
       <!-- 뒤: 문서 화면 -->
       <div class="absolute left-[6%] top-[8%] w-[80%]" data-pop style="--pd: 100ms">
         <LabGWindow tab="developers.barobill.co.kr">

@@ -8,7 +8,7 @@ defineProps<{ items: { t: string; icon: string }[] }>()
 </script>
 
 <template>
-  <div v-reveal class="g-dark relative flex aspect-[696/712] w-full flex-col justify-center overflow-hidden p-6 max-lg:aspect-auto max-lg:py-10 sm:p-10" role="img" aria-label="AWS 서울 리전 운영 아래로 트래픽 분산 처리, 실시간 모니터링, 자동 백업이 이어지는 운영 구조">
+  <div v-reveal class="g-dark g-panel g-tone-deep relative flex aspect-[696/712] w-full flex-col justify-center overflow-hidden p-6 max-lg:aspect-auto max-lg:py-10 sm:p-10" role="img" aria-label="AWS 서울 리전 운영 아래로 트래픽 분산 처리, 실시간 모니터링, 자동 백업이 이어지는 운영 구조">
     
     <p class="g-cap-strong relative flex items-center gap-2"><span class="rounded-[4px] bg-[#ff9900] px-1.5 py-0.5 text-[12px] font-extrabold text-[#161d2e]">AWS</span>서울 리전 · 내부망 분리</p>
     <div class="relative mt-5 rounded-[calc(var(--g-r)+2px)] border border-white/70 bg-white/20 p-5 sm:p-8 sm:pb-10">

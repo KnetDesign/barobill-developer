@@ -32,14 +32,12 @@ useHead({ title: () => `[시안 ${c.value.toUpperCase()}] 메인 · 바로빌 �
               c === 'c' && i > 0 && 'lg:col-span-6'
             ]"
           >
-            <p class="text-[13px] font-bold" :class="c === 'b' ? 'l-num l-ink-3' : 'l-accent'"><span v-if="c === 'b'">0{{ i + 1 }} — </span>{{ p.title }}</p>
-            <!-- 시각물: 확정 메인 '화면 조각' (6:5 · <768 2:1) -->
-            <div class="mt-6" :class="c === 'c' && i === 0 && 'lg:flex lg:flex-1 lg:flex-col [&>*]:lg:flex-1'">
-              <LabGWhy :kind="p.key" :metric="p.metric" :label="p.metricLabel" :note="p.note" />
+            <!-- 시각물: 사용자 레퍼런스 — 제목이 패널 안, 설명은 패널 아래 -->
+            <h3 class="sr-only">{{ p.title }}</h3>
+            <div :class="c === 'c' && i === 0 && 'lg:flex lg:flex-1 lg:flex-col [&>*]:lg:flex-1'">
+              <LabGWhy :kind="p.key" :title="p.title" :metric="p.metric" :label="p.metricLabel" :note="p.note" />
             </div>
-            <h3 class="l-h3 mt-6">{{ p.title }}</h3>
-            <p class="l-body mt-2">{{ p.body }}</p>
-            <p v-if="p.note" class="mt-3 text-[12px] l-ink-3">{{ p.note }}</p>
+            <p class="l-body mt-5">{{ p.body }}</p>
             <span v-if="p.confirm" class="mt-3"><ConfirmTag :label="p.confirm" /></span>
           </article>
         </div>

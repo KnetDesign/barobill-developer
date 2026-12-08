@@ -7,7 +7,7 @@ const rows = [{ t: '단가', w: 100 }, { t: '개발 환경', w: 50 }, { t: '서�
 </script>
 
 <template>
-  <div v-reveal class="g-panel relative grid aspect-[696/712] w-full place-items-center p-6 max-sm:aspect-[4/5] sm:p-12">
+  <div v-reveal class="g-panel g-tone-atmos relative grid aspect-[696/712] w-full place-items-center p-6 max-sm:aspect-[4/5] sm:p-12">
     <figure class="g-win w-full max-w-[440px] p-7 sm:p-9" data-pop style="--pd: 150ms" aria-label="바로빌을 선택한 이유: 1위 단가, 2위 개발 환경, 3위 서비스 범위">
       <p class="text-[20px] font-bold tracking-[-0.02em] l-ink sm:text-[22px]">바로빌을 선택한 이유</p>
       <ol class="mt-7 space-y-5">
