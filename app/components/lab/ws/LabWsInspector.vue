@@ -32,7 +32,10 @@ const recipePreview: Record<string, string> = {
       <template v-if="tab === 'spec'">
         <p v-if="variant?.id === 'c'" class="lab-cap mb-4 border border-[var(--lab-accent)] px-3 py-2 text-[var(--lab-accent)]">C안은 제안입니다. 컨셉 A판의 목적·우선순위를 기준으로 시각 재료만 바꿨습니다(문구·구조 동일). 영문은 Inter, 한글은 Pretendard로 섞어 쓰는 실험도 함께 들어 있습니다.</p>
         <p v-if="isAll" class="lab-small lab-mute">섹션을 하나 고르면 그 섹션의 기획 의도와 동작 명세가 보입니다.</p>
-        <LabWsSpec v-else :section="spec" :concept="specConcept" />
+        <template v-else>
+          <LabWsCopy :spec-id="section.specId" :concept="variant?.concept ?? specConcept ?? 'a'" />
+          <LabWsSpec :section="spec" :concept="specConcept" />
+        </template>
         <p class="lab-cap lab-dim mt-6">출처 · docs/wireframe/source.html (11-21 반응형 2차 사본). 최신 Artifact 링크는 접근되지 않아 로컬 사본 기준입니다.</p>
       </template>
 

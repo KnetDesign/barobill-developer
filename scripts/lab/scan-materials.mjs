@@ -17,6 +17,11 @@ const SEM = /\b(?:text-(?:highlighted|default|toned|muted|dimmed|accent|inverted
 const RECIPE = /\bbb-r-[a-z-]+\b/g
 const LAYOUT = /\bbb-(?:container|section)\b/g
 const ICON = /\bi-(lucide|tabler)-[a-z0-9-]+/g
+// 문구 데이터 — `content.<key>` 로 읽는 섹션 문구(app/data/content/main.json). 그 안의 아이콘도 해당 컴포넌트 재료로 센다
+const CONTENT_FILE = join(ROOT, 'app/data/content/main.json')
+let CONTENT = {}
+try { CONTENT = JSON.parse(readFileSync(CONTENT_FILE, 'utf8')) } catch {}
+const CONTENT_USE = /\bcontent\.([a-zA-Z]\w*)/g
 
 function scanTemplate(src) {
   const t = src.match(/<template>([\s\S]*)<\/template>/)?.[1] ?? ''
@@ -47,9 +52,14 @@ function scanTemplate(src) {
   }
   // script 안의 아이콘·클래스 문자열(데이터 배열)은 공용으로
   collect(buckets.common, script, false)
+  for (const x of script.matchAll(CONTENT_USE)) {
+    if (!(x[1] in CONTENT)) continue
+    add(buckets.common.copy, 'main.' + x[1])
+    collect(buckets.common, JSON.stringify(CONTENT[x[1]]), false)
+  }
   return buckets
 }
-function newBucket() { return { ui: {}, local: {}, recipe: {}, typo: {}, color: {}, layout: {}, icon: {} } }
+function newBucket() { return { copy: {}, ui: {}, local: {}, recipe: {}, typo: {}, color: {}, layout: {}, icon: {} } }
 function add(o, k) { o[k] = (o[k] ?? 0) + 1 }
 function collect(b, s, textOnly) {
   if (textOnly) return
@@ -70,7 +80,7 @@ for (const f of files) {
   components[key] = {
     file: relative(ROOT, f),
     concepts: Object.keys(b.a.ui).length + Object.keys(b.a.local).length + Object.keys(b.a.typo).length > 0 || Object.keys(b.b.ui).length > 0 ? ['a', 'b'] : [],
-    ui: flat('ui'), local: flat('local'), recipe: flat('recipe'), typo: flat('typo'), color: flat('color'), layout: flat('layout'), icon: flat('icon')
+    copy: flat('copy'), ui: flat('ui'), local: flat('local'), recipe: flat('recipe'), typo: flat('typo'), color: flat('color'), layout: flat('layout'), icon: flat('icon')
   }
 }
 const out = JSON.stringify({ generatedBy: 'scripts/lab/scan-materials.mjs', components }, null, 1) + '\n'

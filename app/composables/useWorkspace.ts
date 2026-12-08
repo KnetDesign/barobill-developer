@@ -54,12 +54,13 @@ export function useWsPicks() {
 }
 
 /* ---------------- 재료 ---------------- */
-export type MatKind = 'ui' | 'local' | 'recipe' | 'typo' | 'color' | 'layout' | 'icon'
+export type MatKind = 'copy' | 'ui' | 'local' | 'recipe' | 'typo' | 'color' | 'layout' | 'icon'
 type Buckets = Record<'common' | 'a' | 'b', string[]>
 type CompIndex = { file: string, concepts: string[] } & Record<MatKind, Buckets>
 const comps = index.components as unknown as Record<string, CompIndex>
 
 export const MAT_GROUPS: { kind: MatKind, label: string, hint: string }[] = [
+  { kind: 'copy', label: '문구 데이터', hint: 'app/data/content/main.json · A/B/C 공용' },
   { kind: 'ui', label: 'Nuxt UI 컴포넌트', hint: 'ui.nuxt.com 공식 컴포넌트' },
   { kind: 'local', label: '프로젝트 컴포넌트', hint: 'app/components' },
   { kind: 'recipe', label: '빛 · 재질 레시피', hint: 'recipes.css · DNA v0.1 제안' },

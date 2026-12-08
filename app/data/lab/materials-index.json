@@ -7,6 +7,13 @@
     "a",
     "b"
    ],
+   "copy": {
+    "common": [
+     "main.cases"
+    ],
+    "a": [],
+    "b": []
+   },
    "ui": {
     "common": [
      "UIcon",
@@ -102,6 +109,13 @@
     "a",
     "b"
    ],
+   "copy": {
+    "common": [
+     "main.cost"
+    ],
+    "a": [],
+    "b": []
+   },
    "ui": {
     "common": [],
     "a": [
@@ -195,6 +209,13 @@
   "HomeCta": {
    "file": "app/components/home/HomeCta.vue",
    "concepts": [],
+   "copy": {
+    "common": [
+     "main.cta"
+    ],
+    "a": [],
+    "b": []
+   },
    "ui": {
     "common": [
      "UButton"
@@ -244,6 +265,13 @@
   "HomeFaq": {
    "file": "app/components/home/HomeFaq.vue",
    "concepts": [],
+   "copy": {
+    "common": [
+     "main.faq"
+    ],
+    "a": [],
+    "b": []
+   },
    "ui": {
     "common": [
      "UAccordion",
@@ -306,6 +334,13 @@
     "a",
     "b"
    ],
+   "copy": {
+    "common": [
+     "main.hero"
+    ],
+    "a": [],
+    "b": []
+   },
    "ui": {
     "common": [],
     "a": [
@@ -389,6 +424,13 @@
     "a",
     "b"
    ],
+   "copy": {
+    "common": [
+     "main.integration"
+    ],
+    "a": [],
+    "b": []
+   },
    "ui": {
     "common": [],
     "a": [
@@ -491,6 +533,13 @@
     "a",
     "b"
    ],
+   "copy": {
+    "common": [
+     "main.solutions"
+    ],
+    "a": [],
+    "b": []
+   },
    "ui": {
     "common": [
      "UIcon"
@@ -561,6 +610,13 @@
     "a",
     "b"
    ],
+   "copy": {
+    "common": [
+     "main.stability"
+    ],
+    "a": [],
+    "b": []
+   },
    "ui": {
     "common": [],
     "a": [
@@ -632,6 +688,13 @@
   "HomeStart": {
    "file": "app/components/home/HomeStart.vue",
    "concepts": [],
+   "copy": {
+    "common": [
+     "main.start"
+    ],
+    "a": [],
+    "b": []
+   },
    "ui": {
     "common": [
      "UButton",
@@ -695,6 +758,13 @@
   "HomeWhy": {
    "file": "app/components/home/HomeWhy.vue",
    "concepts": [],
+   "copy": {
+    "common": [
+     "main.why"
+    ],
+    "a": [],
+    "b": []
+   },
    "ui": {
     "common": [
      "UIcon"
@@ -763,6 +833,11 @@
   "AppFooter": {
    "file": "app/components/site/AppFooter.vue",
    "concepts": [],
+   "copy": {
+    "common": [],
+    "a": [],
+    "b": []
+   },
    "ui": {
     "common": [
      "UIcon"
@@ -827,6 +902,11 @@
   "AppHeader": {
    "file": "app/components/site/AppHeader.vue",
    "concepts": [],
+   "copy": {
+    "common": [],
+    "a": [],
+    "b": []
+   },
    "ui": {
     "common": [
      "UAvatar",
@@ -894,6 +974,11 @@
   "AppLogo": {
    "file": "app/components/site/AppLogo.vue",
    "concepts": [],
+   "copy": {
+    "common": [],
+    "a": [],
+    "b": []
+   },
    "ui": {
     "common": [],
     "a": [],
@@ -935,6 +1020,11 @@
   "GraphicApiPanel": {
    "file": "app/components/graphic/GraphicApiPanel.vue",
    "concepts": [],
+   "copy": {
+    "common": [],
+    "a": [],
+    "b": []
+   },
    "ui": {
     "common": [],
     "a": [],
@@ -977,6 +1067,11 @@
   "GraphicPlates": {
    "file": "app/components/graphic/GraphicPlates.vue",
    "concepts": [],
+   "copy": {
+    "common": [],
+    "a": [],
+    "b": []
+   },
    "ui": {
     "common": [],
     "a": [],
@@ -1020,6 +1115,11 @@
   "ConfirmTag": {
    "file": "app/components/ui-kit/ConfirmTag.vue",
    "concepts": [],
+   "copy": {
+    "common": [],
+    "a": [],
+    "b": []
+   },
    "ui": {
     "common": [
      "UTooltip"
@@ -1061,6 +1161,11 @@
   "SectionHead": {
    "file": "app/components/ui-kit/SectionHead.vue",
    "concepts": [],
+   "copy": {
+    "common": [],
+    "a": [],
+    "b": []
+   },
    "ui": {
     "common": [],
     "a": [],
@@ -1110,6 +1215,13 @@
   "HomeCtaC": {
    "file": "app/components/lab/variant/HomeCtaC.vue",
    "concepts": [],
+   "copy": {
+    "common": [
+     "main.cta"
+    ],
+    "a": [],
+    "b": []
+   },
    "ui": {
     "common": [
      "UButton"
@@ -1163,6 +1275,13 @@
   "HomeHeroC": {
    "file": "app/components/lab/variant/HomeHeroC.vue",
    "concepts": [],
+   "copy": {
+    "common": [
+     "main.hero"
+    ],
+    "a": [],
+    "b": []
+   },
    "ui": {
     "common": [
      "UButton"
@@ -1222,6 +1341,13 @@
   "HomeStabilityC": {
    "file": "app/components/lab/variant/HomeStabilityC.vue",
    "concepts": [],
+   "copy": {
+    "common": [
+     "main.stability"
+    ],
+    "a": [],
+    "b": []
+   },
    "ui": {
     "common": [
      "UAccordion",

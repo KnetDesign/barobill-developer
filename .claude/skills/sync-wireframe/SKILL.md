@@ -14,5 +14,5 @@ description: 최신 화면설계서(Artifact URL, MD, ZIP)를 기존 사본과 �
    페이지 식별자(`id="p-…"`) 목록 변화도 확인(추가·삭제 페이지). 페이지 수를 고정값으로 가정하지 않는다.
 3. **변경 분석**: 바뀐 페이지별로 diff를 읽고 *카피 / 구조 / 동작 / 반응형 / 결정 이력* 으로 분류. 공통 요소(GNB·푸터·토큰)에 닿는 변경은 영향 페이지를 나열.
 4. **반영**: `docs/wireframe/source.html`(+ `source.md`, `ref/`) 교체 → 해당 `docs/wireframe/{MAIN,PRODUCT,SUBPAGES}.md` 섹션 갱신 → 레지스트리(`app/data/page-registry.json`)의 `updated`·`notes`·상태(기획 확정 페이지가 바뀌면 `업데이트 필요`) → `npm run registry`.
-5. **코드 반영 범위**: 기획 확정·디자인 확정 페이지는 변경분만 수정. 광범위 시각 변경은 사용자 승인 후.
+5. **코드 반영 범위**: 카피 변경은 `app/data/content/*.json`만 고친다(컴포넌트 수정 불필요). 반영 후 `npm run lab:spec && npm run lab:copy`로 설계서↔구현 문구 대조가 다시 맞는지 확인. 기획 확정·디자인 확정 페이지는 변경분만 수정. 광범위 시각 변경은 사용자 승인 후.
 6. `docs/DECISIONS.md` 변경 이력·`docs/CHANGELOG.md` 기록, 사용자에게 *바뀐 것 / 반영한 것 / 확인 필요한 것*을 짧게 보고.

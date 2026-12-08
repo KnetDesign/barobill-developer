@@ -11,14 +11,14 @@ export type Layer = 'token' | 'ui' | 'part' | 'section' | 'page'
 export interface AsmNode { id: string, layer: Layer, label: string, sub?: string, kind?: MatKind, sec?: string, v?: VariantId, reviewOnly?: boolean }
 
 export const LAYERS: { id: Layer, no: string, label: string, hint: string }[] = [
-  { id: 'token', no: '01', label: '재료', hint: '토큰 · 타이포 · 레이아웃 · 레시피' },
+  { id: 'token', no: '01', label: '재료', hint: '문구 · 토큰 · 타이포 · 레이아웃 · 레시피' },
   { id: 'ui', no: '02', label: 'Nuxt UI', hint: '공식 컴포넌트' },
   { id: 'part', no: '03', label: '부품', hint: '프로젝트 컴포넌트 · 그래픽' },
   { id: 'section', no: '04', label: '섹션 시안', hint: '화면설계 섹션 × A/B/C' },
   { id: 'page', no: '05', label: '페이지', hint: '채택안 조합' }
 ]
 
-const TOKEN_KINDS: MatKind[] = ['color', 'typo', 'layout', 'recipe']
+const TOKEN_KINDS: MatKind[] = ['copy', 'color', 'typo', 'layout', 'recipe']
 const REVIEW_ONLY = new Set(['ConfirmTag', 'ReviewMockBadge'])
 type Buckets = Record<'common' | 'a' | 'b', string[]>
 const comps = index.components as unknown as Record<string, Record<MatKind, Buckets>>

@@ -4,7 +4,7 @@ description: 페이지의 디자인·반응형·Light/Dark·접근성·빌드를
 ---
 # design-qa
 
-1. `npm run check` (토큰·레지스트리·타입).
+1. `npm run check` (토큰·레지스트리·재료 인덱스·문구 대조·타입).
 2. dev 서버 실행 중 확인 후 `BASE_URL=http://localhost:3000 npm run qa:smoke -- --routes=<routes> --widths=360,640,768,1024,1280,1440,1920` → 실패(가로 넘침·콘솔 오류·HTTP) 수정.
 3. `.qa/` 스크린샷을 직접 보고 시각 검수: 텍스트 잘림·겹침, 정보 위계, 여백 일관성, 다크모드 경계/대비, 브랜드 다크 섹션, 버튼 상태, 확정 디자인과의 차이.
 4. 키보드: Tab 순서(메가메뉴 상품→솔루션→문서 카드), Enter/Esc, 포커스 링 보임. 아코디언 `aria-expanded`.

@@ -16,7 +16,7 @@ export default defineNuxtConfig({
     serverBundle: 'local',
     clientBundle: {
       scan: true,
-      // .ts 데이터 배열에서 문자열로만 쓰는 아이콘(스캔 누락분) — 정적 패키지(SPA)에서 외부 API 호출 방지
+      // .ts 데이터 배열·JSON(app/data/content/main.json)에서 문자열로만 쓰는 아이콘(스캔 누락분) — 정적 패키지(SPA)에서 외부 API 호출 방지
       icons: [
         'lucide:check',
         'lucide:dna',
@@ -27,23 +27,30 @@ export default defineNuxtConfig({
         'lucide:pause',
         'lucide:scan-eye',
         'lucide:x',
+        'tabler:activity-heartbeat',
         'tabler:apps',
+        'tabler:arrows-split-2',
         'tabler:building-bank',
         'tabler:chart-arrows-vertical',
+        'tabler:cloud-lock',
         'tabler:coins',
         'tabler:credit-card',
+        'tabler:database-export',
         'tabler:database-import',
         'tabler:file-certificate',
         'tabler:file-export',
         'tabler:file-invoice',
         'tabler:file-search',
+        'tabler:flask',
         'tabler:id-badge-2',
+        'tabler:key',
         'tabler:message-2',
         'tabler:message-chatbot',
         'tabler:printer',
         'tabler:receipt',
         'tabler:report-search',
         'tabler:server-2',
+        'tabler:switch-horizontal',
         'tabler:tool',
         'tabler:user-check'
       ]

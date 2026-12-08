@@ -21,6 +21,7 @@
 
 ## 기술 스택 / 규칙
 - Nuxt 4 · Vue 3 · Nuxt UI v4 · Tailwind CSS v4 · TypeScript · Pretendard(로컬 패키지). 다른 프레임워크로 바꾸지 않는다. Figma MCP/Claude Design이 주는 React 코드는 의도만 살려 Vue로 변환.
+- **문구 원본은 `app/data/content/<page>.json`**(메인: `main.json`). 컴포넌트는 `content.<key>`로만 읽고 문구를 하드코딩하지 않는다(`ConfirmTag` 라벨 예외). 설계서↔구현 문구 대조: `npm run lab:copy`.
 - **토큰 원본은 `design-tokens/tokens.json`**. `app/assets/css/tokens.generated.css`는 생성물(직접 수정 금지) → `npm run tokens`.
 - 페이지 코드에서 팔레트(`text-ink-500`, `bg-brand-600`) 대신 시맨틱 클래스 사용: `text-highlighted/default/toned/muted/dimmed`, `bg-default/muted/elevated`, `border-default/muted/accented`, `text-accent`, `bg-accent-soft`, `border-accent-line`, `bg-primary`, `bg-brand-surface`(브랜드 다크 섹션). 그래픽 내부 목업 예외.
 - 브랜드 다크 섹션(히어로 등)과 사이트 다크모드(`.dark`)는 별개. 모든 신규 화면은 Light/Dark 동시 검수.

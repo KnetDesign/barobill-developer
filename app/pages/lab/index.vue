@@ -3,6 +3,7 @@
  * Design Lab 워크스페이스 — 상단 GNB(화면설계서 IA) · 좌측 LNB(재료) · 중앙 캔버스(섹션 시안) · 우측 인스펙터(설계 기준·재료·판정)
  * 상태는 URL 쿼리(p·s·v·w·mode·cmp)에 있어 링크로 공유된다. 판정은 이 브라우저에만 저장된다.
  */
+import copyCheck from '~/data/lab/copy-check.json'
 import { LAB } from '~/utils/lab'
 import { wsGroups, wsPages, mainSections, specSection, WS_WIDTHS, type VariantId, type WsSection, type WsVariant } from '~/utils/workspace'
 import { useWsPicks, VERDICTS, materialsOf, materialCatalog, specNuxtUi, MAT_GROUPS, type MatKind } from '~/composables/useWorkspace'
@@ -107,6 +108,12 @@ const tools = [
   { to: '/lab/probe', label: '비교 실험' },
   { to: '/lab/ledger', label: '장부·검증' }
 ]
+/** 설계서 ↔ 구현 문구 대조에서 확인이 필요한 줄 수(다름 + 구현에 없음, 컨셉 A·B 중 큰 쪽) */
+const copyIssues = (specId: string) => {
+  const e = (copyCheck.sections as Record<string, Partial<Record<'a' | 'b', { count: Record<string, number> }>>>)[specId]
+  if (!e) return 0
+  return Math.max(...(['a', 'b'] as const).map(c => (e[c]?.count.differ ?? 0) + (e[c]?.count.missing ?? 0)))
+}
 const widthLabel = (w: number) => (w < 768 ? '모바일' : w < 1024 ? '태블릿' : w < 1440 ? '노트북' : w < 1920 ? '데스크톱' : '와이드')
 onMounted(() => {
   const close = (e: MouseEvent) => { if (!(e.target as HTMLElement).closest('[data-gnb]')) gnbOpen.value = null }
@@ -200,6 +207,7 @@ onMounted(() => {
             <span class="max-w-[180px] truncate font-medium">{{ s.name }}</span>
             <span v-if="s.variants.length > 1" class="lab-mono text-[11px] lab-dim">{{ s.variants.length }}</span>
             <UIcon v-if="sectionStatus(s).ad" name="i-lucide-check" class="size-3.5 text-[var(--lab-accent)]" :aria-label="`채택 ${sectionStatus(s).ad}`" />
+            <span v-if="copyIssues(s.specId)" class="lab-mono lab-warn text-[11px]" :title="`설계서와 문구 확인 ${copyIssues(s.specId)}건 · 설계 기준 탭`" :aria-label="`문구 확인 ${copyIssues(s.specId)}건`">!{{ copyIssues(s.specId) }}</span>
           </button>
         </div>
 

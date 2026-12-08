@@ -17,8 +17,9 @@
     "lab:pins": "node scripts/lab/fetch-pins.mjs",
     "lab:scan": "node scripts/lab/scan-materials.mjs",
     "lab:spec": "python3 scripts/lab/extract-spec.py",
-    "lab:artifact": "node scripts/lab/scan-materials.mjs && node scripts/lab/fetch-pins.mjs && NUXT_APP_BASE_URL=./ NUXT_APP_BUILD_ASSETS_DIR=/assets/ nuxt generate --envName artifact",
-    "check": "npm run tokens:check && npm run registry:check && node scripts/lab/scan-materials.mjs --check && nuxt typecheck"
+    "lab:copy": "python3 scripts/lab/copy-check.py",
+    "lab:artifact": "node scripts/lab/scan-materials.mjs && python3 scripts/lab/copy-check.py && node scripts/lab/fetch-pins.mjs && NUXT_APP_BASE_URL=./ NUXT_APP_BUILD_ASSETS_DIR=/assets/ nuxt generate --envName artifact",
+    "check": "npm run tokens:check && npm run registry:check && node scripts/lab/scan-materials.mjs --check && python3 scripts/lab/copy-check.py --check && nuxt typecheck"
   },
   "dependencies": {
     "@fontsource-variable/inter": "^5.3.1",

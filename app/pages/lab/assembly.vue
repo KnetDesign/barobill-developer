@@ -40,7 +40,7 @@ const curAction = computed(() => {
   if (n.layer === 'ui') return { to: nuxtUiDoc(n.label), label: 'Nuxt UI 문서', ext: true }
   return { to: { path: '/lab/materials' }, label: '재료 페이지', ext: false }
 })
-const TOKEN_ORDER = ['color', 'typo', 'layout', 'recipe']
+const TOKEN_ORDER = ['copy', 'color', 'typo', 'layout', 'recipe']
 const tokenGroups = (items: AsmNode[]) => TOKEN_ORDER.map(k => MAT_GROUPS.find(g => g.kind === k)!).filter(g => items.some(n => n.kind === g.kind)).map(g => ({ ...g, items: items.filter(n => n.kind === g.kind) }))
 const counts = computed(() => Object.fromEntries(columns.value.map(c => [c.id, c.items.length])) as Record<Layer, number>)
 const adoptedCount = computed(() => mainSections.filter(s => s.variants.length > 1 && adoptedMap.value[s.id]).length)
@@ -48,7 +48,7 @@ const choiceCount = mainSections.filter(s => s.variants.length > 1).length
 
 const flow = [
   { no: '01', title: '문서', body: '기획(PROJECT) · UX(화면설계서) · 비주얼(스타일 DNA·토큰) 세 문서가 기준', to: '/lab/dna' },
-  { no: '02', title: '재료', body: '토큰·타이포·레시피·Nuxt UI를 화면 밖에서 먼저 정리', to: '/lab/materials' },
+  { no: '02', title: '재료', body: '문구(content JSON)·토큰·타이포·레시피를 화면 밖에서 먼저 정리', to: '/lab/materials' },
   { no: '03', title: '조립', body: '부품 → 섹션 시안 → 페이지 순으로 쌓는다 (이 지도)', to: null },
   { no: '04', title: '판정 · 되채우기', body: '빈 곳은 화면이 아니라 문서에 먼저 쓰고 재료부터 다시', to: '/lab/picks' }
 ]
