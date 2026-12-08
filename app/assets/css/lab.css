@@ -247,3 +247,83 @@
 
 /* 그리드 자식이 긴 콘텐츠로 열을 넓히지 않게 (모바일 가로 넘침 방지) */
 .lab .grid > * { min-width: 0; }
+
+/* ==========================================================================
+   Graphic Kit — 확정 메인(Figma 0·메인 470:10433) 그래픽 문법을 그대로 옮긴 공통 재료
+   고정: 점선 패널 · 흰 창(신호등 3점 + 탭) · 색 막대 코드 · 어두운 터미널 · 파란 사각 아이콘 노드 · 1px 회색 연결선
+   컨셉은 아래 --g-* 값(라운드·패널 면·그림자)만 바꾼다. 막대 색·노드 형태는 컨셉과 무관하게 같다.
+   ========================================================================== */
+.lab {
+  --g-panel: #fafafa;
+  --g-panel-line: #e3e5ea;
+  --g-panel-style: dashed;
+  --g-r: 12px;          /* 패널 */
+  --g-win: #ffffff;
+  --g-win-line: #e6e8ee;
+  --g-win-r: 12px;      /* 창 */
+  --g-win-shadow: 0 1px 2px rgba(15, 20, 35, .04), 0 18px 40px -18px rgba(15, 20, 35, .22);
+  --g-term: #0f1420;
+  --g-node: #ffffff;
+  --g-node-line: #e3e6ee;
+  --g-node-r: 10px;
+  --g-icon: #3369e7;    /* 노드 아이콘 사각 */
+  --g-conn: #c9ced8;    /* 연결선 */
+  --g-bar-k: #3369e7;   /* 코드 막대: 키워드 */
+  --g-bar-f: #8b6cf0;   /* 함수 */
+  --g-bar-s: #2fb37a;   /* 문자열 */
+  --g-bar-v: #a3acbf;   /* 일반 */
+  --g-bar-c: #dfe3ea;   /* 주석 */
+  --g-ok: #16a34a;
+  --g-ok-soft: #e7f7ee;
+  --g-dark: #161d2e;    /* 어두운 도식 패널 (01 운영 안정성) */
+  --g-dark-node: #1f2739;
+  --g-dark-line: #313a50;
+}
+.lab[data-c="b"] {
+  --g-panel: #ffffff; --g-panel-line: var(--l-line-strong); --g-panel-style: solid;
+  --g-r: 4px; --g-win-r: 4px; --g-node-r: 2px; --g-win-shadow: none; --g-win-line: var(--l-line-strong);
+}
+.lab[data-c="c"] {
+  --g-panel: linear-gradient(160deg, #f4f7ff, #e6eeff); --g-panel-line: rgba(255, 255, 255, .9); --g-panel-style: solid;
+  --g-r: 24px; --g-win-r: 16px; --g-node-r: 14px;
+  --g-win-shadow: 0 1px 2px rgba(20, 50, 130, .06), 0 24px 50px -24px rgba(20, 60, 170, .35);
+}
+.dark .lab {
+  --g-panel: rgba(255, 255, 255, .025); --g-panel-line: rgba(255, 255, 255, .12);
+  --g-win: #121a30; --g-win-line: rgba(255, 255, 255, .10);
+  --g-win-shadow: 0 0 0 1px rgba(255, 255, 255, .04), 0 24px 50px -24px rgba(0, 0, 0, .8);
+  --g-term: #070b16; --g-node: #141c33; --g-node-line: rgba(255, 255, 255, .10);
+  --g-conn: rgba(255, 255, 255, .18); --g-bar-c: rgba(255, 255, 255, .10); --g-bar-v: rgba(255, 255, 255, .28);
+  --g-ok: #4ade80; --g-ok-soft: rgba(74, 222, 128, .12);
+  --g-dark: #0c1222; --g-dark-node: #141c30; --g-dark-line: rgba(255, 255, 255, .12);
+}
+.dark .lab[data-c="b"] { --g-panel: transparent; --g-panel-line: var(--l-line-strong); --g-win: #121519; --g-win-line: var(--l-line-strong); --g-win-shadow: none; }
+.dark .lab[data-c="c"] { --g-panel: linear-gradient(160deg, rgba(40, 70, 160, .25), rgba(20, 35, 90, .2)); --g-panel-line: rgba(160, 190, 255, .14); }
+
+.g-panel { background: var(--g-panel); border: 1px var(--g-panel-style) var(--g-panel-line); border-radius: var(--g-r); overflow: hidden; }
+.g-win { background: var(--g-win); border: 1px solid var(--g-win-line); border-radius: var(--g-win-r); box-shadow: var(--g-win-shadow); overflow: hidden; }
+.g-win-bar { display: flex; align-items: center; gap: 6px; height: 40px; padding: 0 14px; border-bottom: 1px solid var(--g-win-line); }
+.g-dot { width: 9px; height: 9px; border-radius: 999px; }
+.g-dot:nth-child(1) { background: #ff5f57; } .g-dot:nth-child(2) { background: #febc2e; } .g-dot:nth-child(3) { background: #28c840; }
+.lab[data-c="b"] .g-dot { background: var(--l-line-strong) !important; }
+.g-tab { margin-left: 18px; padding: 3px 12px; border-radius: 6px; background: var(--l-bg-alt); font-size: 11px; font-weight: 600; color: var(--l-ink-2); }
+.g-term { background: var(--g-term); border-radius: var(--g-win-r); color: #c9d2e3; font-family: var(--font-sans); box-shadow: 0 2px 4px rgba(0, 0, 0, .12), 0 30px 60px -20px rgba(4, 10, 31, .55); overflow: hidden; }
+.g-term .g-win-bar { border-color: rgba(255, 255, 255, .08); }
+.g-bar { display: block; height: 7px; border-radius: 999px; }
+.g-k { background: var(--g-bar-k); } .g-f { background: var(--g-bar-f); } .g-s { background: var(--g-bar-s); } .g-v { background: var(--g-bar-v); } .g-c { background: var(--g-bar-c); }
+.g-chip { display: inline-flex; align-items: center; gap: 4px; height: 26px; padding: 0 12px; border-radius: 999px; font-size: 12px; font-weight: 600; background: var(--l-accent-soft); color: var(--l-accent); }
+.lab[data-c="b"] .g-chip { border-radius: 2px; background: transparent; border: 1px solid var(--l-line-strong); color: var(--l-ink-2); }
+.g-chip-mute { background: var(--l-bg-alt); color: var(--l-ink-2); }
+.g-ok { display: inline-flex; align-items: center; height: 24px; padding: 0 10px; border-radius: 999px; background: var(--g-ok-soft); color: var(--g-ok); font-size: 11px; font-weight: 700; font-family: var(--l-mono); }
+.g-node { display: flex; align-items: center; gap: 12px; padding: 12px 14px; background: var(--g-node); border: 1px solid var(--g-node-line); border-radius: var(--g-node-r); box-shadow: var(--g-win-shadow); }
+.g-node-primary { border-color: var(--g-icon); box-shadow: 0 0 0 3px color-mix(in srgb, var(--g-icon) 14%, transparent), var(--g-win-shadow); }
+.g-icon { display: grid; place-items: center; flex-shrink: 0; width: 36px; height: 36px; border-radius: 8px; background: var(--g-icon); color: #fff; }
+.lab[data-c="b"] .g-icon { border-radius: 2px; }
+.lab[data-c="c"] .g-icon { border-radius: 12px; }
+.g-conn { background: var(--g-conn); }
+.g-num { display: grid; place-items: center; flex-shrink: 0; width: 36px; height: 36px; border-radius: 999px; background: var(--l-accent-soft); color: var(--l-accent); font-weight: 800; font-size: 15px; }
+/* 어두운 도식 면 */
+.g-dark { background: var(--g-dark); border-radius: var(--g-r); color: #fff; }
+.g-dark .g-node { background: var(--g-dark-node); border-color: var(--g-dark-line); box-shadow: none; }
+.g-dark .g-node-primary { border-color: #3369e7; box-shadow: 0 0 0 3px rgba(51, 105, 231, .18); }
+.g-dark .g-conn { background: var(--g-dark-line); }

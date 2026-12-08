@@ -15,6 +15,7 @@ const capIssue = capBase + ' — 발행 요청 → 상태 조회 2단'
 const tab = ref(0)
 watch(() => route.params.slug, () => { tab.value = 0 })
 const securityFirst = computed(() => p.value.no === '1-1')
+const flowIcon = (st: string) => st.startsWith('바로빌') ? 'i-tabler-api' : st.includes('국세청') ? 'i-tabler-building-community' : st.includes('승인번호') ? 'i-tabler-circle-check' : st.includes('인증서') ? 'i-tabler-certificate' : st.includes('고객') || st.includes('회원사') ? 'i-tabler-users' : st.includes('시스템') || st.includes('서비스') ? 'i-tabler-layout-dashboard' : 'i-tabler-file-text'
 const relIcon = (slug: string) => catalog.find(x => x.slug === slug)?.icon ?? 'i-tabler-api'
 </script>
 
@@ -88,18 +89,16 @@ const relIcon = (slug: string) => catalog.find(x => x.slug === slug)?.icon ?? 'i
               <span class="mt-1 block text-[14px] leading-[1.6] l-ink-3">{{ s.desc }}</span>
             </button>
           </div>
-          <div class="relative overflow-hidden p-8 lg:col-span-8 lg:p-10" :class="[dark ? 'l-grain rounded-[var(--l-r-lg)] bg-[var(--l-hero)] text-white' : c === 'b' ? 'border l-line-strong' : 'l-card']" role="tabpanel">
+          <div class="relative overflow-hidden p-8 lg:col-span-8 lg:p-10" :class="[dark ? 'l-grain rounded-[var(--l-r-lg)] bg-[var(--l-hero)] text-white' : 'g-panel']" role="tabpanel">
             <div v-if="dark" class="pointer-events-none absolute -bottom-32 left-1/2 h-80 w-[600px] -translate-x-1/2 rounded-full bg-[radial-gradient(closest-side,rgba(59,114,255,.45),transparent)]" aria-hidden="true" />
             <p class="relative text-[13px] font-bold" :class="dark ? 'text-white/50' : 'l-ink-3'">{{ p.scenarios[tab]!.label }} · 업무 플로우</p>
             <Transition mode="out-in" enter-active-class="transition duration-300" enter-from-class="opacity-0 translate-y-2" leave-active-class="transition duration-150" leave-to-class="opacity-0">
-              <ol :key="tab" class="relative mt-10 flex flex-wrap items-center gap-y-6">
+              <ol :key="tab" class="relative mt-10 flex flex-wrap items-center gap-y-5">
                 <template v-for="(st, i) in p.scenarios[tab]!.flow" :key="st">
-                  <li
-                    class="px-3.5 py-3 text-[14px] font-bold"
-                    :class="[st.startsWith('바로빌') ? (dark ? 'rounded-[12px] bg-[#3369e7] text-white shadow-[0_0_30px_rgba(59,114,255,.6)]' : 'rounded-[var(--l-r-md)] bg-[var(--l-accent)] text-white') : (dark ? 'rounded-[12px] border border-white/15 bg-white/[.06]' : c === 'b' ? 'border l-line-strong l-ink' : 'rounded-[var(--l-r-md)] bg-[var(--l-accent-soft)] l-ink')]"
-                  >{{ st }}</li>
-                  <li v-if="i < p.scenarios[tab]!.flow!.length - 1" class="mx-1 flex items-center" aria-hidden="true">
-                    <span class="h-px w-3" :class="dark ? 'bg-white/30' : 'bg-[var(--l-line-strong)]'" /><UIcon name="i-tabler-chevron-right" class="-ml-1 size-4" :class="dark ? 'text-white/40' : 'l-ink-3'" />
+                  <li><LabGNode small :title="st" :icon="flowIcon(st)" :primary="st.startsWith('바로빌')" :class="dark ? '!border-white/10 !bg-white/[.05] !shadow-none text-white' : 'l-ink'" /></li>
+                  <li v-if="i < p.scenarios[tab]!.flow!.length - 1" class="relative mx-1 w-6 sm:w-8" aria-hidden="true">
+                    <span class="block h-px w-full" :class="dark ? 'bg-white/25' : 'g-conn'" />
+                    <span class="absolute right-0 top-1/2 size-1.5 -translate-y-1/2 rotate-45 border-r border-t" :class="dark ? 'border-white/40' : 'border-[var(--g-conn)]'" />
                   </li>
                 </template>
               </ol>
@@ -122,13 +121,7 @@ const relIcon = (slug: string) => catalog.find(x => x.slug === slug)?.icon ?? 'i
         <LabHead :c="c" :title="['주요 기능']" eyebrow="03 · 기능과 사양" index="03" layout="stack" />
         <div class="mt-12 grid gap-4 sm:grid-cols-2 lg:grid-cols-3" :class="c === 'b' && 'gap-0 border-l border-t l-line sm:gap-0'">
           <article v-for="(ft, i) in p.features" :key="ft.title" class="flex flex-col" :class="c === 'b' ? 'border-b border-r p-6 l-line' : 'l-card overflow-hidden'">
-            <div v-if="ft.visual" class="relative grid h-[168px] place-items-center overflow-hidden" :class="[dark ? 'l-grain bg-[var(--l-hero)]' : c === 'b' ? 'mb-6 border l-line bg-[var(--l-bg-alt)]' : 'bg-[linear-gradient(160deg,var(--l-accent-soft),transparent)]']" aria-hidden="true">
-              <div v-if="dark" class="absolute inset-0 bg-[radial-gradient(circle_at_50%_120%,rgba(59,114,255,.55),transparent_60%)]" />
-              <div class="relative flex w-[68%] items-center gap-3 p-3" :class="[dark ? 'rounded-[12px] border border-white/15 bg-white/[.07] backdrop-blur' : c === 'b' ? 'border l-line-strong bg-[var(--l-surface)]' : 'l-card !rounded-[14px]']">
-                <span class="grid size-9 shrink-0 place-items-center" :class="dark ? 'rounded-[10px] bg-[#3369e7] text-white' : c === 'b' ? 'l-accent' : 'rounded-[10px] bg-[var(--l-accent)] text-white'"><UIcon :name="['i-tabler-file-export', 'i-tabler-file-import', 'i-tabler-users'][i] ?? 'i-tabler-file'" class="size-5" /></span>
-                <span class="flex-1 space-y-1.5"><span class="block h-2 w-3/4 rounded-full" :class="dark ? 'bg-white/30' : 'bg-[var(--l-line-strong)]'" /><span class="block h-2 w-1/2 rounded-full" :class="dark ? 'bg-white/15' : 'bg-[var(--l-line)]'" /></span>
-              </div>
-            </div>
+            <div v-if="ft.visual && ft.screen" :class="c === 'b' && 'mb-6 border l-line'"><LabFeatureScreen :kind="ft.screen" /></div>
             <div :class="c !== 'b' && 'p-6'">
               <p v-if="c === 'b'" class="l-num text-[12px] font-semibold l-ink-3">{{ String(i + 1).padStart(2, '0') }}</p>
               <h3 class="text-[18px] font-bold tracking-[-0.02em] l-ink" :class="c === 'b' && 'mt-2'">{{ ft.title }}</h3>

@@ -7,6 +7,9 @@ export type ProductType = '발행' | '조회' | '발송' | '검증' | '구축형
 export const TBD = 'TBD' as const
 
 /** 상품 그래픽의 변동 요소 — 고정 스타일(컨셉별 graphic recipe)은 바꾸지 않고 이것만 바꾼다 */
+/** 기능 카드 상단 '기능 화면' 종류 — LabFeatureScreen이 같은 그래픽 문법으로 그린다 */
+export type FeatureScreen = 'issue' | 'reverse' | 'consign' | 'approval' | 'bulk' | 'overseas'
+
 export interface GraphicSubject {
   /** 표현 대상: 왼쪽 → 오른쪽으로 흐르는 처리 단계 */
   flow: { label: string; sub?: string; icon: string }[]
@@ -27,7 +30,7 @@ export interface ProductDetail {
   pillars: { title: string; body: string; link?: string }[]
   scenarios: { label?: string; title: string; desc?: string; flow?: string[]; to?: string }[]
   scenarioMode: 'tabs' | 'cards'
-  features: { title: string; desc?: string; visual?: boolean }[]
+  features: { title: string; desc?: string; visual?: boolean; screen?: FeatureScreen }[]
   specs: [string, string][]
   security: { title: string; desc: string; tbd?: boolean }[]
   steps: { title: string; desc?: string }[]
@@ -72,9 +75,9 @@ export const products: Record<string, ProductDetail> = {
       { label: '수익화', title: '고객에게 제공하고 수익을 낼 때', desc: '판매가를 직접 정해 우리 고객에게 제공', flow: ['우리 고객', '우리 서비스(판매가)', '바로빌(공급단가)'] }
     ],
     features: [
-      { title: '정발행', desc: '공급자가 발행', visual: true },
-      { title: '역발행', desc: '공급받는 자가 요청', visual: true },
-      { title: '위수탁 발행', desc: '위탁받아 대신 발행', visual: true },
+      { title: '정발행', desc: '공급자가 발행', visual: true, screen: 'issue' },
+      { title: '역발행', desc: '공급받는 자가 요청', visual: true, screen: 'reverse' },
+      { title: '위수탁 발행', desc: '위탁받아 대신 발행', visual: true, screen: 'consign' },
       { title: '수정발행', desc: '거래처 폐업 등으로 이미 발행한 건을 고칠 때 · 일괄 처리 TBD' },
       { title: '국세청 전송 상태 조회', desc: '발행 요청 후 승인번호·전송 결과를 상태 조회로 확인' },
       { title: '인증서 관리 툴킷', desc: '공동인증서(사업자범용·전자세금용·특목용) · 등록 화면 URL을 API로 받아 바로빌 사이트를 거치지 않고 등록 · 만료일 조회' }
@@ -154,9 +157,9 @@ export const products: Record<string, ProductDetail> = {
       { title: '고객사 법인카드 내역을 보여 줄 때', to: '/solutions/platform', desc: 'SaaS·플랫폼에 탑재 →' }
     ],
     features: [
-      { title: '승인·매입 선택', desc: '경비 처리엔 승인, 정산엔 매입', visual: true },
-      { title: '카드 대량 등록', visual: true },
-      { title: '국내·해외 카드 승인내역', visual: true }
+      { title: '승인·매입 선택', desc: '경비 처리엔 승인, 정산엔 매입', visual: true, screen: 'approval' },
+      { title: '카드 대량 등록', visual: true, screen: 'bulk' },
+      { title: '국내·해외 카드 승인내역', visual: true, screen: 'overseas' }
     ],
     specs: [
       ['지원 카드사', '12곳 · 명단 확인 필요'],
