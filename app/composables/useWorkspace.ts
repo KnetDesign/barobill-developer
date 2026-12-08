@@ -108,7 +108,7 @@ export function specNuxtUi() {
   const count = new Map<string, Set<string>>()
   for (const p of spec.pages) for (const s of p.sections) for (const b of s.blocks) {
     const lines = [...b.common, ...Object.values(b.concept as Record<string, { t: string }[]>).flat()]
-    for (const l of lines) for (const m of l.t.matchAll(/\bU[A-Z][A-Za-z]+\b/g)) {
+    for (const l of lines) for (const m of l.t.matchAll(/\bU[A-Z][a-z][A-Za-z]*\b/g)) {
       if (!count.has(m[0])) count.set(m[0], new Set())
       count.get(m[0])!.add(p.id)
     }

@@ -91,7 +91,7 @@ const type = [
             <ul class="mt-5 flex flex-wrap gap-1.5"><li v-for="p in r.params" :key="p" class="lab-badge lab-mono">{{ p }}</li></ul>
             <div class="mt-auto flex items-center gap-1.5 pt-6">
               <span class="lab-cap lab-dim mr-1">근거</span>
-              <img v-for="id in r.pins" :key="id" :src="pinSrc(pinOf(id)!)" :alt="id" :title="pinOf(id)?.title" loading="lazy" referrerpolicy="no-referrer" class="size-9 object-cover">
+              <img v-for="id in r.pins" :key="id" :src="pinSrc(pinOf(id)!)" @error="onPinError($event, pinOf(id)!)" :alt="id" :title="pinOf(id)?.title" loading="lazy" referrerpolicy="no-referrer" class="size-9 object-cover">
             </div>
           </div>
         </article>

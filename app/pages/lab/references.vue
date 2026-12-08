@@ -50,7 +50,7 @@ const markTone = (m?: string) => m === 'core' ? 'accent' : m === 'exclude' ? 'wa
       <div class="mt-8 gap-4 [column-fill:_balance] sm:columns-2 lg:columns-3 xl:columns-4">
         <article v-for="p in list" :key="p.id" class="lab-card mb-4 break-inside-avoid">
           <button type="button" class="block w-full text-left" :aria-label="`${p.id} ${p.title} 자세히 보기`" @click="active = p">
-            <img :src="pinSrc(p)" :alt="p.title" :width="p.w" :height="p.h" loading="lazy" referrerpolicy="no-referrer" class="block h-auto w-full bg-[var(--lab-panel-2)]">
+            <img :src="pinSrc(p)" @error="onPinError($event, p)" :alt="p.title" :width="p.w" :height="p.h" loading="lazy" referrerpolicy="no-referrer" class="block h-auto w-full bg-[var(--lab-panel-2)]">
           </button>
           <LabPalette :palette="p.palette" />
           <div class="p-5">
@@ -79,7 +79,7 @@ const markTone = (m?: string) => m === 'core' ? 'accent' : m === 'exclude' ? 'wa
     <USlideover v-model:open="open" :title="active ? `${active.id.toUpperCase()} · ${active.title}` : ''" :description="active?.note" :ui="{ content: 'lab max-w-xl', header: 'border-b border-[var(--lab-line)]', title: 'text-[var(--lab-ink)]', description: 'text-[var(--lab-mute)]' }">
       <template #body>
         <div v-if="active" class="space-y-8">
-          <img :src="pinSrc(active)" :alt="active.title" referrerpolicy="no-referrer" class="block h-auto w-full">
+          <img :src="pinSrc(active)" @error="onPinError($event, active)" :alt="active.title" referrerpolicy="no-referrer" class="block h-auto w-full">
           <div>
             <p class="lab-kicker">측정 팔레트 <span class="lab-dim font-normal">면적 비율</span></p>
             <div class="mt-3"><LabPalette :palette="active.palette" labels /></div>

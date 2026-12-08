@@ -21,6 +21,7 @@
 - 미실시: 스크린리더 실기 테스트, 실제 사용자 테스트, Lighthouse 성능
 
 ## 다음 작업
+- **Design Lab 워크스페이스 판정** (`/lab`, 2026-12-08) — 메인 12섹션의 A·B(설계안)·C(DNA 제안)를 폭·테마별로 비교하고 채택/비채택/보류 + 사유 기록 → '판정 복사' 텍스트를 받아 DECISIONS 반영. 정적 패키지: https://claude.ai/artifact/8JxnVunZnuXVjyYHUTxLvz (핀 이미지 제외 · 팔레트 대체). 재생성: `npm run lab:artifact`(산출물 `.output/public`, `lab-pins` 제외 후 게시).
 0. **디자인 에이전트 구축 제안 검토** (`docs/DESIGN_AGENT.md`) — 구조 승인 + 취향 4문항 → 레퍼런스 정밀 분석·스타일 DNA·Design Lab 순서로 진행. 메인 A/B 선택은 이 결과 이후로 보류 권장.
 1. 사용자: 메인 컨셉 A/B 선택(섹션별 혼합 여부 포함) → `approve-page`
 2. Figma: 바로빌 라이브러리 파일에 토큰 Variables 생성(코드→Figma 1회 시드) · 메인 확정안 프레임화

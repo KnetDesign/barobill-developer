@@ -54,3 +54,20 @@ export function pinSrc(p: { src: string, local: string }) {
   const cfg = useRuntimeConfig()
   return cfg.public.labLocalPins ? `${cfg.app.baseURL.replace(/\/$/, '')}${p.local}` : p.src
 }
+
+/** 핀 이미지를 못 불러올 때(정적 패키지에 이미지 미포함 등) 측정 팔레트 띠로 대체 */
+export function pinPlaceholder(p: { title: string, w: number, h: number, palette: (string | number)[][] }) {
+  let x = 0
+  const bands = p.palette.map(([hex, pct]) => {
+    const w = (Number(pct) / 100) * p.w
+    const r = `<rect x="${x.toFixed(1)}" y="0" width="${(w + 1).toFixed(1)}" height="${p.h}" fill="${hex}"/>`
+    x += w
+    return r
+  }).join('')
+  const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${p.w} ${p.h}">${bands}<rect x="0" y="${p.h - 64}" width="${p.w}" height="64" fill="rgba(0,0,0,.55)"/><text x="24" y="${p.h - 26}" font-family="sans-serif" font-size="22" fill="#fff">이미지 미포함 · 측정 팔레트</text></svg>`
+  return `data:image/svg+xml,${encodeURIComponent(svg)}`
+}
+export function onPinError(e: Event, p: Parameters<typeof pinPlaceholder>[0]) {
+  const img = e.target as HTMLImageElement
+  if (!img.src.startsWith('data:')) img.src = pinPlaceholder(p)
+}

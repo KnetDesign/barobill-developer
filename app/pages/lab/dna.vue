@@ -52,7 +52,7 @@ const statCounts = computed(() => ['제안', '미정', '확정'].map(s => ({ s, 
             <p class="lab-cap lab-dim">근거 핀</p>
             <div class="mt-2 grid grid-cols-4 gap-1.5">
               <NuxtLink v-for="id in a.pins" :key="id" to="/lab/references" class="relative block aspect-square overflow-hidden bg-[var(--lab-panel-2)]" :title="pinOf(id)?.title">
-                <img v-if="pinOf(id)" :src="pinSrc(pinOf(id)!)" :alt="pinOf(id)!.title" loading="lazy" referrerpolicy="no-referrer" class="size-full object-cover">
+                <img v-if="pinOf(id)" :src="pinSrc(pinOf(id)!)" @error="onPinError($event, pinOf(id)!)" :alt="pinOf(id)!.title" loading="lazy" referrerpolicy="no-referrer" class="size-full object-cover">
                 <span class="lab-mono absolute bottom-0 left-0 bg-black/70 px-1 text-[10.5px] text-white">{{ id }}</span>
               </NuxtLink>
             </div>
