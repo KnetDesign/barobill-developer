@@ -1,0 +1,471 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<title>BAROBILL Developers — Main v1</title>
+<style>
+/*FONTFACE*/
+:root{
+  --ink-950:#0A0F18;--ink-900:#141B26;--ink-800:#222B38;--ink-700:#374150;--ink-500:#5F6A79;--ink-400:#98A2B0;--ink-300:#C5CCD5;--ink-200:#DFE3E8;--ink-100:#EEF0F3;--ink-50:#F6F7F9;
+  --brand-50:#EEF4FF;--brand-100:#DCE7FF;--brand-200:#BFD3FF;--brand-300:#93B4FF;--brand-500:#3B72FF;--brand-600:#3369E7;--brand-700:#2652C7;--brand-800:#0033A1;
+  --sky-50:#F4F9FE;--sky-100:#E4F3FC;--sky-200:#D2ECFC;--sky-300:#C0E5FC;--sky-400:#97D3FB;--sky-500:#57A8FB;--sky-600:#4C83F0;--air-line:#D9E7F5;--night:#030817;--night-2:#08112B;--line-d:rgba(255,255,255,.12);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{width:1440px;font-family:Pretendard,sans-serif;color:var(--ink-900);background:#fff;-webkit-font-smoothing:antialiased;letter-spacing:-0.01em}
+.wrap{width:1216px;margin:0 auto}
+.eyebrow{font-size:14px;line-height:24px;font-weight:600;color:var(--brand-600);letter-spacing:0}
+.dark .eyebrow{color:var(--brand-300)}
+.h2{font-size:40px;line-height:52px;font-weight:700;letter-spacing:-0.025em;color:var(--ink-900)}
+.h2s{font-size:32px;line-height:42px;font-weight:700;letter-spacing:-0.025em;color:var(--ink-900)}
+.dark .h2,.dark .h2s{color:#fff}
+.title{font-size:18px;line-height:28px;color:var(--ink-500)}
+.dark .title{color:rgba(255,255,255,.66)}
+.btn{display:inline-flex;align-items:center;justify-content:center;height:48px;padding:0 24px;border-radius:8px;font-size:16px;font-weight:600;letter-spacing:-0.01em;white-space:nowrap}
+.btn-p{background:var(--brand-600);color:#fff}
+.btn-o{border:1px solid var(--ink-200);color:var(--ink-900);background:#fff}
+.btn-w{background:#fff;color:var(--ink-950)}
+.btn-od{border:1px solid rgba(255,255,255,.28);color:#fff}
+.link{font-size:16px;font-weight:600;color:var(--brand-600)}
+.sec{padding:120px 0}
+
+/* GNB */
+.gnb{height:64px;display:flex;align-items:center;padding:0 32px;border-bottom:1px solid var(--ink-100);background:#fff}
+.logo{display:flex;align-items:baseline;gap:6px;width:110px;margin-right:22px}
+.logo b{font-size:20px;font-weight:800;letter-spacing:-0.04em;color:var(--brand-800)}
+.logo span{font-size:11px;font-weight:600;color:var(--brand-600)}
+.gnb nav{display:flex;gap:32px;font-size:15px;font-weight:500;color:var(--ink-800)}
+.gnb .r{margin-left:auto;display:flex;align-items:center;gap:20px;font-size:15px;font-weight:500;color:var(--ink-700)}
+.gnb .btn{height:40px;padding:0 18px;font-size:15px}
+
+/* HERO */
+.hero{position:relative;height:640px;background:var(--night) url(/*HERO*/) center/cover no-repeat;display:flex;flex-direction:column;align-items:center;padding-top:120px;text-align:center;color:#fff}
+.hero .eyebrow{color:rgba(255,255,255,.72);font-weight:500;letter-spacing:.02em}
+.hero h1{margin-top:16px;font-size:64px;line-height:78px;font-weight:700;letter-spacing:-0.035em}
+.hero p{margin-top:24px;font-size:18px;line-height:30px;color:rgba(255,255,255,.72)}
+.hero .ctas{margin-top:40px;display:flex;gap:12px}
+.hero .btn{height:52px}
+.logos{height:96px;display:flex;align-items:center;gap:72px;overflow:hidden;padding-left:56px;border-bottom:1px solid var(--ink-100);
+  -webkit-mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent)}
+.logos span{flex:none;font-size:19px;font-weight:700;color:var(--ink-300);letter-spacing:-0.03em}
+
+/* WHY */
+.why{background:linear-gradient(180deg,#FFFFFF 0%,#F6FAFE 60%,#F4F9FE 100%)}
+.why-head{display:flex;justify-content:space-between;align-items:flex-end}
+.why-head .l{width:592px}
+.why-head .l .h2{margin-top:12px}
+.why-head .r{width:488px}
+.why-cards{margin-top:72px;display:grid;grid-template-columns:repeat(3,384px);gap:32px}
+.wc-label{display:flex;align-items:center;justify-content:center;gap:10px;font-size:22px;line-height:32px;font-weight:700}
+.wc-label i{width:28px;height:28px;border-radius:8px;background:var(--sky-100);display:flex;align-items:center;justify-content:center;font-style:normal;font-size:14px;color:var(--brand-600);font-weight:800}
+.wc{margin-top:24px;height:320px;border:1px solid var(--air-line);box-shadow:0 1px 2px rgba(30,80,150,.04),0 12px 32px -18px rgba(30,90,170,.18);border-radius:16px;background:#fff;padding:32px;display:flex;flex-direction:column}
+.wc .t{font-size:14px;line-height:20px;font-weight:600;color:var(--ink-500)}
+.wc .frag{flex:1;display:flex;flex-direction:column;justify-content:center}
+.wc .wfoot{border-top:1px solid var(--sky-100);padding-top:14px;font-size:13px;line-height:20px;color:var(--ink-400)}
+.wc-desc{margin-top:24px;text-align:center;font-size:16px;line-height:24px;color:var(--ink-500);padding:0 12px}
+.big{font-size:56px;line-height:64px;font-weight:700;letter-spacing:-0.04em}
+.meter{margin-top:20px;height:8px;border-radius:4px;background:var(--sky-100);overflow:hidden}
+.meter b{display:block;height:100%;width:93.3%;background:linear-gradient(90deg,var(--sky-400),var(--brand-600));border-radius:4px}
+.cap{margin-top:12px;font-size:15px;color:var(--ink-700);font-weight:500}
+.int{position:relative;flex:1;margin:-8px -8px 0;border-radius:10px;background:linear-gradient(160deg,#F4F9FE,#D2ECFC);overflow:hidden}
+.int .code{position:absolute;left:16px;top:20px;width:150px;padding:12px;border-radius:8px;background:#0B1430;font-family:Cousine,monospace;font-size:10px;line-height:16px;color:#9FB6FF}
+.int .code em{color:#fff;font-style:normal}
+.int .node{position:absolute;padding:5px 10px;border-radius:999px;background:#fff;border:1px solid var(--brand-100);font-size:11px;font-weight:600;color:var(--ink-700);white-space:nowrap}
+.int .node.k{background:var(--brand-600);border-color:var(--brand-600);color:#fff}
+.int svg{position:absolute;inset:0}
+.bars{display:flex;flex-direction:column;gap:14px}
+.bar{display:flex;align-items:center;gap:12px;font-size:13px;font-weight:600;color:var(--ink-500)}
+.bar span{width:44px}
+.bar b{height:22px;border-radius:5px;background:var(--sky-100)}
+.bar.me span{color:var(--ink-900)}
+.bar.me b{background:linear-gradient(90deg,var(--sky-500),var(--brand-600))}
+.zero{margin-top:14px;display:flex;gap:6px}
+.zero em{font-style:normal;font-size:11.5px;font-weight:600;color:var(--brand-700);background:var(--sky-100);padding:4px 8px;border-radius:6px}
+
+/* split 7:5 */
+.split{display:flex;justify-content:space-between;align-items:center}
+.panel{position:relative;width:696px;height:712px;border-radius:16px;overflow:hidden;flex:none}
+.side{width:488px}
+.side .h2s{margin-top:16px}
+.side .title{margin-top:16px}
+.acc{margin-top:32px;border-top:1px solid var(--air-line)}
+.dark .acc{border-color:var(--line-d)}
+.acc .it{border-bottom:1px solid var(--air-line);padding:20px 0}
+.dark .acc .it{border-color:var(--line-d)}
+.acc .q{display:flex;justify-content:space-between;align-items:center;font-size:18px;line-height:28px;font-weight:600;color:var(--ink-900)}
+.dark .acc .q{color:#fff}
+.acc .q::after{content:"+";font-weight:400;font-size:22px;color:var(--ink-400)}
+.acc .it.open .q::after{content:"−";color:var(--brand-600)}
+.dark .acc .it.open .q::after{color:var(--brand-300)}
+.acc .a{margin-top:8px;font-size:16px;line-height:24px;color:var(--ink-500)}
+.dark .acc .a{color:rgba(255,255,255,.62)}
+.acc .it:not(.open) .a{display:none}
+.acc .it:not(.open) .q{font-weight:500;color:var(--ink-700)}
+.dark .acc .it:not(.open) .q{color:rgba(255,255,255,.8)}
+
+/* 02-1 dark */
+.trust{background:var(--night-2) url(/*TRUST*/) center/cover}
+.trust .panel{background:url(/*AIR3*/) center/cover;border:1px solid #fff}
+.tp{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center}
+.tcard{background:rgba(255,255,255,.86);border:1px solid #fff;border-radius:12px;color:var(--ink-900);box-shadow:0 1px 2px rgba(30,80,150,.06),0 16px 32px -18px rgba(30,90,170,.28);display:flex;flex-direction:column;justify-content:center;gap:12px;padding:0 24px}
+.tcard i{width:32px;height:32px;border-radius:8px;background:var(--sky-100);border:1px solid var(--sky-300);display:block}
+.tcard b{font-size:16px;font-weight:600}
+.tcard.top{width:360px;height:96px;flex-direction:row;align-items:center;gap:16px}
+.tlines{width:472px;height:96px}
+.trow{display:flex;gap:24px}
+.trow .tcard{width:200px;height:120px}
+
+/* 02-2 / 02-3 light panels */
+.air1{background:url(/*AIR1*/) center/cover}
+.air2{background:url(/*AIR2*/) center/cover}
+.docwin{position:absolute;left:56px;top:72px;width:520px;height:420px;background:#fff;border-radius:12px;box-shadow:0 1px 2px rgba(10,26,74,.06),0 24px 48px -16px rgba(10,26,74,.18);overflow:hidden}
+.docwin .bar{height:44px;border-bottom:1px solid var(--ink-100);display:flex;align-items:center;padding:0 16px;gap:8px}
+.docwin .bar i{width:9px;height:9px;border-radius:50%;background:var(--ink-200);display:block}
+.docwin .bar .ai{margin-left:auto;white-space:nowrap;font-size:11px;font-weight:600;color:var(--brand-700);border:1px solid var(--brand-200);border-radius:6px;padding:4px 8px}
+.docwin .body{display:flex;height:376px}
+.docwin .nav{width:132px;border-right:1px solid var(--ink-100);padding:18px 14px;display:flex;flex-direction:column;gap:11px}
+.docwin .nav s{display:block;height:7px;border-radius:4px;background:var(--ink-100);text-decoration:none}
+.docwin .nav s.on{background:var(--brand-200)}
+.docwin .main{flex:1;padding:22px 24px}
+.docwin .main h5{font-size:16px;font-weight:700}
+.docwin .main .ln{margin-top:10px;height:7px;border-radius:4px;background:var(--ink-100)}
+.docwin .chip{display:inline-block;margin-top:16px;font-size:10px;font-weight:700;color:#fff;background:var(--brand-600);border-radius:4px;padding:2px 6px}
+.docwin .chip+span{font-family:Cousine,monospace;font-size:11px;color:var(--ink-700);margin-left:6px}
+.term{position:absolute;left:300px;top:300px;width:356px;background:#0B1430;border-radius:12px;box-shadow:0 30px 60px -20px rgba(3,8,23,.55);overflow:hidden}
+.term .bar{height:36px;display:flex;align-items:center;gap:6px;padding:0 14px;border-bottom:1px solid rgba(255,255,255,.08)}
+.term .bar i{width:8px;height:8px;border-radius:50%;background:rgba(255,255,255,.18);display:block}
+.term pre{padding:16px 18px;font-family:Cousine,Pretendard,monospace;font-size:11.5px;line-height:20px;color:#AFC3FF;white-space:pre-wrap}
+.term pre em{color:#fff;font-style:normal}
+.term pre u{color:#6EE7B7;text-decoration:none}
+.term pre s{color:rgba(255,255,255,.45);text-decoration:none}
+.quote{position:absolute;left:32px;bottom:32px;width:360px;background:#fff;border-radius:12px;padding:20px 22px;box-shadow:0 20px 40px -18px rgba(10,26,74,.25)}
+.quote p{font-size:16px;line-height:24px;font-weight:600;color:var(--ink-900)}
+.quote .who{margin-top:14px;display:flex;align-items:center;gap:10px}
+.quote .who i{width:28px;height:28px;border-radius:50%;background:var(--ink-100);display:block}
+.quote .who b{display:block;font-size:13px;font-weight:600}
+.quote .who span{display:block;font-size:12px;color:var(--ink-400)}
+.support{margin-top:24px;display:flex;align-items:center;gap:8px;font-size:14px;color:var(--ink-500)}
+.support i{width:18px;height:18px;border-radius:50%;background:var(--brand-50);border:1px solid var(--brand-200);display:block}
+.side .link{display:inline-block;margin-top:24px}
+.survey{position:absolute;left:48px;bottom:48px;width:440px;background:#fff;border-radius:14px;padding:28px;box-shadow:0 24px 48px -20px rgba(10,26,74,.25)}
+.survey h6{font-size:16px;font-weight:700}
+.sv{margin-top:18px;display:flex;align-items:center;gap:12px;font-size:14px;color:var(--ink-500)}
+.sv em{font-style:normal;width:18px;font-weight:700;color:var(--ink-400)}
+.sv span{width:76px}
+.sv b{height:10px;border-radius:5px;background:var(--ink-200)}
+.sv.top em,.sv.top span{color:var(--ink-900);font-weight:700}
+.sv.top b{background:var(--brand-600)}
+.survey .src{margin-top:20px;font-size:12px;color:var(--ink-400)}
+.zero-big{position:absolute;left:48px;top:56px;color:var(--brand-800)}
+.zero-big b{display:block;font-size:120px;line-height:120px;font-weight:800;letter-spacing:-0.06em}
+.zero-big span{display:block;margin-top:8px;font-size:15px;font-weight:600;color:var(--brand-700)}
+.note{margin-top:24px;font-size:14px;color:var(--ink-500)}
+
+/* 02-4 */
+.start{background:linear-gradient(180deg,#EEF6FE,#E4F1FC)}
+.start-head{display:flex;justify-content:space-between;align-items:flex-end}
+.start-head .l .h2s{margin-top:16px}
+.start-head .r{width:488px}
+.start-head .r .btns{margin-top:24px;display:flex;align-items:center;gap:20px}
+.steps{margin-top:80px;display:grid;grid-template-columns:repeat(3,1fr);position:relative}
+.steps::before{content:"";position:absolute;left:16.66%;right:16.66%;top:27px;height:2px;background:var(--sky-300)}
+.step{text-align:center;position:relative;padding:0 32px}
+.step i{margin:0 auto;width:56px;height:56px;border-radius:50%;background:#fff;border:2px solid var(--sky-300);box-shadow:0 8px 20px -10px rgba(30,90,170,.35);display:flex;align-items:center;justify-content:center;font-style:normal;font-size:18px;font-weight:700;color:var(--brand-600)}
+.step h4{margin-top:20px;font-size:18px;line-height:28px;font-weight:700}
+.step p{margin-top:8px;font-size:16px;line-height:24px;color:var(--ink-500)}
+
+/* 03 */
+.sol-head .h2{margin-top:12px;width:720px}
+.grp{margin-top:56px}
+.grp h3{font-size:20px;line-height:30px;font-weight:700;color:var(--ink-900)}
+.grid3{margin-top:20px;display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
+.card{border:1px solid var(--air-line);border-radius:16px;padding:28px;min-height:200px;display:flex;flex-direction:column;background:linear-gradient(180deg,#FFFFFF 40%,#F4F9FE)}
+.card h4{font-size:19px;line-height:28px;font-weight:700}
+.card p{margin-top:8px;font-size:15px;line-height:23px;color:var(--ink-500)}
+.chips{margin-top:16px;display:flex;gap:6px}
+.chips em{font-style:normal;font-size:12px;font-weight:600;color:#2A63C9;background:var(--sky-100);padding:3px 9px;border-radius:999px}
+.card .go{margin-top:auto;padding-top:24px;font-size:15px;font-weight:600;color:var(--brand-600)}
+
+/* 04 */
+.case-head{text-align:center}
+.case-head .h2{margin-top:12px}
+.cases{margin-top:64px;display:flex;gap:32px}
+.feat{position:relative;width:696px;height:448px;border-radius:16px;overflow:hidden;background:url(/*CASE*/) center/cover;color:#fff}
+.feat .ph{position:absolute;top:24px;right:24px;font-size:11px;color:var(--ink-500);border:1px dashed var(--sky-400);border-radius:6px;padding:4px 8px}
+.feat .box{position:absolute;left:0;right:0;bottom:0;padding:40px;background:linear-gradient(180deg,rgba(10,26,74,0),rgba(10,26,74,.78) 42%)}
+.feat .box p{font-size:22px;line-height:32px;font-weight:600;letter-spacing:-0.02em}
+.feat .co{margin-top:16px;font-size:15px;color:rgba(255,255,255,.85);font-weight:600}
+.feat .meta{margin-top:16px;display:flex;gap:8px;align-items:center;font-size:13px;color:rgba(255,255,255,.6)}
+.feat .meta em{font-style:normal;font-size:12px;font-weight:600;color:#fff;background:rgba(255,255,255,.14);padding:4px 10px;border-radius:999px}
+.smalls{display:flex;flex-direction:column;gap:32px}
+.sm{width:488px;height:208px;border:1px solid var(--air-line);background:linear-gradient(180deg,#FFFFFF 50%,#F4F9FE);border-radius:16px;padding:32px;display:flex;flex-direction:column}
+.sm p{font-size:16px;line-height:24px;font-weight:600;color:var(--ink-900)}
+.sm .b{margin-top:auto;display:flex;justify-content:space-between;align-items:flex-end}
+.sm .b b{display:block;font-size:14px;font-weight:600;color:var(--ink-700)}
+.sm .b span{display:block;font-size:12px;color:var(--ink-400);margin-top:2px}
+.sm .b em{font-style:normal;font-size:12px;font-weight:600;color:#2A63C9;background:var(--sky-100);padding:3px 9px;border-radius:999px}
+.more{margin-top:48px;text-align:center}
+
+/* 05 */
+.faq{display:flex;justify-content:space-between;border-top:1px solid var(--air-line)}
+.faq .l{width:384px}
+.faq .l .h2s{margin-top:16px}
+.faq .l .link{display:inline-block;margin-top:24px}
+.faq .acc{width:800px;margin-top:0}
+
+/* 06 */
+.cta{height:400px;background:#EEF6FE url(/*CTA*/) center/cover;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;color:var(--ink-900)}
+.cta h2{font-size:44px;line-height:58px;font-weight:700;letter-spacing:-0.03em}
+.cta .btns{margin-top:36px;display:flex;gap:12px}
+.cta .btns .btn{width:176px}
+.cta .sub{margin-top:24px;font-size:15px;color:var(--ink-500)}
+.cta .sub b{color:var(--brand-700);font-weight:600;text-decoration:underline;text-underline-offset:4px}
+
+/* footer */
+.foot{background:#F3F8FD;padding:64px 0}
+.fb{padding-bottom:40px;border-bottom:1px solid var(--air-line)}
+.fb+.fb{padding-top:40px}
+.fb h5{font-size:18px;line-height:28px;font-weight:700}
+.fcols{margin-top:24px;display:grid;grid-template-columns:repeat(4,280px);gap:32px}
+.fcols h6{font-size:14px;line-height:20px;font-weight:700;color:var(--ink-900);margin-bottom:8px}
+.fcols a{display:block;font-size:14px;line-height:32px;color:var(--ink-500);text-decoration:none}
+.fcols a.b{font-weight:700;color:var(--ink-800)}
+.fco{display:flex;justify-content:space-between}
+.fco .l{width:696px}
+.fco .l .lg{font-size:20px;font-weight:800;color:var(--brand-800);letter-spacing:-0.04em}
+.fco .l p{margin-top:16px;font-size:16px;line-height:24px;color:var(--ink-700)}
+.fco .l .cert{margin-top:12px;font-size:14px;color:var(--ink-400)}
+.fco .l .pills{margin-top:20px;display:flex;gap:8px}
+.fco .l .pills span{font-size:13px;font-weight:600;color:var(--ink-700);border:1px solid var(--ink-200);background:#fff;border-radius:999px;padding:6px 14px}
+.cs{width:488px;background:#fff;border:1px solid var(--air-line);border-radius:16px;padding:28px 32px}
+.cs .lb{font-size:13px;font-weight:600;color:var(--ink-500)}
+.cs .tel{margin-top:4px;font-size:32px;line-height:40px;font-weight:800;letter-spacing:-0.02em}
+.cs .rw{margin-top:12px;font-size:14px;line-height:22px;color:var(--ink-500)}
+.cs .rw b{color:var(--ink-700);font-weight:600;margin-right:8px}
+.biz{padding-top:32px;font-size:14px;line-height:22px;color:var(--ink-400)}
+.biz .c{margin-top:8px;font-size:12px}
+</style>
+</head>
+<body>
+
+<header class="gnb" id="m00">
+  <div class="logo"><b>barobill</b><span>Dev</span></div>
+  <nav><span>API 소개 ▾</span><span>API 개발 문서</span><span>요금 안내</span><span>고객지원·리소스 ▾</span></nav>
+  <div class="r"><span>로그인</span><span class="btn btn-p">테스트 시작하기</span></div>
+</header>
+
+<section id="m01">
+  <div class="hero">
+    <div class="eyebrow">기업 업무·데이터 연동 · SINCE 2009</div>
+    <h1>기술의 연결,<br>더 큰 비즈니스 가치</h1>
+    <p>기업에 필요한 기술을 하나로, 더 나은 비즈니스를 위한 연결.<br>세금계산서 발행부터 홈택스·계좌·카드 조회, 문자·팩스 발송까지<br>바로빌 API로 완성하세요.</p>
+    <div class="ctas"><span class="btn btn-w" style="width:176px">테스트 시작하기</span><span class="btn btn-od" style="width:128px">견적 문의</span></div>
+  </div>
+  <div class="logos"><span>카카오</span><span>다이소</span><span>코카콜라</span><span>W컨셉</span><span>현대벤디스</span><span>국가철도공단</span><span>농협정보시스템</span><span>KB신용정보</span><span>카카오모빌리티</span><span>후지필름</span><span>토스모바일</span><span>KT엠모바일</span></div>
+</section>
+
+<section class="sec why" id="m02">
+  <div class="wrap">
+    <div class="why-head">
+      <div class="l"><div class="eyebrow">WHY BAROBILL</div><h2 class="h2">기업이 원하는 API,<br>바로빌을 선택하는 이유 3가지</h2></div>
+      <div class="r"><p class="title">바로빌은 2009년부터 쌓아 온 운영 노하우, 빠르고 간편한 연동, 합리적인 단가로 선택받습니다.</p></div>
+    </div>
+    <div class="why-cards">
+      <div>
+        <div class="wc-label"><i>01</i>운영 안정성</div>
+        <div class="wc"><div class="t">연동 고객 유지율</div>
+          <div class="frag"><div class="big">93.3<span style="font-size:32px">%</span></div><div class="meter"><b></b></div><div class="cap">2009년 연동 고객 유지율</div></div>
+          <div class="wfoot">2026년 11월 조사 기준</div></div>
+        <p class="wc-desc">오랜 운영 경험과 안정적인 처리 환경을 바탕으로 기업의 지속적인 서비스 운영을 지원합니다.</p>
+      </div>
+      <div>
+        <div class="wc-label"><i>02</i>연동 편의성</div>
+        <div class="wc" style="padding:24px"><div class="int">
+          <svg width="336" height="272" viewBox="0 0 336 272"><g fill="none" stroke="#93B4FF" stroke-width="1"><path d="M166 70 C200 70 205 46 232 46"/><path d="M166 90 C210 90 215 100 244 100"/><path d="M166 110 C205 110 210 152 236 152"/><path d="M166 130 C200 130 200 204 226 204"/><path d="M120 170 C120 200 110 214 92 224"/></g></svg>
+          <div class="code">POST /v1/tax-invoice<br>{<br>&nbsp;"corpNum": <em>"…"</em>,<br>&nbsp;"invoice": {…}<br>}<br><em>200 OK</em></div>
+          <div class="node k" style="left:232px;top:34px">Docs</div>
+          <div class="node" style="left:244px;top:88px">OpenAPI</div>
+          <div class="node" style="left:236px;top:140px">SDK</div>
+          <div class="node" style="left:226px;top:192px">Sandbox</div>
+          <div class="node" style="left:28px;top:220px">REST · SOAP</div>
+        </div></div>
+        <p class="wc-desc">인증키 즉시 발급부터 무료 테스트, AI 친화적인 개발 문서까지. 개발 부담을 줄이고 효율적인 연동을 지원합니다.</p>
+      </div>
+      <div>
+        <div class="wc-label"><i>03</i>비용 경쟁력</div>
+        <div class="wc"><div class="t">월 이용 비용 비교</div>
+          <div class="frag"><div class="bars">
+            <div class="bar me"><span>바로빌</span><b style="width:78px"></b></div>
+            <div class="bar"><span>A사</span><b style="width:155px"></b></div>
+            <div class="bar"><span>B사</span><b style="width:272px"></b></div>
+          </div><div class="zero"><em>도입비 0원</em><em>기본료 0원</em><em>유지보수비 0원</em></div></div>
+          <div class="wfoot">연출용 비율 · 실제 요금 비율 아님</div></div>
+        <p class="wc-desc">합리적인 이용 단가로 초기 도입부터 지속적인 서비스 운영까지 기업의 비용 부담을 줄입니다.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="sec trust" id="m02-1">
+  <div class="wrap split">
+    <div class="panel"><div class="tp">
+      <div class="tcard top"><i></i><b>AWS 서울 리전 운영</b></div>
+      <svg class="tlines" viewBox="0 0 472 96"><g fill="none" stroke="#8FBDEB" stroke-width="1"><path d="M236 0 V40"/><path d="M12 96 V56 Q12 40 28 40 H444 Q460 40 460 56 V96"/><path d="M236 40 V96"/></g></svg>
+      <div class="trow"><div class="tcard"><i></i><b>트래픽 분산 처리</b></div><div class="tcard"><i></i><b>실시간 모니터링</b></div><div class="tcard"><i></i><b>자동 백업</b></div></div>
+    </div></div>
+    <div class="side">
+      <div class="eyebrow">01 운영 안정성</div>
+      <h2 class="h2s">연동 후, 운영은<br>바로빌이 함께 합니다</h2>
+      <p class="title">매달 약 700만 건을 처리하는 안정적인 엔진을 그대로 연동하세요. 서버·장애 대응·백업과 국세청·은행·카드사 정책 변화 대응까지 바로빌이 맡습니다.</p>
+      <div class="acc">
+        <div class="it open"><div class="q">AWS 서울 리전 운영</div><div class="a">외부에서 함부로 접근할 수 없도록, 서버를 분리된 내부망에 두고 접근을 통제합니다.</div></div>
+        <div class="it"><div class="q">트래픽 분산 처리</div><div class="a"></div></div>
+        <div class="it"><div class="q">실시간 모니터링</div><div class="a"></div></div>
+        <div class="it"><div class="q">자동 백업</div><div class="a"></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="m02-2">
+  <div class="wrap split">
+    <div class="panel air1">
+      <div class="docwin"><div class="bar"><i></i><i></i><i></i><span class="ai">AI로 열기</span></div>
+        <div class="body"><div class="nav"><s></s><s class="on"></s><s></s><s></s><s></s><s></s><s></s></div>
+        <div class="main"><h5>현금영수증 발행</h5><div class="ln" style="width:88%"></div><div class="ln" style="width:72%"></div><div class="ln" style="width:80%"></div><span class="chip">POST</span><span>/cashbill/issue</span><div class="ln" style="width:64%;margin-top:18px"></div><div class="ln" style="width:76%"></div></div></div></div>
+      <div class="term"><div class="bar"><i></i><i></i><i></i></div>
+<pre><em>› 바로빌 현금영수증 발행 연동 코드 작성해 줘</em>
+<s>llms.txt에서 관련 문서를 찾는 중…</s>
+<u>✓</u> 현금영수증 발행 문서(.md) 읽음
+<u>✓</u> 코드 작성 완료
+<s>참조: 현금영수증 발행 API 문서</s></pre></div>
+      <div class="quote"><p>“빠르게 도입하고 운영 전환할 수 있는 서비스”</p><div class="who"><i></i><div><b>주식회사 지구하다 김** 차장</b><span>2026년 10월 연동 경험 설문</span></div></div></div>
+    </div>
+    <div class="side">
+      <div class="eyebrow">02 연동 편의성</div>
+      <h2 class="h2s">AI로 더 빠르게,<br>기술지원은 확실하게</h2>
+      <p class="title">AI 도구를 쓰든, 직접 개발하든 바로빌 문서 하나로 막힘없이 연동할 수 있습니다.</p>
+      <div class="acc">
+        <div class="it open"><div class="q">AI로 더 빠르게 개발</div><div class="a">AI 도구가 마크다운 원문 · llms.txt · OpenAPI 3.0으로 바로빌 문서를 추측 없이 읽어, 개발 시간을 줄일 수 있습니다.</div></div>
+        <div class="it"><div class="q">구현용이성을 높이는 명료한 문서</div><div class="a"></div></div>
+        <div class="it"><div class="q">풍부한 SDK와 18개 언어 예제코드</div><div class="a"></div></div>
+      </div>
+      <div class="support"><i></i>연동 개발 중 막히면 전담 엔지니어가 1:1로 도와드립니다.</div>
+      <span class="link">API 개발 문서 보기 →</span>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="m02-3" style="padding-top:0">
+  <div class="wrap split">
+    <div class="panel air2">
+      <div class="zero-big"><b>0원</b><span>월 기본료 · 연동비 · 도입비 · 유지보수비 · 기술지원비</span></div>
+      <div class="survey"><h6>바로빌을 선택한 이유</h6>
+        <div class="sv top"><em>1</em><span>단가</span><b style="width:240px"></b></div>
+        <div class="sv"><em>2</em><span>개발 환경</span><b style="width:120px"></b></div>
+        <div class="sv"><em>3</em><span>서비스 범위</span><b style="width:40px"></b></div>
+        <div class="src">2026년 10월 연동 경험 설문</div></div>
+    </div>
+    <div class="side">
+      <div class="eyebrow">03 비용 경쟁력</div>
+      <h2 class="h2s">도입 비용은 ZERO<br>운영은 경제적으로</h2>
+      <p class="title">합리적인 이용 단가는 물론, 별도의 도입비·유지보수비·기술지원비도 없습니다. 비용의 차이를 경험하세요.</p>
+      <div class="acc">
+        <div class="it open"><div class="q">월 기본료 0원</div><div class="a">사용하지 않아도 내야하는 월 기본료는 없습니다.</div></div>
+        <div class="it"><div class="q">연동비 · 도입비 · 유지보수비 · 기술지원비 0원</div><div class="a"></div></div>
+        <div class="it"><div class="q">필요한 만큼만 내는 종량제</div><div class="a"></div></div>
+      </div>
+      <p class="note">파트너 등록 후 콘솔에서 단가를 확인할 수 있습니다.</p>
+      <span class="link">요금 안내 보기 →</span>
+    </div>
+  </div>
+</section>
+
+<section class="sec start" id="m02-4">
+  <div class="wrap">
+    <div class="start-head">
+      <div class="l"><div class="eyebrow">시작도 간단하게</div><h2 class="h2s">테스트부터 운영까지,<br>간편하게 바로 시작하세요</h2></div>
+      <div class="r"><p class="title">파트너 등록하면 테스트·운영 인증키가 바로 발급됩니다. 연동 상담이 필요하시면 운영팀이 신속하게 도와드립니다.</p>
+        <div class="btns"><span class="btn btn-p">테스트 시작하기</span><span class="link">연동 상담 →</span></div></div>
+    </div>
+    <div class="steps">
+      <div class="step"><i>1</i><h4>파트너 등록 즉시 인증키 발급</h4><p>테스트·운영 인증키가 함께 발급됩니다. 등록만으로 과금되거나 운영 연동이 시작되지 않습니다.</p></div>
+      <div class="step"><i>2</i><h4>운영과 같은 테스트 환경</h4><p>테스트 포인트 1만 점이 자동 지급됩니다. 실제 데이터·과금 없이 안전하게 연동을 테스트할 수 있습니다.</p></div>
+      <div class="step"><i>3</i><h4>인증키만 바꿔서 운영 전환</h4><p>별도 승인 없이 전환합니다.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="m03">
+  <div class="wrap">
+    <div class="sol-head"><div class="eyebrow">상황별 솔루션</div><h2 class="h2">우리 회사에 필요한 API,<br>업무 목적에 맞게 선택하세요</h2></div>
+    <div class="grp"><h3>업무 자동화</h3><div class="grid3">
+      <div class="card"><h4>ERP에 계좌·카드·홈택스 내역 연동</h4><p>은행사, 카드사, 홈택스 개별 접속 없이 우리 시스템에 자동 수집</p><div class="chips"><em>계좌</em><em>카드</em><em>홈택스</em></div><span class="go">회계·경비 데이터 수집 →</span></div>
+      <div class="card"><h4>세금계산서·현금영수증 발행 연동</h4><p>주문·청구 시스템에서 바로 발행</p><div class="chips"><em>세금계산서</em><em>현금영수증</em></div><span class="go">매출증빙 발행 →</span></div>
+      <div class="card"><h4>입금 내역 확인·정산</h4><p>흩어진 계좌의 입금 내역을 한 번에 통합 조회</p><div class="chips"><em>계좌</em></div><span class="go">입금 확인·정산 →</span></div>
+    </div></div>
+    <div class="grp" style="margin-top:48px"><h3>고객·거래처 서비스 제공</h3><div class="grid3">
+      <div class="card"><h4>우리 서비스에 탑재</h4><p>SaaS·플랫폼 안에서 고객사가 발행·조회</p><span class="go">SaaS·플랫폼에 탑재 →</span></div>
+      <div class="card"><h4>API 재판매로 수익 확장</h4><p>판매가는 직접 정하고 매월 정산</p><span class="go">재판매로 수익화(리셀) →</span></div>
+      <div class="card"><h4>고객사 시스템 구축</h4><p>SI·외주로 납품하고 고객사에 이관</p><span class="go">SI·외주 구축 →</span></div>
+    </div></div>
+  </div>
+</section>
+
+<section class="sec" id="m04" style="padding-top:24px">
+  <div class="wrap">
+    <div class="case-head"><div class="eyebrow">고객 사례</div><h2 class="h2">고객이 직접 경험한 효과를<br>도입 사례로 확인하세요</h2></div>
+    <div class="cases">
+      <div class="feat"><span class="ph">고객 이미지 자리</span><div class="box">
+        <p>“…당사가 사용하고있는 사이트와 연동되어 사이트에서 바로 세금계산서 발행되어 수 천 건에 해당하는 세금계산서를 편리하게 발행하고 있습니다.”</p>
+        <div class="co">㈜더블유컨셉코리아 · 이커머스(패션 플랫폼)</div>
+        <div class="meta"><em>전자세금계산서</em><em>휴폐업조회</em><span>도입 시기 2012년</span></div></div></div>
+      <div class="smalls">
+        <div class="sm"><p>“API연동 경험이 없더라도 바로빌 개발자센터를 통한다면 어렵지 않게, 문제없이 구현이 가능할 것 입니다.”</p><div class="b"><div><b>㈜비락 · 식음료 제조</b><span>도입 시기 2022년</span></div><em>전자세금계산서</em></div></div>
+        <div class="sm"><p>“…월 마감 후 계산서 맞추는 작업 시간을 대폭 감소시켜 업무 효율을 향상 시켰습니다.”</p><div class="b"><div><b>학교법인 인제학원 · 교육·의료</b><span>도입 시기 2020년</span></div><em>홈택스연동</em></div></div>
+      </div>
+    </div>
+    <div class="more"><span class="link">고객사 레퍼런스 더보기 →</span></div>
+  </div>
+</section>
+
+<section class="sec" id="m05" style="padding-top:0">
+  <div class="wrap faq" style="padding-top:120px">
+    <div class="l"><div class="eyebrow">자주 묻는 질문</div><h2 class="h2s">시작하기 전에<br>많이 묻는 것</h2><span class="link">질문 전체 보기 →</span></div>
+    <div class="acc">
+      <div class="it open"><div class="q">요금은 어떻게 정해지나요?</div><div class="a">상품마다 다릅니다. 세금계산서·문자처럼 처리한 건수만큼 내는 상품이 있고, 계좌·카드·홈택스 조회처럼 등록한 계좌·카드·사업자 수만큼 매월 내는 상품이 있습니다. 상품별 단가는 파트너 등록 후 콘솔에서 확인할 수 있습니다.</div></div>
+      <div class="it"><div class="q">월 기본료나 초기 연동비가 있나요?</div><div class="a"></div></div>
+      <div class="it"><div class="q">어디까지 테스트할 수 있나요?</div><div class="a"></div></div>
+      <div class="it"><div class="q">가입부터 운영 전환까지 얼마나 걸리나요?</div><div class="a"></div></div>
+      <div class="it"><div class="q">사용자 수나 계정 수에 제한이 있나요? 늘리면 비용이 드나요?</div><div class="a"></div></div>
+    </div>
+  </div>
+</section>
+
+<section class="cta" id="m06">
+  <h2>바로빌 API<br>지금 무료로 시작하세요</h2>
+  <div class="btns"><span class="btn btn-p">바로 시작하기</span><span class="btn btn-o">문의하기</span><span class="btn btn-o">소개자료 요청하기</span></div>
+  <p class="sub">문서부터 보고 싶다면 <b>API 개발 문서</b></p>
+</section>
+
+<footer class="foot" id="mft">
+  <div class="wrap">
+    <div class="fb"><h5>바로빌 API 라인업</h5><div class="fcols">
+      <div><h6>문서 발행</h6><a>전자세금계산서 발행</a><a>전자세금계산서 구축형</a><a>현금영수증 발행</a><a>전자문서</a></div>
+      <div><h6>데이터 조회·수집</h6><a>계좌 통합 조회</a><a>카드 통합 조회</a><a>홈택스 매입매출조회</a><a>사업자등록상태조회</a><a>예금주 성명·실명 조회</a><a>제3자세금계산서발급사실조회</a></div>
+      <div><h6>메시지·팩스 전송</h6><a>카카오 메시지 전송</a><a>문자 전송</a><a>팩스 전송</a></div><div></div>
+    </div></div>
+    <div class="fb"><h5>사이트맵</h5><div class="fcols">
+      <div><h6>상황별 솔루션</h6><a>회계·경비 데이터 수집</a><a>매출증빙 발행</a><a>입금 확인·정산</a><a>SaaS·플랫폼에 탑재</a><a>재판매로 수익화</a><a>SI·외주 구축</a></div>
+      <div><h6>개발자 문서</h6><a>REST API 가이드</a><a>REST API 레퍼런스</a><a>SOAP API 가이드</a><a>SOAP API 레퍼런스</a><a>오류코드 조회</a><a>샘플 다운로드</a></div>
+      <div><h6>요금·고객지원</h6><a>요금 안내</a><a>이용문의</a><a>FAQ</a><a>고객사례</a><a>공지사항</a><a>소개자료 요청</a></div>
+      <div><h6>약관·정책</h6><a>이용약관</a><a>파트너 이용약관</a><a class="b">개인정보처리방침</a></div>
+    </div></div>
+    <div class="fb fco">
+      <div class="l"><div class="lg">barobill Developers</div><p>바로빌은 ERP·솔루션·쇼핑몰 등 사내 시스템에 전자세금계산서·현금영수증·홈택스 수집·계좌·카드 조회를 연결하는 비즈니스 데이터 API 서비스입니다.</p><div class="cert">국세청 지정 시스템사업자(41000022) · 전자세금계산서 표준인증(v3.0) · 2009년부터 API 제공</div><div class="pills"><span>바로빌 블로그</span><span>유튜브</span></div></div>
+      <div class="cs"><div class="lb">고객센터</div><div class="tel">1544-9256</div><div class="rw"><b>이메일</b>barobill@knetbiz.com</div><div class="rw" style="margin-top:4px"><b>운영시간</b>평일 09:00~18:00(점심 12:00~13:00) / 주말·공휴일 제외</div></div>
+    </div>
+    <div class="biz">(주)케이넷 · 대표 이천호 · 사업자등록번호 416-81-38772 · 통신판매업신고 제2010-75호<br>광주광역시 북구 첨단과기로208번길 43-22, B1901~1903 (오룡동, 와이어스파크(지식산업센터))<div class="c">© 2026 BAROBILL (KNET Co., Ltd.) All rights reserved.</div></div>
+  </div>
+</footer>
+</body>
+</html>
