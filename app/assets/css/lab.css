@@ -1,0 +1,249 @@
+/* ==========================================================================
+   Design Lab — 컨셉 3종 토큰 (시안 비교 전용, 운영 토큰 tokens.json과 분리)
+   확정되면 선택된 컨셉 값만 design-tokens/tokens.json으로 승격한다.
+
+   공통 원칙
+   - 색상(Hue)은 브랜드 블루 하나(#3369E7 계열, H≈222)만 쓴다. 보라 섞인 그라디언트 금지(AI Slop: Purple-Blue Gradient).
+   - 컨셉은 "같은 정보 구조 × 다른 표면·재질·타이포·그래픽 레시피"로만 다르다.
+   ========================================================================== */
+
+.lab {
+  /* 기본값 = Concept A */
+  --l-font-display: var(--font-sans);
+  /* 버튼 면은 모드와 무관하게 #3369E7 고정 — 흰 글자 대비 4.87:1(AA) */
+  --l-btn: #3369e7;
+  --l-btn-hover: #2652c7;
+  --l-mono: ui-monospace, "SF Mono", "JetBrains Mono", Menlo, monospace;
+  color: var(--l-ink);
+  background: var(--l-bg);
+}
+
+/* ---------- A · Deep Signal : 딥 네이비 면 + 전기 블루 광원 + 반투명 유리판 ---------- */
+.lab[data-c="a"] {
+  --l-bg: #ffffff;
+  --l-bg-alt: #f3f5fa;
+  --l-surface: #ffffff;
+  --l-line: #e2e6ef;
+  --l-line-strong: #cfd5e2;
+  --l-ink: #0b1020;
+  --l-ink-2: #3a4256;
+  --l-ink-3: #6a7287;
+  --l-accent: #3369e7;
+  --l-accent-strong: #1f4fd1;
+  --l-accent-soft: #eaf0ff;
+  --l-on-accent: #ffffff;
+  --l-hero: #040a1f;
+  --l-hero-2: #0a1846;
+  --l-hero-ink: #ffffff;
+  --l-hero-ink-2: rgba(222, 232, 255, .72);
+  --l-glass: rgba(255, 255, 255, .06);
+  --l-glass-line: rgba(255, 255, 255, .14);
+  --l-r-lg: 20px;
+  --l-r-md: 12px;
+  --l-r-sm: 8px;
+  --l-shadow: 0 1px 0 rgba(11, 16, 32, .04), 0 12px 32px -16px rgba(11, 16, 32, .18);
+  --l-h-weight: 800;
+  --l-h-track: -0.035em;
+  --l-display: clamp(40px, 5.6vw, 76px);
+  --l-display-lh: 1.08;
+  --l-h2: clamp(30px, 3.4vw, 46px);
+  --l-h2-lh: 1.18;
+}
+.dark .lab[data-c="a"] {
+  --l-bg: #060b1c;
+  --l-bg-alt: #0a1129;
+  --l-surface: #0d1530;
+  --l-line: rgba(255, 255, 255, .09);
+  --l-line-strong: rgba(255, 255, 255, .16);
+  --l-ink: #eef2ff;
+  --l-ink-2: #b6c0d9;
+  --l-ink-3: #8590ab;
+  --l-accent: #5b8cff;
+  --l-accent-strong: #7aa2ff;
+  --l-accent-soft: rgba(91, 140, 255, .14);
+  --l-hero: #02061a;
+  --l-shadow: 0 0 0 1px rgba(255, 255, 255, .06), 0 20px 40px -20px rgba(0, 0, 0, .6);
+}
+
+/* ---------- B · Clear Ledger : 흰 면 + 헤어라인 격자 + 큰 숫자 + 블루 단일 포인트 ---------- */
+.lab[data-c="b"] {
+  --l-bg: #ffffff;
+  --l-bg-alt: #f6f7f9;
+  --l-surface: #ffffff;
+  --l-line: #e4e6ea;
+  --l-line-strong: #c9cdd4;
+  --l-ink: #0e1116;
+  --l-ink-2: #3d434d;
+  --l-ink-3: #6b717c;
+  --l-accent: #3369e7;
+  --l-accent-strong: #2652c7;
+  --l-accent-soft: #eef3fe;
+  --l-on-accent: #ffffff;
+  --l-hero: #ffffff;
+  --l-hero-2: #f6f7f9;
+  --l-hero-ink: #0e1116;
+  --l-hero-ink-2: #535a66;
+  --l-glass: #ffffff;
+  --l-glass-line: #e4e6ea;
+  --l-r-lg: 6px;
+  --l-r-md: 4px;
+  --l-r-sm: 2px;
+  --l-shadow: none;
+  --l-h-weight: 600;
+  --l-h-track: -0.045em;
+  --l-display: clamp(44px, 6.4vw, 92px);
+  --l-display-lh: 1.02;
+  --l-h2: clamp(30px, 3.6vw, 52px);
+  --l-h2-lh: 1.1;
+}
+.dark .lab[data-c="b"] {
+  --l-bg: #0c0e12;
+  --l-bg-alt: #121519;
+  --l-surface: #0c0e12;
+  --l-line: #23272e;
+  --l-line-strong: #353a43;
+  --l-ink: #f2f4f7;
+  --l-ink-2: #b7bdc7;
+  --l-ink-3: #868d99;
+  --l-accent: #6592ff;
+  --l-accent-strong: #93b4ff;
+  --l-accent-soft: rgba(101, 146, 255, .12);
+  --l-hero: #0c0e12;
+  --l-hero-2: #121519;
+  --l-hero-ink: #f2f4f7;
+  --l-hero-ink-2: #a3aab5;
+  --l-glass: #121519;
+  --l-glass-line: #23272e;
+}
+
+/* ---------- C · Blue Atmosphere : 쿨 화이트 + 블루 안개 그라디언트·그레인 + 프로스트 카드 ---------- */
+.lab[data-c="c"] {
+  --l-bg: #f6f8fd;
+  --l-bg-alt: #edf2fc;
+  --l-surface: rgba(255, 255, 255, .78);
+  --l-line: rgba(30, 64, 160, .10);
+  --l-line-strong: rgba(30, 64, 160, .18);
+  --l-ink: #0d1733;
+  --l-ink-2: #3c4766;
+  --l-ink-3: #6b7592;
+  --l-accent: #3369e7;
+  --l-accent-strong: #1f4fd1;
+  --l-accent-soft: #e4ecff;
+  --l-on-accent: #ffffff;
+  --l-hero: #eef3ff;
+  --l-hero-2: #cddcff;
+  --l-hero-ink: #0d1733;
+  --l-hero-ink-2: #46516f;
+  --l-glass: rgba(255, 255, 255, .62);
+  --l-glass-line: rgba(255, 255, 255, .9);
+  --l-r-lg: 28px;
+  --l-r-md: 18px;
+  --l-r-sm: 10px;
+  --l-shadow: 0 1px 2px rgba(20, 50, 130, .06), 0 24px 60px -28px rgba(20, 60, 170, .35);
+  --l-h-weight: 700;
+  --l-h-track: -0.03em;
+  --l-display: clamp(40px, 5.4vw, 72px);
+  --l-display-lh: 1.12;
+  --l-h2: clamp(28px, 3.2vw, 44px);
+  --l-h2-lh: 1.22;
+}
+.dark .lab[data-c="c"] {
+  --l-bg: #070d22;
+  --l-bg-alt: #0b1430;
+  --l-surface: rgba(20, 32, 72, .55);
+  --l-line: rgba(160, 190, 255, .12);
+  --l-line-strong: rgba(160, 190, 255, .22);
+  --l-ink: #eef3ff;
+  --l-ink-2: #b9c5e6;
+  --l-ink-3: #8794b8;
+  --l-accent: #6b97ff;
+  --l-accent-strong: #93b4ff;
+  --l-accent-soft: rgba(107, 151, 255, .16);
+  --l-hero: #081232;
+  --l-hero-2: #13308a;
+  --l-hero-ink: #eef3ff;
+  --l-hero-ink-2: #b4c2e8;
+  --l-glass: rgba(30, 48, 104, .45);
+  --l-glass-line: rgba(170, 196, 255, .18);
+  --l-shadow: 0 0 0 1px rgba(160, 190, 255, .08), 0 24px 60px -28px rgba(0, 0, 0, .7);
+}
+
+/* ---------- 역할 클래스 (페이지 코드는 이것만 쓴다) ---------- */
+.l-bg { background: var(--l-bg); }
+.l-bg-alt { background: var(--l-bg-alt); }
+.l-ink { color: var(--l-ink); }
+.l-ink-2 { color: var(--l-ink-2); }
+.l-ink-3 { color: var(--l-ink-3); }
+.l-accent { color: var(--l-accent); }
+.l-line { border-color: var(--l-line); }
+.l-line-strong { border-color: var(--l-line-strong); }
+.l-card {
+  background: var(--l-surface);
+  border: 1px solid var(--l-line);
+  border-radius: var(--l-r-lg);
+  box-shadow: var(--l-shadow);
+}
+.lab[data-c="c"] .l-card { backdrop-filter: blur(18px) saturate(1.2); -webkit-backdrop-filter: blur(18px) saturate(1.2); border-color: var(--l-glass-line); }
+.dark .lab[data-c="c"] .l-card { border-color: var(--l-line); }
+.l-display {
+  font-size: var(--l-display); line-height: var(--l-display-lh);
+  font-weight: var(--l-h-weight); letter-spacing: var(--l-h-track);
+}
+.l-h2 {
+  font-size: var(--l-h2); line-height: var(--l-h2-lh);
+  font-weight: var(--l-h-weight); letter-spacing: var(--l-h-track);
+  color: var(--l-ink);
+}
+.l-h3 { font-size: 20px; line-height: 1.4; font-weight: 700; letter-spacing: -0.02em; color: var(--l-ink); }
+.l-lead { font-size: 18px; line-height: 1.65; color: var(--l-ink-2); }
+.l-body { font-size: 16px; line-height: 1.65; color: var(--l-ink-2); }
+.l-small { font-size: 14px; line-height: 1.6; color: var(--l-ink-3); }
+.l-eyebrow { font-size: 13px; line-height: 20px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--l-accent); }
+.lab[data-c="a"] .l-eyebrow { font-weight: 700; letter-spacing: .12em; }
+.lab[data-c="b"] .l-eyebrow { color: var(--l-ink-3); font-weight: 600; letter-spacing: .02em; text-transform: none; }
+.l-num { font-variant-numeric: tabular-nums; font-feature-settings: "tnum"; }
+.l-mono { font-family: var(--l-mono); }
+
+.l-btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+  height: 52px; padding: 0 26px; font-size: 16px; font-weight: 700; letter-spacing: -0.01em;
+  border-radius: var(--l-r-md); transition: background .2s, color .2s, border-color .2s, transform .2s;
+  white-space: nowrap;
+}
+.lab[data-c="c"] .l-btn { border-radius: 999px; }
+.l-btn-primary { background: var(--l-btn); color: #fff; }
+.l-btn-primary:hover { background: var(--l-btn-hover); }
+.l-btn-ghost { border: 1px solid var(--l-line-strong); color: var(--l-ink); background: transparent; }
+.l-btn-ghost:hover { border-color: var(--l-ink-3); }
+.l-on-dark .l-btn-ghost { border-color: rgba(255, 255, 255, .28); color: #fff; }
+.l-on-dark .l-btn-ghost:hover { background: rgba(255, 255, 255, .08); }
+.l-link { color: var(--l-accent); font-weight: 700; }
+.l-link:hover { text-decoration: underline; text-underline-offset: 4px; }
+
+.l-tbd {
+  display: inline-flex; align-items: center; gap: 6px; padding: 2px 8px;
+  border: 1px dashed var(--l-line-strong); border-radius: 4px;
+  font-size: 12px; font-weight: 600; color: var(--l-ink-3);
+}
+
+/* 그레인(노이즈) — A·C 광원 면에만. 평면 그라디언트의 '디지털 띠'를 없애는 실재감 장치 */
+.l-grain::after {
+  content: ""; position: absolute; inset: 0; pointer-events: none; opacity: .14; mix-blend-mode: overlay;
+  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");
+}
+
+/* B 헤어라인 격자(Line Grid) — 4열 수직선, 콘텐츠 정렬 기준이 눈에 보이게 */
+.l-linegrid {
+  background-image: linear-gradient(to right, var(--l-line) 1px, transparent 1px);
+  background-size: calc(100% / 4) 100%;
+}
+
+/* 진입 모션 — 순차 등장(StaggeredReveal), 감속 이징 */
+@keyframes l-rise { from { opacity: 0; transform: translateY(16px); } to { opacity: 1; transform: none; } }
+.l-rise { animation: l-rise .8s cubic-bezier(.2, .7, .2, 1) both; }
+@keyframes l-float { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-8px); } }
+@keyframes l-dash { to { stroke-dashoffset: -32; } }
+@keyframes l-pulse { 0%, 100% { opacity: .5; } 50% { opacity: 1; } }
+
+/* 그리드 자식이 긴 콘텐츠로 열을 넓히지 않게 (모바일 가로 넘침 방지) */
+.lab .grid > * { min-width: 0; }

@@ -1,5 +1,12 @@
 # CHANGELOG
 
+## v0.3 — 2026-12-08 · Design Lab (시안 비교, 기존 확정 페이지 미변경)
+- 새 라우트 `/lab`(컨셉 보드) · `/lab/{a|b|c}`(메인) · `/lab/{a|b|c}/api/{tax-invoice|card}`(상품 상세 템플릿)
+- 재료: `app/data/lab/` content(메인 카피) · products(상품 데이터+그래픽 변동 요소) · concepts(비주얼 디렉션 3종) · pins(레퍼런스 URL)
+- 컨셉 토큰 `app/assets/css/lab.css`(A Deep Signal · B Clear Ledger · C Blue Atmosphere, Light/Dark)
+- 상품 그래픽 시스템 `LabFlowGraphic`(고정 스타일 × 변동 요소)
+- 제안서 `docs/design-agent/PROPOSAL.md`
+
 ## v0.2 — 2026-11-27
 - 공식 barobill developers 로고 SVG 적용(Figma 사이트리뉴얼 파일 Cover)
 - 브랜드 팔레트를 공식 로고 컬러 기반으로 교체(tokens v0.2.0)
