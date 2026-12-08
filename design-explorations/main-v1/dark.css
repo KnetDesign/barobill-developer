@@ -27,3 +27,8 @@ body.sd .feat{background:linear-gradient(160deg,var(--s2),var(--s3))}
 body.sd .cta{background:linear-gradient(180deg,#0E1830,var(--s2));color:#fff}
 body.sd .foot{background:#0B111C}
 body.sd .fco .l .pills span{background:var(--el);border-color:var(--el-b)}
+/* 히어로(브랜드 다크)와 본문 다크의 경계 */
+body.sd .logos{background:#0D1320;border-top:1px solid #1E2735;border-bottom-color:#1E2735}
+body.sd .trust{background:#0A0F18}
+body.sd .feat{background:linear-gradient(160deg,#1E2E4C,#13213F)}
+body.sd .feat .slot{color:#98A2B0}
