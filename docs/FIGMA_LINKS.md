@@ -7,6 +7,7 @@
 | **사이트 리뉴얼 작업 파일** 「261127_바로빌개발자센터_사이트리뉴얼」 | `ajX49szVrasTlY1awTMPD6` — Cover(공식 로고 1:6) · Change Log · Concept · Page 4(1:34) | Claude 작업 페이지 = **Page 4** (사용자 지정) |
 | 메인 컨셉 A | `ajX49szVrasTlY1awTMPD6` node `4:2` | 코드→Figma 임포트(1280, Light), 편집 가능 레이어 · 변수 미연결 |
 | 메인 컨셉 B | `ajX49szVrasTlY1awTMPD6` node `5:2` | 동일 |
+| **Nuxt UI x Barobill** (조직 라이브러리, 공식 Kit 사본) | 파일 키 미확인 — 라이브러리 키 `lk-fc91696c…`, 컴포넌트 노드 `7509:*` (2026-11-30 갱신) | barobill design 'Nuxt UI' 화면의 연결 대상. 노드 목록: `lab-ui/src/catalog.js` |
 
 ## 연결 상태 (2026-11-27 확인)
 - Figma MCP: 연결됨 · 계정 `knet` · (주)케이넷 Organization · Full seat · admin

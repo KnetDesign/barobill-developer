@@ -49,3 +49,9 @@ if (withWf) {
   for (const f of files) cpSync(`docs/wireframe/ref/${f}`, `${out}/ref/${f}`)
 }
 console.log('✓ .lab-artifact 생성')
+
+// Nuxt UI 라이브러리 화면 (Vue + @nuxt/ui) → .lab-artifact/ui/  (--no-ui 이면 생략)
+if (!process.argv.includes('--no-ui')) {
+  const { build: viteBuild } = await import('vite')
+  await viteBuild({ configFile: 'lab-ui/vite.config.mjs', logLevel: 'warn' })
+}

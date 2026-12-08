@@ -2637,11 +2637,17 @@ html.bbl-split .topbar { display: none !important; }
     if (h === "board") view = "board";
     else if (h === "workspace" || h.startsWith("workspace/")) view = "workspace";
     else if (h.startsWith("explore")) view = "explore";
+    else if (h === "ui" || h.startsWith("ui/")) view = "ui";
     else if (h.startsWith("s/")) view = "section";
-    for (const v of ["pages", "section", "explore", "workspace", "board"]) $(`#view-${v}`).hidden = v !== view;
+    for (const v of ["pages", "section", "explore", "workspace", "board", "ui"]) $(`#view-${v}`).hidden = v !== view;
     const nav = view === "section" ? "pages" : view;
     document.querySelectorAll(".vdl-nav-a[data-nav]").forEach((a) => a.classList.toggle("on", a.dataset.nav === nav));
-    document.querySelector(".vdl-footer").hidden = view === "explore";
+    document.querySelector(".vdl-footer").hidden = view === "explore" || view === "ui";
+    if (view === "ui") {
+      const f = $("#ui-frame"), id = h.split("/")[1] || "";
+      if (!f.getAttribute("src")) f.src = `ui/index.html${id ? "#" + id : ""}`;
+      else if (id && f.contentWindow) f.contentWindow.location.hash = id;
+    }
     if (view === "pages") TK.showList();
     if (view === "section") TK.showSection(h.slice(2));
     if (view === "board") drawBoard();
@@ -2762,6 +2768,9 @@ html.bbl-split .topbar { display: none !important; }
   });
   document.addEventListener("keydown", keys);
   window.addEventListener("hashchange", route);
+  window.addEventListener("message", (e) => {
+    if (e.data?.type === "bbl-ui" && location.hash.startsWith("#ui")) history.replaceState(null, "", `#ui/${e.data.id}`);
+  });
   window.addEventListener("resize", layoutFrame);
   window.addEventListener("storage", (e) => {
     if (e.key === KEY && e.newValue) {
@@ -2882,6 +2891,12 @@ html.bbl-split .topbar { display: none !important; }
   var themeBtn = $("#theme");
   function setTheme(t) {
     $(".vdl").dataset.theme = t;
+    setTimeout(() => {
+      try {
+        $("#ui-frame")?.contentWindow?.postMessage({ type: "bbl-theme" }, "*");
+      } catch {
+      }
+    }, 0);
     themeBtn.textContent = t === "dark" ? "\uBC1D\uAC8C" : "\uC5B4\uB461\uAC8C";
     try {
       localStorage.setItem("bbl-theme", t);

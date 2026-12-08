@@ -1,6 +1,7 @@
 # CHANGELOG
 
 ## v0.3 — 2026-12-08
+- 2026-12-08 barobill design: 'Nuxt UI' 화면 추가 — 사이트 토큰을 입힌 실제 Nuxt UI 컴포넌트 25종(Vue + @nuxt/ui Vite 빌드, `lab-ui/`)을 속성 전환·코드 조각과 함께 보고, 피그마 「Nuxt UI x Barobill」 라이브러리 노드에 연결(썸네일은 Figma 커넥터). 회색 바탕·흰 카드의 도구 화면 스타일로 전면 정리.
 - **BAROBILL Design Lab(`/lab`)** 추가 — 검토 전용, 운영 코드와 분리
   - Workspace: 화면설계 원본(`docs/wireframe/source.html`)을 iframe으로 그대로 띄우고, 슬롯(.mc·.ph·.card·.rs-pr 등)을 골라 디자인 조각을 끼워 봄. 원본 구조·크기·문구는 유지, 조각은 shadow DOM에 마운트
   - 탐색/슬롯 선택(S · Alt+클릭 · Shift+클릭=가장 안쪽 · 상위↑), 디자인 적용/와이어 원본 비교, 페이지 27개 바로가기
