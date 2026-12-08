@@ -153,10 +153,15 @@ const ys = [24, 70, 116]
         <div v-if="scene.steps" class="mt-3 space-y-2">
           <p v-for="(st, k) in scene.steps" :key="st" class="flex items-center gap-2 text-[12px] font-semibold l-ink-2" data-pop :style="{ '--pd': `${350 + k * 150}ms` }"><span class="grid size-4 place-items-center rounded-full bg-[#16a34a] text-white"><UIcon name="i-tabler-check" class="size-2.5" /></span>{{ st }}<span class="g-bar g-c ml-auto w-12" /></p>
         </div>
+        <div v-else-if="scene.look === 'table'" class="mt-2.5 overflow-hidden rounded-[6px] border border-[var(--g-bar-c)]">
+          <p class="grid grid-cols-[1.4fr_.7fr_1fr] bg-[#f3f6fc] px-2 py-1 text-[11px] font-semibold l-ink-3"><span>품목</span><span>수량</span><span class="text-right">금액</span></p>
+          <p v-for="r in 3" :key="r" class="grid grid-cols-[1.4fr_.7fr_1fr] items-center gap-2 border-t border-[var(--g-bar-c)] px-2 py-1.5"><span class="g-bar g-v" /><span class="g-bar g-c w-2/3" /><span class="g-bar g-c ml-auto w-3/4" /></p>
+        </div>
         <p v-else class="mt-3 space-y-2"><span class="g-bar g-v w-full" /><span class="g-bar g-c w-4/5" /><span class="g-bar g-c w-3/5" /></p>
       </div>
+      <span v-if="scene.look === 'mail'" class="g-node absolute -right-4 top-2 !gap-1 !px-2 !py-1 text-[12px] font-bold l-ink" data-pop style="--pd: 500ms"><UIcon name="i-tabler-mail-opened" class="size-3.5 text-[#2f6df0]" />거래처</span>
       <span v-if="scene.attach" class="g-node absolute -left-4 -top-3 !gap-1 !px-2 !py-1 text-[12px] font-bold l-ink" data-pop style="--pd: 400ms"><UIcon name="i-tabler-paperclip" class="size-3.5 text-[#2f6df0]" />{{ scene.attach }}</span>
-      <span class="g-node absolute -bottom-4 -right-3 !gap-1.5 !px-2.5 !py-1.5 text-[12px] font-bold l-ink" data-pop style="--pd: 650ms"><UIcon name="i-tabler-rosette-discount-check-filled" class="size-4 text-[#2f6df0]" />{{ scene.stamp }}</span>
+      <span class="g-node absolute -bottom-4 -right-3 !gap-1.5 !px-2.5 !py-1.5 text-[12px] font-bold l-ink" data-pop style="--pd: 650ms"><UIcon :name="scene.look === 'mail' ? 'i-tabler-eye-check' : 'i-tabler-rosette-discount-check-filled'" class="size-4 text-[#2f6df0]" />{{ scene.stamp }}</span>
     </div>
   </div>
 </template>

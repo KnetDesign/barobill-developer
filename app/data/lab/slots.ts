@@ -22,7 +22,7 @@ export type SlotScene =
   /** 여러 출처를 한 화면으로 */
   | { t: 'hub'; sources: string[]; target: string; icon: string }
   /** 전자 문서 + 첨부 + 상태 도장 */
-  | { t: 'doc'; title: string; stamp: string; attach?: string; steps?: string[] }
+  | { t: 'doc'; title: string; stamp: string; attach?: string; steps?: string[]; look?: 'table' | 'mail' }
 
 export interface SlotCard {
   label: string
@@ -131,8 +131,8 @@ export const slots: Record<string, { no: string; name: string; figma: string; ca
   'e-document': {
     no: '1-12', name: '전자문서', figma: '595',
     cards: [
-      { label: '거래명세서', title: '납품할 때마다 거래명세서를 보내고 확인받을 때', desc: '종이·팩스로 주고받던 거래명세서를 전자문서로 보내고, 거래처의 승인까지 문서에서 확인합니다.', scene: { t: 'doc', title: '거래명세서', stamp: '거래처 승인' } },
-      { label: '청구서', title: '대금을 받기 전에 청구서를 보낼 때', desc: '청구서에 통장 사본을 붙여 보내고, 거래처가 열어 봤는지 확인합니다.', scene: { t: 'doc', title: '청구서', attach: '통장 사본', stamp: '열람 확인' } },
+      { label: '거래명세서', title: '납품할 때마다 거래명세서를 보내고 확인받을 때', desc: '종이·팩스로 주고받던 거래명세서를 전자문서로 보내고, 거래처의 승인까지 문서에서 확인합니다.', scene: { t: 'doc', title: '거래명세서', stamp: '거래처 승인', look: 'table' } },
+      { label: '청구서', title: '대금을 받기 전에 청구서를 보낼 때', desc: '청구서에 통장 사본을 붙여 보내고, 거래처가 열어 봤는지 확인합니다.', scene: { t: 'doc', title: '청구서', attach: '통장 사본', stamp: '열람 확인', look: 'mail' } },
       { label: '견적서·발주서', title: '거래 전에 견적서·발주서를 주고받을 때', desc: '메일로 주고받던 견적서·발주서를, 보내고 승인받는 일까지 한곳에서 처리합니다.', scene: { t: 'doc', title: '견적서 · 발주서', stamp: '승인 완료', steps: ['보내기', '승인'] } },
       embed('전자문서 발송'), resell
     ]

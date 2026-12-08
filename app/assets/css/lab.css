@@ -3,7 +3,7 @@
    확정되면 선택된 컨셉 값만 design-tokens/tokens.json으로 승격한다.
 
    공통 원칙
-   - 색상(Hue)은 브랜드 블루 하나(#3369E7 계열, H≈222)만 쓴다. 보라 섞인 그라디언트 금지(AI Slop: Purple-Blue Gradient).
+   - 색상(Hue)은 브랜드 블루(#3369E7 계열) 중심. 예외: 그래픽 면(Sky 레시피, 2026-12-08 사용자 컨셉)의 오른쪽 아래 라벤더 광원만 허용. UI 요소에는 보라를 쓰지 않는다.
    - 컨셉은 "같은 정보 구조 × 다른 표면·재질·타이포·그래픽 레시피"로만 다르다.
    ========================================================================== */
 
@@ -335,3 +335,14 @@
 .g-cap { font-size: 12px; line-height: 1.5; font-weight: 500; color: #26386e; }
 .g-cap-strong { font-size: 13px; font-weight: 700; color: #0b1f5c; }
 .g-tab { font-size: 12px; }
+
+/* ---------- 구조 도식(LabDiagram) ----------
+   선이 '관계'를 뜻하는 도식은 흰 선 대신 반투명 네이비(하늘색·라벤더 면 모두에서 3:1 이상). 점선 = 선택·지원 관계. */
+.d-line { background: rgba(28, 58, 150, .42); }
+.d-line-v { width: 1.5px; } .d-line-h { height: 1.5px; }
+.d-arrow { position: relative; flex: 1 1 0; min-width: 18px; height: 1.5px; background: rgba(28, 58, 150, .42); }
+.d-arrow::after { content: ""; position: absolute; right: -1px; top: 50%; width: 7px; height: 7px; border-top: 1.5px solid rgba(28, 58, 150, .6); border-right: 1.5px solid rgba(28, 58, 150, .6); transform: translateY(-50%) rotate(45deg); }
+.d-dash { border-color: rgba(28, 58, 150, .45); border-style: dashed; }
+.d-pill { display: inline-flex; align-items: center; gap: 4px; height: 26px; padding: 0 10px; border-radius: 999px; background: rgba(255, 255, 255, .92); color: #1f4fd1; font-size: 12px; font-weight: 700; white-space: nowrap; }
+.d-chip { display: inline-flex; align-items: center; height: 20px; padding: 0 6px; border-radius: 4px; background: #e3edff; color: #1f4fd1; font-size: 11px; font-weight: 700; white-space: nowrap; }
+@media (max-width: 767px) { .d-arrow-col { flex-direction: column; } .d-arrow-col > .d-arrow { flex: 0 0 18px; width: 1.5px; height: 18px; min-width: 0; margin: 0 auto; } .d-arrow-col > .d-arrow::after { right: auto; left: 50%; top: auto; bottom: -1px; transform: translateX(-50%) rotate(135deg); } }
