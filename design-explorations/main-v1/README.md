@@ -1,8 +1,8 @@
-# 메인 디자인 v1.1 (2026-12-08)
+# 메인 디자인 v1.2 (2026-12-08)
 
 Figma: 파일 `261127_바로빌개발자센터_사이트리뉴얼` › Design 페이지
-- `Main v1.1 · 히어로 Dark Electric Blue + 본문 Light Air Blue` (편집 가능한 레이어, 1440×9110)
-- `Main · 작업판 (화면설계서 ↔ 디자인)` 오른쪽 열 = v1.1 섹션 복제본 (여기서 수정)
+- `Main v1.2 · 히어로 Dark Electric Blue + 본문 Light Air Blue (레퍼런스 재현 그래픽)` (편집 가능한 레이어, 1440×9110)
+- `Main · 작업판 (화면설계서 ↔ 디자인)` 오른쪽 열 = v1.2 섹션 복제본 (여기서 수정)
 - `Main v1 (이전안)` = 02-1·CTA 다크 버전, 비교용
 
 ## 입력 자료 → 디자인 반영
@@ -14,6 +14,17 @@ Figma: 파일 `261127_바로빌개발자센터_사이트리뉴얼` › Design �
 | 측정 팔레트 (Light Air Blue) | sky 50 `#F4F9FE` · 100 `#E4F3FC` · 200 `#D2ECFC` · 300 `#C0E5FC` · 400 `#97D3FB` · 500 `#57A8FB` · 600 `#4C83F0`, 선 `#D9E7F5`, 그레인 약하게 |
 | 토큰 `design-tokens/tokens.json` | 주 행동색 brand-600 `#3369E7`, 글자 ink 계열, Pretendard. sky 계열은 아직 토큰에 없음 → 확정 시 `tokens.json`에 추가 |
 | 사용자 지시 | 히어로만 다크, 나머지 라이트 에어 블루 → 화면설계서의 02-1·06 DARK 면을 라이트로 전환 |
+
+## 그래픽 (v1.2 — 레퍼런스 재현)
+v1.1의 옅은 번짐 그래픽은 레퍼런스의 형태(리본·구체)가 없어 폐기. 핀을 직접 재현해 측정한 뒤 패널에 배치했다(`graphics/`).
+
+| 위치 | 재현 대상 | 측정 (재현 vs 핀) |
+|---|---|---|
+| 02-2 패널 · 04 피처 · 02-1 패널(반전·옅게) · CTA 양옆 | p17 매트 유리 리본 | 팔레트 ΔE 4.9 · 구도 ΔE 9.9 · 그레인 5.4/5.3 |
+| 02-3 패널 ('0원' = 구체) | p02 구체 + 블레이드 (피치 채도 낮춤) | 팔레트 ΔE 8.7 · 구도 ΔE 9.2 |
+| 히어로 | p11 계열 '차폐 경계' 빛 (2D) | 기존 유지 |
+
+three.js 유리 렌더(T2)도 시도했지만 플라스틱 질감이 나서 채택하지 않았다.
 
 ## 화면설계서와 다르게 둔 곳 (제안 · 되돌리기 쉬움)
 - 02-1·06 면색: DARK → Light Air Blue (사용자 지시)
@@ -30,7 +41,8 @@ Figma: 파일 `261127_바로빌개발자센터_사이트리뉴얼` › Design �
 
 ## 다시 만들기
 ```
-python3 -I gfx.py          # out/ 에 그래픽 소재 생성
+python3 -I gfx.py          # out/ 에 히어로·배경 소재 생성
+node graphics/render.cjs   # 레퍼런스 재현 패널 그래픽(air1~3·case·cta) 덮어쓰기
 PRETENDARD_WOFF2=<woff2 폴더> python3 -I build.py   # out/main.local.html(확인용) · main.figma.html(Figma 전송용)
 node shot.cjs $PWD/out/main.local.html $PWD/out/full.png
 ```
