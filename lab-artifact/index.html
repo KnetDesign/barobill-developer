@@ -91,7 +91,8 @@
     <section class="ws" aria-label="와이어프레임 워크스페이스">
       <div class="ws-bar">
         <div class="vseg" role="group" aria-label="모드"><button type="button" id="m-browse">탐색</button><button type="button" id="m-pick">슬롯 선택 <span class="kbd" style="margin-left:6px">S</span></button></div>
-        <div class="vseg" role="group" aria-label="보기"><button type="button" id="v-design">디자인 적용</button><button type="button" id="v-wire">와이어 원본</button></div>
+        <div class="vseg" role="group" aria-label="보기"><button type="button" id="v-design">디자인 적용</button><button type="button" id="v-wire">와이어 원본</button><button type="button" id="v-split">나란히</button></div>
+        <button type="button" class="vbtn vbtn--sm" id="ws-sample">기본 시안 넣기</button>
         <div class="vseg" role="group" aria-label="확대"><button type="button" id="z-fit">맞춤</button><button type="button" id="z-100">100%</button></div>
         <span class="grow"></span>
         <span id="warn" class="ed-flex"></span>
@@ -103,7 +104,9 @@
       <div class="ws-body">
         <nav class="ws-pages" id="pages" aria-label="와이어프레임 페이지"></nav>
         <div class="ws-stage" id="stage">
+          <iframe id="wf2" title="와이어 원본 (비교)" tabindex="-1"></iframe>
           <iframe id="wf" title="바로빌 개발자센터 와이어프레임"></iframe>
+          <span class="ws-cap ws-cap--l">와이어 원본</span><span class="ws-cap ws-cap--r">디자인 적용</span>
           <div class="ws-loading" id="loading">와이어프레임을 불러오는 중…</div>
           <div class="ws-drop" id="drop" hidden>
             <div class="ws-drop-in">

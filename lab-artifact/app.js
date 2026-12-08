@@ -98,6 +98,12 @@ html.bbl-wire .bbl-mount { display: none !important; }
 
 const CSS_URL = new URL('design-components.css', location.href).href
 const W = { wfReady: false, wfInfo: null, doc: null, pick: false, view: 'design', selected: null, hover: null, mounts: new Map(), pages: [], current: '', natW: 1828, missing: new Set(), stale: new Set() }
+function scrollWf(el, center) {
+  const win = el?.ownerDocument?.defaultView
+  if (!win) return
+  const r = el.getBoundingClientRect()
+  win.scrollTo({ top: r.top + win.scrollY - (center ? (win.innerHeight - r.height) / 2 : 24), behavior: center ? 'smooth' : 'auto' })
+}
 const kids = n => Array.from(n.children).filter(c => !c.classList.contains('bbl-mount'))
 function pathOf(el) {
   const page = el.closest('.page')
@@ -159,7 +165,7 @@ function setHover(el) { if (W.hover === el) return; W.hover?.classList.remove('b
 function selectEl(el, scroll) {
   W.doc?.querySelectorAll('.bbl-sel').forEach(n => n.classList.remove('bbl-sel'))
   W.selected = el ? describe(el) : null
-  if (el) { el.classList.add('bbl-sel'); if (scroll) el.scrollIntoView({ block: 'center', behavior: 'smooth' }) }
+  if (el) { el.classList.add('bbl-sel'); if (scroll) scrollWf(el, true) }
   drawInspector()
 }
 function mountSlot(key) {
@@ -207,17 +213,49 @@ function setPick(v) {
   $('#pickhint').hidden = !v
   drawBar()
 }
-function setView(v) { W.view = v; W.doc?.documentElement.classList.toggle('bbl-wire', v === 'wire'); drawBar() }
+function setView(v) {
+  W.view = v
+  W.doc?.documentElement.classList.toggle('bbl-wire', v === 'wire')
+  $('#stage').classList.toggle('split', v === 'split')
+  if (v === 'split') loadTwin()
+  layoutFrame(); drawBar()
+}
+/* 나란히 보기: 왼쪽에 와이어 원본 사본, 오른쪽에 디자인 적용본. 스크롤은 서로 따라간다 */
+let syncing = false
+function loadTwin() {
+  const f = $('#wf2')
+  if (!W.html || f.dataset.src === W.htmlKey) return syncTwin(W.doc?.defaultView, f.contentWindow)
+  f.dataset.src = W.htmlKey
+  f.onload = () => {
+    const d = f.contentDocument
+    if (!d) return
+    const st = d.createElement('style'); st.textContent = IFRAME_CSS; d.head.appendChild(st)
+    d.documentElement.classList.add('bbl-wire')
+    d.defaultView.addEventListener('scroll', () => syncTwin(d.defaultView, W.doc?.defaultView), { passive: true })
+    syncTwin(W.doc?.defaultView, d.defaultView)
+  }
+  f.srcdoc = W.html
+}
+function syncTwin(from, to) {
+  if (W.view !== 'split' || !from || !to || syncing) return
+  syncing = true
+  to.scrollTo(from.scrollX, from.scrollY)
+  requestAnimationFrame(() => { syncing = false })
+}
 
 let zoom = 'fit'
 function layoutFrame() {
-  const stage = $('#stage'), f = $('#wf')
-  const sw = stage.clientWidth, sh = stage.clientHeight
-  const s = zoom === 'fit' && sw ? Math.min(1, sw / W.natW) : 1
-  f.style.width = `${W.natW}px`
-  f.style.height = `${Math.max(400, sh / s)}px`
-  f.style.transform = `scale(${s})`
-  stage.classList.toggle('zoom100', zoom === '100')
+  const stage = $('#stage'), f = $('#wf'), f2 = $('#wf2')
+  const split = W.view === 'split'
+  const sw = split ? (stage.clientWidth - 8) / 2 : stage.clientWidth, sh = stage.clientHeight
+  const s = (zoom === 'fit' || split) && sw ? Math.min(1, sw / W.natW) : 1
+  for (const el of split ? [f, f2] : [f]) {
+    el.style.width = `${W.natW}px`
+    el.style.height = `${Math.max(400, sh / s)}px`
+    el.style.transform = `scale(${s})`
+  }
+  f.style.left = split ? `${sw + 8}px` : '0'
+  stage.classList.toggle('zoom100', zoom === '100' && !split)
 }
 
 function onFrameLoad() {
@@ -240,16 +278,17 @@ function onFrameLoad() {
     selectEl(t)
   }, true)
   doc.addEventListener('keydown', keys)
-  doc.defaultView.addEventListener('scroll', trackScroll, { passive: true })
-  new doc.defaultView.ResizeObserver(() => { W.natW = Math.max(doc.documentElement.scrollWidth, 1024); layoutFrame() }).observe(doc.documentElement)
+  doc.defaultView.addEventListener('scroll', () => { trackScroll(); syncTwin(doc.defaultView, $('#wf2').contentWindow) }, { passive: true })
+  new doc.defaultView.ResizeObserver(() => { const n = Math.max(doc.documentElement.scrollWidth, 1828); if (n !== W.natW) { W.natW = n; layoutFrame() } }).observe(doc.documentElement)
   W.pages = Array.from(doc.querySelectorAll('.page')).filter(p => p.id).map(p => ({ id: p.id, title: clean(p.querySelector('.page-title h2')?.textContent) || p.id }))
   W.mounts.clear(); W.missing.clear(); W.stale.clear()
   doc.documentElement.classList.toggle('bbl-wire', W.view === 'wire')
-  W.natW = Math.max(doc.documentElement.scrollWidth, 1024)
+  W.natW = Math.max(doc.documentElement.scrollWidth, 1828)
   layoutFrame()
   syncSlots()
   trackScroll()
   $('#loading').hidden = true
+  if (W.view === 'split') loadTwin()
 }
 function trackScroll() {
   if (!W.doc) return
@@ -271,7 +310,8 @@ function counts() {
 }
 function drawBar() {
   $('#m-browse').classList.toggle('on', !W.pick); $('#m-pick').classList.toggle('on', W.pick)
-  $('#v-design').classList.toggle('on', W.view === 'design'); $('#v-wire').classList.toggle('on', W.view === 'wire')
+  $('#v-design').classList.toggle('on', W.view === 'design'); $('#v-wire').classList.toggle('on', W.view === 'wire'); $('#v-split').classList.toggle('on', W.view === 'split')
+  $('#z-fit').disabled = $('#z-100').disabled = W.view === 'split'
   $('#z-fit').classList.toggle('on', zoom === 'fit'); $('#z-100').classList.toggle('on', zoom === '100')
   const miss = W.missing.size, stale = W.stale.size
   $('#warn').innerHTML = `${miss ? `<span class="vtag vtag--hot" title="화면설계서가 바뀌어 위치를 찾지 못한 배치">위치 없음 ${miss}</span>` : ''}${stale ? `<span class="vtag vtag--hot" title="같은 위치지만 원본 내용이 달라진 배치">확인 필요 ${stale}</span>` : ''}`
@@ -292,7 +332,7 @@ function drawInspector() {
       <li><span><span class="kbd">S</span> 또는 ‘슬롯 선택’을 켜고 이미지·카드 자리를 누릅니다. 탐색 중에도 <span class="kbd">Alt</span>+클릭으로 바로 고를 수 있고, <span class="kbd">Shift</span>+클릭은 가장 안쪽 요소를, ‘상위 ↑’는 바깥 요소를 고릅니다.</span></li>
       <li>오른쪽에서 조각을 고르고 변형·톤·문구를 다듬습니다. 바뀐 내용은 와이어프레임에 바로 반영됩니다.</li>
       <li>‘와이어 원본’으로 원안과 비교하고, Board에서 전체 배치를 검토·공유합니다.</li></ol></div>
-      <div class="insp-sec"><span class="vlabel">이 페이지의 배치</span>${list.length ? '' : '<p>아직 없습니다. 메인 ‘02 왜 바로빌인가’ 카드 3개부터 시작해 보세요.</p>'}
+      <div class="insp-sec"><span class="vlabel">이 페이지의 배치</span>${list.length ? '' : '<p>아직 없습니다.</p><button type="button" class="vbtn vbtn--accent vbtn--sm" data-act="sample" style="margin-top:10px">기본 시안 넣기 (메인 02 카드 3개)</button>'}
       <div class="ws-list">${list.map(a => `<button type="button" class="ws-li" data-goslot="${esc(a.key)}"><span class="sw">${thumb(a)}</span><span>${esc(labComponent(a.component)?.nameKo)}<br><small style="color:var(--vdl-500)">${esc(a.section)}</small></span></button>`).join('')}</div></div>`
     fitThumbs(box)
     return
@@ -323,6 +363,28 @@ function place(look) {
   syncSlots()
   save()
   drawInspector()
+}
+
+/* ---------------- 기본 시안: 메인 02 카드 3개에 지표 링 · 연동 스택 · 비용 막대 ---------------- */
+function placeSample() {
+  if (!W.doc) { toast('와이어프레임을 불러온 뒤 다시 눌러 주세요'); return }
+  const set = W.doc.querySelector('#m02-pillars')
+  const v = set?.querySelector('.variant.on') || set?.querySelector('.variant')
+  const cards = v ? [...v.querySelectorAll('.rs-bm')].slice(0, 3) : []
+  const looks = ['stat-ring', 'integration-stack', 'cost-bars']
+  let n = 0
+  cards.forEach((bm, i) => {
+    const el = [...bm.children].find(c => !c.matches('.lab, .desc, .brow')) || bm
+    const d = describe(el)
+    if (!d || S.assignments[d.key]) return
+    S.assignments[d.key] = { ...d, ...newLook(looks[i]), updatedAt: Date.now() }
+    n++
+  })
+  if (!cards.length) { toast('메인 02 카드 자리를 찾지 못했습니다'); return }
+  save(); if (W.view === 'wire') setView('design'); syncSlots(); drawInspector()
+  const m02 = W.doc.getElementById('m02')
+  scrollWf(m02)
+  toast(n ? `기본 시안 ${n}개를 넣었습니다` : '이미 넣어 둔 자리입니다')
 }
 
 /* ---------------- 조합 ---------------- */
@@ -394,9 +456,11 @@ document.addEventListener('click', (e) => {
   else if (t.id === 'm-pick') setPick(true)
   else if (t.id === 'v-design') setView('design')
   else if (t.id === 'v-wire') setView('wire')
+  else if (t.id === 'v-split') setView('split')
   else if (t.id === 'z-fit') { zoom = 'fit'; layoutFrame(); drawBar() }
   else if (t.id === 'z-100') { zoom = '100'; layoutFrame(); drawBar() }
-  else if (ds.page) W.doc?.getElementById(ds.page)?.scrollIntoView({ block: 'start' })
+  else if (t.id === 'ws-sample' || ds.act === 'sample') placeSample()
+  else if (ds.page) scrollWf(W.doc?.getElementById(ds.page))
   else if (ds.goslot) goSlot(ds.goslot)
   else if (ds.place) { if (S.assignments[W.selected?.key]?.component !== ds.place) place(newLook(ds.place)) }
   else if (ds.preset) { const pr = S.presets.find(p => p.id === ds.preset); if (pr) place(lookOf(pr)) }
@@ -438,10 +502,12 @@ const IDB = {
 }
 function showWireframe(html, info) {
   W.wfReady = true
+  $('#wf').style.width = `${W.natW}px`
   W.wfInfo = info
   $('#drop').hidden = true
   $('#loading').hidden = false
   $('#wf-name').textContent = info ? `${info.name} · ${(info.size / 1024).toFixed(0)}KB` : ''
+  W.html = html; W.htmlKey = `${info?.name}|${html.length}|${info?.loadedAt ?? ''}`
   $('#wf').srcdoc = html
 }
 async function acceptFile(f) {
@@ -475,7 +541,7 @@ stageEl.addEventListener('dragleave', () => stageEl.classList.remove('dragging')
 stageEl.addEventListener('drop', (e) => { e.preventDefault(); stageEl.classList.remove('dragging'); acceptFile(e.dataTransfer?.files?.[0]) })
 function goPage(id) {
   location.hash = 'workspace'
-  const go = (n) => { const el = W.doc?.getElementById(id); if (el) el.scrollIntoView({ block: 'start' }); else if (n > 0) setTimeout(() => go(n - 1), 250) }
+  const go = (n) => { const el = W.doc?.getElementById(id); if (el) scrollWf(el); else if (n > 0) setTimeout(() => go(n - 1), 250) }
   setTimeout(() => go(20), 80)
 }
 const TK = createTracker({ toast })
