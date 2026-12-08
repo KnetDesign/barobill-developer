@@ -121,7 +121,7 @@ export function createTracker({ toast, applied = () => [] }) {
     const n = designs(s)
     $('#sc-open').href = n ? `#workspace/${s.id}` : `#workspace/${s.id}/pick`
     $('#sc-open').textContent = n ? `디자인 ${n}개 · 나란히 보기 →` : '와이어프레임에서 디자인 넣기 →'
-    $('#sc-todo').innerHTML = s.todos.length ? s.todos.map(t => `<li><em class="tk-tag">${esc(t.flag)}</em><span>${esc(t.text)}</span></li>`).join('') : '<li class="tk-muted">원문에 남은 일 표시가 없습니다.</li>'
+    $('#sc-todo').innerHTML = s.todos.length ? s.todos.map(t => `<li><em class="tk-tag">${esc(t.flag)}</em><span>${esc(t.text.startsWith(t.flag) ? t.text.slice(t.flag.length).trim() : t.text)}</span></li>`).join('') : '<li class="tk-muted">원문에 남은 일 표시가 없습니다.</li>'
     $('#sc-todo-n').textContent = s.todo || ''
     const note = $('#sc-note'); if (document.activeElement !== note) note.value = r.note || ''
     $('#sc-nav').innerHTML = `${prev ? `<a href="#s/${prev.id}" class="tk-nav">← ${esc(prev.name)}</a>` : '<span></span>'}${next ? `<a href="#s/${next.id}" class="tk-nav tk-nav--r">${esc(next.name)} →</a>` : ''}`

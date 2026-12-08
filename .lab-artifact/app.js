@@ -1867,7 +1867,7 @@
       const n = designs(s);
       $2("#sc-open").href = n ? `#workspace/${s.id}` : `#workspace/${s.id}/pick`;
       $2("#sc-open").textContent = n ? `\uB514\uC790\uC778 ${n}\uAC1C \xB7 \uB098\uB780\uD788 \uBCF4\uAE30 \u2192` : "\uC640\uC774\uC5B4\uD504\uB808\uC784\uC5D0\uC11C \uB514\uC790\uC778 \uB123\uAE30 \u2192";
-      $2("#sc-todo").innerHTML = s.todos.length ? s.todos.map((t) => `<li><em class="tk-tag">${esc(t.flag)}</em><span>${esc(t.text)}</span></li>`).join("") : '<li class="tk-muted">\uC6D0\uBB38\uC5D0 \uB0A8\uC740 \uC77C \uD45C\uC2DC\uAC00 \uC5C6\uC2B5\uB2C8\uB2E4.</li>';
+      $2("#sc-todo").innerHTML = s.todos.length ? s.todos.map((t) => `<li><em class="tk-tag">${esc(t.flag)}</em><span>${esc(t.text.startsWith(t.flag) ? t.text.slice(t.flag.length).trim() : t.text)}</span></li>`).join("") : '<li class="tk-muted">\uC6D0\uBB38\uC5D0 \uB0A8\uC740 \uC77C \uD45C\uC2DC\uAC00 \uC5C6\uC2B5\uB2C8\uB2E4.</li>';
       $2("#sc-todo-n").textContent = s.todo || "";
       const note = $2("#sc-note");
       if (document.activeElement !== note) note.value = r.note || "";

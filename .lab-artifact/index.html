@@ -24,17 +24,15 @@
 
   <!-- 작업 현황 -->
   <main id="view-pages" hidden>
-    <section class="vdl-section vdl-section--hero">
-      <div class="vdl-eyebrow"><span>Work</span></div>
-      <h1 class="vdl-h1">작업 현황</h1>
-      <p class="vdl-lead">와이어프레임 섹션마다 진행 상태와 남은 일.</p>
-    </section>
-    <section class="tk">
-      <div class="tk-stats" id="tk-stats"></div>
+    <div class="th">
+      <h1 class="th-title">작업 현황</h1>
+      <div class="th-search"><input class="th-input" id="tk-q" type="search" placeholder="섹션·페이지 검색" aria-label="검색"></div>
+      <span class="th-meta tk-sync" id="tk-sync"></span>
+    </div>
+    <section class="tk pg">
+      <div class="tk-stats card" id="tk-stats"></div>
       <div class="tk-tools">
-        <input class="vinput tk-q" id="tk-q" type="search" placeholder="섹션·페이지 검색" aria-label="검색">
         <div class="tk-filters" id="tk-filters"></div>
-        <span class="tk-sync" id="tk-sync"></span>
       </div>
       <div id="tk-list"></div>
     </section>
@@ -42,16 +40,19 @@
 
   <!-- 섹션 상세 -->
   <main id="view-section" hidden>
-    <section class="vdl-section vdl-section--hero sc-hero">
-      <p class="sc-crumb" id="sc-crumb"></p>
-      <h1 class="vdl-h1 sc-title" id="sc-title"></h1>
+    <div class="th">
+      <p class="th-title sc-crumb" id="sc-crumb"></p>
+      <span class="th-meta"></span>
+    </div>
+    <section class="pg sc-hero">
+      <h1 class="sc-title" id="sc-title"></h1>
       <div class="sc-bar">
         <div class="vseg sc-status" id="sc-status" role="group" aria-label="상태"></div>
         <div class="sc-owner" id="sc-owner"></div>
       </div>
       <div class="sc-changed" id="sc-changed" hidden><span>와이어프레임 설계가 바뀌었습니다.</span><button type="button" class="vbtn vbtn--sm" data-ack>확인함</button></div>
     </section>
-    <section class="sc-grid">
+    <section class="pg pg--flush sc-grid">
       <div class="sc-col">
         <div class="sc-hrow"><h2 class="sc-h">와이어프레임</h2><a class="tk-link" id="sc-open" href="#workspace">와이어프레임에서 디자인 넣기 →</a></div>
         <div class="sc-wire" id="sc-wire"><iframe id="sc-wf" title="와이어프레임 섹션" tabindex="-1"></iframe></div>
@@ -61,11 +62,11 @@
         <div class="sc-figma" id="sc-figma"></div>
       </div>
     </section>
-    <section class="sc-grid sc-grid--b">
+    <section class="pg pg--flush sc-grid sc-grid--b">
       <div class="sc-col"><h2 class="sc-h">남은 일 <span class="tk-pn" id="sc-todo-n"></span></h2><ul class="sc-todo" id="sc-todo"></ul></div>
       <div class="sc-col"><h2 class="sc-h">메모</h2><textarea class="vtextarea sc-note" id="sc-note" placeholder="이 섹션에 대한 메모"></textarea></div>
     </section>
-    <nav class="sc-nav" id="sc-nav" aria-label="이전·다음 섹션"></nav>
+    <nav class="pg sc-nav" id="sc-nav" aria-label="이전·다음 섹션"></nav>
   </main>
 
   <!-- Explore · Sidebar Navigation + Canvas -->
@@ -77,16 +78,10 @@
 
   <!-- Workspace -->
   <main id="view-workspace">
-    <section class="vdl-section vdl-section--hero">
-      <div class="vdl-eyebrow"><span>Workspace</span></div>
-      <div class="vdl-row">
-        <div>
-          <h1 class="vdl-h1">와이어프레임</h1>
-          <p class="vdl-lead">이미지·카드 자리를 골라 디자인 조각을 넣어 봅니다.</p>
-        </div>
-        <span class="ws-stat" id="stat"></span>
-      </div>
-    </section>
+    <div class="th">
+      <h1 class="th-title">와이어프레임</h1>
+      <span class="th-meta ws-stat" id="stat"></span>
+    </div>
 
     <section class="ws" aria-label="와이어프레임 워크스페이스">
       <div class="ws-bar">
@@ -128,29 +123,23 @@
 
   <!-- 보드 -->
   <main id="view-board" hidden>
-    <section class="vdl-section vdl-section--hero">
-      <div class="vdl-eyebrow"><span>Board</span></div>
-      <div class="vdl-row">
-        <div>
-          <h1 class="vdl-h1">보드</h1>
-          <p class="vdl-lead">슬롯에 넣은 조각을 페이지별로 모아 봅니다.</p>
-        </div>
-        <div class="ed-flex">
-          <button type="button" class="vbtn" id="bd-copy">JSON 복사</button>
-          <button type="button" class="vbtn" id="bd-show">JSON 보기</button>
-          <label class="vbtn" style="cursor:pointer">파일 가져오기<input type="file" id="bd-file" accept="application/json,.json" hidden></label>
-          <button type="button" class="vbtn vbtn--ghost" id="bd-clear">전체 지우기</button>
-        </div>
+    <div class="th">
+      <h1 class="th-title">보드</h1>
+      <div class="th-actions">
+          <button type="button" class="vbtn vbtn--sm" id="bd-copy">JSON 복사</button>
+          <button type="button" class="vbtn vbtn--sm" id="bd-show">JSON 보기</button>
+          <label class="vbtn vbtn--sm" style="cursor:pointer">파일 가져오기<input type="file" id="bd-file" accept="application/json,.json" hidden></label>
+          <button type="button" class="vbtn vbtn--sm vbtn--ghost" id="bd-clear">전체 지우기</button>
       </div>
-      <div style="margin-top:24px;display:flex;flex-direction:column;gap:8px;max-width:860px">
-        <label class="vlabel" for="bd-text">JSON (붙여 넣고 ‘가져오기’ — 기존 배치와 합칩니다)</label>
-        <textarea class="vtextarea" id="bd-text" style="min-height:120px" spellcheck="false"></textarea>
+    </div>
+    <section class="pg">
+      <p class="card empty" id="bd-empty">아직 배치가 없습니다. <a href="#workspace" class="tk-link">와이어프레임</a>에서 자리를 골라 조각을 넣어 보세요.</p>
+      <div id="bd-groups"></div>
+      <div class="card bd-json">
+        <label class="card-h" for="bd-text">JSON 가져오기 <span>기존 배치와 합칩니다</span></label>
+        <textarea class="vtextarea" id="bd-text" spellcheck="false"></textarea>
         <div><button type="button" class="vbtn vbtn--sm" id="bd-import">가져오기</button></div>
       </div>
-    </section>
-    <section class="vdl-section" style="padding-top:0">
-      <p class="vdl-lead" id="bd-empty">아직 배치가 없습니다. <a href="#workspace" style="text-decoration:underline">워크스페이스</a>에서 슬롯을 골라 조각을 넣어 보세요.</p>
-      <div id="bd-groups"></div>
     </section>
   </main>
 

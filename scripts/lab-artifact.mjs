@@ -28,7 +28,7 @@ const assets = withWf ? files.map(f => ({ id: f.slice(0, 7), label: f.replace('.
 await build({ entryPoints: ['lab-artifact/app.js'], bundle: true, format: 'iife', target: 'es2020', minify: false, outfile: `${out}/app.js`, legalComments: 'none', loader: { '.json': 'json' }, define: { __ASSETS__: JSON.stringify(assets), __WF__: JSON.stringify(withWf ? wfIndex(src) : []) } })
 cpSync('lab-artifact/index.html', `${out}/index.html`)
 cpSync('public/lab/design-components.css', `${out}/design-components.css`)
-const lab = readFileSync('app/assets/css/lab.css', 'utf8') + readFileSync('lab-artifact/explore.css', 'utf8') + readFileSync('lab-artifact/theme.css', 'utf8') + `
+const lab = readFileSync('app/assets/css/lab.css', 'utf8') + readFileSync('lab-artifact/explore.css', 'utf8') + readFileSync('lab-artifact/theme.css', 'utf8') + readFileSync('lab-artifact/clean.css', 'utf8') + `
 /* 링크판 전용 */
 *, *::before, *::after { box-sizing: border-box; }
 body.lab-body { margin: 0; }
