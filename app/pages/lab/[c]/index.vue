@@ -10,7 +10,8 @@ useHead({ title: () => `[시안 ${c.value.toUpperCase()}] 메인 · 바로빌 �
 </script>
 
 <template>
-  <div>
+  <LabMainD v-if="c === 'd'" />
+  <div v-else>
     <LabMainHero :c="c" />
 
     <!-- ============ WHY 3기둥 ============ -->

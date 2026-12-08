@@ -6,7 +6,7 @@ const props = defineProps<{ c: LabConcept }>()
 const base = computed(() => `/lab/${props.c}`)
 const route = useRoute()
 /** 메인은 히어로가 다크 면 → 히어로 위에서만 헤더도 다크, 본문으로 내려오면 라이트로 전환 */
-const isMain = computed(() => /^\/lab\/[abc]\/?$/.test(route.path))
+const isMain = computed(() => /^\/lab\/[abcd]\/?$/.test(route.path))
 const overHero = ref(true)
 const dark = computed(() => isMain.value && overHero.value)
 function syncHero() {

@@ -378,3 +378,53 @@
 .d-dot { width: 7px; height: 7px; border-radius: 999px; background: #2563eb; box-shadow: 0 0 0 3px rgba(255, 255, 255, .8); }
 /* deep 톤 위 캡션: 네이비 캡션은 대비 부족 → 흰색 계열 */
 .g-tone-deep .g-cap,.g-tone-deep .g-cap-strong{color:rgba(255,255,255,.86)!important}
+
+/* ==========================================================================
+   D · Product Clarity (2026-12-08) — PortOne 50 · 토스페이먼츠 30 · NHN Cloud 20
+   팔레트 고정: #101828 잉크·다크 / #2962FF 포인트 / #667085 보조 / #E5EAF2 선 / #F5F7FA 카드 면 / #FFFFFF
+   대비: #2962FF 위 흰 글자 4.9:1 · #667085/흰 4.8:1 · #101828 위 rgba(255,255,255,.72) 9:1
+   ========================================================================== */
+.lab[data-c="d"] {
+  --l-bg: #ffffff;
+  --l-bg-alt: #f5f7fa;
+  --l-surface: #ffffff;
+  --l-line: #e5eaf2;
+  --l-line-strong: #d3dae6;
+  --l-ink: #101828;
+  --l-ink-2: #344054;
+  --l-ink-3: #667085;
+  --l-accent: #2962ff;
+  --l-accent-strong: #1d4ed8;
+  --l-accent-soft: #edf2ff;
+  --l-on-accent: #ffffff;
+  --l-hero: #101828;
+  --l-hero-2: #0c1322;
+  --l-hero-ink: #ffffff;
+  --l-hero-ink-2: rgba(255, 255, 255, .72);
+  --l-glass: rgba(255, 255, 255, .06);
+  --l-glass-line: rgba(255, 255, 255, .12);
+  --l-r-lg: 24px;
+  --l-r-md: 12px;
+  --l-r-sm: 8px;
+  --l-shadow: none;
+  --l-h-weight: 700;
+  --l-h-track: -0.03em;
+  --l-display: clamp(38px, 4.8vw, 64px);
+  --l-display-lh: 1.15;
+  --l-h2: clamp(28px, 3.1vw, 44px);
+  --l-h2-lh: 1.25;
+  --l-btn: #2962ff;
+  --l-btn-hover: #1d4ed8;
+  --l-night: #101828;
+  --g-r: 24px; --g-win-r: 14px; --g-node-r: 14px;
+}
+.lab[data-c="d"] .l-eyebrow { letter-spacing: 0; text-transform: none; font-size: 15px; font-weight: 700; }
+.lab[data-c="d"] .l-on-dark { --l-accent: #8cabff; }
+/* 다우오피스식 연회색 카드 */
+.d-card { position: relative; overflow: hidden; background: var(--l-bg-alt); border-radius: var(--l-r-lg); }
+.d-card-hover { transition: background .2s, transform .2s; }
+.d-card-hover:hover { background: #edf1f7; }
+/* 유리 수치 바(다크 면 전용) */
+.d-glass { background: rgba(255, 255, 255, .06); border: 1px solid rgba(255, 255, 255, .12); backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px); }
+/* 탭(사례·솔루션) */
+.d-tab { height: 40px; padding: 0 18px; border-radius: 999px; font-size: 15px; font-weight: 700; white-space: nowrap; transition: background .2s, color .2s; }

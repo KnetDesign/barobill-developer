@@ -2,7 +2,7 @@
  * Visual Direction — 컨셉 3종의 정의. Pinterest 보드(공개 29/525 핀 분석) 근거.
  * 형용사(모던·세련) 대신 측정 가능한 제작 기준으로 적는다.
  */
-export type LabConcept = 'a' | 'b' | 'c'
+export type LabConcept = 'a' | 'b' | 'c' | 'd'
 
 export interface ConceptDef {
   id: LabConcept
@@ -75,8 +75,27 @@ export const concepts: ConceptDef[] = [
     motion: '카드 미세 부유 · 안개 천천히 이동 · 순차 등장',
     risk: '그라디언트가 흔한 AI 스타일로 보일 위험 → 단일 색상·그레인·실제 UI 카드로 차별화 필수',
     fit: '첫 방문자·비개발 의사결정자에게 친근. 브랜드 확장(마케팅) 유리, 문서 페이지에선 절제 필요.'
+  },
+  {
+    id: 'd',
+    code: 'D',
+    name: 'Product Clarity',
+    oneLine: 'PortOne식 제품 표현·IA(50) + 토스페이먼츠식 UI 정돈(30) + NHN Cloud식 신뢰 장치(20). 콘텐츠·IA는 와이어프레임 그대로, 시각 언어만 통일한다.',
+    refs: { pins: [], take: '바로빌 시안(다크 히어로+유리 수치 바·파란 사례 띠·그라디언트 CTA), 채널톡(그라디언트 면 위 제품 UI), 다우오피스(연회색 벤토·오른쪽 아래 UI 그래픽·탭 카드)' },
+    spec: [
+      { k: '면 비율', v: '화이트 60 · 연회색 25 · 다크 10 · 블루 5 (히어로·연동 띠만 다크, 사례 띠만 블루)' },
+      { k: '컬러', v: '#101828 잉크·다크 면 / #2962FF 포인트 / #667085 보조 / #E5EAF2 선 / #F5F7FA 카드 면' },
+      { k: '타이포', v: 'Pretendard · Display 64/1.15 · 700 · 자간 -3% / 섹션 제목 왼쪽 정렬 44 / 색 눈썹' },
+      { k: '라운드', v: '카드 24 · 버튼 12 · 칩 999' },
+      { k: '재질', v: '평면 연회색 카드 + 그래픽은 그라디언트 면(그레인). 다크 면의 수치 바만 유리' },
+      { k: '그림자', v: '거의 없음. 떠 있는 제품 UI 카드에만 1겹' }
+    ],
+    graphic: '연회색 카드 오른쪽 아래에 걸친 제품 UI 조각(다우오피스식) + 그라디언트 면 위 실제 화면 단순화(채널톡식).',
+    motion: '스크롤 순차 등장 · 수치 바 페이드 · 탭 전환',
+    risk: '정돈된 만큼 개성이 약해 보일 수 있음 → 다크 히어로·파란 사례 띠로 리듬을 만든다',
+    fit: '의사결정자·개발자 모두에게 제품이 먼저 보이는 구조. 서브 페이지(문서·요금)로 확장 쉬움.'
   }
 ]
 
-export const conceptIds: LabConcept[] = ['a', 'b', 'c']
-export const isConcept = (v: unknown): v is LabConcept => v === 'a' || v === 'b' || v === 'c'
+export const conceptIds: LabConcept[] = ['a', 'b', 'c', 'd']
+export const isConcept = (v: unknown): v is LabConcept => v === 'a' || v === 'b' || v === 'c' || v === 'd'

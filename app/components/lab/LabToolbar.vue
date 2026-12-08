@@ -5,7 +5,7 @@ import { concepts, type LabConcept } from '~/data/lab/concepts'
 const props = defineProps<{ c: LabConcept }>()
 const route = useRoute()
 const hidden = computed(() => route.query.clean === '1')
-const rest = computed(() => route.path.replace(/^\/lab\/[abc]/, '').replace(/^\/lab$/, ''))
+const rest = computed(() => route.path.replace(/^\/lab\/[abcd]/, '').replace(/^\/lab$/, ''))
 const pages = [
   { label: '메인', path: '' },
   { label: '1-1 전자세금계산서', path: '/api/tax-invoice' },
