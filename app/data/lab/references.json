@@ -1,0 +1,933 @@
+{
+ "meta": {
+  "board": "https://kr.pinterest.com/clnzlkr/바로빌개발자센터/",
+  "rss": "https://www.pinterest.com/clnzlkr/%EB%B0%94%EB%A1%9C%EB%B9%8C%EA%B0%9C%EB%B0%9C%EC%9E%90%EC%84%BC%ED%84%B0.rss",
+  "fetchedAt": "2026-12-08",
+  "rssItems": 26,
+  "withImage": 24,
+  "note": "페이지 본문은 로그인 벽으로 읽히지 않음. RSS 최신 항목만 포함 — 보드 전체가 아닐 수 있음. 팔레트는 이미지 축소 후 5색 양자화로 측정한 면적 비율(%)."
+ },
+ "families": [
+  {
+   "id": "A",
+   "name": "딥 블루 그라디언트 필드",
+   "desc": "검정에 가까운 네이비에서 코발트·시안으로 번지는 발광 면. 배경 자체가 그래픽."
+  },
+  {
+   "id": "B",
+   "name": "글래스·아크릴 오브젝트",
+   "desc": "겹친 반투명 판, 엣지 글로우, 깊은 라운드. 바로빌 심볼의 캡슐과 이어지는 형태."
+  },
+  {
+   "id": "C",
+   "name": "밝은 B2B UI·큰 숫자",
+   "desc": "흰 바탕, 옅은 블루 그라디언트 카드, 크게 쓴 수치. 정보 섹션의 문법."
+  },
+  {
+   "id": "D",
+   "name": "그린 글로우·컬러 아웃라이어",
+   "desc": "그린·라임 발광, 피치·프리즘. 블루 체계와 충돌하는 신호 — 의도 확인 필요."
+  }
+ ],
+ "attrs": {
+  "color": "컬러",
+  "light": "빛",
+  "material": "재질",
+  "graphic": "그래픽",
+  "layout": "레이아웃",
+  "type": "타이포",
+  "density": "밀도",
+  "interaction": "인터랙션"
+ },
+ "pins": [
+  {
+   "id": "p01",
+   "family": "D",
+   "title": "그린 링 글로우 타이틀",
+   "note": "짙은 그린 바탕 아래에서 라임 링이 떠오르는 발광. 문장 한 줄과 커서가 장면의 전부.",
+   "attrs": [
+    "light",
+    "color"
+   ],
+   "src": "https://i.pinimg.com/736x/5c/10/c3/5c10c3d2f72bb518aed8f735891f1927.jpg",
+   "local": "/lab-pins/p01.jpg",
+   "link": "https://www.pinterest.com/pin/e1_AfqPShyY4Bk6f2uEOBTqDPjDgBkJv5ceHncxRqBDsBKKdw_Qyh3fYw/",
+   "w": 736,
+   "h": 414,
+   "palette": [
+    [
+     "#0a4633",
+     26
+    ],
+    [
+     "#07251f",
+     26
+    ],
+    [
+     "#083328",
+     23
+    ],
+    [
+     "#6a983d",
+     14
+    ],
+    [
+     "#11553a",
+     12
+    ]
+   ]
+  },
+  {
+   "id": "p02",
+   "family": "D",
+   "title": "피치·블루 구체",
+   "note": "피치에서 블루로 넘어가는 구체와 꼬리. 매끈한 그라디언트 오브젝트, 웜 톤이 섞인 유일한 밝은 장면.",
+   "attrs": [
+    "light",
+    "graphic"
+   ],
+   "src": "https://i.pinimg.com/736x/4b/d0/62/4bd0624be21f43cb4a1d30a05786b95a.jpg",
+   "local": "/lab-pins/p02.jpg",
+   "link": "https://www.pinterest.com/pin/e1_AfqPShxi2vpZsXWWPOQoYnwvBGse5K4lWNqloG0nFnlFcu4I-SAE8g/",
+   "w": 736,
+   "h": 1309,
+   "palette": [
+    [
+     "#cce3f9",
+     32
+    ],
+    [
+     "#f2e7df",
+     31
+    ],
+    [
+     "#aeb9da",
+     19
+    ],
+    [
+     "#cdcedc",
+     11
+    ],
+    [
+     "#d4d9e4",
+     7
+    ]
+   ]
+  },
+  {
+   "id": "p03",
+   "family": "C",
+   "title": "Modulify 기능 카드",
+   "note": "밝은 바탕에 기능 카드 5열, 호버된 카드만 오렌지 그라디언트로 채워짐. 상태 변화로 강조.",
+   "attrs": [
+    "layout",
+    "interaction"
+   ],
+   "src": "https://i.pinimg.com/736x/5f/97/47/5f97475557b3a0a3decdbffc0fc358c9.jpg",
+   "local": "/lab-pins/p03.jpg",
+   "link": "https://www.pinterest.com/pin/e1_AfqPShwsjlnqS_5x-3lxjnHn4S6oVjZPChfCw_cua2b4UuOngw5j4g/",
+   "w": 734,
+   "h": 457,
+   "palette": [
+    [
+     "#fdfdfd",
+     46
+    ],
+    [
+     "#f5f2f1",
+     28
+    ],
+    [
+     "#e6a175",
+     17
+    ],
+    [
+     "#fefeff",
+     7
+    ],
+    [
+     "#fbfefd",
+     2
+    ]
+   ]
+  },
+  {
+   "id": "p04",
+   "family": "A",
+   "title": "스카이 블루 소프트 필드",
+   "note": "흰색에서 하늘색으로 번지는 무질감 그라디언트. 라이트 섹션 배경 후보.",
+   "attrs": [
+    "light",
+    "color"
+   ],
+   "src": "https://i.pinimg.com/736x/95/8f/76/958f76d2cb3763951a8f7eeeb63c2eea.jpg",
+   "local": "/lab-pins/p04.jpg",
+   "link": "https://www.pinterest.com/pin/e1_AfqPShxd5ssvfqyNICN8ugKxexzdh7U3Ikr-RlXWw3RCSDIPoHOUlA/",
+   "w": 450,
+   "h": 800,
+   "palette": [
+    [
+     "#c6e7fc",
+     33
+    ],
+    [
+     "#e5f3fc",
+     20
+    ],
+    [
+     "#93cffb",
+     18
+    ],
+    [
+     "#e6f4fd",
+     16
+    ],
+    [
+     "#daeffc",
+     13
+    ]
+   ]
+  },
+  {
+   "id": "p05",
+   "family": "C",
+   "title": "Biograph 수치 3단",
+   "note": "큰 숫자 3개와 가운데 이미지 카드 1장. 수치가 그래픽 역할, 아래 언론 로고 띠.",
+   "attrs": [
+    "layout",
+    "density",
+    "type"
+   ],
+   "src": "https://i.pinimg.com/736x/66/42/10/6642109e9a4b0432ba8d0443b6d893b6.jpg",
+   "local": "/lab-pins/p05.jpg",
+   "link": "https://www.pinterest.com/pin/e1_AfqPShyixWpzI1KrmcnFZBQITL-PErJ9XBVgc1U4MCj6I_kd_5GloA/",
+   "w": 736,
+   "h": 1104,
+   "palette": [
+    [
+     "#cccccc",
+     66
+    ],
+    [
+     "#ffffff",
+     25
+    ],
+    [
+     "#f1efef",
+     4
+    ],
+    [
+     "#cd8d9f",
+     4
+    ],
+    [
+     "#f2ccce",
+     1
+    ]
+   ]
+  },
+  {
+   "id": "p06",
+   "family": "C",
+   "title": "Impact & Metrics 막대 눈금",
+   "note": "눈금형 막대와 큰 퍼센트 3개. 데이터 자체를 장식 없이 그래픽화.",
+   "attrs": [
+    "graphic",
+    "type"
+   ],
+   "src": "https://i.pinimg.com/736x/6d/44/a1/6d44a19dd41989e1effc757da08ab576.jpg",
+   "local": "/lab-pins/p06.jpg",
+   "link": "https://www.pinterest.com/pin/e1_AfqPShy6OjKnoYg2Ru8JVQNqNuSAmrQZhifxSeBNOJIpWsXAroNE0g/",
+   "w": 735,
+   "h": 408,
+   "palette": [
+    [
+     "#ffffff",
+     73
+    ],
+    [
+     "#f5f5f5",
+     13
+    ],
+    [
+     "#dac1bb",
+     9
+    ],
+    [
+     "#fffffe",
+     5
+    ],
+    [
+     "#feffff",
+     0
+    ]
+   ]
+  },
+  {
+   "id": "p07",
+   "family": "A",
+   "title": "ReTech 브랜드 시트",
+   "note": "코발트·네이비·하늘색 3색 체계와 사선 심볼. 앱 아이콘·명함·의류까지 같은 블루로 일관.",
+   "attrs": [
+    "color",
+    "graphic"
+   ],
+   "src": "https://i.pinimg.com/736x/73/f6/cc/73f6ccfe35600b0fad8228c35a2d84d7.jpg",
+   "local": "/lab-pins/p07.jpg",
+   "link": "https://www.pinterest.com/pin/e1_AfqPShzd3tGlDb4cGbwyQt6CuIfZRri330EdCgvjUo_k2ao2eYD8nw/",
+   "w": 736,
+   "h": 920,
+   "palette": [
+    [
+     "#041b46",
+     31
+    ],
+    [
+     "#165ad1",
+     30
+    ],
+    [
+     "#c1cddd",
+     21
+    ],
+    [
+     "#13387f",
+     12
+    ],
+    [
+     "#011333",
+     6
+    ]
+   ]
+  },
+  {
+   "id": "p08",
+   "family": "D",
+   "title": "NOC·SOC 다크 그린 패턴",
+   "note": "다크 틸 바탕에 반원 패턴 반복. 기하 패턴으로 만든 배너.",
+   "attrs": [
+    "graphic",
+    "color"
+   ],
+   "src": "https://i.pinimg.com/736x/e1/f7/8e/e1f78e55abbde9fe652a0a49e5f25c08.jpg",
+   "local": "/lab-pins/p08.jpg",
+   "link": "https://www.pinterest.com/pin/e1_AfqPShym0vfcA-3R4b5nIK-A8Q3vjInMsnhRh0V9J9TeDp0kG7tMAw/",
+   "w": 735,
+   "h": 416,
+   "palette": [
+    [
+     "#09161c",
+     41
+    ],
+    [
+     "#165848",
+     27
+    ],
+    [
+     "#0c292a",
+     17
+    ],
+    [
+     "#08161d",
+     11
+    ],
+    [
+     "#08141b",
+     4
+    ]
+   ]
+  },
+  {
+   "id": "p09",
+   "family": "B",
+   "title": "Build Apps 블루 브라우저",
+   "note": "코발트 그라디언트 위에 다크 브라우저 목업, 안쪽 글래스 입력창. 실제 UI를 빛 속에 띄움.",
+   "attrs": [
+    "material",
+    "layout"
+   ],
+   "src": "https://i.pinimg.com/736x/15/dc/3e/15dc3e21836f7f68fb0921003ead7b26.jpg",
+   "local": "/lab-pins/p09.jpg",
+   "link": "https://www.pinterest.com/pin/e1_AfqPShx0S0ZTkBfRozHedOkRMojtL0S3lERdcEJ1pzspJMhlSIDKvw/",
+   "w": 736,
+   "h": 736,
+   "palette": [
+    [
+     "#124da0",
+     34
+    ],
+    [
+     "#548cdb",
+     22
+    ],
+    [
+     "#081935",
+     16
+    ],
+    [
+     "#9bb5e2",
+     14
+    ],
+    [
+     "#cedaec",
+     13
+    ]
+   ]
+  },
+  {
+   "id": "p10",
+   "family": "D",
+   "title": "프리즘 교차광",
+   "note": "네이비 바탕에서 무지개 빛이 십자로 교차. 강한 스펙트럼 발광.",
+   "attrs": [
+    "light",
+    "color"
+   ],
+   "src": "https://i.pinimg.com/736x/31/c1/4a/31c14a60bc59fe56bd7c240a5adee2a6.jpg",
+   "local": "/lab-pins/p10.jpg",
+   "link": "https://www.pinterest.com/pin/e1_AfqPShzrTLB1uisXlGUI8rLrTqDKwvD4HpVZ0XIOW00KmcxSdINTdw/",
+   "w": 480,
+   "h": 480,
+   "palette": [
+    [
+     "#02011a",
+     32
+    ],
+    [
+     "#020175",
+     24
+    ],
+    [
+     "#312687",
+     16
+    ],
+    [
+     "#796399",
+     15
+    ],
+    [
+     "#bc9d82",
+     13
+    ]
+   ]
+  },
+  {
+   "id": "p11",
+   "family": "A",
+   "title": "딥 블루 팔레트 카드",
+   "note": "다크 로열 블루·네이비·스카이·네온 블루·화이트 6칸, 위에 시안 그라디언트 바.",
+   "attrs": [
+    "color"
+   ],
+   "src": "https://i.pinimg.com/736x/d6/b7/78/d6b778e7824f0a082050cbb06c94400a.jpg",
+   "local": "/lab-pins/p11.jpg",
+   "link": "https://www.pinterest.com/pin/e1_AfqPShwZnrPab-QwJ81PVT8Z60HLpe1VZvWCFeOyCkrSNt_0tY0T1A/",
+   "w": 736,
+   "h": 662,
+   "palette": [
+    [
+     "#030751",
+     30
+    ],
+    [
+     "#050016",
+     24
+    ],
+    [
+     "#0690df",
+     21
+    ],
+    [
+     "#03449a",
+     17
+    ],
+    [
+     "#3cd7f7",
+     8
+    ]
+   ]
+  },
+  {
+   "id": "p12",
+   "family": "A",
+   "title": "울트라마린 실크 필드",
+   "note": "거의 검은 네이비에서 울트라마린으로 접히는 부드러운 면. 히어로 배경의 기준 후보.",
+   "attrs": [
+    "light",
+    "color"
+   ],
+   "src": "https://i.pinimg.com/736x/de/14/34/de14340f8494fb0d079b72b3e6eed29d.jpg",
+   "local": "/lab-pins/p12.jpg",
+   "link": "https://www.pinterest.com/pin/e1_AfqPShy2EfLZXJJaMOw13FTqWuJgakwgKtbPabwMrN2bTxMux3O8Ew/",
+   "w": 736,
+   "h": 1308,
+   "palette": [
+    [
+     "#04107c",
+     29
+    ],
+    [
+     "#01083e",
+     24
+    ],
+    [
+     "#030c6b",
+     17
+    ],
+    [
+     "#04249e",
+     16
+    ],
+    [
+     "#0656df",
+     14
+    ]
+   ]
+  },
+  {
+   "id": "p13",
+   "family": "C",
+   "title": "기계 제품 에디토리얼",
+   "note": "흰 바탕, 큰 영문 타이포와 크롬 제품 사진, 데이터 차트 섹션. 정돈된 기술 브로셔.",
+   "attrs": [
+    "type",
+    "layout"
+   ],
+   "src": "https://i.pinimg.com/736x/b9/df/e5/b9dfe5cca7ab81352c70813b759e40bc.jpg",
+   "local": "/lab-pins/p13.jpg",
+   "link": "https://www.pinterest.com/pin/e1_AfqPShxGdVkPbtI2nhgsuECEo7GKaWT-9poEjIZS7z2m_ahqfxoE_Q/",
+   "w": 735,
+   "h": 982,
+   "palette": [
+    [
+     "#f5f5f5",
+     34
+    ],
+    [
+     "#000000",
+     28
+    ],
+    [
+     "#eeeeee",
+     13
+    ],
+    [
+     "#9399a6",
+     13
+    ],
+    [
+     "#fafafa",
+     12
+    ]
+   ]
+  },
+  {
+   "id": "p14",
+   "family": "B",
+   "title": "라이트·다크 위젯 오브젝트",
+   "note": "부드러운 3D 시계 위젯 2개, 형광 그린 포인트. 매트한 재질과 깊은 라운드.",
+   "attrs": [
+    "material",
+    "graphic"
+   ],
+   "src": "https://i.pinimg.com/736x/59/73/4e/59734e61ca8143a9948eb95c97bacdc2.jpg",
+   "local": "/lab-pins/p14.jpg",
+   "link": "https://www.pinterest.com/pin/e1_AfqPShy3crs7oApVqrY53HgCIom3GhxIndI-tNFHjBrYI77SEBUADA/",
+   "w": 736,
+   "h": 920,
+   "palette": [
+    [
+     "#d6d4d9",
+     62
+    ],
+    [
+     "#e0e0e3",
+     17
+    ],
+    [
+     "#d6d4d8",
+     11
+    ],
+    [
+     "#7f7e81",
+     10
+    ],
+    [
+     "#d5d4d9",
+     1
+    ]
+   ]
+  },
+  {
+   "id": "p15",
+   "family": "C",
+   "title": "SaaS 대시보드 사이드바",
+   "note": "흰 바탕 관리 화면, 사이드바와 연한 그라디언트 카드 3개. 담백한 제품 UI.",
+   "attrs": [
+    "layout",
+    "density"
+   ],
+   "src": "https://i.pinimg.com/736x/a6/06/c8/a606c8dd6625a6546855b3012dfaf285.jpg",
+   "local": "/lab-pins/p15.jpg",
+   "link": "https://www.pinterest.com/pin/e1_AfqPShxEQPdqf3MTuE9P0ye00w1Xyuv3jrwYlkb91hb7VXcKy90MuQ/",
+   "w": 736,
+   "h": 552,
+   "palette": [
+    [
+     "#ffffff",
+     46
+    ],
+    [
+     "#f4f4f6",
+     27
+    ],
+    [
+     "#dfdfe4",
+     19
+    ],
+    [
+     "#fdfdfd",
+     7
+    ],
+    [
+     "#fffefd",
+     2
+    ]
+   ]
+  },
+  {
+   "id": "p16",
+   "family": "A",
+   "title": "코발트·시안 필드",
+   "note": "진한 코발트에서 시안으로 밝아지는 세로 그라디언트. 채도가 가장 높은 블루.",
+   "attrs": [
+    "light",
+    "color"
+   ],
+   "src": "https://i.pinimg.com/736x/08/51/2a/08512a0ca3a8d1dcc31d90dc80cd95d3.jpg",
+   "local": "/lab-pins/p16.jpg",
+   "link": "https://www.pinterest.com/pin/e1_AfqPShxgigIkFI2RBByVt3wiqLU7Hdh-hFtLTa4g37LUyFRkezmmMQ/",
+   "w": 736,
+   "h": 1453,
+   "palette": [
+    [
+     "#1559cc",
+     28
+    ],
+    [
+     "#1585de",
+     24
+    ],
+    [
+     "#0c2a95",
+     21
+    ],
+    [
+     "#1eaaea",
+     14
+    ],
+    [
+     "#20ccf0",
+     13
+    ]
+   ]
+  },
+  {
+   "id": "p17",
+   "family": "B",
+   "title": "반투명 블루 리본",
+   "note": "하늘색 반투명 리본이 휘어지는 3D 형태. 밝은 바탕 위 글래스 재질.",
+   "attrs": [
+    "material",
+    "graphic"
+   ],
+   "src": "https://i.pinimg.com/736x/04/11/c2/0411c23a397eb6962da17a9e535a3b95.jpg",
+   "local": "/lab-pins/p17.jpg",
+   "link": "https://www.pinterest.com/pin/e1_AfqPShwatMacuyNQ9tx6w1St3MeUbLNFPP1ur1T_7V50cddQtb021A/",
+   "w": 736,
+   "h": 803,
+   "palette": [
+    [
+     "#80c0e5",
+     23
+    ],
+    [
+     "#badbed",
+     22
+    ],
+    [
+     "#deebf2",
+     22
+    ],
+    [
+     "#cce8f1",
+     18
+    ],
+    [
+     "#e2f3f8",
+     15
+    ]
+   ]
+  },
+  {
+   "id": "p18",
+   "family": "C",
+   "title": "Everything in one place 카드",
+   "note": "흰 바탕, 옅은 블루 그라디언트 카드에 큰 금액과 미니 UI. 정보 섹션의 문법.",
+   "attrs": [
+    "layout",
+    "density",
+    "material"
+   ],
+   "src": "https://i.pinimg.com/736x/b0/52/e8/b052e8e908244fdcfc121d71e58f1d37.jpg",
+   "local": "/lab-pins/p18.jpg",
+   "link": "https://www.pinterest.com/pin/e1_AfqPShyMJaHyUXpWnDLYMS-eNFz0EWDmWSeOmArI9_Y5eC4w9pLvMw/",
+   "w": 736,
+   "h": 756,
+   "palette": [
+    [
+     "#ffffff",
+     39
+    ],
+    [
+     "#eef2f9",
+     29
+    ],
+    [
+     "#fbfbfd",
+     16
+    ],
+    [
+     "#bed3e9",
+     15
+    ],
+    [
+     "#fffdfd",
+     2
+    ]
+   ]
+  },
+  {
+   "id": "p19",
+   "family": "D",
+   "title": "적층 프리즘 띠",
+   "note": "어두운 올리브 위 가로 띠마다 퍼플·피치 발광이 번짐. 실험적 빛 패턴.",
+   "attrs": [
+    "light"
+   ],
+   "src": "https://i.pinimg.com/736x/0a/70/c5/0a70c54ae77c9850091e93cfd5dd0a3c.jpg",
+   "local": "/lab-pins/p19.jpg",
+   "link": "https://www.pinterest.com/pin/e1_AfqPShy1NTqiX-Hu4hkFy2r-K6KL8_IGPTkXKrPedg6PIaFTPtJO2A/",
+   "w": 736,
+   "h": 736,
+   "palette": [
+    [
+     "#282a1f",
+     40
+    ],
+    [
+     "#27261e",
+     22
+    ],
+    [
+     "#b08fc2",
+     22
+    ],
+    [
+     "#1b1e18",
+     13
+    ],
+    [
+     "#7f548f",
+     3
+    ]
+   ]
+  },
+  {
+   "id": "p20",
+   "family": "A",
+   "title": "SalesPort 그라디언트 시트",
+   "note": "프러시안 블루 #031130 · 세일즈포트 블루 #185DF1 · 앨리스 블루 #F3F7FE. 검정에서 블루로 피어나는 그라디언트.",
+   "attrs": [
+    "color",
+    "light"
+   ],
+   "src": "https://i.pinimg.com/736x/24/d6/ae/24d6aebb22827c611fbd8e4d3d64cb1d.jpg",
+   "local": "/lab-pins/p20.jpg",
+   "link": "https://www.pinterest.com/pin/e1_AfqPShxO33VOuo6Q9M0v9CKKy4O9h9VvSQEmKvlW8dRmxHf71U33pA/",
+   "w": 736,
+   "h": 1104,
+   "palette": [
+    [
+     "#000001",
+     27
+    ],
+    [
+     "#020c50",
+     25
+    ],
+    [
+     "#010421",
+     21
+    ],
+    [
+     "#4c6abf",
+     16
+    ],
+    [
+     "#01020c",
+     11
+    ]
+   ]
+  },
+  {
+   "id": "p21",
+   "family": "B",
+   "title": "적층 글래스 플레이트",
+   "note": "반투명 라운드 스퀘어 3장이 아이소메트릭으로 쌓이고 엣지가 발광. 바로빌 심볼과 가장 가까운 형태.",
+   "attrs": [
+    "material",
+    "graphic",
+    "light"
+   ],
+   "src": "https://i.pinimg.com/736x/2e/18/eb/2e18eb8ac5f41caef4b08509a4ce347c.jpg",
+   "local": "/lab-pins/p21.jpg",
+   "link": "https://www.pinterest.com/pin/e1_AfqPShyazllyjUFxN4u0ECTrHZqBTEliIX0kpLUnIp84JgUws_myig/",
+   "w": 736,
+   "h": 1472,
+   "palette": [
+    [
+     "#030711",
+     30
+    ],
+    [
+     "#020612",
+     21
+    ],
+    [
+     "#4880c5",
+     20
+    ],
+    [
+     "#02040c",
+     15
+    ],
+    [
+     "#040e25",
+     14
+    ]
+   ]
+  },
+  {
+   "id": "p22",
+   "family": "A",
+   "title": "겹친 블루 판 엣지",
+   "note": "겹겹의 라운드 판이 블루에서 하늘색으로 밝아지며 가장자리만 빛남.",
+   "attrs": [
+    "light",
+    "material",
+    "graphic"
+   ],
+   "src": "https://i.pinimg.com/736x/21/a5/4c/21a54c0e253b084832c4c542a12fad20.jpg",
+   "local": "/lab-pins/p22.jpg",
+   "link": "https://www.pinterest.com/pin/e1_AfqPShzHguki9oQUE5cYUC9DwJy8BLZzuL28j6oxViiU3MN_Y37j3w/",
+   "w": 736,
+   "h": 1308,
+   "palette": [
+    [
+     "#4066e9",
+     25
+    ],
+    [
+     "#080029",
+     24
+    ],
+    [
+     "#040c52",
+     24
+    ],
+    [
+     "#0e22a1",
+     19
+    ],
+    [
+     "#060021",
+     8
+    ]
+   ]
+  },
+  {
+   "id": "p23",
+   "family": "D",
+   "title": "Nurture Labs 그린 글래스",
+   "note": "짙은 녹회색 위 리브드 글래스 너머 그린 발광. 질감 있는 유리.",
+   "attrs": [
+    "material",
+    "light"
+   ],
+   "src": "https://i.pinimg.com/736x/7b/ee/63/7bee636877fa32dd5eb52f8c43652063.jpg",
+   "local": "/lab-pins/p23.jpg",
+   "link": "https://www.pinterest.com/pin/e1_AfqPShw3nTXDQo7w0YQXDq_WO2jqlgzdjKMwq8jpKGpiGUdoc0GwEA/",
+   "w": 736,
+   "h": 414,
+   "palette": [
+    [
+     "#171915",
+     25
+    ],
+    [
+     "#344e3d",
+     25
+    ],
+    [
+     "#3aa76b",
+     21
+    ],
+    [
+     "#202921",
+     17
+    ],
+    [
+     "#191c17",
+     12
+    ]
+   ]
+  },
+  {
+   "id": "p24",
+   "family": "D",
+   "title": "라임·오션 블루 팔레트",
+   "note": "쿨 화이트·차콜·라임 그린·오션 블루 4색 캡슐 스택.",
+   "attrs": [
+    "color"
+   ],
+   "src": "https://i.pinimg.com/736x/49/68/c2/4968c2d5127570f3ff58bc539efc3e9c.jpg",
+   "local": "/lab-pins/p24.jpg",
+   "link": "https://www.pinterest.com/pin/e1_AfqPShwxAxeoL9KUUxWafrNjpZmUEOLsSRa2tQvM1Myr25SNkZA__w/",
+   "w": 736,
+   "h": 920,
+   "palette": [
+    [
+     "#000000",
+     49
+    ],
+    [
+     "#372c8f",
+     14
+    ],
+    [
+     "#04f1b6",
+     13
+    ],
+    [
+     "#c8ddf7",
+     13
+    ],
+    [
+     "#1d0b78",
+     11
+    ]
+   ]
+  }
+ ]
+}

@@ -1,0 +1,76 @@
+/* ==========================================================================
+   빛 · 재질 레시피 (스타일 DNA v0.1 — 제안 상태)
+   승인 전: Design Lab(/lab)에서 미리보기·비교 용도로만 사용한다.
+   승인 후: 값은 design-tokens/tokens.json(light·material 그룹)으로 옮기고 이 파일은 생성물로 전환.
+   근거 핀: field p12·p16·p20 / glass p21·p17 / edge p22 / grain p23
+   ========================================================================== */
+.bb-r-field {
+  /* --depth: 0 깊은 네이비 · 1 기본 · 2 코발트 면 / --glow: 0~1 */
+  --glow: .6;
+  --field-base: #030a4a;
+  --field-bloom: #1d4fe0;
+  --field-ray: #22bdf0;
+  --fx: 82%;
+  --fy: 4%;
+  position: relative;
+  isolation: isolate;
+  background:
+    radial-gradient(42% 46% at calc(var(--fx) + 8%) calc(var(--fy) + 30%), color-mix(in oklab, var(--field-ray) calc(var(--glow) * 55%), transparent), transparent 70%),
+    radial-gradient(64% 86% at var(--fx) var(--fy), color-mix(in oklab, var(--field-bloom) calc(var(--glow) * 100%), transparent), transparent 72%),
+    radial-gradient(120% 90% at 10% 110%, color-mix(in oklab, var(--field-base) 70%, #000), transparent 60%),
+    var(--field-base);
+}
+.bb-r-field[data-depth="0"] { --field-base: #01051f; --field-bloom: #1238c4; }
+.bb-r-field[data-depth="2"] { --field-base: #0b2fb0; --field-bloom: #3f7bff; --field-ray: #5fd6ff; }
+
+.bb-r-grain { position: relative; }
+.bb-r-grain::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: .06;
+  mix-blend-mode: overlay;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+.bb-r-glass {
+  background: linear-gradient(180deg, rgb(255 255 255 / .14), rgb(255 255 255 / .04));
+  border: 1px solid rgb(255 255 255 / .18);
+  box-shadow: inset 0 1px 0 rgb(255 255 255 / .32), 0 24px 48px -24px rgb(0 6 50 / .7);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+}
+.bb-r-glass-light {
+  background: linear-gradient(180deg, rgb(255 255 255 / .86), rgb(238 243 252 / .7));
+  border: 1px solid rgb(14 47 184 / .1);
+  box-shadow: inset 0 1px 0 #fff, 0 20px 40px -24px rgb(14 47 184 / .28);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+}
+
+/* 엣지 글로우: 테두리만 발광 (p22) */
+.bb-r-edge { position: relative; }
+.bb-r-edge::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  padding: 1px;
+  background: linear-gradient(160deg, rgb(120 210 255 / .95), rgb(80 130 255 / .35) 40%, transparent 70%);
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  pointer-events: none;
+}
+
+/* 옅은 블루 정보 면 (p18) */
+.bb-r-soft {
+  background: radial-gradient(90% 120% at 100% 0%, #dbe7fb 0%, transparent 60%), linear-gradient(180deg, #f7f9fd, #eef2f9);
+}
+.dark .bb-r-soft:not([data-tone="light"]) {
+  background: radial-gradient(90% 120% at 100% 0%, rgb(40 80 200 / .28) 0%, transparent 60%), linear-gradient(180deg, #0e1530, #0a1024);
+}
+
+/* 큰 숫자 그래픽 (p05·p06) */
+.bb-r-figure { font-size: clamp(44px, 5vw, 72px); line-height: 1; font-weight: 700; letter-spacing: -.035em; font-feature-settings: "tnum"; }

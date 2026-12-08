@@ -14,13 +14,57 @@ export default defineNuxtConfig({
     mode: 'svg',
     // 아이콘은 설치된 @iconify-json 패키지에서 번들 (외부 API 호출 없음)
     serverBundle: 'local',
-    clientBundle: { scan: true }
+    clientBundle: {
+      scan: true,
+      // .ts 데이터 배열에서 문자열로만 쓰는 아이콘(스캔 누락분) — 정적 패키지(SPA)에서 외부 API 호출 방지
+      icons: [
+        'lucide:check',
+        'lucide:dna',
+        'lucide:images',
+        'lucide:layers',
+        'lucide:layout-template',
+        'lucide:notebook-pen',
+        'lucide:pause',
+        'lucide:scan-eye',
+        'lucide:x',
+        'tabler:apps',
+        'tabler:building-bank',
+        'tabler:chart-arrows-vertical',
+        'tabler:coins',
+        'tabler:credit-card',
+        'tabler:database-import',
+        'tabler:file-certificate',
+        'tabler:file-export',
+        'tabler:file-invoice',
+        'tabler:file-search',
+        'tabler:id-badge-2',
+        'tabler:message-2',
+        'tabler:message-chatbot',
+        'tabler:printer',
+        'tabler:receipt',
+        'tabler:report-search',
+        'tabler:server-2',
+        'tabler:tool',
+        'tabler:user-check'
+      ]
+    }
   },
   app: {
     head: {
       htmlAttrs: { lang: 'ko' },
       title: '바로빌 개발자센터',
       meta: [{ name: 'description', content: '바로빌 API로 전자세금계산서 발행부터 홈택스·계좌·카드 조회, 메시지·팩스 발송까지 연동하세요.' }]
+    }
+  },
+  runtimeConfig: {
+    public: { labLocalPins: false, labArtifact: false }
+  },
+  // Design Lab 정적 패키지 — `npm run lab:artifact` (해시 라우팅 · 상대 경로 · 로컬 이미지)
+  $env: {
+    artifact: {
+      ssr: false,
+      router: { options: { hashMode: true } },
+      runtimeConfig: { public: { labLocalPins: true, labArtifact: true } }
     }
   },
   colorMode: { preference: 'system', fallback: 'light', storageKey: 'bb-color-mode' },

@@ -3,6 +3,8 @@
 @import "pretendard/dist/web/variable/pretendardvariable-dynamic-subset.css";
 
 @import "./tokens.generated.css";
+@import "./recipes.css";
+@import "./lab.css";
 
 /* ==========================================================================
    레이아웃 변수 (토큰 원본: design-tokens/tokens.json → tokens.generated.css)

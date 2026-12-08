@@ -12,3 +12,7 @@ dist
 .DS_Store
 .qa
 design-explorations/out
+
+# Lab 레퍼런스 이미지 사본(제3자 이미지 — 커밋 금지)
+public/lab-pins
+.artifact

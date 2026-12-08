@@ -1,0 +1,125 @@
+/* ==========================================================================
+   BAROBILL Design Lab — 검토 도구 전용 스타일 (운영 페이지에서 사용하지 않음)
+   시각 언어: 아카이브형 다크 사전 — 헤어라인, 태그+수평선 라벨, 모노 메타, 평면 패널.
+   (Vibe Design Lab 사전 페이지의 문법을 참고, 이름·일러스트는 바로빌 모티프로 새로 작성)
+   ========================================================================== */
+.lab {
+  --lab-bg: #060608;
+  --lab-panel: #111115;
+  --lab-panel-2: #0b0b0e;
+  --lab-ink: #e7e5eb;
+  --lab-mute: #9d9aa6;
+  --lab-dim: #6c6975;
+  --lab-line: rgb(255 255 255 / .12);
+  --lab-line-strong: rgb(255 255 255 / .22);
+  --lab-tag-bg: #e7e5eb;
+  --lab-tag-ink: #0b0b0e;
+  --lab-accent: #6f95ff;
+  --lab-accent-soft: rgb(111 149 255 / .14);
+  --lab-iso: rgb(255 255 255 / .62);
+  --lab-iso-dim: rgb(255 255 255 / .22);
+  --lab-grain-opacity: .07;
+  background: var(--lab-bg);
+  color: var(--lab-ink);
+  color-scheme: dark;
+}
+.light .lab {
+  --lab-bg: #f3f2ef;
+  --lab-panel: #ffffff;
+  --lab-panel-2: #e9e8e4;
+  --lab-ink: #121116;
+  --lab-mute: #56535d;
+  --lab-dim: #7d7a84;
+  --lab-line: rgb(0 0 0 / .12);
+  --lab-line-strong: rgb(0 0 0 / .24);
+  --lab-tag-bg: #121116;
+  --lab-tag-ink: #f3f2ef;
+  --lab-accent: #1b45d8;
+  --lab-accent-soft: rgb(27 69 216 / .1);
+  --lab-iso: rgb(0 0 0 / .62);
+  --lab-iso-dim: rgb(0 0 0 / .2);
+  --lab-grain-opacity: .045;
+  color-scheme: light;
+}
+.lab::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  opacity: var(--lab-grain-opacity);
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+.lab > * { position: relative; z-index: 1; }
+
+.lab-wrap { width: 100%; max-width: 1440px; margin-inline: auto; padding-inline: clamp(16px, 2vw, 24px); }
+.lab-mono { font-family: var(--font-mono); font-feature-settings: "tnum"; letter-spacing: 0; }
+.lab-mute { color: var(--lab-mute); }
+.lab-dim { color: var(--lab-dim); }
+.lab-hair { border-color: var(--lab-line); }
+
+/* 태그 + 수평선 라벨 */
+.lab-label { display: flex; align-items: center; }
+.lab-label > span {
+  flex: none;
+  background: var(--lab-tag-bg);
+  color: var(--lab-tag-ink);
+  font-size: 13px;
+  line-height: 1;
+  font-weight: 600;
+  letter-spacing: .08em;
+  text-transform: uppercase;
+  padding: 18px 16px;
+}
+.lab-label::after { content: ""; flex: 1; height: 1px; background: var(--lab-line-strong); }
+
+.lab-h1 { font-size: clamp(36px, 4.6vw, 56px); line-height: 1.1; font-weight: 700; letter-spacing: -.02em; text-wrap: balance; }
+.lab-h2 { font-size: clamp(24px, 2.4vw, 30px); line-height: 1.25; font-weight: 700; letter-spacing: -.015em; text-wrap: balance; }
+.lab-h3 { font-size: 19px; line-height: 1.4; font-weight: 650; letter-spacing: -.01em; }
+.lab-lead { font-size: clamp(16px, 1.3vw, 18px); line-height: 1.85; color: var(--lab-mute); max-width: 38em; }
+.lab-small { font-size: 14px; line-height: 1.65; }
+.lab-cap { font-size: 12.5px; line-height: 1.5; }
+.lab-kicker { font-size: 13px; font-weight: 600; color: var(--lab-ink); }
+
+/* 패널 · 카드 (라운드 없음) */
+.lab-panel { background: var(--lab-panel); }
+.lab-card { background: var(--lab-panel); display: flex; flex-direction: column; transition: background-color .2s var(--ease-out-soft); }
+a.lab-card:hover, button.lab-card:hover { background: color-mix(in srgb, var(--lab-panel) 86%, var(--lab-ink)); }
+.lab-card-art { background: var(--lab-panel-2); aspect-ratio: 16 / 9; overflow: hidden; }
+.lab-badge { display: inline-flex; align-items: center; border: 1px solid var(--lab-line-strong); padding: 3px 8px; font-size: 12px; line-height: 1.4; color: var(--lab-mute); white-space: nowrap; }
+.lab-badge[data-tone="accent"] { border-color: var(--lab-accent); color: var(--lab-accent); }
+.lab-badge[data-tone="warn"] { border-color: #c98a1a; color: #d9a03a; }
+.light .lab .lab-badge[data-tone="warn"] { color: #8a5a00; border-color: #b77b10; }
+
+/* 버튼 · 토글 칩 */
+.lab-chip {
+  display: inline-flex; align-items: center; gap: 6px;
+  min-height: 36px; padding: 6px 12px;
+  border: 1px solid var(--lab-line-strong);
+  font-size: 13.5px; color: var(--lab-mute);
+  background: transparent; cursor: pointer;
+  transition: color .15s, border-color .15s, background-color .15s;
+}
+.lab-chip:hover { color: var(--lab-ink); border-color: var(--lab-ink); }
+.lab-chip[aria-pressed="true"] { background: var(--lab-tag-bg); color: var(--lab-tag-ink); border-color: var(--lab-tag-bg); }
+.lab-chip[data-tone="accent"][aria-pressed="true"] { background: var(--lab-accent); border-color: var(--lab-accent); color: #fff; }
+.lab-btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+  min-height: 44px; padding: 10px 18px; font-size: 14.5px; font-weight: 600;
+  background: var(--lab-tag-bg); color: var(--lab-tag-ink); border: 1px solid var(--lab-tag-bg); cursor: pointer;
+}
+.lab-btn[data-variant="ghost"] { background: transparent; color: var(--lab-ink); border-color: var(--lab-line-strong); }
+.lab-btn:hover { filter: brightness(1.08); }
+
+/* 탭 (밑줄형) */
+.lab-tabs { display: flex; gap: 4px 28px; overflow-x: auto; border-bottom: 1px solid var(--lab-line); scrollbar-width: none; }
+.lab-tabs button { flex: none; padding: 16px 2px 14px; font-size: 14px; color: var(--lab-mute); border-bottom: 2px solid transparent; margin-bottom: -1px; cursor: pointer; white-space: nowrap; }
+.lab-tabs button[aria-selected="true"] { color: var(--lab-ink); border-color: var(--lab-ink); font-weight: 600; }
+.lab-tabs button small { color: var(--lab-dim); font-size: 12px; margin-left: 4px; }
+
+/* 사양 행 */
+.lab-rows > * { border-top: 1px solid var(--lab-line); }
+.lab-rows > *:last-child { border-bottom: 1px solid var(--lab-line); }
+
+.lab :focus-visible { outline: 2px solid var(--lab-accent); outline-offset: 2px; }
+.lab ::selection { background: var(--lab-accent); color: #fff; }

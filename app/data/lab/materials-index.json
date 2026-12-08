@@ -1,0 +1,1278 @@
+{
+ "generatedBy": "scripts/lab/scan-materials.mjs",
+ "components": {
+  "HomeCases": {
+   "file": "app/components/home/HomeCases.vue",
+   "concepts": [
+    "a",
+    "b"
+   ],
+   "ui": {
+    "common": [
+     "UIcon",
+     "ULink"
+    ],
+    "a": [],
+    "b": [
+     "UIcon",
+     "ULink"
+    ]
+   },
+   "local": {
+    "common": [
+     "ConfirmTag"
+    ],
+    "a": [
+     "ConfirmTag"
+    ],
+    "b": [
+     "ConfirmTag"
+    ]
+   },
+   "recipe": {
+    "common": [],
+    "a": [],
+    "b": []
+   },
+   "typo": {
+    "common": [
+     "text-body",
+     "text-eyebrow",
+     "text-h2"
+    ],
+    "a": [
+     "text-body",
+     "text-caption",
+     "text-h3",
+     "text-small",
+     "text-title"
+    ],
+    "b": [
+     "text-body",
+     "text-caption",
+     "text-h3",
+     "text-small",
+     "text-title"
+    ]
+   },
+   "color": {
+    "common": [
+     "bg-default",
+     "text-accent",
+     "text-default"
+    ],
+    "a": [
+     "bg-brand-surface",
+     "border-accented",
+     "border-default",
+     "text-highlighted",
+     "text-muted"
+    ],
+    "b": [
+     "bg-elevated",
+     "border-default",
+     "text-accent",
+     "text-default",
+     "text-dimmed",
+     "text-highlighted",
+     "text-muted"
+    ]
+   },
+   "layout": {
+    "common": [
+     "bb-container",
+     "bb-section"
+    ],
+    "a": [],
+    "b": []
+   },
+   "icon": {
+    "common": [
+     "tabler"
+    ],
+    "a": [],
+    "b": [
+     "tabler"
+    ]
+   }
+  },
+  "HomeCost": {
+   "file": "app/components/home/HomeCost.vue",
+   "concepts": [
+    "a",
+    "b"
+   ],
+   "ui": {
+    "common": [],
+    "a": [
+     "UAccordion",
+     "UIcon",
+     "ULink"
+    ],
+    "b": [
+     "UIcon",
+     "ULink"
+    ]
+   },
+   "local": {
+    "common": [],
+    "a": [
+     "ConfirmTag",
+     "SectionHead"
+    ],
+    "b": [
+     "SectionHead"
+    ]
+   },
+   "recipe": {
+    "common": [],
+    "a": [],
+    "b": []
+   },
+   "typo": {
+    "common": [],
+    "a": [
+     "text-body",
+     "text-caption",
+     "text-small",
+     "text-title"
+    ],
+    "b": [
+     "text-body",
+     "text-caption",
+     "text-small",
+     "text-title"
+    ]
+   },
+   "color": {
+    "common": [
+     "bg-default",
+     "border-default",
+     "text-highlighted",
+     "text-muted",
+     "text-toned"
+    ],
+    "a": [
+     "bg-accent-soft",
+     "bg-default",
+     "bg-elevated",
+     "bg-primary",
+     "text-accent",
+     "text-dimmed",
+     "text-highlighted",
+     "text-muted",
+     "text-toned"
+    ],
+    "b": [
+     "bg-accent-soft",
+     "bg-elevated",
+     "bg-primary",
+     "border-default",
+     "text-accent",
+     "text-highlighted",
+     "text-muted",
+     "text-toned"
+    ]
+   },
+   "layout": {
+    "common": [
+     "bb-container",
+     "bb-section"
+    ],
+    "a": [],
+    "b": []
+   },
+   "icon": {
+    "common": [],
+    "a": [
+     "tabler"
+    ],
+    "b": [
+     "tabler"
+    ]
+   }
+  },
+  "HomeCta": {
+   "file": "app/components/home/HomeCta.vue",
+   "concepts": [],
+   "ui": {
+    "common": [
+     "UButton"
+    ],
+    "a": [],
+    "b": []
+   },
+   "local": {
+    "common": [],
+    "a": [],
+    "b": []
+   },
+   "recipe": {
+    "common": [],
+    "a": [],
+    "b": []
+   },
+   "typo": {
+    "common": [
+     "text-body",
+     "text-h1",
+     "text-small"
+    ],
+    "a": [],
+    "b": []
+   },
+   "color": {
+    "common": [
+     "bg-brand-surface"
+    ],
+    "a": [],
+    "b": []
+   },
+   "layout": {
+    "common": [
+     "bb-container"
+    ],
+    "a": [],
+    "b": []
+   },
+   "icon": {
+    "common": [],
+    "a": [],
+    "b": []
+   }
+  },
+  "HomeFaq": {
+   "file": "app/components/home/HomeFaq.vue",
+   "concepts": [],
+   "ui": {
+    "common": [
+     "UAccordion",
+     "UIcon",
+     "ULink"
+    ],
+    "a": [],
+    "b": []
+   },
+   "local": {
+    "common": [],
+    "a": [],
+    "b": []
+   },
+   "recipe": {
+    "common": [],
+    "a": [],
+    "b": []
+   },
+   "typo": {
+    "common": [
+     "text-body",
+     "text-eyebrow",
+     "text-h2"
+    ],
+    "a": [],
+    "b": []
+   },
+   "color": {
+    "common": [
+     "bg-default",
+     "border-default",
+     "text-accent",
+     "text-default",
+     "text-highlighted",
+     "text-toned"
+    ],
+    "a": [],
+    "b": []
+   },
+   "layout": {
+    "common": [
+     "bb-container",
+     "bb-section"
+    ],
+    "a": [],
+    "b": []
+   },
+   "icon": {
+    "common": [
+     "tabler"
+    ],
+    "a": [],
+    "b": []
+   }
+  },
+  "HomeHero": {
+   "file": "app/components/home/HomeHero.vue",
+   "concepts": [
+    "a",
+    "b"
+   ],
+   "ui": {
+    "common": [],
+    "a": [
+     "UButton"
+    ],
+    "b": [
+     "UButton",
+     "UIcon"
+    ]
+   },
+   "local": {
+    "common": [],
+    "a": [
+     "ConfirmTag"
+    ],
+    "b": [
+     "ConfirmTag"
+    ]
+   },
+   "recipe": {
+    "common": [],
+    "a": [],
+    "b": []
+   },
+   "typo": {
+    "common": [],
+    "a": [
+     "text-body",
+     "text-display",
+     "text-eyebrow",
+     "text-title"
+    ],
+    "b": [
+     "text-body",
+     "text-caption",
+     "text-display",
+     "text-eyebrow",
+     "text-small",
+     "text-title"
+    ]
+   },
+   "color": {
+    "common": [],
+    "a": [
+     "bg-brand-surface",
+     "bg-default",
+     "border-default",
+     "text-dimmed"
+    ],
+    "b": [
+     "bg-brand-surface",
+     "bg-brand-surface-raised",
+     "bg-default",
+     "bg-primary",
+     "border-default",
+     "text-dimmed"
+    ]
+   },
+   "layout": {
+    "common": [],
+    "a": [
+     "bb-container"
+    ],
+    "b": [
+     "bb-container"
+    ]
+   },
+   "icon": {
+    "common": [
+     "tabler"
+    ],
+    "a": [],
+    "b": [
+     "tabler"
+    ]
+   }
+  },
+  "HomeIntegration": {
+   "file": "app/components/home/HomeIntegration.vue",
+   "concepts": [
+    "a",
+    "b"
+   ],
+   "ui": {
+    "common": [],
+    "a": [
+     "UAccordion",
+     "UIcon",
+     "ULink"
+    ],
+    "b": [
+     "UIcon",
+     "ULink"
+    ]
+   },
+   "local": {
+    "common": [],
+    "a": [
+     "AppLogo",
+     "ConfirmTag",
+     "SectionHead"
+    ],
+    "b": [
+     "ConfirmTag",
+     "SectionHead"
+    ]
+   },
+   "recipe": {
+    "common": [],
+    "a": [],
+    "b": []
+   },
+   "typo": {
+    "common": [],
+    "a": [
+     "text-body",
+     "text-caption",
+     "text-small"
+    ],
+    "b": [
+     "text-body",
+     "text-caption",
+     "text-small",
+     "text-title"
+    ]
+   },
+   "color": {
+    "common": [
+     "bg-default",
+     "border-default",
+     "text-highlighted",
+     "text-muted",
+     "text-toned"
+    ],
+    "a": [
+     "bg-accent-soft",
+     "bg-default",
+     "bg-elevated",
+     "border-default",
+     "text-accent",
+     "text-default",
+     "text-dimmed",
+     "text-highlighted",
+     "text-muted",
+     "text-toned"
+    ],
+    "b": [
+     "bg-accented",
+     "bg-default",
+     "bg-elevated",
+     "bg-muted",
+     "border-accent-line",
+     "border-accented",
+     "border-default",
+     "text-accent",
+     "text-default",
+     "text-dimmed",
+     "text-muted",
+     "text-toned"
+    ]
+   },
+   "layout": {
+    "common": [
+     "bb-container",
+     "bb-section"
+    ],
+    "a": [],
+    "b": []
+   },
+   "icon": {
+    "common": [],
+    "a": [
+     "tabler"
+    ],
+    "b": [
+     "tabler"
+    ]
+   }
+  },
+  "HomeSolutions": {
+   "file": "app/components/home/HomeSolutions.vue",
+   "concepts": [
+    "a",
+    "b"
+   ],
+   "ui": {
+    "common": [
+     "UIcon"
+    ],
+    "a": [],
+    "b": [
+     "UIcon"
+    ]
+   },
+   "local": {
+    "common": [],
+    "a": [],
+    "b": []
+   },
+   "recipe": {
+    "common": [],
+    "a": [],
+    "b": []
+   },
+   "typo": {
+    "common": [
+     "text-body",
+     "text-caption",
+     "text-eyebrow",
+     "text-h2",
+     "text-h3",
+     "text-small",
+     "text-title"
+    ],
+    "a": [],
+    "b": []
+   },
+   "color": {
+    "common": [
+     "bg-default",
+     "bg-elevated",
+     "border-accent-line",
+     "border-default",
+     "text-accent",
+     "text-highlighted",
+     "text-toned"
+    ],
+    "a": [],
+    "b": [
+     "bg-accent-soft",
+     "text-accent"
+    ]
+   },
+   "layout": {
+    "common": [
+     "bb-container",
+     "bb-section"
+    ],
+    "a": [],
+    "b": []
+   },
+   "icon": {
+    "common": [
+     "tabler"
+    ],
+    "a": [],
+    "b": []
+   }
+  },
+  "HomeStability": {
+   "file": "app/components/home/HomeStability.vue",
+   "concepts": [
+    "a",
+    "b"
+   ],
+   "ui": {
+    "common": [],
+    "a": [
+     "UAccordion",
+     "UIcon"
+    ],
+    "b": [
+     "UIcon"
+    ]
+   },
+   "local": {
+    "common": [],
+    "a": [
+     "SectionHead"
+    ],
+    "b": [
+     "ConfirmTag",
+     "SectionHead"
+    ]
+   },
+   "recipe": {
+    "common": [],
+    "a": [],
+    "b": []
+   },
+   "typo": {
+    "common": [],
+    "a": [
+     "text-body",
+     "text-small",
+     "text-title"
+    ],
+    "b": [
+     "text-body",
+     "text-caption",
+     "text-small",
+     "text-title"
+    ]
+   },
+   "color": {
+    "common": [
+     "bg-brand-surface"
+    ],
+    "a": [
+     "bg-accent-soft",
+     "bg-brand-surface-raised",
+     "bg-default",
+     "text-accent",
+     "text-highlighted"
+    ],
+    "b": []
+   },
+   "layout": {
+    "common": [
+     "bb-container",
+     "bb-section"
+    ],
+    "a": [],
+    "b": []
+   },
+   "icon": {
+    "common": [
+     "tabler"
+    ],
+    "a": [],
+    "b": []
+   }
+  },
+  "HomeStart": {
+   "file": "app/components/home/HomeStart.vue",
+   "concepts": [],
+   "ui": {
+    "common": [
+     "UButton",
+     "UIcon",
+     "ULink"
+    ],
+    "a": [],
+    "b": []
+   },
+   "local": {
+    "common": [],
+    "a": [],
+    "b": []
+   },
+   "recipe": {
+    "common": [],
+    "a": [],
+    "b": []
+   },
+   "typo": {
+    "common": [
+     "text-body",
+     "text-caption",
+     "text-eyebrow",
+     "text-h2",
+     "text-small",
+     "text-title"
+    ],
+    "a": [],
+    "b": []
+   },
+   "color": {
+    "common": [
+     "bg-accented",
+     "bg-default",
+     "bg-muted",
+     "text-accent",
+     "text-default",
+     "text-highlighted",
+     "text-toned"
+    ],
+    "a": [],
+    "b": []
+   },
+   "layout": {
+    "common": [
+     "bb-container",
+     "bb-section"
+    ],
+    "a": [],
+    "b": []
+   },
+   "icon": {
+    "common": [
+     "tabler"
+    ],
+    "a": [],
+    "b": []
+   }
+  },
+  "HomeWhy": {
+   "file": "app/components/home/HomeWhy.vue",
+   "concepts": [],
+   "ui": {
+    "common": [
+     "UIcon"
+    ],
+    "a": [],
+    "b": []
+   },
+   "local": {
+    "common": [
+     "ConfirmTag"
+    ],
+    "a": [],
+    "b": []
+   },
+   "recipe": {
+    "common": [],
+    "a": [],
+    "b": []
+   },
+   "typo": {
+    "common": [
+     "text-body",
+     "text-caption",
+     "text-eyebrow",
+     "text-h2",
+     "text-h3",
+     "text-small",
+     "text-title"
+    ],
+    "a": [],
+    "b": []
+   },
+   "color": {
+    "common": [
+     "bg-default",
+     "bg-muted",
+     "bg-primary",
+     "border-accent-line",
+     "border-default",
+     "text-accent",
+     "text-default",
+     "text-dimmed",
+     "text-highlighted",
+     "text-muted",
+     "text-toned"
+    ],
+    "a": [],
+    "b": []
+   },
+   "layout": {
+    "common": [
+     "bb-container",
+     "bb-section"
+    ],
+    "a": [],
+    "b": []
+   },
+   "icon": {
+    "common": [
+     "tabler"
+    ],
+    "a": [],
+    "b": []
+   }
+  },
+  "AppFooter": {
+   "file": "app/components/site/AppFooter.vue",
+   "concepts": [],
+   "ui": {
+    "common": [
+     "UIcon"
+    ],
+    "a": [],
+    "b": []
+   },
+   "local": {
+    "common": [
+     "AppLogo",
+     "ConfirmTag"
+    ],
+    "a": [],
+    "b": []
+   },
+   "recipe": {
+    "common": [],
+    "a": [],
+    "b": []
+   },
+   "typo": {
+    "common": [
+     "text-body",
+     "text-caption",
+     "text-h2",
+     "text-small",
+     "text-title"
+    ],
+    "a": [],
+    "b": []
+   },
+   "color": {
+    "common": [
+     "bg-default",
+     "bg-muted",
+     "border-accented",
+     "border-default",
+     "text-accent",
+     "text-default",
+     "text-highlighted",
+     "text-muted",
+     "text-toned"
+    ],
+    "a": [],
+    "b": []
+   },
+   "layout": {
+    "common": [
+     "bb-container"
+    ],
+    "a": [],
+    "b": []
+   },
+   "icon": {
+    "common": [
+     "tabler"
+    ],
+    "a": [],
+    "b": []
+   }
+  },
+  "AppHeader": {
+   "file": "app/components/site/AppHeader.vue",
+   "concepts": [],
+   "ui": {
+    "common": [
+     "UAvatar",
+     "UButton",
+     "UDropdownMenu",
+     "UIcon",
+     "USlideover"
+    ],
+    "a": [],
+    "b": []
+   },
+   "local": {
+    "common": [
+     "AppLogo"
+    ],
+    "a": [],
+    "b": []
+   },
+   "recipe": {
+    "common": [],
+    "a": [],
+    "b": []
+   },
+   "typo": {
+    "common": [
+     "text-body",
+     "text-caption",
+     "text-small"
+    ],
+    "a": [],
+    "b": []
+   },
+   "color": {
+    "common": [
+     "bg-accent-soft",
+     "bg-accented",
+     "bg-default",
+     "bg-elevated",
+     "bg-muted",
+     "bg-primary",
+     "border-accent-line",
+     "border-default",
+     "border-muted",
+     "text-accent",
+     "text-default",
+     "text-highlighted",
+     "text-muted"
+    ],
+    "a": [],
+    "b": []
+   },
+   "layout": {
+    "common": [],
+    "a": [],
+    "b": []
+   },
+   "icon": {
+    "common": [
+     "tabler"
+    ],
+    "a": [],
+    "b": []
+   }
+  },
+  "AppLogo": {
+   "file": "app/components/site/AppLogo.vue",
+   "concepts": [],
+   "ui": {
+    "common": [],
+    "a": [],
+    "b": []
+   },
+   "local": {
+    "common": [],
+    "a": [],
+    "b": []
+   },
+   "recipe": {
+    "common": [],
+    "a": [],
+    "b": []
+   },
+   "typo": {
+    "common": [],
+    "a": [],
+    "b": []
+   },
+   "color": {
+    "common": [
+     "text-highlighted"
+    ],
+    "a": [],
+    "b": []
+   },
+   "layout": {
+    "common": [],
+    "a": [],
+    "b": []
+   },
+   "icon": {
+    "common": [],
+    "a": [],
+    "b": []
+   }
+  },
+  "GraphicApiPanel": {
+   "file": "app/components/graphic/GraphicApiPanel.vue",
+   "concepts": [],
+   "ui": {
+    "common": [],
+    "a": [],
+    "b": []
+   },
+   "local": {
+    "common": [],
+    "a": [],
+    "b": []
+   },
+   "recipe": {
+    "common": [
+     "bb-r-glass",
+     "bb-r-glass-light"
+    ],
+    "a": [],
+    "b": []
+   },
+   "typo": {
+    "common": [],
+    "a": [],
+    "b": []
+   },
+   "color": {
+    "common": [],
+    "a": [],
+    "b": []
+   },
+   "layout": {
+    "common": [],
+    "a": [],
+    "b": []
+   },
+   "icon": {
+    "common": [],
+    "a": [],
+    "b": []
+   }
+  },
+  "GraphicPlates": {
+   "file": "app/components/graphic/GraphicPlates.vue",
+   "concepts": [],
+   "ui": {
+    "common": [],
+    "a": [],
+    "b": []
+   },
+   "local": {
+    "common": [],
+    "a": [],
+    "b": []
+   },
+   "recipe": {
+    "common": [
+     "bb-r-edge",
+     "bb-r-glass",
+     "bb-r-glass-light"
+    ],
+    "a": [],
+    "b": []
+   },
+   "typo": {
+    "common": [],
+    "a": [],
+    "b": []
+   },
+   "color": {
+    "common": [],
+    "a": [],
+    "b": []
+   },
+   "layout": {
+    "common": [],
+    "a": [],
+    "b": []
+   },
+   "icon": {
+    "common": [],
+    "a": [],
+    "b": []
+   }
+  },
+  "ConfirmTag": {
+   "file": "app/components/ui-kit/ConfirmTag.vue",
+   "concepts": [],
+   "ui": {
+    "common": [
+     "UTooltip"
+    ],
+    "a": [],
+    "b": []
+   },
+   "local": {
+    "common": [],
+    "a": [],
+    "b": []
+   },
+   "recipe": {
+    "common": [],
+    "a": [],
+    "b": []
+   },
+   "typo": {
+    "common": [],
+    "a": [],
+    "b": []
+   },
+   "color": {
+    "common": [],
+    "a": [],
+    "b": []
+   },
+   "layout": {
+    "common": [],
+    "a": [],
+    "b": []
+   },
+   "icon": {
+    "common": [],
+    "a": [],
+    "b": []
+   }
+  },
+  "SectionHead": {
+   "file": "app/components/ui-kit/SectionHead.vue",
+   "concepts": [],
+   "ui": {
+    "common": [],
+    "a": [],
+    "b": []
+   },
+   "local": {
+    "common": [],
+    "a": [],
+    "b": []
+   },
+   "recipe": {
+    "common": [],
+    "a": [],
+    "b": []
+   },
+   "typo": {
+    "common": [
+     "text-body",
+     "text-eyebrow",
+     "text-h1",
+     "text-h2",
+     "text-title"
+    ],
+    "a": [],
+    "b": []
+   },
+   "color": {
+    "common": [
+     "text-accent",
+     "text-highlighted",
+     "text-toned"
+    ],
+    "a": [],
+    "b": []
+   },
+   "layout": {
+    "common": [],
+    "a": [],
+    "b": []
+   },
+   "icon": {
+    "common": [],
+    "a": [],
+    "b": []
+   }
+  },
+  "HomeCtaC": {
+   "file": "app/components/lab/variant/HomeCtaC.vue",
+   "concepts": [],
+   "ui": {
+    "common": [
+     "UButton"
+    ],
+    "a": [],
+    "b": []
+   },
+   "local": {
+    "common": [
+     "GraphicPlates"
+    ],
+    "a": [],
+    "b": []
+   },
+   "recipe": {
+    "common": [
+     "bb-r-field",
+     "bb-r-grain"
+    ],
+    "a": [],
+    "b": []
+   },
+   "typo": {
+    "common": [
+     "text-body",
+     "text-h1",
+     "text-small"
+    ],
+    "a": [],
+    "b": []
+   },
+   "color": {
+    "common": [],
+    "a": [],
+    "b": []
+   },
+   "layout": {
+    "common": [
+     "bb-container"
+    ],
+    "a": [],
+    "b": []
+   },
+   "icon": {
+    "common": [],
+    "a": [],
+    "b": []
+   }
+  },
+  "HomeHeroC": {
+   "file": "app/components/lab/variant/HomeHeroC.vue",
+   "concepts": [],
+   "ui": {
+    "common": [
+     "UButton"
+    ],
+    "a": [],
+    "b": []
+   },
+   "local": {
+    "common": [
+     "ConfirmTag",
+     "GraphicPlates"
+    ],
+    "a": [],
+    "b": []
+   },
+   "recipe": {
+    "common": [
+     "bb-r-field",
+     "bb-r-grain"
+    ],
+    "a": [],
+    "b": []
+   },
+   "typo": {
+    "common": [
+     "text-body",
+     "text-display",
+     "text-eyebrow",
+     "text-title"
+    ],
+    "a": [],
+    "b": []
+   },
+   "color": {
+    "common": [
+     "bg-default",
+     "border-default",
+     "text-dimmed"
+    ],
+    "a": [],
+    "b": []
+   },
+   "layout": {
+    "common": [
+     "bb-container"
+    ],
+    "a": [],
+    "b": []
+   },
+   "icon": {
+    "common": [],
+    "a": [],
+    "b": []
+   }
+  },
+  "HomeStabilityC": {
+   "file": "app/components/lab/variant/HomeStabilityC.vue",
+   "concepts": [],
+   "ui": {
+    "common": [
+     "UAccordion",
+     "UIcon"
+    ],
+    "a": [],
+    "b": []
+   },
+   "local": {
+    "common": [
+     "SectionHead"
+    ],
+    "a": [],
+    "b": []
+   },
+   "recipe": {
+    "common": [
+     "bb-r-edge",
+     "bb-r-field",
+     "bb-r-glass",
+     "bb-r-grain"
+    ],
+    "a": [],
+    "b": []
+   },
+   "typo": {
+    "common": [
+     "text-body",
+     "text-caption"
+    ],
+    "a": [],
+    "b": []
+   },
+   "color": {
+    "common": [],
+    "a": [],
+    "b": []
+   },
+   "layout": {
+    "common": [
+     "bb-container",
+     "bb-section"
+    ],
+    "a": [],
+    "b": []
+   },
+   "icon": {
+    "common": [
+     "tabler"
+    ],
+    "a": [],
+    "b": []
+   }
+  }
+ }
+}
