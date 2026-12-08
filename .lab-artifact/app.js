@@ -2139,6 +2139,12 @@ html.bbl-wire .bbl-mount { display: none !important; }
 .bbl-mount { position: absolute; inset: 0; z-index: 3; display: block; }`;
   var CSS_URL = new URL("design-components.css", location.href).href;
   var W = { wfReady: false, wfInfo: null, doc: null, pick: false, view: "design", selected: null, hover: null, mounts: /* @__PURE__ */ new Map(), pages: [], current: "", natW: 1828, missing: /* @__PURE__ */ new Set(), stale: /* @__PURE__ */ new Set() };
+  function scrollWf(el, center) {
+    const win = el?.ownerDocument?.defaultView;
+    if (!win) return;
+    const r = el.getBoundingClientRect();
+    win.scrollTo({ top: r.top + win.scrollY - (center ? (win.innerHeight - r.height) / 2 : 24), behavior: center ? "smooth" : "auto" });
+  }
   var kids = (n) => Array.from(n.children).filter((c) => !c.classList.contains("bbl-mount"));
   function pathOf(el) {
     const page = el.closest(".page");
@@ -2224,7 +2230,7 @@ html.bbl-wire .bbl-mount { display: none !important; }
     W.selected = el ? describe(el) : null;
     if (el) {
       el.classList.add("bbl-sel");
-      if (scroll) el.scrollIntoView({ block: "center", behavior: "smooth" });
+      if (scroll) scrollWf(el, true);
     }
     drawInspector();
   }
@@ -2279,17 +2285,49 @@ html.bbl-wire .bbl-mount { display: none !important; }
   function setView(v) {
     W.view = v;
     W.doc?.documentElement.classList.toggle("bbl-wire", v === "wire");
+    $("#stage").classList.toggle("split", v === "split");
+    if (v === "split") loadTwin();
+    layoutFrame();
     drawBar();
+  }
+  var syncing = false;
+  function loadTwin() {
+    const f = $("#wf2");
+    if (!W.html || f.dataset.src === W.htmlKey) return syncTwin(W.doc?.defaultView, f.contentWindow);
+    f.dataset.src = W.htmlKey;
+    f.onload = () => {
+      const d = f.contentDocument;
+      if (!d) return;
+      const st = d.createElement("style");
+      st.textContent = IFRAME_CSS;
+      d.head.appendChild(st);
+      d.documentElement.classList.add("bbl-wire");
+      d.defaultView.addEventListener("scroll", () => syncTwin(d.defaultView, W.doc?.defaultView), { passive: true });
+      syncTwin(W.doc?.defaultView, d.defaultView);
+    };
+    f.srcdoc = W.html;
+  }
+  function syncTwin(from, to) {
+    if (W.view !== "split" || !from || !to || syncing) return;
+    syncing = true;
+    to.scrollTo(from.scrollX, from.scrollY);
+    requestAnimationFrame(() => {
+      syncing = false;
+    });
   }
   var zoom = "fit";
   function layoutFrame() {
-    const stage = $("#stage"), f = $("#wf");
-    const sw = stage.clientWidth, sh = stage.clientHeight;
-    const s = zoom === "fit" && sw ? Math.min(1, sw / W.natW) : 1;
-    f.style.width = `${W.natW}px`;
-    f.style.height = `${Math.max(400, sh / s)}px`;
-    f.style.transform = `scale(${s})`;
-    stage.classList.toggle("zoom100", zoom === "100");
+    const stage = $("#stage"), f = $("#wf"), f2 = $("#wf2");
+    const split = W.view === "split";
+    const sw = split ? (stage.clientWidth - 8) / 2 : stage.clientWidth, sh = stage.clientHeight;
+    const s = (zoom === "fit" || split) && sw ? Math.min(1, sw / W.natW) : 1;
+    for (const el of split ? [f, f2] : [f]) {
+      el.style.width = `${W.natW}px`;
+      el.style.height = `${Math.max(400, sh / s)}px`;
+      el.style.transform = `scale(${s})`;
+    }
+    f.style.left = split ? `${sw + 8}px` : "0";
+    stage.classList.toggle("zoom100", zoom === "100" && !split);
   }
   function onFrameLoad() {
     if (!W.wfReady) return;
@@ -2321,21 +2359,28 @@ html.bbl-wire .bbl-mount { display: none !important; }
       selectEl(t);
     }, true);
     doc.addEventListener("keydown", keys);
-    doc.defaultView.addEventListener("scroll", trackScroll, { passive: true });
+    doc.defaultView.addEventListener("scroll", () => {
+      trackScroll();
+      syncTwin(doc.defaultView, $("#wf2").contentWindow);
+    }, { passive: true });
     new doc.defaultView.ResizeObserver(() => {
-      W.natW = Math.max(doc.documentElement.scrollWidth, 1024);
-      layoutFrame();
+      const n = Math.max(doc.documentElement.scrollWidth, 1828);
+      if (n !== W.natW) {
+        W.natW = n;
+        layoutFrame();
+      }
     }).observe(doc.documentElement);
     W.pages = Array.from(doc.querySelectorAll(".page")).filter((p) => p.id).map((p) => ({ id: p.id, title: clean(p.querySelector(".page-title h2")?.textContent) || p.id }));
     W.mounts.clear();
     W.missing.clear();
     W.stale.clear();
     doc.documentElement.classList.toggle("bbl-wire", W.view === "wire");
-    W.natW = Math.max(doc.documentElement.scrollWidth, 1024);
+    W.natW = Math.max(doc.documentElement.scrollWidth, 1828);
     layoutFrame();
     syncSlots();
     trackScroll();
     $("#loading").hidden = true;
+    if (W.view === "split") loadTwin();
   }
   function trackScroll() {
     if (!W.doc) return;
@@ -2367,6 +2412,8 @@ html.bbl-wire .bbl-mount { display: none !important; }
     $("#m-pick").classList.toggle("on", W.pick);
     $("#v-design").classList.toggle("on", W.view === "design");
     $("#v-wire").classList.toggle("on", W.view === "wire");
+    $("#v-split").classList.toggle("on", W.view === "split");
+    $("#z-fit").disabled = $("#z-100").disabled = W.view === "split";
     $("#z-fit").classList.toggle("on", zoom === "fit");
     $("#z-100").classList.toggle("on", zoom === "100");
     const miss = W.missing.size, stale = W.stale.size;
@@ -2388,7 +2435,7 @@ html.bbl-wire .bbl-mount { display: none !important; }
       <li><span><span class="kbd">S</span> \uB610\uB294 \u2018\uC2AC\uB86F \uC120\uD0DD\u2019\uC744 \uCF1C\uACE0 \uC774\uBBF8\uC9C0\xB7\uCE74\uB4DC \uC790\uB9AC\uB97C \uB204\uB985\uB2C8\uB2E4. \uD0D0\uC0C9 \uC911\uC5D0\uB3C4 <span class="kbd">Alt</span>+\uD074\uB9AD\uC73C\uB85C \uBC14\uB85C \uACE0\uB97C \uC218 \uC788\uACE0, <span class="kbd">Shift</span>+\uD074\uB9AD\uC740 \uAC00\uC7A5 \uC548\uCABD \uC694\uC18C\uB97C, \u2018\uC0C1\uC704 \u2191\u2019\uB294 \uBC14\uAE65 \uC694\uC18C\uB97C \uACE0\uB985\uB2C8\uB2E4.</span></li>
       <li>\uC624\uB978\uCABD\uC5D0\uC11C \uC870\uAC01\uC744 \uACE0\uB974\uACE0 \uBCC0\uD615\xB7\uD1A4\xB7\uBB38\uAD6C\uB97C \uB2E4\uB4EC\uC2B5\uB2C8\uB2E4. \uBC14\uB010 \uB0B4\uC6A9\uC740 \uC640\uC774\uC5B4\uD504\uB808\uC784\uC5D0 \uBC14\uB85C \uBC18\uC601\uB429\uB2C8\uB2E4.</li>
       <li>\u2018\uC640\uC774\uC5B4 \uC6D0\uBCF8\u2019\uC73C\uB85C \uC6D0\uC548\uACFC \uBE44\uAD50\uD558\uACE0, Board\uC5D0\uC11C \uC804\uCCB4 \uBC30\uCE58\uB97C \uAC80\uD1A0\xB7\uACF5\uC720\uD569\uB2C8\uB2E4.</li></ol></div>
-      <div class="insp-sec"><span class="vlabel">\uC774 \uD398\uC774\uC9C0\uC758 \uBC30\uCE58</span>${list.length ? "" : "<p>\uC544\uC9C1 \uC5C6\uC2B5\uB2C8\uB2E4. \uBA54\uC778 \u201802 \uC65C \uBC14\uB85C\uBE4C\uC778\uAC00\u2019 \uCE74\uB4DC 3\uAC1C\uBD80\uD130 \uC2DC\uC791\uD574 \uBCF4\uC138\uC694.</p>"}
+      <div class="insp-sec"><span class="vlabel">\uC774 \uD398\uC774\uC9C0\uC758 \uBC30\uCE58</span>${list.length ? "" : '<p>\uC544\uC9C1 \uC5C6\uC2B5\uB2C8\uB2E4.</p><button type="button" class="vbtn vbtn--accent vbtn--sm" data-act="sample" style="margin-top:10px">\uAE30\uBCF8 \uC2DC\uC548 \uB123\uAE30 (\uBA54\uC778 02 \uCE74\uB4DC 3\uAC1C)</button>'}
       <div class="ws-list">${list.map((a2) => `<button type="button" class="ws-li" data-goslot="${esc(a2.key)}"><span class="sw">${thumb(a2)}</span><span>${esc(labComponent(a2.component)?.nameKo)}<br><small style="color:var(--vdl-500)">${esc(a2.section)}</small></span></button>`).join("")}</div></div>`;
       fitThumbs(box);
       return;
@@ -2421,6 +2468,35 @@ html.bbl-wire .bbl-mount { display: none !important; }
     syncSlots();
     save();
     drawInspector();
+  }
+  function placeSample() {
+    if (!W.doc) {
+      toast("\uC640\uC774\uC5B4\uD504\uB808\uC784\uC744 \uBD88\uB7EC\uC628 \uB4A4 \uB2E4\uC2DC \uB20C\uB7EC \uC8FC\uC138\uC694");
+      return;
+    }
+    const set = W.doc.querySelector("#m02-pillars");
+    const v = set?.querySelector(".variant.on") || set?.querySelector(".variant");
+    const cards = v ? [...v.querySelectorAll(".rs-bm")].slice(0, 3) : [];
+    const looks = ["stat-ring", "integration-stack", "cost-bars"];
+    let n = 0;
+    cards.forEach((bm, i) => {
+      const el = [...bm.children].find((c) => !c.matches(".lab, .desc, .brow")) || bm;
+      const d = describe(el);
+      if (!d || S.assignments[d.key]) return;
+      S.assignments[d.key] = { ...d, ...newLook(looks[i]), updatedAt: Date.now() };
+      n++;
+    });
+    if (!cards.length) {
+      toast("\uBA54\uC778 02 \uCE74\uB4DC \uC790\uB9AC\uB97C \uCC3E\uC9C0 \uBABB\uD588\uC2B5\uB2C8\uB2E4");
+      return;
+    }
+    save();
+    if (W.view === "wire") setView("design");
+    syncSlots();
+    drawInspector();
+    const m02 = W.doc.getElementById("m02");
+    scrollWf(m02);
+    toast(n ? `\uAE30\uBCF8 \uC2DC\uC548 ${n}\uAC1C\uB97C \uB123\uC5C8\uC2B5\uB2C8\uB2E4` : "\uC774\uBBF8 \uB123\uC5B4 \uB454 \uC790\uB9AC\uC785\uB2C8\uB2E4");
   }
   function savePreset(name, look) {
     S.presets.unshift({ id: `pr_${Date.now().toString(36)}`, name: name || `${labComponent(look.component)?.nameKo} \xB7 ${look.tone}`, createdAt: Date.now(), ...clone(look) });
@@ -2502,6 +2578,7 @@ html.bbl-wire .bbl-mount { display: none !important; }
     else if (t.id === "m-pick") setPick(true);
     else if (t.id === "v-design") setView("design");
     else if (t.id === "v-wire") setView("wire");
+    else if (t.id === "v-split") setView("split");
     else if (t.id === "z-fit") {
       zoom = "fit";
       layoutFrame();
@@ -2510,7 +2587,8 @@ html.bbl-wire .bbl-mount { display: none !important; }
       zoom = "100";
       layoutFrame();
       drawBar();
-    } else if (ds.page) W.doc?.getElementById(ds.page)?.scrollIntoView({ block: "start" });
+    } else if (t.id === "ws-sample" || ds.act === "sample") placeSample();
+    else if (ds.page) scrollWf(W.doc?.getElementById(ds.page));
     else if (ds.goslot) goSlot(ds.goslot);
     else if (ds.place) {
       if (S.assignments[W.selected?.key]?.component !== ds.place) place(newLook(ds.place));
@@ -2636,10 +2714,13 @@ html.bbl-wire .bbl-mount { display: none !important; }
   };
   function showWireframe(html, info) {
     W.wfReady = true;
+    $("#wf").style.width = `${W.natW}px`;
     W.wfInfo = info;
     $("#drop").hidden = true;
     $("#loading").hidden = false;
     $("#wf-name").textContent = info ? `${info.name} \xB7 ${(info.size / 1024).toFixed(0)}KB` : "";
+    W.html = html;
+    W.htmlKey = `${info?.name}|${html.length}|${info?.loadedAt ?? ""}`;
     $("#wf").srcdoc = html;
   }
   async function acceptFile(f) {
@@ -2697,7 +2778,7 @@ html.bbl-wire .bbl-mount { display: none !important; }
     location.hash = "workspace";
     const go = (n) => {
       const el = W.doc?.getElementById(id);
-      if (el) el.scrollIntoView({ block: "start" });
+      if (el) scrollWf(el);
       else if (n > 0) setTimeout(() => go(n - 1), 250);
     };
     setTimeout(() => go(20), 80);
