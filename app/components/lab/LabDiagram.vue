@@ -34,7 +34,7 @@ const src = [
 </script>
 
 <template>
-  <figure v-reveal class="g-panel relative w-full overflow-hidden" role="img" :aria-label="label"
+  <figure v-reveal class="g-panel @container relative w-full overflow-hidden" role="img" :aria-label="label"
     :class="{
       'aspect-auto p-5 md:aspect-[584/320] md:p-8': kind === 'erp',
       'p-5 sm:p-8': kind === 'partner' || kind === 'onprem',
@@ -96,25 +96,25 @@ const src = [
           </li>
         </ul>
       </div>
-      <figcaption class="g-cap mt-4 text-center">각 회원사에 계좌·카드·홈택스를 등록합니다</figcaption>
+      <p class="g-cap mt-4 text-center">각 회원사에 계좌·카드·홈택스를 등록합니다</p>
     </div>
 
     <!-- ===== SaaS 구조 (566:126 · 569:96 공통) ===== -->
-    <div v-else-if="kind === 'saas'" class="relative flex flex-col gap-4 lg:flex-row lg:items-center" aria-hidden="true">
-      <div class="g-node g-node-primary shrink-0 !gap-3 !p-3.5 lg:w-[200px]" data-pop style="--pd: 100ms">
+    <div v-else-if="kind === 'saas'" class="relative flex flex-col gap-4 @[880px]:flex-row @[880px]:items-center" aria-hidden="true">
+      <div class="g-node g-node-primary shrink-0 !gap-3 !p-3.5 @[880px]:w-[200px]" data-pop style="--pd: 100ms">
         <span class="g-icon"><UIcon name="i-tabler-layout-dashboard" class="size-[18px]" /></span>
         <span><span class="block text-[14px] font-bold l-ink">우리 서비스</span><span class="flex items-center gap-1 text-[12px] font-semibold text-[#1f4fd1]">= 파트너 <UIcon name="i-tabler-key" class="size-3.5" />인증키</span></span>
       </div>
-      <span class="d-arrow hidden max-w-10 lg:block" data-pop style="--pd: 250ms" />
-      <ul class="grid flex-1 gap-2.5 sm:grid-cols-3">
+      <span class="d-arrow hidden max-w-10 @[880px]:block" data-pop style="--pd: 250ms" />
+      <ul class="grid flex-1 gap-2.5 @[520px]:grid-cols-3">
         <li v-for="(m, k) in ['A', 'B', 'C']" :key="m" class="g-node !flex-col !items-start !gap-1.5 !p-3" data-pop :style="{ '--pd': `${350 + k * 120}ms` }">
           <span class="text-[13px] font-bold l-ink">고객사 {{ m }} <span class="text-[#1f4fd1]">= 회원사</span></span>
           <span class="flex flex-wrap gap-1"><span class="d-chip">사업자번호</span><span class="d-chip">인증서</span><span class="d-chip">{{ m }} 명의로 발행</span></span>
         </li>
       </ul>
-      <div class="g-win shrink-0 p-3 lg:w-[176px]" data-pop style="--pd: 750ms">
+      <div class="g-win shrink-0 p-3 @[880px]:w-[176px]" data-pop style="--pd: 750ms">
         <p class="text-[12px] font-semibold l-ink-3">지불</p>
-        <p class="mt-1.5 flex flex-col gap-1 text-[12px] font-bold">
+        <p class="mt-1.5 flex flex-col gap-1 text-[12px] font-bold @max-[879px]:flex-row @max-[879px]:flex-wrap @max-[879px]:gap-x-5">
           <span class="flex items-center gap-1.5 text-[#1f4fd1]"><span class="size-2.5 rounded-full bg-[#2f6df0]" />파트너가 한꺼번에</span>
           <span class="flex items-center gap-1.5 l-ink-2"><span class="size-2.5 rounded-full border-[1.5px] border-[#2f6df0]" />회원사가 각자</span>
         </p>

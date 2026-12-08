@@ -10,6 +10,12 @@ const pages = [
   { label: '메인', path: '' },
   { label: '1-1 전자세금계산서', path: '/api/tax-invoice' },
   { label: '1-4 카드 통합 조회', path: '/api/card' },
+  { label: '2 내부 업무 효율화', path: '/s/internal-efficiency' },
+  { label: '3 SaaS 탑재', path: '/s/saas-embed' },
+  { label: '4 재판매', path: '/s/resell' },
+  { label: '5 문서 기본구조', path: '/s/docs-structure' },
+  { label: '6 요금 안내', path: '/s/pricing' },
+  { label: '1-13 구축형', path: '/s/tax-invoice-onprem' },
   { label: '슬롯 검토', path: '/slots' }
 ]
 const name = computed(() => concepts.find(x => x.id === props.c)?.name)

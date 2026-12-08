@@ -20,7 +20,7 @@ defineProps<{ c: LabConcept; items: [string, string][]; open?: boolean }>()
         <span class="grid size-8 shrink-0 place-items-center rounded-full transition group-open:rotate-45" :class="c === 'a' ? 'bg-[var(--l-accent-soft)] l-accent' : 'l-ink-3'"><UIcon name="i-tabler-plus" class="size-5" /></span>
       </summary>
       <div class="pb-6 pr-12" :class="c === 'b' && 'pl-10'">
-        <span v-if="a.startsWith(TBD)" class="l-tbd">미확정</span><span v-if="a.startsWith(TBD) && a.length > 3" class="l-body ml-2">{{ a.slice(5) }}</span>
+        <p v-if="a.startsWith(TBD)"><span class="l-tbd">미확정</span><span v-if="a.length > 3" class="l-body ml-2">{{ a.slice(5) }}</span></p>
         <p v-else class="l-body max-w-[760px]">{{ a }}</p>
       </div>
     </details>
