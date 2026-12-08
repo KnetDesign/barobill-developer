@@ -19,6 +19,13 @@ const aria: Record<DiagramKind, string> = {
   onprem: '고객사 내부망 안에 자사 시스템과 발행 모듈·전송엔진·관리자 사이트·수집 모듈(선택)이 있고, 경계 밖 국세청·홈택스와 직접 연계하며, 바로빌은 경계 밖에서 모듈 공급과 유지보수를 지원하는 구성'
 }
 const label = computed(() => aria[props.kind])
+const docNodes: { t: string; i: string; s: string[]; p?: boolean }[] = [
+  { t: '개발자 계정', i: 'i-tabler-user-code', s: [] },
+  { t: '파트너', i: 'i-tabler-key', s: ['테스트 인증키', '운영 인증키'] },
+  { t: '회원사', i: 'i-tabler-building', s: ['사업자번호 단위', '인증서', '명의 발행'] },
+  { t: '바로빌 API', i: 'i-tabler-api', s: [], p: true },
+  { t: '국세청·은행·카드사', i: 'i-tabler-building-community', s: [] }
+]
 const src = [
   { t: '계좌', i: 'i-tabler-building-bank' },
   { t: '카드', i: 'i-tabler-credit-card' },
@@ -142,13 +149,7 @@ const src = [
 
     <!-- ===== 문서 기본 구조 한 장 (573:104, 848×140) ===== -->
     <ol v-else-if="kind === 'docsmap'" class="d-arrow-col relative flex items-stretch gap-2 md:items-center" aria-hidden="true">
-      <template v-for="(n, k) in [
-        { t: '개발자 계정', i: 'i-tabler-user-code', s: [] },
-        { t: '파트너', i: 'i-tabler-key', s: ['테스트 인증키', '운영 인증키'] },
-        { t: '회원사', i: 'i-tabler-building', s: ['사업자번호 단위', '인증서', '명의 발행'] },
-        { t: '바로빌 API', i: 'i-tabler-api', s: [], p: true },
-        { t: '국세청·은행·카드사', i: 'i-tabler-building-community', s: [] }
-      ]" :key="n.t">
+      <template v-for="(n, k) in docNodes" :key="n.t">
         <li class="g-node !flex-col !items-start !gap-1.5 !p-3 md:min-h-[96px] md:flex-1" :class="n.p && 'g-node-primary'" data-pop :style="{ '--pd': `${100 + k * 120}ms` }">
           <span class="flex items-center gap-2"><span class="g-icon !size-7 !rounded-[7px]"><UIcon :name="n.i" class="size-4" /></span><span class="text-[13px] font-bold l-ink">{{ n.t }}</span></span>
           <span v-if="n.s.length" class="flex flex-wrap gap-1"><span v-for="x in n.s" :key="x" class="d-chip">{{ x }}</span></span>
