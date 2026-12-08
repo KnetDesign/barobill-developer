@@ -67,7 +67,10 @@ body{width:1440px;font-family:Pretendard,sans-serif;color:var(--ink-900);backgro
 .meter b{display:block;height:100%;width:93.3%;background:linear-gradient(90deg,var(--sky-400),var(--brand-600));border-radius:4px}
 .cap{margin-top:12px;font-size:15px;color:var(--ink-700);font-weight:500}
 .int{position:relative;flex:1;margin:-8px -8px 0;border-radius:10px;background:linear-gradient(160deg,#F4F9FE,#D2ECFC);overflow:hidden}
-.int .code{position:absolute;left:16px;top:20px;width:150px;padding:12px;border-radius:8px;background:#0B1430;font-family:Cousine,monospace;font-size:10px;line-height:16px;color:#9FB6FF}
+.int .prompt{position:absolute;left:16px;top:14px;font-size:11px;font-weight:600;color:var(--ink-700);background:#fff;border:1px solid var(--air-line);border-radius:999px;padding:4px 10px}
+.int .code{position:absolute;left:16px;top:52px;width:134px;height:110px;padding:14px 12px;border-radius:8px;background:#0B1430;display:flex;flex-direction:column;gap:8px}
+.int .code b{display:block;height:5px;border-radius:3px;background:#3A4E86}
+.int .node.sm{font-size:10px;padding:3px 8px;color:var(--ink-500)}
 .int .code em{color:#fff;font-style:normal}
 .int .node{position:absolute;padding:5px 10px;border-radius:999px;background:#fff;border:1px solid var(--brand-100);font-size:11px;font-weight:600;color:var(--ink-700);white-space:nowrap}
 .int .node.k{background:var(--brand-600);border-color:var(--brand-600);color:#fff}
@@ -103,11 +106,11 @@ body{width:1440px;font-family:Pretendard,sans-serif;color:var(--ink-900);backgro
 .dark .acc .it:not(.open) .q{color:rgba(255,255,255,.8)}
 
 /* 02-1 dark */
-.trust{background:var(--night-2) url(/*TRUST*/) center/cover}
-.trust .panel{background:url(/*AIR3*/) center/cover;border:1px solid #fff}
+.trust{background:linear-gradient(180deg,#F7FBFF,#EEF6FE)}
+.trust .panel{background:linear-gradient(160deg,#EEF5FD,#E2EEFA);border:1px solid #fff}
 .tp{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center}
 .tcard{background:rgba(255,255,255,.86);border:1px solid #fff;border-radius:12px;color:var(--ink-900);box-shadow:0 1px 2px rgba(30,80,150,.06),0 16px 32px -18px rgba(30,90,170,.28);display:flex;flex-direction:column;justify-content:center;gap:12px;padding:0 24px}
-.tcard i{width:32px;height:32px;border-radius:8px;background:var(--sky-100);border:1px solid var(--sky-300);display:block}
+.tcard i{width:36px;height:36px;border-radius:10px;background:var(--brand-50);color:var(--brand-600);display:flex;align-items:center;justify-content:center;flex:none}
 .tcard b{font-size:16px;font-weight:600}
 .tcard.top{width:360px;height:96px;flex-direction:row;align-items:center;gap:16px}
 .tlines{width:472px;height:96px}
@@ -115,22 +118,41 @@ body{width:1440px;font-family:Pretendard,sans-serif;color:var(--ink-900);backgro
 .trow .tcard{width:200px;height:120px}
 
 /* 02-2 / 02-3 light panels */
-.air1{background:url(/*AIR1*/) center/cover}
-.air2{background:url(/*AIR2*/) center/cover}
-.docwin{position:absolute;left:56px;top:72px;width:520px;height:420px;background:#fff;border-radius:12px;box-shadow:0 1px 2px rgba(10,26,74,.06),0 24px 48px -16px rgba(10,26,74,.18);overflow:hidden}
-.docwin .bar{height:44px;border-bottom:1px solid var(--ink-100);display:flex;align-items:center;padding:0 16px;gap:8px}
-.docwin .bar i{width:9px;height:9px;border-radius:50%;background:var(--ink-200);display:block}
-.docwin .bar .ai{margin-left:auto;white-space:nowrap;font-size:11px;font-weight:600;color:var(--brand-700);border:1px solid var(--brand-200);border-radius:6px;padding:4px 8px}
-.docwin .body{display:flex;height:376px}
-.docwin .nav{width:132px;border-right:1px solid var(--ink-100);padding:18px 14px;display:flex;flex-direction:column;gap:11px}
-.docwin .nav s{display:block;height:7px;border-radius:4px;background:var(--ink-100);text-decoration:none}
-.docwin .nav s.on{background:var(--brand-200)}
-.docwin .main{flex:1;padding:22px 24px}
-.docwin .main h5{font-size:16px;font-weight:700}
-.docwin .main .ln{margin-top:10px;height:7px;border-radius:4px;background:var(--ink-100)}
-.docwin .chip{display:inline-block;margin-top:16px;font-size:10px;font-weight:700;color:#fff;background:var(--brand-600);border-radius:4px;padding:2px 6px}
-.docwin .chip+span{font-family:Cousine,monospace;font-size:11px;color:var(--ink-700);margin-left:6px}
-.term{position:absolute;left:300px;top:300px;width:356px;background:#0B1430;border-radius:12px;box-shadow:0 30px 60px -20px rgba(3,8,23,.55);overflow:hidden}
+.air1{background:linear-gradient(160deg,#EEF5FD,#DCEBFA)}
+.air2{background:linear-gradient(160deg,#EEF5FD,#DCEBFA)}
+.cost{position:absolute;right:48px;top:48px;width:380px;background:#fff;border-radius:14px;padding:28px;box-shadow:0 1px 2px rgba(10,26,74,.06),0 24px 48px -20px rgba(10,26,74,.22)}
+.cost h6{font-size:14px;font-weight:700;color:var(--ink-700)}
+.cost .tot{margin-top:6px;font-size:44px;line-height:52px;font-weight:800;letter-spacing:-0.04em;color:var(--brand-800)}
+.cost .tot span{font-size:14px;font-weight:600;color:var(--ink-500);margin-left:8px;letter-spacing:0}
+.cost ul{list-style:none;margin-top:16px;border-top:1px solid var(--ink-100)}
+.cost li{display:flex;justify-content:space-between;padding:11px 0;border-bottom:1px solid var(--ink-100);font-size:14px;color:var(--ink-700)}
+.cost li b{font-weight:700;color:var(--brand-700)}
+.cost .use{margin-top:14px;display:flex;justify-content:space-between;font-size:13px;color:var(--ink-500)}
+.cost .use b{color:var(--ink-900);font-weight:600}
+.docwin{position:absolute;left:40px;top:48px;width:616px;height:500px;background:#fff;border-radius:12px;box-shadow:0 1px 2px rgba(10,26,74,.06),0 24px 48px -16px rgba(10,26,74,.18);overflow:hidden}
+.docwin .top{height:48px;border-bottom:1px solid var(--ink-100);display:flex;align-items:center;padding:0 18px;gap:14px}
+.docwin .top .lg{font-size:13px;font-weight:800;color:var(--brand-800);letter-spacing:-0.03em}
+.docwin .top .lg span{font-weight:600;color:var(--ink-500);margin-left:6px}
+.docwin .top .sch{width:150px;height:26px;border-radius:6px;background:var(--ink-50);border:1px solid var(--ink-100);font-size:10.5px;color:var(--ink-400);display:flex;align-items:center;padding:0 10px}
+.docwin .top .ai{margin-left:auto;white-space:nowrap;font-size:11px;font-weight:700;color:#fff;background:var(--ink-900);border-radius:6px;padding:6px 10px}
+.docwin .body{display:flex;height:452px}
+.docwin .nav{width:156px;border-right:1px solid var(--ink-100);padding:16px 14px;font-size:11px;line-height:18px;color:var(--ink-500)}
+.docwin .nav h6{font-size:10px;font-weight:700;color:var(--ink-400);margin:12px 0 4px}
+.docwin .nav h6:first-child{margin-top:0}
+.docwin .nav p{padding:3px 8px;border-radius:5px}
+.docwin .nav p.on{background:var(--brand-50);color:var(--brand-700);font-weight:700}
+.docwin .main{flex:1;padding:18px 22px}
+.docwin .crumb{font-size:10.5px;color:var(--ink-400)}
+.docwin .main h5{margin-top:6px;font-size:18px;font-weight:700}
+.docwin .ln{margin-top:9px;height:6px;border-radius:3px;background:var(--ink-100)}
+.docwin .lbl{margin-top:18px;font-size:11px;font-weight:700;color:var(--ink-700)}
+.docwin .tbl{margin-top:8px;border:1px solid var(--ink-100);border-radius:6px}
+.docwin .tbl div{display:flex;gap:12px;padding:8px 10px;border-top:1px solid var(--ink-100)}
+.docwin .tbl div:first-child{border-top:0;background:var(--ink-50)}
+.docwin .tbl s{display:block;height:5px;border-radius:3px;background:var(--ink-200);text-decoration:none}
+.docwin .tabs{margin-top:8px;display:flex;gap:12px;font-size:10.5px;color:var(--ink-400)}
+.docwin .tabs b{color:var(--brand-700)}
+.term{position:absolute;left:316px;top:330px;width:356px;background:#0B1430;border-radius:12px;box-shadow:0 30px 60px -20px rgba(3,8,23,.55);overflow:hidden}
 .term .bar{height:36px;display:flex;align-items:center;gap:6px;padding:0 14px;border-bottom:1px solid rgba(255,255,255,.08)}
 .term .bar i{width:8px;height:8px;border-radius:50%;background:rgba(255,255,255,.18);display:block}
 .term pre{padding:16px 18px;font-family:Cousine,Pretendard,monospace;font-size:11.5px;line-height:20px;color:#AFC3FF;white-space:pre-wrap}
@@ -189,7 +211,9 @@ body{width:1440px;font-family:Pretendard,sans-serif;color:var(--ink-900);backgro
 .case-head{text-align:center}
 .case-head .h2{margin-top:12px}
 .cases{margin-top:64px;display:flex;gap:32px}
-.feat{position:relative;width:696px;height:448px;border-radius:16px;overflow:hidden;background:url(/*CASE*/) center/cover;color:#fff}
+.feat{position:relative;width:696px;height:448px;border-radius:16px;overflow:hidden;background:linear-gradient(160deg,#E9F2FC,#D3E5F8);color:#fff}
+.feat .slot{position:absolute;left:0;right:0;top:56px;text-align:center;color:var(--ink-500);font-size:13px;line-height:20px}
+.feat .slot b{display:block;margin:0 auto 10px;width:56px;height:56px;border-radius:50%;border:1.5px dashed var(--sky-500)}
 .feat .ph{position:absolute;top:24px;right:24px;font-size:11px;color:var(--ink-500);border:1px dashed var(--sky-400);border-radius:6px;padding:4px 8px}
 .feat .box{position:absolute;left:0;right:0;bottom:0;padding:40px;background:linear-gradient(180deg,rgba(10,26,74,0),rgba(10,26,74,.78) 42%)}
 .feat .box p{font-size:22px;line-height:32px;font-weight:600;letter-spacing:-0.02em}
@@ -213,7 +237,7 @@ body{width:1440px;font-family:Pretendard,sans-serif;color:var(--ink-900);backgro
 .faq .acc{width:800px;margin-top:0}
 
 /* 06 */
-.cta{height:400px;background:#EEF6FE url(/*CTA*/) center/cover;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;color:var(--ink-900)}
+.cta{height:400px;background:linear-gradient(180deg,#EEF6FE,#E0EEFB);display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;color:var(--ink-900)}
 .cta h2{font-size:44px;line-height:58px;font-weight:700;letter-spacing:-0.03em}
 .cta .btns{margin-top:36px;display:flex;gap:12px}
 .cta .btns .btn{width:176px}
@@ -280,13 +304,15 @@ body{width:1440px;font-family:Pretendard,sans-serif;color:var(--ink-900);backgro
       <div>
         <div class="wc-label"><i>02</i>연동 편의성</div>
         <div class="wc" style="padding:24px"><div class="int">
-          <svg width="336" height="272" viewBox="0 0 336 272"><g fill="none" stroke="#93B4FF" stroke-width="1"><path d="M166 70 C200 70 205 46 232 46"/><path d="M166 90 C210 90 215 100 244 100"/><path d="M166 110 C205 110 210 152 236 152"/><path d="M166 130 C200 130 200 204 226 204"/><path d="M120 170 C120 200 110 214 92 224"/></g></svg>
-          <div class="code">POST /v1/tax-invoice<br>{<br>&nbsp;"corpNum": <em>"…"</em>,<br>&nbsp;"invoice": {…}<br>}<br><em>200 OK</em></div>
-          <div class="node k" style="left:232px;top:34px">Docs</div>
-          <div class="node" style="left:244px;top:88px">OpenAPI</div>
-          <div class="node" style="left:236px;top:140px">SDK</div>
-          <div class="node" style="left:226px;top:192px">Sandbox</div>
-          <div class="node" style="left:28px;top:220px">REST · SOAP</div>
+          <div class="prompt">전자세금계산서 발행 코드 작성해 줘</div>
+          <svg width="336" height="272" viewBox="0 0 336 272"><g fill="none" stroke="#9FC3EE" stroke-width="1"><path d="M150 92 C190 92 196 62 222 62"/><path d="M150 106 C195 106 200 104 230 104"/><path d="M150 120 C192 120 198 146 222 146"/><path d="M150 134 C188 134 194 186 216 186"/><path d="M150 148 C180 148 186 226 210 226"/><path d="M150 148 C170 160 140 230 112 230"/></g></svg>
+          <div class="code"><b style="width:52%;background:#7FA8FF"></b><b style="width:78%"></b><b style="width:64%;margin-left:12px"></b><b style="width:70%;margin-left:12px;background:#9FE3C4"></b><b style="width:44%;margin-left:12px"></b><b style="width:30%"></b></div>
+          <div class="node k" style="left:222px;top:50px">Docs</div>
+          <div class="node" style="left:230px;top:92px">OpenAPI</div>
+          <div class="node" style="left:222px;top:134px">SDK</div>
+          <div class="node sm" style="left:216px;top:176px">Sandbox</div>
+          <div class="node sm" style="left:210px;top:216px">REST API</div>
+          <div class="node sm" style="left:52px;top:220px">SOAP API</div>
         </div></div>
         <p class="wc-desc">인증키 즉시 발급부터 무료 테스트, AI 친화적인 개발 문서까지. 개발 부담을 줄이고 효율적인 연동을 지원합니다.</p>
       </div>
@@ -308,9 +334,9 @@ body{width:1440px;font-family:Pretendard,sans-serif;color:var(--ink-900);backgro
 <section class="sec trust" id="m02-1">
   <div class="wrap split">
     <div class="panel"><div class="tp">
-      <div class="tcard top"><i></i><b>AWS 서울 리전 운영</b></div>
-      <svg class="tlines" viewBox="0 0 472 96"><g fill="none" stroke="#8FBDEB" stroke-width="1"><path d="M236 0 V40"/><path d="M12 96 V56 Q12 40 28 40 H444 Q460 40 460 56 V96"/><path d="M236 40 V96"/></g></svg>
-      <div class="trow"><div class="tcard"><i></i><b>트래픽 분산 처리</b></div><div class="tcard"><i></i><b>실시간 모니터링</b></div><div class="tcard"><i></i><b>자동 백업</b></div></div>
+      <div class="tcard top"><i><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M7 18h10.5a3.5 3.5 0 0 0 .4-6.98A6 6 0 0 0 6.3 9.6 4.2 4.2 0 0 0 7 18z"/><path d="M10.5 14v-1.2a1.5 1.5 0 0 1 3 0V14"/><rect x="9.5" y="14" width="5" height="3" rx=".6"/></svg></i><b>AWS 서울 리전 운영</b></div>
+      <svg class="tlines" viewBox="0 0 472 96"><g fill="none" stroke="#C5CCD5" stroke-width="1"><path d="M236 0 V40"/><path d="M12 96 V56 Q12 40 28 40 H444 Q460 40 460 56 V96"/><path d="M236 40 V96"/></g></svg>
+      <div class="trow"><div class="tcard"><i><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h6"/><path d="M9 12c3 0 3-6 6-6h5"/><path d="M9 12c3 0 3 6 6 6h5"/><path d="M9 12h11"/><path d="M18 4l2 2-2 2M18 10l2 2-2 2M18 16l2 2-2 2"/></svg></i><b>트래픽 분산 처리</b></div><div class="tcard"><i><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="13" rx="2"/><path d="M6 11h3l1.5-3 3 6 1.5-3h3"/><path d="M9 21h6M12 17v4"/></svg></i><b>실시간 모니터링</b></div><div class="tcard"><i><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="11" cy="6" rx="7" ry="2.5"/><path d="M4 6v6c0 1.4 3.1 2.5 7 2.5"/><path d="M4 12v6c0 1.4 3.1 2.5 7 2.5"/><path d="M18 6v4"/><path d="M15 17.5a3.5 3.5 0 1 0 1-2.5"/><path d="M15 13.5v2h2"/></svg></i><b>자동 백업</b></div></div>
     </div></div>
     <div class="side">
       <div class="eyebrow">01 운영 안정성</div>
@@ -329,9 +355,11 @@ body{width:1440px;font-family:Pretendard,sans-serif;color:var(--ink-900);backgro
 <section class="sec" id="m02-2">
   <div class="wrap split">
     <div class="panel air1">
-      <div class="docwin"><div class="bar"><i></i><i></i><i></i><span class="ai">AI로 열기</span></div>
-        <div class="body"><div class="nav"><s></s><s class="on"></s><s></s><s></s><s></s><s></s><s></s></div>
-        <div class="main"><h5>현금영수증 발행</h5><div class="ln" style="width:88%"></div><div class="ln" style="width:72%"></div><div class="ln" style="width:80%"></div><span class="chip">POST</span><span>/cashbill/issue</span><div class="ln" style="width:64%;margin-top:18px"></div><div class="ln" style="width:76%"></div></div></div></div>
+      <div class="docwin"><div class="top"><div class="lg">barobill<span>API 개발 문서</span></div><div class="sch">문서 검색</div><span class="ai">AI로 열기</span></div>
+        <div class="body"><div class="nav"><h6>시작하기</h6><p>연동 절차</p><p>인증키 발급</p><h6>문서 발행</h6><p>전자세금계산서 발행</p><p class="on">현금영수증 발행</p><p>전자문서</p><h6>데이터 조회·수집</h6><p>계좌 통합 조회</p><p>카드 통합 조회</p><p>홈택스 매입매출조회</p><h6>메시지·팩스 전송</h6><p>문자 전송</p></div>
+        <div class="main"><div class="crumb">문서 발행 › 현금영수증 발행</div><h5>현금영수증 발행</h5><div class="ln" style="width:92%"></div><div class="ln" style="width:70%"></div>
+        <div class="lbl">요청</div><div class="tbl"><div><s style="width:60px"></s><s style="width:40px"></s><s style="width:120px"></s></div><div><s style="width:72px"></s><s style="width:36px"></s><s style="width:150px"></s></div><div><s style="width:56px"></s><s style="width:44px"></s><s style="width:110px"></s></div></div>
+        <div class="lbl">예제 코드</div><div class="tabs"><b>Java</b><span>Node.js</span><span>Python</span><span>.NET</span><span>PHP</span></div><div class="ln" style="width:60%"></div><div class="ln" style="width:48%"></div></div></div></div>
       <div class="term"><div class="bar"><i></i><i></i><i></i></div>
 <pre><em>› 바로빌 현금영수증 발행 연동 코드 작성해 줘</em>
 <s>llms.txt에서 관련 문서를 찾는 중…</s>
@@ -358,7 +386,7 @@ body{width:1440px;font-family:Pretendard,sans-serif;color:var(--ink-900);backgro
 <section class="sec" id="m02-3" style="padding-top:0">
   <div class="wrap split">
     <div class="panel air2">
-      <div class="zero-big"><b>0원</b><span>월 기본료 · 연동비 · 도입비 · 유지보수비 · 기술지원비</span></div>
+      <div class="cost"><h6>도입·운영 고정비</h6><div class="tot">0원<span>API 사용료 외 추가 비용 없음</span></div><ul><li>월 기본료<b>0원</b></li><li>연동비<b>0원</b></li><li>도입비<b>0원</b></li><li>유지보수비<b>0원</b></li><li>기술지원비<b>0원</b></li></ul><div class="use">API 사용료<b>처리 건수·등록 수만큼</b></div></div>
       <div class="survey"><h6>바로빌을 선택한 이유</h6>
         <div class="sv top"><em>1</em><span>단가</span><b style="width:240px"></b></div>
         <div class="sv"><em>2</em><span>개발 환경</span><b style="width:120px"></b></div>
@@ -415,7 +443,7 @@ body{width:1440px;font-family:Pretendard,sans-serif;color:var(--ink-900);backgro
   <div class="wrap">
     <div class="case-head"><div class="eyebrow">고객 사례</div><h2 class="h2">고객이 직접 경험한 효과를<br>도입 사례로 확인하세요</h2></div>
     <div class="cases">
-      <div class="feat"><span class="ph">고객 이미지 자리</span><div class="box">
+      <div class="feat"><div class="slot"><b></b>고객 이미지 자리 · 인물 사진 우선, 없으면 제품·로고 이미지<br>(㈜더블유컨셉코리아 제공·게재 동의 필요)</div><div class="box">
         <p>“…당사가 사용하고있는 사이트와 연동되어 사이트에서 바로 세금계산서 발행되어 수 천 건에 해당하는 세금계산서를 편리하게 발행하고 있습니다.”</p>
         <div class="co">㈜더블유컨셉코리아 · 이커머스(패션 플랫폼)</div>
         <div class="meta"><em>전자세금계산서</em><em>휴폐업조회</em><span>도입 시기 2012년</span></div></div></div>

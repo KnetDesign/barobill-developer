@@ -123,3 +123,15 @@ def cta_light(W,H,path):
     save(grain(a,3.0),path)
 cta_light(1440,400,o+'cta.png')
 print('air done')
+
+# 히어로 A판(안 C): 다크 그라데이션 면만 — 형태 없음 (Dark Electric Blue 측정 팔레트)
+def dark_face(W,H,path):
+    x,y=grid(W,H); X=x*W; Y=y*H
+    a=np.zeros((H,W,3))+hexc('#030817')
+    d=np.hypot((X-W*0.5)/(W*0.75),(Y-H*1.25)/(H*1.05))
+    a=mix(a,hexc('#0A2A9E'),np.clip(1-d,0,1)**1.6)
+    a=mix(a,hexc('#1E48F5'),np.clip(1-d*1.25,0,1)**2.2*0.9)
+    d2=np.hypot((X-W*0.8)/(W*0.4),(Y-H*1.0)/(H*0.6))
+    a=mix(a,hexc('#0B6FE8'),np.clip(1-d2,0,1)**2*0.35)
+    save(grain(a,4.0),path)
+dark_face(1440,640,o+'hero.png')
