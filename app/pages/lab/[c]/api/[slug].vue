@@ -106,6 +106,19 @@ const relIcon = (slug: string) => catalog.find(x => x.slug === slug)?.icon ?? 'i
             <a href="#" class="l-link relative mt-12 inline-block text-[14px]" :class="dark && '!text-[#93b4ff]'">상황별 솔루션 보기 →</a>
           </div>
         </div>
+        <div v-else-if="p.scenarioMode === 'gallery'" class="mt-12 grid gap-5 md:grid-cols-6">
+          <component
+            :is="s.to ? 'a' : 'article'" v-for="(s, i) in p.scenarios" :key="s.title" v-reveal="(i % 3) * 90" :href="s.to ? '#' : undefined"
+            class="group flex flex-col overflow-hidden p-3 transition" :class="[i < 3 ? 'md:col-span-2' : 'md:col-span-3', c === 'b' ? 'border l-line-strong rounded-[var(--l-r-lg)]' : 'l-card', s.to && 'hover:-translate-y-0.5 hover:border-[var(--l-accent)]']"
+          >
+            <LabScenarioScreen v-if="s.screen" :kind="s.screen" :wide="i >= 3" class="rounded-[calc(var(--l-r-lg)-6px)]" />
+            <div class="px-3 pb-3 pt-5">
+              <p class="flex items-center gap-1.5 text-[13px] font-bold l-accent"><UIcon v-if="s.to" name="i-tabler-arrow-up-right" class="size-4" />{{ s.label }}</p>
+              <p class="mt-2 text-[19px] font-bold tracking-[-0.02em] l-ink">{{ s.title }}</p>
+              <p class="mt-2 text-[15px] leading-[1.65] l-ink-2">{{ s.desc }}</p>
+            </div>
+          </component>
+        </div>
         <div v-else class="mt-12 grid gap-4 md:grid-cols-3" :class="c === 'b' && 'gap-0 border-t l-line-strong md:gap-0'">
           <component :is="s.to ? 'a' : 'div'" v-for="s in p.scenarios" :key="s.title" :href="s.to ? '#' : undefined" class="group flex min-h-[160px] flex-col justify-between p-6" :class="[c === 'b' ? 'border-b py-7 l-line md:border-b-0 md:border-r md:px-6 md:first:pl-0 md:last:border-r-0' : 'l-card', s.to && 'transition hover:border-[var(--l-accent)]']">
             <p class="text-[18px] font-bold tracking-[-0.02em] l-ink">{{ s.title }}</p>

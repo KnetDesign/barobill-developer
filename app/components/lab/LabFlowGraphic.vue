@@ -11,13 +11,12 @@ import type { LabConcept } from '~/data/lab/concepts'
 
 const props = withDefaults(defineProps<{ subject: GraphicSubject; c: LabConcept; compact?: boolean }>(), { compact: false })
 const f = computed(() => props.subject.flow)
-const dark = computed(() => props.c === 'a')
+const dark = false
 </script>
 
 <template>
-  <figure class="relative w-full select-none" :aria-label="subject.message" role="img">
-    <div class="relative mx-auto w-full max-w-[560px] overflow-hidden p-6 sm:p-8" :class="dark ? 'g-dark border border-white/10' : 'g-panel'">
-      <div v-if="dark" class="pointer-events-none absolute inset-x-0 top-0 h-2/3 bg-[radial-gradient(60%_70%_at_50%_0%,rgba(51,105,231,.28),transparent)]" aria-hidden="true" />
+  <figure v-reveal class="relative w-full select-none" :aria-label="subject.message" role="img">
+    <div class="g-panel relative mx-auto w-full max-w-[560px] overflow-hidden p-6 sm:p-8">
       <!-- 흐름: 노드 3 + 연결선 -->
       <ol class="relative grid grid-cols-[1fr_auto_1fr_auto_1fr] items-center">
         <template v-for="(s, i) in f" :key="s.label">

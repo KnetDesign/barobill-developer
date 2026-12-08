@@ -8,6 +8,9 @@ export const TBD = 'TBD' as const
 
 /** 상품 그래픽의 변동 요소 — 고정 스타일(컨셉별 graphic recipe)은 바꾸지 않고 이것만 바꾼다 */
 /** 기능 카드 상단 '기능 화면' 종류 — LabFeatureScreen이 같은 그래픽 문법으로 그린다 */
+/** 활용 사례 카드 그래픽(시안 v2 'REF-088~092') — LabScenarioScreen */
+export type ScenarioScreen = 'order' | 'monthly' | 'reverse' | 'embed' | 'resell'
+
 export type FeatureScreen = 'issue' | 'reverse' | 'consign' | 'approval' | 'bulk' | 'overseas'
 
 export interface GraphicSubject {
@@ -28,8 +31,8 @@ export interface ProductDetail {
   breadcrumb: string
   hero: { h1: [string, string]; lead: string; definition: string; facts: string[] }
   pillars: { title: string; body: string; link?: string }[]
-  scenarios: { label?: string; title: string; desc?: string; flow?: string[]; to?: string }[]
-  scenarioMode: 'tabs' | 'cards'
+  scenarios: { label?: string; title: string; desc?: string; flow?: string[]; to?: string; screen?: ScenarioScreen }[]
+  scenarioMode: 'tabs' | 'cards' | 'gallery'
   features: { title: string; desc?: string; visual?: boolean; screen?: FeatureScreen }[]
   specs: [string, string][]
   security: { title: string; desc: string; tbd?: boolean }[]
@@ -68,11 +71,14 @@ export const products: Record<string, ProductDetail> = {
       { title: '막힘없는 연동', body: '인증키 자동 발급 · 인증키와 API 주소만 바꾸면 운영 전환' },
       { title: '부담 없는 비용', body: '발행 건당 과금 · 연동비·도입비 0원', link: '요금 안내 →' }
     ],
-    scenarioMode: 'tabs',
+    // 시안 v2(Figma 561:6 · 1-1) 활용 사례 5칸 — 카피는 시안 v2 원문 그대로
+    scenarioMode: 'gallery',
     scenarios: [
-      { label: '자사활용', title: '우리 회사 매출을 발행할 때', desc: '주문·전표가 생기면 자동 발행 · 입금 확인 후 발행', flow: ['주문·전표 발생', '우리 시스템이 발행 요청', '바로빌', '국세청 전송', '승인번호 확인'] },
-      { label: '회원연계', title: '고객사 명의로 대신 발행할 때', desc: '우리 서비스 안에서 고객사(회원사) 이름으로 발행', flow: ['회원사 등록', '인증서 등록', '회원사 명의 발행'] },
-      { label: '수익화', title: '고객에게 제공하고 수익을 낼 때', desc: '판매가를 직접 정해 우리 고객에게 제공', flow: ['우리 고객', '우리 서비스(판매가)', '바로빌(공급단가)'] }
+      { label: '주문·청구', title: '자사 주문·청구 시스템에서 바로 발행', desc: '홈택스 대신 자사 시스템에서 발행하고, 승인번호와 국세청 결과까지 확인합니다.', screen: 'order' },
+      { label: '월말 정산', title: '정산 시스템에서 매달 일괄 발행', desc: '월 마감한 거래처별 매출로 세금계산서를 한꺼번에 발행합니다.', screen: 'monthly' },
+      { label: '제휴 정산', title: '역발행으로 공급자 대신 작성', desc: '판매자에게 일일이 받을 필요 없이, 플랫폼이 작성하고 공급자는 승인만 합니다.', screen: 'reverse' },
+      { label: '자사 서비스에 넣기', title: 'ERP·SaaS 서비스에 기능 탑재', desc: '고객사는 우리 서비스 안에서 업무를 끝냅니다. 회원사로 등록해 고객사별로 이용합니다.', screen: 'embed', to: '/solutions/platform' },
+      { label: '재판매·리셀', title: '마진을 붙여 수익화', desc: '판매가를 직접 정해 차액을 받거나, 정해진 요율로 매월 정산받습니다.', screen: 'resell', to: '/solutions/resell' }
     ],
     features: [
       { title: '정발행', desc: '공급자가 발행', visual: true, screen: 'issue' },

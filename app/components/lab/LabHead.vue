@@ -4,7 +4,7 @@ withDefaults(defineProps<{ c: LabConcept; eyebrow?: string; title: string[]; lea
 </script>
 
 <template>
-  <div
+  <div v-reveal
     :class="[
       layout === 'split' && 'grid gap-6 lg:grid-cols-12 lg:items-end',
       layout === 'center' && 'mx-auto max-w-[760px] text-center',

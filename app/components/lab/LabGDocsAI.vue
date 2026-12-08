@@ -15,9 +15,9 @@ const term = [
 
 <template>
   <div class="relative">
-    <div class="g-panel relative aspect-[696/712] w-full max-sm:aspect-[4/5]" role="img" aria-label="바로빌 개발자 문서 화면 위에 AI 에이전트가 llms.txt와 문서를 읽고 코드를 작성하는 터미널 창">
+    <div v-reveal class="g-panel relative aspect-[696/712] w-full max-sm:aspect-[4/5]" role="img" aria-label="바로빌 개발자 문서 화면 위에 AI 에이전트가 llms.txt와 문서를 읽고 코드를 작성하는 터미널 창">
       <!-- 뒤: 문서 화면 -->
-      <div class="absolute left-[6%] top-[8%] w-[80%]">
+      <div class="absolute left-[6%] top-[8%] w-[80%]" data-pop style="--pd: 100ms">
         <LabGWindow tab="developers.barobill.co.kr">
           <div class="flex items-center justify-between border-b border-[var(--g-win-line)] px-4 py-2.5">
             <span class="flex items-center gap-2"><span class="size-3.5 rounded-[3px] bg-[var(--l-accent)]" /><span class="g-bar g-v w-16" /></span>
@@ -37,7 +37,7 @@ const term = [
         </LabGWindow>
       </div>
       <!-- 앞: 터미널 -->
-      <div class="absolute right-[5%] top-[46%] w-[68%] max-sm:top-[36%] max-sm:right-[3%] max-sm:w-[86%]">
+      <div data-pop style="--pd: 450ms" class="absolute right-[5%] top-[46%] w-[68%] max-sm:top-[36%] max-sm:right-[3%] max-sm:w-[86%]">
         <LabGWindow term label="terminal">
           <div class="space-y-2.5 px-4 py-4 text-[12px] leading-[1.55] sm:text-[13px]">
             <p v-for="l in term" :key="l.t" class="flex gap-2.5" :class="l.cls"><span class="w-3 shrink-0 font-mono" :class="l.p === '✓' ? 'text-[#4ade80]' : 'text-[#7aa2ff]'">{{ l.p }}</span><span>{{ l.t }}</span></p>
@@ -47,7 +47,7 @@ const term = [
       </div>
     </div>
     <!-- 고객 인용 노드 -->
-    <figure class="l-card relative z-10 -mt-14 ml-4 w-[min(320px,86%)] p-5 lg:absolute lg:-bottom-8 lg:-left-6 lg:m-0">
+    <figure v-reveal="500" class="g-win relative z-10 -mt-14 ml-4 w-[min(320px,86%)] p-5 lg:absolute lg:-bottom-8 lg:-left-6 lg:m-0">
       <blockquote class="text-[15px] font-bold leading-[1.55] tracking-[-0.01em] l-ink">{{ quote.text }}</blockquote>
       <figcaption class="mt-4 flex items-center gap-3">
         <span class="grid size-8 shrink-0 place-items-center rounded-full border border-dashed l-line-strong text-[9px] l-ink-3" title="파비콘 자리">ICO</span>
