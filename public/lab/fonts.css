@@ -1,0 +1,5 @@
+/* Design Lab 폰트 (로컬 파일 · /lab/assets/fonts 는 modules/lab-assets.ts 가 복사) */
+@font-face { font-family: "Pretendard Variable"; font-weight: 45 920; font-style: normal; font-display: swap; src: url("/lab/assets/fonts/PretendardVariable.woff2") format("woff2-variations"); }
+@font-face { font-family: "Inter Lab"; font-weight: 100 900; font-style: normal; font-display: swap; src: url("/lab/assets/fonts/Inter-latin-wght.woff2") format("woff2-variations"); }
+@font-face { font-family: "IBM Plex Mono"; font-weight: 400; font-style: normal; font-display: swap; src: url("/lab/assets/fonts/IBMPlexMono-400.woff2") format("woff2"); }
+@font-face { font-family: "IBM Plex Mono"; font-weight: 500; font-style: normal; font-display: swap; src: url("/lab/assets/fonts/IBMPlexMono-500.woff2") format("woff2"); }

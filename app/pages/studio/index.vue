@@ -83,6 +83,7 @@ const figmaUrl = computed(() => entry.value?.figma?.fileKey ? `https://www.figma
         <UBadge color="warning" variant="subtle" size="sm" class="hidden sm:inline-flex">{{ STUDIO.status }}</UBadge>
         <div class="ml-auto flex items-center gap-1">
           <UButton to="/studio/guide" size="sm" color="neutral" variant="ghost" icon="i-tabler-palette" class="text-white/80 hover:bg-white/10 hover:text-white">디자인 가이드</UButton>
+          <UButton to="/lab" size="sm" color="neutral" variant="ghost" icon="i-tabler-layout-board" class="text-white/80 hover:bg-white/10 hover:text-white">Design Lab</UButton>
           <UButton size="sm" color="neutral" variant="ghost" icon="i-tabler-sitemap" class="text-white/80 hover:bg-white/10 hover:text-white" @click="sitemapOpen = true">사이트맵</UButton>
           <UButton :to="realSiteUrl" target="_blank" size="sm" color="neutral" variant="ghost" icon="i-tabler-external-link" class="text-white/80 hover:bg-white/10 hover:text-white">실제 사이트 모드</UButton>
         </div>

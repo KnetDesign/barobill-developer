@@ -23,6 +23,8 @@ export default defineNuxtConfig({
       meta: [{ name: 'description', content: '바로빌 API로 전자세금계산서 발행부터 홈택스·계좌·카드 조회, 메시지·팩스 발송까지 연동하세요.' }]
     }
   },
+  // Design Lab(/lab)은 iframe·localStorage 기반 검토 도구라 클라이언트 렌더만 사용
+  routeRules: { '/lab': { ssr: false }, '/lab/**': { ssr: false } },
   colorMode: { preference: 'system', fallback: 'light', storageKey: 'bb-color-mode' },
   typescript: { strict: true }
 })
