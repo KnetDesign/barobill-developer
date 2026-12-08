@@ -4,7 +4,7 @@
  * 숫자·고객명·금액은 그리지 않는다(지어내지 않음). 스크롤 진입 시 카드가 순서대로 떠오르고 막대가 채워진다.
  */
 import type { ScenarioScreen } from '~/data/lab/products'
-defineProps<{ kind: ScenarioScreen; wide?: boolean }>()
+withDefaults(defineProps<{ kind: ScenarioScreen; wide?: boolean; module?: string }>(), { module: '세금계산서 발행' })
 const days = Array.from({ length: 35 }, (_, i) => i)
 </script>
 
@@ -16,7 +16,7 @@ const days = Array.from({ length: 35 }, (_, i) => i)
         <div class="space-y-2 p-3">
           <div v-for="n in 3" :key="n" class="flex items-center gap-2 rounded-[6px] px-2 py-1.5" :class="n === 2 ? 'bg-[#e3edff]' : ''">
             <span class="g-bar g-c w-8" /><span class="g-bar flex-1" :class="n === 2 ? 'g-k' : 'g-v'" />
-            <span v-if="n === 2" class="g-hi rounded-[5px] px-2 py-1 text-[11px] font-bold text-white">세금계산서 발행</span>
+            <span v-if="n === 2" class="g-hi rounded-[5px] px-2 py-1 text-[12px] font-bold text-white">세금계산서 발행</span>
             <span v-else class="g-bar g-c w-12" />
           </div>
         </div>
@@ -59,13 +59,13 @@ const days = Array.from({ length: 35 }, (_, i) => i)
     <div v-else-if="kind === 'embed'" class="relative m-auto w-full max-w-[400px]">
       <LabGWindow tab="우리 서비스" data-pop style="--pd: 100ms">
         <div class="flex">
-          <div class="w-[26%] space-y-2 border-r border-[var(--g-win-line)] p-3">
-            <span v-for="t in ['고객사 A', '고객사 B', '고객사 C']" :key="t" class="block rounded-[5px] px-2 py-1 text-[11px] font-semibold" :class="t === '고객사 A' ? 'bg-[#e3edff] text-[#2f6df0]' : 'l-ink-3'">{{ t }}</span>
+          <div class="w-[26%] shrink-0 space-y-2 border-r border-[var(--g-win-line)] p-2 sm:p-3">
+            <span v-for="t in ['고객사 A', '고객사 B', '고객사 C']" :key="t" class="block whitespace-nowrap rounded-[5px] px-1.5 py-1 text-[11px] font-semibold sm:px-2" :class="t === '고객사 A' ? 'bg-[#e3edff] text-[#2f6df0]' : 'l-ink-3'">{{ t }}</span>
           </div>
           <div class="flex-1 space-y-2 p-3">
             <span class="g-bar g-c w-1/2" />
-            <div class="rounded-[8px] border-2 border-dashed border-[#7fb0ff] bg-[#f3f7ff]/80 p-2.5 dark:bg-white/5" data-pop style="--pd: 500ms">
-              <p class="flex items-center justify-between"><span class="text-[11px] font-bold l-ink">세금계산서 발행</span><span class="rounded-full bg-white px-1.5 text-[11px] font-bold text-[#2f6df0] dark:bg-white/10">바로빌 API</span></p>
+            <div class="rounded-[8px] border-2 border-dashed border-[#7fb0ff] bg-[#f3f7ff]/80 p-2.5" data-pop style="--pd: 500ms">
+              <p class="flex items-center justify-between"><span class="text-[12px] font-bold l-ink">{{ module }}</span><span class="rounded-full bg-white px-1.5 text-[11px] font-bold text-[#2f6df0]">바로빌 API</span></p>
               <p class="mt-2 flex gap-1.5"><span class="g-bar g-v flex-1" /><span class="g-hi h-[14px] w-12 rounded-[4px]" /></p>
             </div>
             <span class="g-bar g-c w-2/3" />

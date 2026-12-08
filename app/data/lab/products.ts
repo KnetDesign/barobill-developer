@@ -3,6 +3,8 @@
  * 출처: docs/wireframe/PRODUCT.md (화면설계서 원문 verbatim). 카피를 여기서 고치지 않는다 — 원본(화면설계서)을 고친다.
  * 'TBD' = 화면설계서상 미확정 값. 시안에서는 점선 자리로 표시한다(가짜 값 금지).
  */
+import { slots, type SlotScene } from './slots'
+
 export type ProductType = '발행' | '조회' | '발송' | '검증' | '구축형'
 export const TBD = 'TBD' as const
 
@@ -31,7 +33,7 @@ export interface ProductDetail {
   breadcrumb: string
   hero: { h1: [string, string]; lead: string; definition: string; facts: string[] }
   pillars: { title: string; body: string; link?: string }[]
-  scenarios: { label?: string; title: string; desc?: string; flow?: string[]; to?: string; screen?: ScenarioScreen }[]
+  scenarios: { label?: string; title: string; desc?: string; flow?: string[]; to?: string; screen?: ScenarioScreen; scene?: SlotScene; module?: string }[]
   scenarioMode: 'tabs' | 'cards' | 'gallery'
   features: { title: string; desc?: string; visual?: boolean; screen?: FeatureScreen }[]
   specs: [string, string][]
@@ -156,12 +158,9 @@ export const products: Record<string, ProductDetail> = {
       { title: '막힘없는 연동', body: '계좌·홈택스와 같은 인증키' },
       { title: '부담 없는 비용', body: '카드당 월정액' }
     ],
-    scenarioMode: 'cards',
-    scenarios: [
-      { title: '카드사 CSV를 내려받아 올릴 때' },
-      { title: '지출결의·영수증 처리를 줄일 때' },
-      { title: '고객사 법인카드 내역을 보여 줄 때', to: '/solutions/platform', desc: 'SaaS·플랫폼에 탑재 →' }
-    ],
+    /** 시안 v2(Figma 571) 활용 사례 5카드 — 문구·장면은 slots.ts */
+    scenarioMode: 'gallery',
+    scenarios: slots.card!.cards,
     features: [
       { title: '승인·매입 선택', desc: '경비 처리엔 승인, 정산엔 매입', visual: true, screen: 'approval' },
       { title: '카드 대량 등록', visual: true, screen: 'bulk' },

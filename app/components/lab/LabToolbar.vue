@@ -9,7 +9,8 @@ const rest = computed(() => route.path.replace(/^\/lab\/[abc]/, '').replace(/^\/
 const pages = [
   { label: '메인', path: '' },
   { label: '1-1 전자세금계산서', path: '/api/tax-invoice' },
-  { label: '1-4 카드 통합 조회', path: '/api/card' }
+  { label: '1-4 카드 통합 조회', path: '/api/card' },
+  { label: '슬롯 검토', path: '/slots' }
 ]
 const name = computed(() => concepts.find(x => x.id === props.c)?.name)
 </script>

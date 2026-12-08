@@ -106,7 +106,8 @@ const relIcon = (slug: string) => catalog.find(x => x.slug === slug)?.icon ?? 'i
             :is="s.to ? 'a' : 'article'" v-for="(s, i) in p.scenarios" :key="s.title" v-reveal="(i % 3) * 90" :href="s.to ? '#' : undefined"
             class="group flex flex-col overflow-hidden p-3 transition" :class="[i < 3 ? 'md:col-span-2' : 'md:col-span-3', c === 'b' ? 'border l-line-strong rounded-[var(--l-r-lg)]' : 'l-card', s.to && 'hover:-translate-y-0.5 hover:border-[var(--l-accent)]']"
           >
-            <LabScenarioScreen v-if="s.screen" :kind="s.screen" :wide="i >= 3" class="rounded-[calc(var(--l-r-lg)-6px)]" />
+            <LabScenarioScreen v-if="s.screen" :kind="s.screen" :module="s.module" :wide="i >= 3" class="rounded-[calc(var(--l-r-lg)-6px)]" />
+            <LabSlotScene v-else-if="s.scene" :scene="s.scene" class="rounded-[calc(var(--l-r-lg)-6px)]" />
             <div class="px-3 pb-3 pt-5">
               <p class="flex items-center gap-1.5 text-[13px] font-bold l-accent"><UIcon v-if="s.to" name="i-tabler-arrow-up-right" class="size-4" />{{ s.label }}</p>
               <p class="mt-2 text-[19px] font-bold tracking-[-0.02em] l-ink">{{ s.title }}</p>
