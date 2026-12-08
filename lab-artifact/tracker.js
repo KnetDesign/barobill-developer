@@ -12,7 +12,7 @@ export const STATUS = [
 ]
 const stLabel = id => STATUS.find(s => s.id === id)?.label || '설계'
 
-export function createTracker({ toast }) {
+export function createTracker({ toast, applied = () => [] }) {
   const $ = s => document.querySelector(s)
   const T = { map: {}, shared: false, me: null, user: null, db: null, mcp: null, q: '', st: 'all', mine: false, nofig: false, sec: null, shots: {} }
   const LKEY = 'bbl-track-v1'
@@ -56,6 +56,9 @@ export function createTracker({ toast }) {
   const rec = s => T.map[s.id] || {}
   const changed = s => { const r = rec(s); return !!r.wfHash && r.wfHash !== s.hash }
   const statusOf = s => rec(s).status || 'wire'
+  /* 와이어프레임 화면에서 이 섹션에 넣은 디자인 조각 수 (예전 배치는 페이지+섹션 이름으로 맞춤) */
+  const norm = t => String(t || '').replace(/\s*DARK$/, '').trim()
+  const designs = s => applied().filter(a => a.secKey ? a.secKey === s.id : (a.pageId === s.page.id && norm(a.section) === s.name)).length
   function match(s) {
     if (T.st !== 'all' && statusOf(s) !== T.st) return false
     if (T.mine && (!T.me || rec(s).owner !== T.me)) return false
@@ -94,7 +97,7 @@ export function createTracker({ toast }) {
       const bar = STATUS.map(st => { const c = p.sections.filter(s => statusOf({ ...s, page: p }) === st.id).length; return c ? `<i class="st-${st.id}" style="flex:${c}"></i>` : '' }).join('')
       return `<section class="tk-page"><header class="tk-ph"><h3>${esc(p.title)}</h3><span class="tk-pn">${total}</span><span class="tk-bar">${bar}</span></header>
         ${rows.map(s => { const r = rec(s); return `<a class="tk-row" href="#s/${s.id}"><span class="tk-st st-${statusOf(s)}">${stLabel(statusOf(s))}</span><span class="tk-name">${esc(s.name)}</span>
-          <span class="tk-meta">${changed(s) ? '<em class="tk-tag tk-tag--hot">설계 변경</em>' : ''}${r.figma ? '<em class="tk-tag">Figma</em>' : ''}${s.todo ? `<em class="tk-todo" title="남은 일 표시">${s.todo}</em>` : ''}${avatar(r.owner, ps)}</span></a>` }).join('')}</section>`
+          <span class="tk-meta">${changed(s) ? '<em class="tk-tag tk-tag--hot">설계 변경</em>' : ''}${designs(s) ? `<em class="tk-tag tk-tag--ds">시안 ${designs(s)}</em>` : ''}${r.figma ? '<em class="tk-tag">Figma</em>' : ''}${s.todo ? `<em class="tk-todo" title="남은 일 표시">${s.todo}</em>` : ''}${avatar(r.owner, ps)}</span></a>` }).join('')}</section>`
     }).join('')
     box.innerHTML = groups || '<p class="tk-empty">조건에 맞는 섹션이 없습니다.</p>'
     $('#tk-sync').textContent = T.shared ? '팀 공유 저장' : '이 브라우저에만 저장'
@@ -115,6 +118,9 @@ export function createTracker({ toast }) {
       ? `${avatar(r.owner, ps)}<span>${esc(ps[r.owner]?.name || '담당자')}</span>${r.owner === T.me ? '<button type="button" class="tk-link" data-unown>내려놓기</button>' : ''}`
       : `<span class="tk-muted">담당 없음</span>${T.me ? '<button type="button" class="tk-link" data-own>내가 맡기</button>' : ''}`
     $('#sc-changed').hidden = !changed(s)
+    const n = designs(s)
+    $('#sc-open').href = n ? `#workspace/${s.id}` : `#workspace/${s.id}/pick`
+    $('#sc-open').textContent = n ? `디자인 ${n}개 · 나란히 보기 →` : '와이어프레임에서 디자인 넣기 →'
     $('#sc-todo').innerHTML = s.todos.length ? s.todos.map(t => `<li><em class="tk-tag">${esc(t.flag)}</em><span>${esc(t.text)}</span></li>`).join('') : '<li class="tk-muted">원문에 남은 일 표시가 없습니다.</li>'
     $('#sc-todo-n').textContent = s.todo || ''
     const note = $('#sc-note'); if (document.activeElement !== note) note.value = r.note || ''

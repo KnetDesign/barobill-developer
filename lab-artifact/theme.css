@@ -111,3 +111,11 @@ body.lab-body:has(.vdl[data-theme="light"]) { background: #fff; }
 .ws-stage.split .ws-cap--l { left: 12px; }
 .ws-stage.split .ws-cap--r { left: calc(50% + 16px); background: var(--vdl-accent); }
 .vseg button:disabled { opacity: .4; cursor: default; }
+/* 나란히 보기에서는 양옆 패널을 접는다 (슬롯을 고르면 편집 패널만 다시 열림) */
+#view-workspace .ws-body.wide { grid-template-columns: 0 minmax(0, 1fr) 0; }
+#view-workspace .ws-body.wide .ws-pages, #view-workspace .ws-body.wide .ws-insp { visibility: hidden; border: 0; }
+#view-workspace .ws-body.split-edit { grid-template-columns: 0 minmax(0, 1fr) 380px; }
+.sc-hrow { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; }
+.sc-hrow .sc-h { margin-bottom: 0; }
+.sc-hrow { margin-bottom: 12px; }
+.tk-tag--ds { background: color-mix(in srgb, var(--vdl-accent) 14%, transparent); color: var(--vdl-accent); }

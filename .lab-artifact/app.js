@@ -1709,7 +1709,7 @@
     { id: "done", label: "\uD655\uC815" }
   ];
   var stLabel = (id) => STATUS.find((s) => s.id === id)?.label || "\uC124\uACC4";
-  function createTracker({ toast: toast2 }) {
+  function createTracker({ toast: toast2, applied = () => [] }) {
     const $2 = (s) => document.querySelector(s);
     const T = { map: {}, shared: false, me: null, user: null, db: null, mcp: null, q: "", st: "all", mine: false, nofig: false, sec: null, shots: {} };
     const LKEY = "bbl-track-v1";
@@ -1787,6 +1787,8 @@
       return !!r.wfHash && r.wfHash !== s.hash;
     };
     const statusOf = (s) => rec(s).status || "wire";
+    const norm = (t) => String(t || "").replace(/\s*DARK$/, "").trim();
+    const designs = (s) => applied().filter((a) => a.secKey ? a.secKey === s.id : a.pageId === s.page.id && norm(a.section) === s.name).length;
     function match(s) {
       if (T.st !== "all" && statusOf(s) !== T.st) return false;
       if (T.mine && (!T.me || rec(s).owner !== T.me)) return false;
@@ -1838,7 +1840,7 @@
         ${rows.map((s) => {
           const r = rec(s);
           return `<a class="tk-row" href="#s/${s.id}"><span class="tk-st st-${statusOf(s)}">${stLabel(statusOf(s))}</span><span class="tk-name">${esc(s.name)}</span>
-          <span class="tk-meta">${changed(s) ? '<em class="tk-tag tk-tag--hot">\uC124\uACC4 \uBCC0\uACBD</em>' : ""}${r.figma ? '<em class="tk-tag">Figma</em>' : ""}${s.todo ? `<em class="tk-todo" title="\uB0A8\uC740 \uC77C \uD45C\uC2DC">${s.todo}</em>` : ""}${avatar(r.owner, ps)}</span></a>`;
+          <span class="tk-meta">${changed(s) ? '<em class="tk-tag tk-tag--hot">\uC124\uACC4 \uBCC0\uACBD</em>' : ""}${designs(s) ? `<em class="tk-tag tk-tag--ds">\uC2DC\uC548 ${designs(s)}</em>` : ""}${r.figma ? '<em class="tk-tag">Figma</em>' : ""}${s.todo ? `<em class="tk-todo" title="\uB0A8\uC740 \uC77C \uD45C\uC2DC">${s.todo}</em>` : ""}${avatar(r.owner, ps)}</span></a>`;
         }).join("")}</section>`;
       }).join("");
       box.innerHTML = groups || '<p class="tk-empty">\uC870\uAC74\uC5D0 \uB9DE\uB294 \uC139\uC158\uC774 \uC5C6\uC2B5\uB2C8\uB2E4.</p>';
@@ -1862,6 +1864,9 @@
       $2("#sc-status").innerHTML = STATUS.map((st) => `<button type="button" class="${statusOf(s) === st.id ? "on" : ""}" data-setst="${st.id}">${st.label}</button>`).join("");
       $2("#sc-owner").innerHTML = r.owner ? `${avatar(r.owner, ps)}<span>${esc(ps[r.owner]?.name || "\uB2F4\uB2F9\uC790")}</span>${r.owner === T.me ? '<button type="button" class="tk-link" data-unown>\uB0B4\uB824\uB193\uAE30</button>' : ""}` : `<span class="tk-muted">\uB2F4\uB2F9 \uC5C6\uC74C</span>${T.me ? '<button type="button" class="tk-link" data-own>\uB0B4\uAC00 \uB9E1\uAE30</button>' : ""}`;
       $2("#sc-changed").hidden = !changed(s);
+      const n = designs(s);
+      $2("#sc-open").href = n ? `#workspace/${s.id}` : `#workspace/${s.id}/pick`;
+      $2("#sc-open").textContent = n ? `\uB514\uC790\uC778 ${n}\uAC1C \xB7 \uB098\uB780\uD788 \uBCF4\uAE30 \u2192` : "\uC640\uC774\uC5B4\uD504\uB808\uC784\uC5D0\uC11C \uB514\uC790\uC778 \uB123\uAE30 \u2192";
       $2("#sc-todo").innerHTML = s.todos.length ? s.todos.map((t) => `<li><em class="tk-tag">${esc(t.flag)}</em><span>${esc(t.text)}</span></li>`).join("") : '<li class="tk-muted">\uC6D0\uBB38\uC5D0 \uB0A8\uC740 \uC77C \uD45C\uC2DC\uAC00 \uC5C6\uC2B5\uB2C8\uB2E4.</li>';
       $2("#sc-todo-n").textContent = s.todo || "";
       const note = $2("#sc-note");
@@ -2138,7 +2143,7 @@ html:not(.bbl-wire) .bbl-host::before, html:not(.bbl-wire) .bbl-host::after { vi
 html.bbl-wire .bbl-mount { display: none !important; }
 .bbl-mount { position: absolute; inset: 0; z-index: 3; display: block; }`;
   var CSS_URL = new URL("design-components.css", location.href).href;
-  var W = { wfReady: false, wfInfo: null, doc: null, pick: false, view: "design", selected: null, hover: null, mounts: /* @__PURE__ */ new Map(), pages: [], current: "", natW: 1828, missing: /* @__PURE__ */ new Set(), stale: /* @__PURE__ */ new Set() };
+  var W = { wfReady: false, wfInfo: null, doc: null, pick: false, view: "design", selected: null, hover: null, mounts: /* @__PURE__ */ new Map(), pages: [], current: "", natW: 1828, ann: true, annAuto: true, missing: /* @__PURE__ */ new Set(), stale: /* @__PURE__ */ new Set() };
   function scrollWf(el, center) {
     const win = el?.ownerDocument?.defaultView;
     if (!win) return;
@@ -2175,6 +2180,17 @@ html.bbl-wire .bbl-mount { display: none !important; }
     return `${el.tagName.toLowerCase()}.${cls}|${txt}`;
   }
   var clean = (s) => (s || "").replace(/\s+/g, " ").trim();
+  function secKeyOf(sec, page) {
+    if (!sec || !page) return null;
+    return sec.id || `${page.id}-s${Array.from(page.querySelectorAll(":scope .sec")).indexOf(sec) + 1}`;
+  }
+  function secEl(key) {
+    if (!W.doc || !key) return null;
+    const byId = W.doc.getElementById(key);
+    if (byId?.classList.contains("sec")) return byId;
+    const m = key.match(/^(.*)-s(\d+)$/);
+    return m ? W.doc.getElementById(m[1])?.querySelectorAll(":scope .sec")[+m[2] - 1] || null : null;
+  }
   function describe(el) {
     const key = pathOf(el);
     if (!key) return null;
@@ -2186,6 +2202,7 @@ html.bbl-wire .bbl-mount { display: none !important; }
       pageId: page.id,
       pageTitle: clean(page.querySelector(".page-title h2")?.textContent) || page.id,
       section: clean(el.closest(".sec")?.querySelector(".sec-name")?.textContent),
+      secKey: secKeyOf(el.closest(".sec"), page),
       label: `${cls.length ? "." + cls.join(".") : el.tagName.toLowerCase()}${dim ? ` \xB7 ${dim}` : text ? ` \xB7 \u201C${text}\u201D` : ""}`,
       fingerprint: fingerprintOf(el),
       size: `${Math.round(r.width)}\xD7${Math.round(r.height)}`
@@ -2282,11 +2299,43 @@ html.bbl-wire .bbl-mount { display: none !important; }
     $("#pickhint").hidden = !v;
     drawBar();
   }
+  function natWidth(doc) {
+    const w = doc.querySelector(".wrap");
+    return w ? Math.ceil(w.getBoundingClientRect().width) : Math.max(doc.documentElement.scrollWidth, 1828);
+  }
+  function applyAnn(doc) {
+    const cb = doc?.getElementById("hideAnn");
+    if (cb && cb.checked === W.ann) {
+      cb.checked = !W.ann;
+      cb.dispatchEvent(new Event("change", { bubbles: true }));
+    }
+  }
+  function setAnn(v) {
+    W.ann = v;
+    W.annAuto = false;
+    applyAnn(W.doc);
+    applyAnn($("#wf2").contentDocument);
+    if (W.doc) W.natW = natWidth(W.doc);
+    layoutFrame();
+    drawBar();
+  }
   function setView(v) {
+    if (v !== "split" && W.view === "split" && W.annAuto && !W.ann) {
+      W.ann = true;
+      applyAnn(W.doc);
+      if (W.doc) W.natW = natWidth(W.doc);
+    }
+    if (v === "split" && W.annAuto && W.ann) {
+      W.ann = false;
+      applyAnn(W.doc);
+      applyAnn($("#wf2").contentDocument);
+      if (W.doc) W.natW = natWidth(W.doc);
+    }
     W.view = v;
     W.doc?.documentElement.classList.toggle("bbl-wire", v === "wire");
     $("#stage").classList.toggle("split", v === "split");
     if (v === "split") loadTwin();
+    drawInspector();
     layoutFrame();
     drawBar();
   }
@@ -2302,6 +2351,7 @@ html.bbl-wire .bbl-mount { display: none !important; }
       st.textContent = IFRAME_CSS;
       d.head.appendChild(st);
       d.documentElement.classList.add("bbl-wire");
+      applyAnn(d);
       d.defaultView.addEventListener("scroll", () => syncTwin(d.defaultView, W.doc?.defaultView), { passive: true });
       syncTwin(W.doc?.defaultView, d.defaultView);
     };
@@ -2364,23 +2414,35 @@ html.bbl-wire .bbl-mount { display: none !important; }
       syncTwin(doc.defaultView, $("#wf2").contentWindow);
     }, { passive: true });
     new doc.defaultView.ResizeObserver(() => {
-      const n = Math.max(doc.documentElement.scrollWidth, 1828);
+      const n = natWidth(doc);
       if (n !== W.natW) {
         W.natW = n;
         layoutFrame();
       }
-    }).observe(doc.documentElement);
+    }).observe(doc.querySelector(".wrap") || doc.documentElement);
     W.pages = Array.from(doc.querySelectorAll(".page")).filter((p) => p.id).map((p) => ({ id: p.id, title: clean(p.querySelector(".page-title h2")?.textContent) || p.id }));
     W.mounts.clear();
     W.missing.clear();
     W.stale.clear();
     doc.documentElement.classList.toggle("bbl-wire", W.view === "wire");
-    W.natW = Math.max(doc.documentElement.scrollWidth, 1828);
+    applyAnn(doc);
+    W.natW = natWidth(doc);
     layoutFrame();
     syncSlots();
     trackScroll();
     $("#loading").hidden = true;
     if (W.view === "split") loadTwin();
+    goSec();
+  }
+  function goSec() {
+    const el = secEl(W.goSec);
+    if (!el) return;
+    W.goSec = null;
+    if (W.goPick) {
+      if (W.view !== "design") setView("design");
+      setPick(true);
+    } else if (W.view !== "split") setView("split");
+    setTimeout(() => scrollWf(el), 60);
   }
   function trackScroll() {
     if (!W.doc) return;
@@ -2414,6 +2476,7 @@ html.bbl-wire .bbl-mount { display: none !important; }
     $("#v-wire").classList.toggle("on", W.view === "wire");
     $("#v-split").classList.toggle("on", W.view === "split");
     $("#z-fit").disabled = $("#z-100").disabled = W.view === "split";
+    $("#ann").classList.toggle("on", W.ann);
     $("#z-fit").classList.toggle("on", zoom === "fit");
     $("#z-100").classList.toggle("on", zoom === "100");
     const miss = W.missing.size, stale = W.stale.size;
@@ -2427,6 +2490,8 @@ html.bbl-wire .bbl-mount { display: none !important; }
   var pickerTab = "components";
   function drawInspector() {
     const box = $("#insp");
+    $(".ws-body").classList.toggle("wide", W.view === "split" && !W.selected);
+    $(".ws-body").classList.toggle("split-edit", W.view === "split" && !!W.selected);
     const s = W.selected;
     if (!s) {
       const list = Object.values(S.assignments).filter((a2) => a2.pageId === W.current);
@@ -2546,7 +2611,7 @@ html.bbl-wire .bbl-mount { display: none !important; }
     }
     let view = "pages";
     if (h === "board") view = "board";
-    else if (h === "workspace") view = "workspace";
+    else if (h === "workspace" || h.startsWith("workspace/")) view = "workspace";
     else if (h.startsWith("explore")) view = "explore";
     else if (h.startsWith("s/")) view = "section";
     for (const v of ["pages", "section", "explore", "workspace", "board"]) $(`#view-${v}`).hidden = v !== view;
@@ -2558,7 +2623,12 @@ html.bbl-wire .bbl-mount { display: none !important; }
     if (view === "board") drawBoard();
     if (view === "explore") EX.show(h.split("/").slice(1));
     if (view === "workspace") {
-      requestAnimationFrame(layoutFrame);
+      W.goSec = h.split("/")[1] || null;
+      W.goPick = h.split("/")[2] === "pick";
+      requestAnimationFrame(() => {
+        layoutFrame();
+        goSec();
+      });
       fitThumbs(document);
     }
     window.scrollTo(0, 0);
@@ -2579,6 +2649,7 @@ html.bbl-wire .bbl-mount { display: none !important; }
     else if (t.id === "v-design") setView("design");
     else if (t.id === "v-wire") setView("wire");
     else if (t.id === "v-split") setView("split");
+    else if (t.id === "ann") setAnn(!W.ann);
     else if (t.id === "z-fit") {
       zoom = "fit";
       layoutFrame();
@@ -2783,7 +2854,7 @@ html.bbl-wire .bbl-mount { display: none !important; }
     };
     setTimeout(() => go(20), 80);
   }
-  var TK = createTracker({ toast });
+  var TK = createTracker({ toast, applied: () => Object.values(S.assignments) });
   var themeBtn = $("#theme");
   function setTheme(t) {
     $(".vdl").dataset.theme = t;

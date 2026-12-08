@@ -97,7 +97,7 @@ html.bbl-wire .bbl-mount { display: none !important; }
 .bbl-mount { position: absolute; inset: 0; z-index: 3; display: block; }`
 
 const CSS_URL = new URL('design-components.css', location.href).href
-const W = { wfReady: false, wfInfo: null, doc: null, pick: false, view: 'design', selected: null, hover: null, mounts: new Map(), pages: [], current: '', natW: 1828, missing: new Set(), stale: new Set() }
+const W = { wfReady: false, wfInfo: null, doc: null, pick: false, view: 'design', selected: null, hover: null, mounts: new Map(), pages: [], current: '', natW: 1828, ann: true, annAuto: true, missing: new Set(), stale: new Set() }
 function scrollWf(el, center) {
   const win = el?.ownerDocument?.defaultView
   if (!win) return
@@ -126,6 +126,18 @@ function fingerprintOf(el) {
   return `${el.tagName.toLowerCase()}.${cls}|${txt}`
 }
 const clean = s => (s || '').replace(/\s+/g, ' ').trim()
+/* 작업 현황의 섹션 id와 같은 규칙: .sec에 id가 있으면 그것, 없으면 페이지 안 순번 */
+function secKeyOf(sec, page) {
+  if (!sec || !page) return null
+  return sec.id || `${page.id}-s${Array.from(page.querySelectorAll(':scope .sec')).indexOf(sec) + 1}`
+}
+function secEl(key) {
+  if (!W.doc || !key) return null
+  const byId = W.doc.getElementById(key)
+  if (byId?.classList.contains('sec')) return byId
+  const m = key.match(/^(.*)-s(\d+)$/)
+  return m ? W.doc.getElementById(m[1])?.querySelectorAll(':scope .sec')[+m[2] - 1] || null : null
+}
 function describe(el) {
   const key = pathOf(el)
   if (!key) return null
@@ -136,6 +148,7 @@ function describe(el) {
     key, pageId: page.id,
     pageTitle: clean(page.querySelector('.page-title h2')?.textContent) || page.id,
     section: clean(el.closest('.sec')?.querySelector('.sec-name')?.textContent),
+    secKey: secKeyOf(el.closest('.sec'), page),
     label: `${cls.length ? '.' + cls.join('.') : el.tagName.toLowerCase()}${dim ? ` · ${dim}` : text ? ` · “${text}”` : ''}`,
     fingerprint: fingerprintOf(el), size: `${Math.round(r.width)}×${Math.round(r.height)}`
   }
@@ -213,11 +226,30 @@ function setPick(v) {
   $('#pickhint').hidden = !v
   drawBar()
 }
+/* 원본 너비: .wrap은 고정 폭(화면 폭·주석 여부에 따라 바뀜)이라 iframe 폭과 무관하게 잴 수 있다 */
+function natWidth(doc) {
+  const w = doc.querySelector('.wrap')
+  return w ? Math.ceil(w.getBoundingClientRect().width) : Math.max(doc.documentElement.scrollWidth, 1828)
+}
+/* 설계 주석(오른쪽 320px 칼럼): 원본의 #hideAnn 스위치를 그대로 쓴다 */
+function applyAnn(doc) {
+  const cb = doc?.getElementById('hideAnn')
+  if (cb && cb.checked === W.ann) { cb.checked = !W.ann; cb.dispatchEvent(new Event('change', { bubbles: true })) }
+}
+function setAnn(v) {
+  W.ann = v; W.annAuto = false
+  applyAnn(W.doc); applyAnn($('#wf2').contentDocument)
+  if (W.doc) W.natW = natWidth(W.doc)
+  layoutFrame(); drawBar()
+}
 function setView(v) {
+  if (v !== 'split' && W.view === 'split' && W.annAuto && !W.ann) { W.ann = true; applyAnn(W.doc); if (W.doc) W.natW = natWidth(W.doc) }
+  if (v === 'split' && W.annAuto && W.ann) { W.ann = false; applyAnn(W.doc); applyAnn($('#wf2').contentDocument); if (W.doc) W.natW = natWidth(W.doc) }
   W.view = v
   W.doc?.documentElement.classList.toggle('bbl-wire', v === 'wire')
   $('#stage').classList.toggle('split', v === 'split')
   if (v === 'split') loadTwin()
+  drawInspector()
   layoutFrame(); drawBar()
 }
 /* 나란히 보기: 왼쪽에 와이어 원본 사본, 오른쪽에 디자인 적용본. 스크롤은 서로 따라간다 */
@@ -231,6 +263,7 @@ function loadTwin() {
     if (!d) return
     const st = d.createElement('style'); st.textContent = IFRAME_CSS; d.head.appendChild(st)
     d.documentElement.classList.add('bbl-wire')
+    applyAnn(d)
     d.defaultView.addEventListener('scroll', () => syncTwin(d.defaultView, W.doc?.defaultView), { passive: true })
     syncTwin(W.doc?.defaultView, d.defaultView)
   }
@@ -279,16 +312,26 @@ function onFrameLoad() {
   }, true)
   doc.addEventListener('keydown', keys)
   doc.defaultView.addEventListener('scroll', () => { trackScroll(); syncTwin(doc.defaultView, $('#wf2').contentWindow) }, { passive: true })
-  new doc.defaultView.ResizeObserver(() => { const n = Math.max(doc.documentElement.scrollWidth, 1828); if (n !== W.natW) { W.natW = n; layoutFrame() } }).observe(doc.documentElement)
+  new doc.defaultView.ResizeObserver(() => { const n = natWidth(doc); if (n !== W.natW) { W.natW = n; layoutFrame() } }).observe(doc.querySelector('.wrap') || doc.documentElement)
   W.pages = Array.from(doc.querySelectorAll('.page')).filter(p => p.id).map(p => ({ id: p.id, title: clean(p.querySelector('.page-title h2')?.textContent) || p.id }))
   W.mounts.clear(); W.missing.clear(); W.stale.clear()
   doc.documentElement.classList.toggle('bbl-wire', W.view === 'wire')
-  W.natW = Math.max(doc.documentElement.scrollWidth, 1828)
+  applyAnn(doc)
+  W.natW = natWidth(doc)
   layoutFrame()
   syncSlots()
   trackScroll()
   $('#loading').hidden = true
   if (W.view === 'split') loadTwin()
+  goSec()
+}
+/* 작업 현황에서 넘어온 섹션: 나란히 보기로 열고 그 섹션으로 */
+function goSec() {
+  const el = secEl(W.goSec)
+  if (!el) return
+  W.goSec = null
+  if (W.goPick) { if (W.view !== 'design') setView('design'); setPick(true) } else if (W.view !== 'split') setView('split')
+  setTimeout(() => scrollWf(el), 60)
 }
 function trackScroll() {
   if (!W.doc) return
@@ -312,6 +355,7 @@ function drawBar() {
   $('#m-browse').classList.toggle('on', !W.pick); $('#m-pick').classList.toggle('on', W.pick)
   $('#v-design').classList.toggle('on', W.view === 'design'); $('#v-wire').classList.toggle('on', W.view === 'wire'); $('#v-split').classList.toggle('on', W.view === 'split')
   $('#z-fit').disabled = $('#z-100').disabled = W.view === 'split'
+  $('#ann').classList.toggle('on', W.ann)
   $('#z-fit').classList.toggle('on', zoom === 'fit'); $('#z-100').classList.toggle('on', zoom === '100')
   const miss = W.missing.size, stale = W.stale.size
   $('#warn').innerHTML = `${miss ? `<span class="vtag vtag--hot" title="화면설계서가 바뀌어 위치를 찾지 못한 배치">위치 없음 ${miss}</span>` : ''}${stale ? `<span class="vtag vtag--hot" title="같은 위치지만 원본 내용이 달라진 배치">확인 필요 ${stale}</span>` : ''}`
@@ -324,6 +368,7 @@ function drawPages() {
 let pickerTab = 'components'
 function drawInspector() {
   const box = $('#insp')
+  $('.ws-body').classList.toggle('wide', W.view === 'split' && !W.selected); $('.ws-body').classList.toggle('split-edit', W.view === 'split' && !!W.selected)
   const s = W.selected
   if (!s) {
     const list = Object.values(S.assignments).filter(a => a.pageId === W.current)
@@ -428,7 +473,7 @@ function route() {
   if (h === 'dictionary') { location.replace('#explore/components'); return }
   let view = 'pages'
   if (h === 'board') view = 'board'
-  else if (h === 'workspace') view = 'workspace'
+  else if (h === 'workspace' || h.startsWith('workspace/')) view = 'workspace'
   else if (h.startsWith('explore')) view = 'explore'
   else if (h.startsWith('s/')) view = 'section'
   for (const v of ['pages', 'section', 'explore', 'workspace', 'board']) $(`#view-${v}`).hidden = v !== view
@@ -439,7 +484,7 @@ function route() {
   if (view === 'section') TK.showSection(h.slice(2))
   if (view === 'board') drawBoard()
   if (view === 'explore') EX.show(h.split('/').slice(1))
-  if (view === 'workspace') { requestAnimationFrame(layoutFrame); fitThumbs(document) }
+  if (view === 'workspace') { W.goSec = h.split('/')[1] || null; W.goPick = h.split('/')[2] === 'pick'; requestAnimationFrame(() => { layoutFrame(); goSec() }); fitThumbs(document) }
   window.scrollTo(0, 0)
 }
 
@@ -457,6 +502,7 @@ document.addEventListener('click', (e) => {
   else if (t.id === 'v-design') setView('design')
   else if (t.id === 'v-wire') setView('wire')
   else if (t.id === 'v-split') setView('split')
+  else if (t.id === 'ann') setAnn(!W.ann)
   else if (t.id === 'z-fit') { zoom = 'fit'; layoutFrame(); drawBar() }
   else if (t.id === 'z-100') { zoom = '100'; layoutFrame(); drawBar() }
   else if (t.id === 'ws-sample' || ds.act === 'sample') placeSample()
@@ -544,7 +590,7 @@ function goPage(id) {
   const go = (n) => { const el = W.doc?.getElementById(id); if (el) scrollWf(el); else if (n > 0) setTimeout(() => go(n - 1), 250) }
   setTimeout(() => go(20), 80)
 }
-const TK = createTracker({ toast })
+const TK = createTracker({ toast, applied: () => Object.values(S.assignments) })
 const themeBtn = $('#theme')
 function setTheme(t) { $('.vdl').dataset.theme = t; themeBtn.textContent = t === 'dark' ? '밝게' : '어둡게'; try { localStorage.setItem('bbl-theme', t) } catch { /* noop */ } }
 setTheme((() => { try { return localStorage.getItem('bbl-theme') } catch { return null } })() || 'light')
