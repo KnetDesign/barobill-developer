@@ -11,6 +11,16 @@
 | 2026-11-27 | 기술 | Nuxt 4 / Nuxt UI v4 / Tailwind v4 / Pretendard | 지침 |
 | 2026-11-27 | 토큰 | 원본 `design-tokens/tokens.json`, Figma↔코드 단방향 승인 흐름(무조건 덮어쓰기 금지) | 지침 |
 
+| 2026-12-08 | 디자인 에이전트 | 제안 v0.2 승인(zealous-lamport 브랜치 `docs/agent/PROPOSAL.md`) | 사용자 승인 |
+| 2026-12-08 | 컬러 계열 | 히어로만 Dark Electric Blue, 본문·CTA·푸터는 Light Air Blue | 사용자 지시 |
+| 2026-12-08 | 메인 A/B | 기존 A/B 확정 보류, 방향 라운드 후 재비교 | v0.2 계획 |
+
+## 세션 간 충돌 (2026-12-08, 결정 필요 — `docs/SESSIONS_SYNC.md`)
+- `/lab` 라우트: 세 브랜치가 서로 다른 도구로 사용
+- 사이트 다크모드: 제거(bold-noether) vs 다크 시안 추가(zealous-lamport) vs CLAUDE.md Light/Dark 동시 검수
+- 디자인 에이전트 제안 3종 공존 → v0.2 기준 제안
+- 메인 기준안: 기존 A/B · lab A/B/C · v1.4 · 예고된 D안
+
 ## 디렉터 판단 (사용자 확인 대기)
 | 항목 | 판단 | 이유 |
 |---|---|---|
@@ -33,4 +43,5 @@
 - 04 H2 문구(이력과 그림 상이), 02 H2 줄바꿈 위치, 02-4 CTA 위치
 
 ## 변경 이력
+- 2026-12-08 병렬 세션 4개 결과 취합(`docs/SESSIONS_SYNC.md`)
 - 2026-11-27 v0.1 최초 구축

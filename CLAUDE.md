@@ -14,9 +14,10 @@
 
 ## 세션 시작 시 읽을 것 (순서)
 1. `docs/PROJECT_STATUS.md` — 현재 단계, 다음 작업
-2. `docs/DECISIONS.md` — 확정/미확정/변경 이력
-3. `docs/PAGE_REGISTRY.md` — 페이지별 상태 (원본 `app/data/page-registry.json`)
-4. 필요 시: `docs/PROJECT.md`(사업·전략), `docs/wireframe/MAIN.md`·`PRODUCT.md`·`SUBPAGES.md`(화면설계 빌드 스펙), `docs/DESIGN_TOKENS.md`, `docs/COMPONENT_MAPPING.md`, `docs/FIGMA_LINKS.md`, `docs/DEPLOYMENT_GUIDE.md`, `docs/CHANGELOG.md`
+2. `docs/SESSIONS_SYNC.md` — 병렬 세션별 브랜치·결과·충돌 (미병합 작업 파악)
+3. `docs/DECISIONS.md` — 확정/미확정/변경 이력
+4. `docs/PAGE_REGISTRY.md` — 페이지별 상태 (원본 `app/data/page-registry.json`)
+5. 필요 시: `docs/PROJECT.md`(사업·전략), `docs/wireframe/MAIN.md`·`PRODUCT.md`·`SUBPAGES.md`(화면설계 빌드 스펙), `docs/DESIGN_TOKENS.md`, `docs/COMPONENT_MAPPING.md`, `docs/FIGMA_LINKS.md`, `docs/DEPLOYMENT_GUIDE.md`, `docs/CHANGELOG.md`
 - 화면설계 원본: `docs/wireframe/source.html`(브라우저로 열어 확인), `source.md`, 레퍼런스 이미지 `docs/wireframe/ref/`. 최신 Artifact: https://claude.ai/artifact/Pmisymx82VPD4n1Xt8pcBW
 
 ## 기술 스택 / 규칙
@@ -45,5 +46,5 @@
 | "사이트 업데이트해 줘" | `publish-preview` |
 
 ## Git
-- 이 클라우드 세션에서 push 가능한 브랜치는 세션 지정 브랜치뿐이다(현재 `claude/dazzling-wozniak-tsfktx`). `design-preview`·`main` push/병합은 사용자 승인 후.
+- 이 클라우드 세션에서 push 가능한 브랜치는 세션 지정 브랜치뿐이다(세션마다 다름 — 시스템 안내의 지정 브랜치 사용). `design-preview`·`main` push/병합은 사용자 승인 후.
 - 커밋 전 `npm run check` 통과. 비밀값·고객 데이터·미승인 로고 파일 커밋 금지.

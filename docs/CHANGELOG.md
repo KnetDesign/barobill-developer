@@ -1,5 +1,8 @@
 # CHANGELOG
 
+## 2026-12-08 · 세션 취합
+- 병렬 세션 4개(bold-noether·lucid-sagan·zealous-lamport·great-keller)의 결과·충돌·결정 대기를 `docs/SESSIONS_SYNC.md`로 정리. 코드 변경 없음
+
 ## v0.2 — 2026-11-27
 - 공식 barobill developers 로고 SVG 적용(Figma 사이트리뉴얼 파일 Cover)
 - 브랜드 팔레트를 공식 로고 컬러 기반으로 교체(tokens v0.2.0)
