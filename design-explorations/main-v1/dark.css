@@ -1,0 +1,29 @@
+/* 사이트 다크모드(.dark 시맨틱 토큰 기준) — 히어로(브랜드 다크 섹션)는 그대로 둔다 */
+body.sd{background:#0A0F18;color:#fff;
+  --ink-900:#FFFFFF;--ink-800:#EEF0F3;--ink-700:#DFE3E8;--ink-500:#98A2B0;--ink-400:#6B7686;--ink-300:#3A4556;--ink-200:#2A3444;--ink-100:#1E2735;--ink-50:#141B26;
+  --brand-50:#13213F;--brand-100:#1E3360;--brand-200:#24406F;--brand-600:#6592FF;--brand-700:#93B4FF;--brand-800:#BFD3FF;
+  --sky-50:#0D1626;--sky-100:#13213F;--sky-200:#182A4C;--sky-300:#2B4A80;--sky-400:#3D64A8;--air-line:#1F2B3F;
+  --s1:#0D1524;--s2:#111D33;--s3:#16243F;--el:#131D2E;--el-b:#22304A;}
+body.sd .btn-p{color:#0A0F18}
+body.sd .btn-o{background:transparent;border-color:#2A3444;color:#fff}
+body.sd .gnb{background:#0A0F18}
+body.sd .why{background:linear-gradient(180deg,#0A0F18 0%,var(--s1) 100%)}
+body.sd .wc{background:var(--el);border-color:var(--el-b);box-shadow:0 12px 32px -18px rgba(0,0,0,.6)}
+body.sd .int{background:linear-gradient(160deg,var(--s2),var(--s3))}
+body.sd .int .prompt,body.sd .int .node{background:var(--el);border-color:var(--el-b)}
+body.sd .int .node.k{background:#6592FF;border-color:#6592FF;color:#0A0F18}
+body.sd .trust{background:linear-gradient(180deg,var(--s1),#0E1830)}
+body.sd .trust .panel,body.sd .air1,body.sd .air2{background:linear-gradient(160deg,var(--s2),var(--s3));border-color:var(--el-b)}
+body.sd .tcard{background:var(--el);border-color:var(--el-b);box-shadow:0 16px 32px -18px rgba(0,0,0,.7)}
+body.sd .tlines g{stroke:#3A4556}
+body.sd .cost,body.sd .docwin,body.sd .quote,body.sd .survey,body.sd .cs{background:var(--el);box-shadow:0 0 0 1px var(--el-b),0 24px 48px -20px rgba(0,0,0,.7)}
+body.sd .docwin .top .ai{background:#fff;color:#0A0F18}
+body.sd .term{box-shadow:0 0 0 1px var(--el-b),0 30px 60px -20px rgba(0,0,0,.8)}
+body.sd .start{background:linear-gradient(180deg,var(--s1),#0E1830)}
+body.sd .step i{background:var(--el);border-color:var(--sky-300);box-shadow:none}
+body.sd .card,body.sd .sm{background:linear-gradient(180deg,var(--el) 40%,var(--s1));border-color:var(--el-b)}
+body.sd .chips em,body.sd .sm .b em{color:#93B4FF}
+body.sd .feat{background:linear-gradient(160deg,var(--s2),var(--s3))}
+body.sd .cta{background:linear-gradient(180deg,#0E1830,var(--s2));color:#fff}
+body.sd .foot{background:#0B111C}
+body.sd .fco .l .pills span{background:var(--el);border-color:var(--el-b)}

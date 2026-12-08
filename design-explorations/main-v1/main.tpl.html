@@ -70,7 +70,7 @@ body{width:1440px;font-family:Pretendard,sans-serif;color:var(--ink-900);backgro
 .int .prompt{position:absolute;left:16px;top:14px;font-size:11px;font-weight:600;color:var(--ink-700);background:#fff;border:1px solid var(--air-line);border-radius:999px;padding:4px 10px}
 .int .code{position:absolute;left:16px;top:52px;width:134px;height:110px;padding:14px 12px;border-radius:8px;background:#0B1430;display:flex;flex-direction:column;gap:8px}
 .int .code b{display:block;height:5px;border-radius:3px;background:#3A4E86}
-.int .node.sm{font-size:10px;padding:3px 8px;color:var(--ink-500)}
+.int .node.mini{font-size:10px;padding:3px 8px;color:var(--ink-500)}
 .int .code em{color:#fff;font-style:normal}
 .int .node{position:absolute;padding:5px 10px;border-radius:999px;background:#fff;border:1px solid var(--brand-100);font-size:11px;font-weight:600;color:var(--ink-700);white-space:nowrap}
 .int .node.k{background:var(--brand-600);border-color:var(--brand-600);color:#fff}
@@ -112,10 +112,10 @@ body{width:1440px;font-family:Pretendard,sans-serif;color:var(--ink-900);backgro
 .tcard{background:rgba(255,255,255,.86);border:1px solid #fff;border-radius:12px;color:var(--ink-900);box-shadow:0 1px 2px rgba(30,80,150,.06),0 16px 32px -18px rgba(30,90,170,.28);display:flex;flex-direction:column;justify-content:center;gap:12px;padding:0 24px}
 .tcard i{width:36px;height:36px;border-radius:10px;background:var(--brand-50);color:var(--brand-600);display:flex;align-items:center;justify-content:center;flex:none}
 .tcard b{font-size:16px;font-weight:600}
-.tcard.top{width:360px;height:96px;flex-direction:row;align-items:center;gap:16px}
-.tlines{width:472px;height:96px}
+.tcard.top{width:400px;height:104px;flex-direction:row;align-items:center;gap:16px}
+.tlines{width:624px;height:112px}
 .trow{display:flex;gap:24px}
-.trow .tcard{width:200px;height:120px}
+.trow .tcard{width:192px;height:148px;gap:16px}
 
 /* 02-2 / 02-3 light panels */
 .air1{background:linear-gradient(160deg,#EEF5FD,#DCEBFA)}
@@ -310,9 +310,9 @@ body{width:1440px;font-family:Pretendard,sans-serif;color:var(--ink-900);backgro
           <div class="node k" style="left:222px;top:50px">Docs</div>
           <div class="node" style="left:230px;top:92px">OpenAPI</div>
           <div class="node" style="left:222px;top:134px">SDK</div>
-          <div class="node sm" style="left:216px;top:176px">Sandbox</div>
-          <div class="node sm" style="left:210px;top:216px">REST API</div>
-          <div class="node sm" style="left:52px;top:220px">SOAP API</div>
+          <div class="node mini" style="left:216px;top:176px">Sandbox</div>
+          <div class="node mini" style="left:210px;top:216px">REST API</div>
+          <div class="node mini" style="left:52px;top:220px">SOAP API</div>
         </div></div>
         <p class="wc-desc">인증키 즉시 발급부터 무료 테스트, AI 친화적인 개발 문서까지. 개발 부담을 줄이고 효율적인 연동을 지원합니다.</p>
       </div>
@@ -335,7 +335,7 @@ body{width:1440px;font-family:Pretendard,sans-serif;color:var(--ink-900);backgro
   <div class="wrap split">
     <div class="panel"><div class="tp">
       <div class="tcard top"><i><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M7 18h10.5a3.5 3.5 0 0 0 .4-6.98A6 6 0 0 0 6.3 9.6 4.2 4.2 0 0 0 7 18z"/><path d="M10.5 14v-1.2a1.5 1.5 0 0 1 3 0V14"/><rect x="9.5" y="14" width="5" height="3" rx=".6"/></svg></i><b>AWS 서울 리전 운영</b></div>
-      <svg class="tlines" viewBox="0 0 472 96"><g fill="none" stroke="#C5CCD5" stroke-width="1"><path d="M236 0 V40"/><path d="M12 96 V56 Q12 40 28 40 H444 Q460 40 460 56 V96"/><path d="M236 40 V96"/></g></svg>
+      <svg class="tlines" viewBox="0 0 624 112"><g fill="none" stroke="#C5CCD5" stroke-width="1"><path d="M312 0 V48"/><path d="M96 112 V64 Q96 48 112 48 H512 Q528 48 528 64 V112"/><path d="M312 48 V112"/></g></svg>
       <div class="trow"><div class="tcard"><i><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h6"/><path d="M9 12c3 0 3-6 6-6h5"/><path d="M9 12c3 0 3 6 6 6h5"/><path d="M9 12h11"/><path d="M18 4l2 2-2 2M18 10l2 2-2 2M18 16l2 2-2 2"/></svg></i><b>트래픽 분산 처리</b></div><div class="tcard"><i><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="13" rx="2"/><path d="M6 11h3l1.5-3 3 6 1.5-3h3"/><path d="M9 21h6M12 17v4"/></svg></i><b>실시간 모니터링</b></div><div class="tcard"><i><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="11" cy="6" rx="7" ry="2.5"/><path d="M4 6v6c0 1.4 3.1 2.5 7 2.5"/><path d="M4 12v6c0 1.4 3.1 2.5 7 2.5"/><path d="M18 6v4"/><path d="M15 17.5a3.5 3.5 0 1 0 1-2.5"/><path d="M15 13.5v2h2"/></svg></i><b>자동 백업</b></div></div>
     </div></div>
     <div class="side">

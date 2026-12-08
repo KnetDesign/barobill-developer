@@ -1,7 +1,8 @@
 # 메인 디자인 v1.3 (2026-12-08)
 
 Figma: 파일 `261127_바로빌개발자센터_사이트리뉴얼` › Design 페이지
-- `Main v1.3 · 와이어 설계 그래픽 (히어로 Dark Electric Blue + 본문 Light Air Blue)` (편집 가능한 레이어, 1440×9110)
+- `Main v1.3 · Light (히어로 Dark Electric Blue + 본문 Light Air Blue)` (편집 가능한 레이어, 1440×9110)
+- `Main v1.3 · Dark (사이트 다크모드 · .dark 토큰)` — 라이트 오른쪽
 - `Main · 작업판 (화면설계서 ↔ 디자인)` 오른쪽 열 = v1.3 섹션 복제본 (여기서 수정)
 - `Main v1 (이전안)` = 02-1·CTA 다크 버전, 비교용
 
@@ -30,6 +31,11 @@ v1.2의 리본·구체 같은 추상 형태는 사용자 지시("무형의 형�
 
 이전 `graphics/`(p17 리본·p02 구체 재현 스크립트)는 v1.3에서 쓰지 않는다. 참고용으로만 남겨 둔다.
 
+## 사이트 다크모드 (`dark.css`)
+템플릿은 그대로 두고 `dark.css`를 얹어 다크 버전을 뽑는다(`body.sd`). 값은 `tokens.json`의 `.dark` 시맨틱을 따른다: 배경 ink-950 `#0A0F18`, 글자 흰색/ink-200/ink-400, 주 행동색 brand-400 `#6592FF` + 어두운 글자, 테두리 ink-800 계열. Light Air Blue 면은 네이비 단계(`#0D1524`→`#111D33`→`#16243F`)로, 흰 카드는 `#131D2E` + 1px `#22304A`로 바꿨다. 히어로는 브랜드 다크 섹션이라 두 모드에서 같다.
+- 확인 필요(가설): 다크에서 히어로와 본문이 같은 어두운 톤이라 경계가 약하다. 로고 띠 위 1px 선이나 히어로 아래 면색 차이로 구분할지 검토.
+- 네이비 단계 3색(`s1~s3`)은 아직 토큰에 없다 → 확정 시 `tokens.json` 추가.
+
 ## 화면설계서와 다르게 둔 곳 (제안 · 되돌리기 쉬움)
 - 02-1·06 면색: DARK → Light Air Blue (사용자 지시)
 - 02 WHY 카드 그림: 회색조 대신 바로빌 막대·유지율에만 블루 강조
@@ -48,4 +54,5 @@ v1.2의 리본·구체 같은 추상 형태는 사용자 지시("무형의 형�
 python3 -I gfx.py          # out/ 에 히어로·배경 소재 생성
 PRETENDARD_WOFF2=<woff2 폴더> python3 -I build.py   # out/main.local.html(확인용) · main.figma.html(Figma 전송용)
 node shot.cjs $PWD/out/main.local.html $PWD/out/full.png
+node shot.cjs $PWD/out/main.dark.local.html $PWD/out/dark.png   # 다크
 ```

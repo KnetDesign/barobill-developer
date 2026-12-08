@@ -11,4 +11,8 @@ fd=os.environ.get('PRETENDARD_WOFF2', d+'../../node_modules/pretendard/dist/web/
 ff=''.join("@font-face{font-family:Pretendard;font-weight:%d;src:url(file://%sPretendard-%s.woff2)}"%(w,fd,n) for w,n in [(400,'Regular'),(500,'Medium'),(600,'SemiBold'),(700,'Bold'),(800,'ExtraBold')])
 open(o+'main.local.html','w').write(t.replace('/*FONTFACE*/',ff))
 open(o+'main.figma.html','w').write(t.replace('/*FONTFACE*/',''))
+dk=open(d+'dark.css').read()
+td=t.replace('</head>','<style>'+dk+'</style></head>',1).replace('<body','<body class="sd"',1)
+open(o+'main.dark.local.html','w').write(td.replace('/*FONTFACE*/',ff))
+open(o+'main.dark.figma.html','w').write(td.replace('/*FONTFACE*/',''))
 print(len(t)//1024,'KB')
