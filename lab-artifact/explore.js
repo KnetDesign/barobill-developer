@@ -61,7 +61,7 @@ export function createExplorer({ S, save, newLook, lookOf, mountEditor, savePres
   }
 
   /* ---------- 공통 조각 ---------- */
-  const head = (eyebrow, title, lead) => `<header class="ex-top"><div class="vdl-eyebrow"><span>${esc(eyebrow)}</span></div><h1 class="ex-h1">${esc(title)}</h1>${lead ? `<p class="ex-lead">${esc(lead)}</p>` : ''}</header>`
+  const head = (eyebrow, title, lead) => `<header class="ex-top"><div class="vdl-eyebrow"><span>${esc(eyebrow)}</span></div><h1 class="ex-h1">${esc(title)}</h1>${lead && lead.length <= 48 ? `<p class="ex-lead">${esc(lead)}</p>` : ''}</header>`
   const kv = rows => `<dl class="ex-kv">${rows.map(([k, v]) => `<dt>${esc(k)}</dt><dd>${v}</dd>`).join('')}</dl>`
   const sec = (label, body) => `<div class="insp-sec"><span class="vlabel">${esc(label)}</span>${body}</div>`
 
@@ -75,7 +75,7 @@ export function createExplorer({ S, save, newLook, lookOf, mountEditor, savePres
       ['components', '', 'Components', `${LAB_COMPONENTS.length} 조각`, '변형 · 톤 7종 · 문구'],
       ['utilities', '', 'Utilities', `${UTILITIES.length} 묶음`, '레이아웃 · 타이포 · 시맨틱 색 · 검토 플래그']
     ]
-    canvas.innerHTML = head('barobill design', '재료에서 시안까지', '바로빌 개발자센터 리뉴얼의 디자인 재료를 한곳에서 봅니다. 왼쪽에서 재료를 고르면 가운데에서 크게 보고, 오른쪽에서 값을 바꿉니다. 다듬은 조각은 와이어프레임 워크스페이스의 슬롯에 넣어 실제 화면 위에서 검토합니다.')
+    canvas.innerHTML = head('Materials', '재료', '바로빌 개발자센터 리뉴얼의 디자인 재료를 한곳에서 봅니다. 왼쪽에서 재료를 고르면 가운데에서 크게 보고, 오른쪽에서 값을 바꿉니다. 다듬은 조각은 와이어프레임 워크스페이스의 슬롯에 넣어 실제 화면 위에서 검토합니다.')
       + `<div class="ex-flow"><span>재료</span><i>→</i><span>컴포넌트</span><i>→</i><span>와이어프레임 시안</span><i>→</i><span>보드 · 공유</span></div>
       <div class="ex-cards">${cards.map(([id, no, t, n, d]) => `<a class="ex-card" href="#explore/${id}"><span class="ex-card-no">${no || '·'}</span><b>${t}</b><span class="ex-card-n">${n}</span><p>${d}</p><span class="dict-arrow">→</span></a>`).join('')}</div>`
     insp.innerHTML = sec('Status', kv([['배치', `${Object.keys(S.assignments).length}`], ['조합', `${S.presets.length}`], ['상품 이미지 수정', `${Object.keys(S.products).length}`]]))

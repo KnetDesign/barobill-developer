@@ -6,6 +6,7 @@
 import { LAB_COMPONENTS, LAB_TONES, labComponent, labDefaults, labToneGrain } from '../app/utils/lab-registry'
 import { esc, fitThumbs, renderLook, thumb } from './render'
 import { createExplorer } from './explore'
+import { createTracker } from './tracker'
 
 /* ---------------- 상태 ---------------- */
 const KEY = 'bbl-lab-v1'
@@ -363,12 +364,17 @@ function route() {
   const h = location.hash.slice(1)
   if (h.startsWith('c-')) { location.replace(`#explore/components/${h.slice(2)}`); return }
   if (h === 'dictionary') { location.replace('#explore/components'); return }
-  let view = 'explore'
+  let view = 'pages'
   if (h === 'board') view = 'board'
   else if (h === 'workspace') view = 'workspace'
-  for (const v of ['explore', 'workspace', 'board']) $(`#view-${v}`).hidden = v !== view
-  document.querySelectorAll('.vdl-nav-a[data-nav]').forEach(a => a.classList.toggle('on', a.dataset.nav === view))
+  else if (h.startsWith('explore')) view = 'explore'
+  else if (h.startsWith('s/')) view = 'section'
+  for (const v of ['pages', 'section', 'explore', 'workspace', 'board']) $(`#view-${v}`).hidden = v !== view
+  const nav = view === 'section' ? 'pages' : view
+  document.querySelectorAll('.vdl-nav-a[data-nav]').forEach(a => a.classList.toggle('on', a.dataset.nav === nav))
   document.querySelector('.vdl-footer').hidden = view === 'explore'
+  if (view === 'pages') TK.showList()
+  if (view === 'section') TK.showSection(h.slice(2))
   if (view === 'board') drawBoard()
   if (view === 'explore') EX.show(h.split('/').slice(1))
   if (view === 'workspace') { requestAnimationFrame(layoutFrame); fitThumbs(document) }
@@ -472,6 +478,11 @@ function goPage(id) {
   const go = (n) => { const el = W.doc?.getElementById(id); if (el) el.scrollIntoView({ block: 'start' }); else if (n > 0) setTimeout(() => go(n - 1), 250) }
   setTimeout(() => go(20), 80)
 }
+const TK = createTracker({ toast })
+const themeBtn = $('#theme')
+function setTheme(t) { $('.vdl').dataset.theme = t; themeBtn.textContent = t === 'dark' ? '밝게' : '어둡게'; try { localStorage.setItem('bbl-theme', t) } catch { /* noop */ } }
+setTheme((() => { try { return localStorage.getItem('bbl-theme') } catch { return null } })() || 'light')
+themeBtn.addEventListener('click', () => setTheme($('.vdl').dataset.theme === 'dark' ? 'light' : 'dark'))
 const EX = createExplorer({ S, save, newLook, lookOf, mountEditor, savePreset, toast, goPage })
 bootWireframe()
 drawBar()

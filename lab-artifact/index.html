@@ -5,22 +5,68 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>barobill design</title>
 <meta name="claude:search" content="바로빌 개발자센터 디자인 재료(콘텐츠·상품·비주얼·토큰·컴포넌트·유틸리티)를 왼쪽 목록에서 골라 가운데에서 보고, 화면설계서(와이어프레임)를 그대로 띄우고, 이미지·카드 자리를 골라 디자인 조각을 끼워 보며 시안을 다듬는 검토 도구. 지표 링·연동 스택·비용 막대 등 조각을 변형과 톤으로 바꿔 보고 조합으로 저장한다. 어두운 사전(dictionary) 스타일의 디자인 랩, 와이어프레임 위 디자인 목업 편집기.">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&family=IBM+Plex+Mono:wght@400;500&display=swap">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
 <link rel="stylesheet" href="lab.css">
 <link rel="stylesheet" href="design-components.css">
 </head>
 <body class="lab-body">
-<div class="vdl">
+<div class="vdl" data-theme="light">
   <header class="vdl-header">
-    <a href="#explore" class="vdl-logo">barobill design</a>
+    <a href="#pages" class="vdl-logo" aria-label="barobill design 홈"><span class="logo-mark" aria-hidden="true"></span><b>barobill</b><span>design</span></a>
     <nav class="vdl-nav" aria-label="주 메뉴">
-      <a href="#explore" class="vdl-nav-a" data-nav="explore">Explore</a>
-      <a href="#workspace" class="vdl-nav-a" data-nav="workspace">Workspace</a>
-      <a href="#board" class="vdl-nav-a" data-nav="board">Board</a>
+      <a href="#pages" class="vdl-nav-a" data-nav="pages">작업 현황</a>
+      <a href="#workspace" class="vdl-nav-a" data-nav="workspace">와이어프레임</a>
+      <a href="#explore" class="vdl-nav-a" data-nav="explore">재료</a>
+      <a href="#board" class="vdl-nav-a" data-nav="board">보드</a>
+      <button type="button" class="vdl-theme" id="theme" aria-label="밝게/어둡게 전환"></button>
     </nav>
   </header>
+
+  <!-- 작업 현황 -->
+  <main id="view-pages" hidden>
+    <section class="vdl-section vdl-section--hero">
+      <div class="vdl-eyebrow"><span>Work</span></div>
+      <h1 class="vdl-h1">작업 현황</h1>
+      <p class="vdl-lead">와이어프레임 섹션마다 진행 상태와 남은 일.</p>
+    </section>
+    <section class="tk">
+      <div class="tk-stats" id="tk-stats"></div>
+      <div class="tk-tools">
+        <input class="vinput tk-q" id="tk-q" type="search" placeholder="섹션·페이지 검색" aria-label="검색">
+        <div class="tk-filters" id="tk-filters"></div>
+        <span class="tk-sync" id="tk-sync"></span>
+      </div>
+      <div id="tk-list"></div>
+    </section>
+  </main>
+
+  <!-- 섹션 상세 -->
+  <main id="view-section" hidden>
+    <section class="vdl-section vdl-section--hero sc-hero">
+      <p class="sc-crumb" id="sc-crumb"></p>
+      <h1 class="vdl-h1 sc-title" id="sc-title"></h1>
+      <div class="sc-bar">
+        <div class="vseg sc-status" id="sc-status" role="group" aria-label="상태"></div>
+        <div class="sc-owner" id="sc-owner"></div>
+      </div>
+      <div class="sc-changed" id="sc-changed" hidden><span>와이어프레임 설계가 바뀌었습니다.</span><button type="button" class="vbtn vbtn--sm" data-ack>확인함</button></div>
+    </section>
+    <section class="sc-grid">
+      <div class="sc-col">
+        <h2 class="sc-h">와이어프레임</h2>
+        <div class="sc-wire" id="sc-wire"><iframe id="sc-wf" title="와이어프레임 섹션" tabindex="-1"></iframe></div>
+      </div>
+      <div class="sc-col">
+        <h2 class="sc-h">피그마</h2>
+        <div class="sc-figma" id="sc-figma"></div>
+      </div>
+    </section>
+    <section class="sc-grid sc-grid--b">
+      <div class="sc-col"><h2 class="sc-h">남은 일 <span class="tk-pn" id="sc-todo-n"></span></h2><ul class="sc-todo" id="sc-todo"></ul></div>
+      <div class="sc-col"><h2 class="sc-h">메모</h2><textarea class="vtextarea sc-note" id="sc-note" placeholder="이 섹션에 대한 메모"></textarea></div>
+    </section>
+    <nav class="sc-nav" id="sc-nav" aria-label="이전·다음 섹션"></nav>
+  </main>
 
   <!-- Explore · Sidebar Navigation + Canvas -->
   <main id="view-explore" class="ex" hidden>
@@ -35,8 +81,8 @@
       <div class="vdl-eyebrow"><span>Workspace</span></div>
       <div class="vdl-row">
         <div>
-          <h1 class="vdl-h1">Wireframe → Design</h1>
-          <p class="vdl-lead">화면설계서를 그대로 띄우고, 이미지·카드 자리에 디자인 조각을 끼워 보며 시안을 다듬습니다. 와이어프레임의 구조·크기·문구는 바꾸지 않습니다. 조각은 <a href="#explore/components" style="text-decoration:underline">Explore › Components</a>에서 다듬습니다.</p>
+          <h1 class="vdl-h1">와이어프레임</h1>
+          <p class="vdl-lead">이미지·카드 자리를 골라 디자인 조각을 넣어 봅니다.</p>
         </div>
         <span class="ws-stat" id="stat"></span>
       </div>
@@ -82,8 +128,8 @@
       <div class="vdl-eyebrow"><span>Board</span></div>
       <div class="vdl-row">
         <div>
-          <h1 class="vdl-h1">Placement Board</h1>
-          <p class="vdl-lead">슬롯에 넣은 조각을 페이지별로 모아 봅니다. 배치는 이 브라우저에만 저장되므로, 팀과 나누려면 JSON을 복사해 전달하고 받은 쪽에서 붙여 넣어 가져옵니다.</p>
+          <h1 class="vdl-h1">보드</h1>
+          <p class="vdl-lead">슬롯에 넣은 조각을 페이지별로 모아 봅니다.</p>
         </div>
         <div class="ed-flex">
           <button type="button" class="vbtn" id="bd-copy">JSON 복사</button>
@@ -105,8 +151,8 @@
   </main>
 
   <footer class="vdl-footer">
-    <span>barobill design · 검토 전용 도구 · 카피는 모두 (제안)</span>
-    <span class="vdl-mono">wireframe: 화면설계서 사본 2026-11-27 · 배치 저장: 이 브라우저</span>
+    <span>barobill design</span>
+    <span>화면설계서 사본 2026-11-27</span>
   </footer>
   <div class="vdl-toast" id="toast" role="status" hidden></div>
 </div>

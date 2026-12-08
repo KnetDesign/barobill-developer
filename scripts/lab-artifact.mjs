@@ -8,6 +8,7 @@
  * - 사용자가 다른 HTML로 교체하면 그 브라우저(IndexedDB)에만 보관
  */
 import { build } from 'esbuild'
+import { wfIndex } from './lab-wf-index.mjs'
 import { cpSync, mkdirSync, readdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs'
 
 const out = '.lab-artifact'
@@ -24,10 +25,10 @@ const pages = [...src.matchAll(/<section class="page" id="([^"]+)">/g)].map((m, 
 })
 const files = readdirSync('docs/wireframe/ref').filter(f => /^REF-\d+[\w-]*\.png$/.test(f) && !EXCLUDE.has(f)).sort()
 const assets = withWf ? files.map(f => ({ id: f.slice(0, 7), label: f.replace('.png', '').replace('_tw-', ' · '), file: f, pages: pages.filter(p => p.body.includes(`ref/${f}`) || p.body.includes(f.slice(0, 7))).map(({ id, title }) => ({ id, title })) })) : []
-await build({ entryPoints: ['lab-artifact/app.js'], bundle: true, format: 'iife', target: 'es2020', minify: false, outfile: `${out}/app.js`, legalComments: 'none', loader: { '.json': 'json' }, define: { __ASSETS__: JSON.stringify(assets) } })
+await build({ entryPoints: ['lab-artifact/app.js'], bundle: true, format: 'iife', target: 'es2020', minify: false, outfile: `${out}/app.js`, legalComments: 'none', loader: { '.json': 'json' }, define: { __ASSETS__: JSON.stringify(assets), __WF__: JSON.stringify(withWf ? wfIndex(src) : []) } })
 cpSync('lab-artifact/index.html', `${out}/index.html`)
 cpSync('public/lab/design-components.css', `${out}/design-components.css`)
-const lab = readFileSync('app/assets/css/lab.css', 'utf8') + readFileSync('lab-artifact/explore.css', 'utf8') + `
+const lab = readFileSync('app/assets/css/lab.css', 'utf8') + readFileSync('lab-artifact/explore.css', 'utf8') + readFileSync('lab-artifact/theme.css', 'utf8') + `
 /* 링크판 전용 */
 *, *::before, *::after { box-sizing: border-box; }
 body.lab-body { margin: 0; }
