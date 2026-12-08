@@ -1,15 +1,16 @@
 /**
- * BAROBILL Design Lab — claude.ai 링크판 (프레임워크 없음)
+ * barobill design — claude.ai 링크판 (프레임워크 없음)
  * Nuxt판(/lab)과 같은 레지스트리·조각 CSS·저장 키(bbl-lab-v1)를 쓴다.
- * 화면: #workspace(기본) · #dictionary · #board · #c-<조각 id>
+ * 화면: #explore(기본, 사이드바 + 캔버스 + 인스펙터) · #workspace · #board
  */
 import { LAB_COMPONENTS, LAB_TONES, labComponent, labDefaults, labToneGrain } from '../app/utils/lab-registry'
 import { esc, fitThumbs, renderLook, thumb } from './render'
+import { createExplorer } from './explore'
 
 /* ---------------- 상태 ---------------- */
 const KEY = 'bbl-lab-v1'
 const S = (() => {
-  const empty = { version: 1, assignments: {}, presets: [] }
+  const empty = { version: 1, assignments: {}, presets: [], products: {} }
   try { return { ...empty, ...JSON.parse(localStorage.getItem(KEY) || '{}') } } catch { return empty }
 })()
 let saveT
@@ -303,7 +304,7 @@ function drawInspector() {
   box.innerHTML = `<div class="insp-sec"><div class="ed-flex" style="justify-content:space-between;align-items:center"><span class="vlabel" style="margin:0">Selected slot</span>
       <span class="ed-flex"><button type="button" class="vbtn vbtn--sm" data-act="parent" title="한 단계 바깥 요소 선택">상위 ↑</button><button type="button" class="vbtn vbtn--sm vbtn--ghost" data-act="deselect" aria-label="선택 해제">✕</button></span></div>
       <h3 style="margin-top:10px">${esc(s.pageTitle)}</h3><p>${esc(s.section || '섹션 이름 없음')}</p><p class="insp-crumb" style="margin-top:8px">${esc(s.label)}</p><p class="insp-crumb">${esc(s.size)} · ${esc(s.key)}</p></div>
-    ${a ? `<div class="insp-sec"><div class="ed-flex" style="justify-content:space-between;align-items:center;margin-bottom:12px"><h3>${esc(d?.nameKo)} <small style="color:var(--vdl-400);font-weight:500">${esc(d?.name)}</small></h3><a href="#c-${a.component}" class="vtag">사전 ↗</a></div>
+    ${a ? `<div class="insp-sec"><div class="ed-flex" style="justify-content:space-between;align-items:center;margin-bottom:12px"><h3>${esc(d?.nameKo)} <small style="color:var(--vdl-400);font-weight:500">${esc(d?.name)}</small></h3><a href="#explore/components/${a.component}" class="vtag">사전 ↗</a></div>
       <div id="insp-ed"></div>
       <div class="ed-flex" style="margin-top:16px"><input class="vinput" id="pr-name" placeholder="조합 이름" style="flex:1;min-width:120px"><button type="button" class="vbtn vbtn--sm" data-act="save-preset">조합 저장</button><button type="button" class="vbtn vbtn--sm" data-act="unassign">배치 해제</button></div></div>` : ''}
     <div class="insp-sec"><div class="ed-flex" style="justify-content:space-between;align-items:center;margin-bottom:12px"><span class="vlabel" style="margin:0">${a ? '조각 바꾸기' : '이 자리에 넣을 조각'}</span>
@@ -323,63 +324,11 @@ function place(look) {
   drawInspector()
 }
 
-/* ---------------- 사전 · 조합 ---------------- */
-function dictCard(d) {
-  return `<a href="#c-${d.id}" class="dict-card"><div class="dict-card-thumb">${thumb(newLook(d.id), 560, 315)}</div><div class="dict-card-content">
-    <span class="dict-meta"><span>${esc(d.updated)}</span><span>${esc(d.category)} · ${d.variants.length} Variants · 7 Tones</span></span>
-    <h3 class="dict-title">${esc(d.name)}<small>${esc(d.nameKo)}</small></h3><p class="dict-desc">${esc(d.description)}</p>
-    <div class="dict-foot"><span class="dict-ver">${esc(d.version)}</span><span class="dict-arrow">→</span></div></div></a>`
-}
-function drawDictionary() {
-  $('#dict-grid').innerHTML = LAB_COMPONENTS.map(dictCard).join('')
-  const ps = $('#presets')
-  ps.hidden = !S.presets.length
-  $('#preset-grid').innerHTML = S.presets.map(pr => `<div class="dict-card"><div class="dict-card-thumb">${thumb(pr, 560, 315)}</div><div class="dict-card-content">
-    <span class="dict-meta">${esc(labComponent(pr.component)?.name)} · ${esc(pr.variant)} · ${esc(pr.tone)}</span><h3 class="dict-title">${esc(pr.name)}</h3>
-    <div class="dict-foot"><a href="#c-${pr.component}" data-edit-preset="${pr.id}" class="vbtn vbtn--sm">편집</a><button type="button" class="vbtn vbtn--sm vbtn--ghost" data-del-preset="${pr.id}">삭제</button></div></div></div>`).join('')
-  fitThumbs($('#dictionary')); fitThumbs(ps)
-}
+/* ---------------- 조합 ---------------- */
 function savePreset(name, look) {
   S.presets.unshift({ id: `pr_${Date.now().toString(36)}`, name: name || `${labComponent(look.component)?.nameKo} · ${look.tone}`, createdAt: Date.now(), ...clone(look) })
   save()
-  drawDictionary()
   drawBar()
-}
-
-/* ---------------- 상세 ---------------- */
-const FRAMES = [
-  { id: 'card', label: '카드 384×320 (메인 02)', w: 384, h: 320 }, { id: 'ph', label: '이미지 6:5 · 480×400', w: 480, h: 400 },
-  { id: 'wide', label: '이미지 2:1 · 560×280', w: 560, h: 280 }, { id: 'proof', label: '근거 280×216', w: 280, h: 216 }, { id: 'hero', label: '히어로 16:9 · 640×360', w: 640, h: 360 }
-]
-const D = { id: '', look: null, frame: 'card', pendingPreset: null }
-function openDetail(id) {
-  const d = labComponent(id)
-  if (!d) return false
-  if (D.id !== id || D.pendingPreset) {
-    const pr = S.presets.find(p => p.id === D.pendingPreset)
-    D.look = pr ? lookOf(pr) : newLook(id)
-    D.pendingPreset = null
-  }
-  D.id = id
-  $('#cd-eyebrow').textContent = `Dictionary · ${d.category}`
-  $('#cd-title').textContent = d.name
-  $('#cd-lead').textContent = `${d.nameKo} — ${d.description}`
-  $('#cd-fits').textContent = `주로 쓰는 자리: ${d.fits} · ${d.version}`
-  mountEditor($('#cd-ed'), () => D.look, () => drawDetailPreview(false))
-  drawDetailPreview(true)
-  return true
-}
-function drawDetailPreview(full) {
-  const d = labComponent(D.id), fr = FRAMES.find(f => f.id === D.frame)
-  $('#cd-frames').innerHTML = FRAMES.map(f => `<button type="button" class="vchip ${f.id === D.frame ? 'on' : ''}" data-frame="${f.id}">${f.label}</button>`).join('')
-  $('#cd-stage').innerHTML = `<div class="cd-frame" style="width:${fr.w}px;height:${fr.h}px">${renderLook(D.look)}</div>`
-  const cell = (look, label, on, attr) => `<button type="button" class="cd-cell ${on ? 'on' : ''}" ${attr}><div class="t">${thumb(look)}</div><span>${esc(label)}</span></button>`
-  $('#cd-variants').innerHTML = d.variants.map(v => cell({ ...D.look, variant: v.id }, v.label, D.look.variant === v.id, `data-variant="${v.id}"`)).join('')
-  $('#cd-tones').innerHTML = LAB_TONES.map(t => cell({ ...D.look, tone: t.id, grain: null }, t.label, D.look.tone === t.id, `data-tone="${t.id}"`)).join('')
-  const mine = S.presets.filter(p => p.component === D.id)
-  $('#cd-mine-wrap').hidden = !mine.length
-  $('#cd-mine').innerHTML = mine.map(p => cell(p, p.name, false, `data-load="${p.id}"`)).join('')
-  fitThumbs($('#view-detail'))
 }
 
 /* ---------------- 보드 ---------------- */
@@ -396,29 +345,34 @@ function drawBoard() {
   }).join('')}</div></div>`).join('')
   fitThumbs($('#view-board'))
 }
-const exportText = () => JSON.stringify({ ...S, exportedAt: new Date().toISOString(), source: 'BAROBILL Design Lab' }, null, 2)
+const exportText = () => JSON.stringify({ ...S, exportedAt: new Date().toISOString(), source: 'barobill design' }, null, 2)
 function importText(text) {
   const data = JSON.parse(text)
-  if (!data || typeof data !== 'object' || !('assignments' in data)) throw new Error('Design Lab 내보내기 내용이 아닙니다')
+  if (!data || typeof data !== 'object' || !('assignments' in data)) throw new Error('barobill design 내보내기 내용이 아닙니다')
   Object.assign(S.assignments, data.assignments || {})
+  S.products = { ...(S.products || {}), ...(data.products || {}) }
   const ids = new Set(S.presets.map(p => p.id))
   S.presets.push(...(data.presets || []).filter(p => !ids.has(p.id)))
   save()
   W.mounts.forEach((_, k) => unmountSlot(k))
-  syncSlots(); drawDictionary(); drawBoard(); drawInspector()
+  syncSlots(); drawBoard(); drawInspector(); EX.refresh()
 }
 
 /* ---------------- 라우팅 ---------------- */
 function route() {
   const h = location.hash.slice(1)
-  let view = 'workspace'
+  if (h.startsWith('c-')) { location.replace(`#explore/components/${h.slice(2)}`); return }
+  if (h === 'dictionary') { location.replace('#explore/components'); return }
+  let view = 'explore'
   if (h === 'board') view = 'board'
-  else if (h.startsWith('c-') && openDetail(h.slice(2))) view = 'detail'
-  for (const v of ['workspace', 'detail', 'board']) $(`#view-${v}`).hidden = v !== view
-  document.querySelectorAll('.vdl-nav-a[data-nav]').forEach(a => a.classList.toggle('on', a.dataset.nav === (h === 'dictionary' ? 'dictionary' : view === 'detail' ? 'dictionary' : view)))
+  else if (h === 'workspace') view = 'workspace'
+  for (const v of ['explore', 'workspace', 'board']) $(`#view-${v}`).hidden = v !== view
+  document.querySelectorAll('.vdl-nav-a[data-nav]').forEach(a => a.classList.toggle('on', a.dataset.nav === view))
+  document.querySelector('.vdl-footer').hidden = view === 'explore'
   if (view === 'board') drawBoard()
-  if (view === 'workspace') { requestAnimationFrame(layoutFrame); if (h === 'dictionary') $('#dictionary').scrollIntoView(); else if (!h || h === 'workspace') window.scrollTo(0, 0); fitThumbs(document) }
-  else window.scrollTo(0, 0)
+  if (view === 'explore') EX.show(h.split('/').slice(1))
+  if (view === 'workspace') { requestAnimationFrame(layoutFrame); fitThumbs(document) }
+  window.scrollTo(0, 0)
 }
 
 /* ---------------- 이벤트 ---------------- */
@@ -428,7 +382,7 @@ function goSlot(key) {
 }
 document.addEventListener('click', (e) => {
   const t = e.target.closest('button, a')
-  if (!t) return
+  if (!t || t.closest('#view-explore')) return
   const ds = t.dataset
   if (t.id === 'm-browse') setPick(false)
   else if (t.id === 'm-pick') setPick(true)
@@ -446,14 +400,6 @@ document.addEventListener('click', (e) => {
   else if (ds.act === 'unassign') { delete S.assignments[W.selected.key]; save(); syncSlots(); drawInspector() }
   else if (ds.act === 'save-preset') { const a = S.assignments[W.selected.key]; savePreset($('#pr-name').value.trim(), lookOf(a)); drawInspector(); toast('조합을 저장했습니다') }
   else if (ds.unassign) { delete S.assignments[ds.unassign]; save(); syncSlots(); drawBoard() }
-  else if (ds.delPreset) { S.presets = S.presets.filter(p => p.id !== ds.delPreset); save(); drawDictionary(); drawBar() }
-  else if (ds.editPreset) D.pendingPreset = ds.editPreset
-  else if (ds.frame) { D.frame = ds.frame; drawDetailPreview() }
-  else if (t.closest('#cd-variants') && ds.variant) { D.look.variant = ds.variant; openDetailRedraw() }
-  else if (t.closest('#cd-tones') && ds.tone) { D.look.tone = ds.tone; D.look.grain = null; openDetailRedraw() }
-  else if (ds.load) { const p = S.presets.find(x => x.id === ds.load); if (p) { D.look = lookOf(p); openDetailRedraw() } }
-  else if (t.id === 'cd-save') { savePreset($('#cd-name').value.trim(), D.look); $('#cd-name').value = ''; drawDetailPreview(); toast('조합 저장 — 워크스페이스 슬롯의 ‘조합’ 탭에서 넣을 수 있습니다') }
-  else if (t.id === 'cd-reset') { D.look = newLook(D.id); openDetailRedraw() }
   else if (t.id === 'bd-copy') { navigator.clipboard?.writeText(exportText()).then(() => toast('JSON을 복사했습니다'), () => { showExport(); toast('복사가 막혀 아래 칸에 표시했습니다') }) }
   else if (t.id === 'bd-show') showExport()
   else if (t.id === 'bd-import') { try { importText($('#bd-text').value); toast('가져오기 완료 (기존 배치와 합침)') } catch (err) { toast(err.message || '가져오기 실패') } }
@@ -462,7 +408,6 @@ document.addEventListener('click', (e) => {
     else { t.dataset.armed = '1'; t.textContent = '한 번 더 누르면 지워집니다'; setTimeout(() => { delete t.dataset.armed; t.textContent = '전체 지우기' }, 3000) }
   }
 })
-function openDetailRedraw() { mountEditor($('#cd-ed'), () => D.look, () => drawDetailPreview()); drawDetailPreview() }
 function showExport() { $('#bd-text').value = exportText(); $('#bd-text').focus(); $('#bd-text').select() }
 $('#bd-file').addEventListener('change', async (e) => {
   const f = e.target.files?.[0]
@@ -499,19 +444,22 @@ async function acceptFile(f) {
   if (!/<html|<!doctype/i.test(html.slice(0, 2000)) || !html.includes('class="page"')) { toast('화면설계서 HTML이 아닌 것 같습니다 (.page 구획이 없음)'); return }
   const info = { name: f.name, size: f.size, loadedAt: Date.now() }
   await IDB.put({ ...info, html })
+  $('#wf-reset').hidden = false
   showWireframe(html, info)
   toast('화면설계서를 불러왔습니다')
 }
 async function bootWireframe() {
   const saved = await IDB.get()
+  $('#wf-reset').hidden = !saved?.html
   if (saved?.html) return showWireframe(saved.html, saved)
   try {
     const r = await fetch('wireframe.html')
-    if (r.ok) { const html = await r.text(); if (html.includes('class="page"')) return showWireframe(html, { name: 'wireframe.html', size: html.length }) }
-  } catch { /* 링크판: 파일 없음 */ }
+    if (r.ok) { const html = await r.text(); if (html.includes('class="page"')) return showWireframe(html, { name: '화면설계서 사본 2026-11-27', size: html.length }) }
+  } catch { /* 사본 없음 */ }
   $('#loading').hidden = true
   $('#drop').hidden = false
 }
+$('#wf-reset').addEventListener('click', async () => { await IDB.put(null); W.wfReady = false; toast('기본 사본으로 되돌립니다'); bootWireframe() })
 const wf = $('#wf')
 wf.addEventListener('load', onFrameLoad)
 for (const id of ['#wf-file', '#wf-file2']) $(id).addEventListener('change', (e) => { acceptFile(e.target.files?.[0]); e.target.value = '' })
@@ -519,8 +467,13 @@ const stageEl = $('#stage')
 stageEl.addEventListener('dragover', (e) => { e.preventDefault(); stageEl.classList.add('dragging') })
 stageEl.addEventListener('dragleave', () => stageEl.classList.remove('dragging'))
 stageEl.addEventListener('drop', (e) => { e.preventDefault(); stageEl.classList.remove('dragging'); acceptFile(e.dataTransfer?.files?.[0]) })
+function goPage(id) {
+  location.hash = 'workspace'
+  const go = (n) => { const el = W.doc?.getElementById(id); if (el) el.scrollIntoView({ block: 'start' }); else if (n > 0) setTimeout(() => go(n - 1), 250) }
+  setTimeout(() => go(20), 80)
+}
+const EX = createExplorer({ S, save, newLook, lookOf, mountEditor, savePreset, toast, goPage })
 bootWireframe()
 drawBar()
-drawDictionary()
 drawInspector()
 route()

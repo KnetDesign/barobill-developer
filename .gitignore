@@ -12,3 +12,7 @@ dist
 .DS_Store
 .qa
 design-explorations/out
+
+# 링크판 빌드 산출물 중 원본 사본(docs/wireframe 에 원본 있음)
+.lab-artifact/ref/
+.lab-artifact/wireframe.html

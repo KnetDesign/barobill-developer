@@ -27,3 +27,11 @@
 - 디자인 토큰 파이프라인, Light/Dark/System, 페이지 레지스트리
 - BAROBILL Design Studio, 디자인 가이드
 - QA 스모크 테스트, CI, Skills 7종
+
+## 2026-12-08 · barobill design (링크판)
+- 이름을 BAROBILL Design Lab → **barobill design**으로 변경.
+- 패턴 1 확정: **Sidebar Navigation + Canvas (Master–Detail 컴포넌트 익스플로러)** — `#explore`.
+  - 왼쪽: 재료(1 Content Data · 2 Product Data 13+6 · 3 Visual Assets · 4 Design Tokens) / 제작(Components · Utilities) / 시안(Workspace · Board · 저장한 조합).
+  - 가운데 캔버스에 크게, 오른쪽 인스펙터에서 변형·값 편집. 상품 이미지 = 고정 스타일 + 변동 요소(상품명·표현 대상·핵심 메시지).
+- 링크판에 화면설계서 사본 + 레퍼런스 이미지를 실어 `#workspace`가 업로드 없이 바로 열림. REF-052·053(콘솔 실계정·파트너명 노출 가능)은 제외.
+- 미확인: Frame 39822 위치(고정 스타일 값은 현 조각 시스템 기준 임시) · 상품 수 ‘20’ vs 화면설계서 13+6.

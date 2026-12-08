@@ -1,20 +1,33 @@
 /**
- * Design Lab · claude.ai 링크판 빌드
+ * barobill design · claude.ai 링크판 빌드
  * lab-artifact/(index.html · app.js · render.js) + 공유 자산 → .lab-artifact/ (게시용 폴더)
  * - app/utils/lab-registry.ts 를 함께 번들 → 조각 정의는 Nuxt판과 한 곳에서 관리
  * - public/lab/design-components.css · app/assets/css/lab.css 를 그대로 복사
- * - 화면설계서는 싣지 않음: 사용자가 링크판에서 HTML 파일을 넣으면 브라우저(IndexedDB)에 보관
+ * - 화면설계서 사본(wireframe.html)과 레퍼런스 이미지(ref/)를 함께 싣는다 → 링크만 열면 #workspace에 바로 뜸
+ *   (REF-052·053은 콘솔 실계정·파트너명이 보일 수 있어 제외). --no-wireframe 이면 싣지 않음
+ * - 사용자가 다른 HTML로 교체하면 그 브라우저(IndexedDB)에만 보관
  */
 import { build } from 'esbuild'
-import { cpSync, mkdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs'
+import { cpSync, mkdirSync, readdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs'
 
 const out = '.lab-artifact'
 rmSync(out, { recursive: true, force: true })
 mkdirSync(out, { recursive: true })
-await build({ entryPoints: ['lab-artifact/app.js'], bundle: true, format: 'iife', target: 'es2020', minify: false, outfile: `${out}/app.js`, legalComments: 'none' })
+const EXCLUDE = new Set(['REF-052.png', 'REF-053.png'])
+const withWf = !process.argv.includes('--no-wireframe')
+const src = readFileSync('docs/wireframe/source.html', 'utf8')
+// 레퍼런스 이미지 → 쓰인 페이지 목록
+const pages = [...src.matchAll(/<section class="page" id="([^"]+)">/g)].map((m, i, all) => {
+  const body = src.slice(m.index, all[i + 1]?.index ?? src.length)
+  const t = body.match(/class="page-title"[\s\S]*?<h2[^>]*>([\s\S]*?)<\/h2>/)
+  return { id: m[1], title: t ? t[1].replace(/<[^>]+>/g, '').replace(/\s+/g, ' ').trim() : m[1], body }
+})
+const files = readdirSync('docs/wireframe/ref').filter(f => /^REF-\d+[\w-]*\.png$/.test(f) && !EXCLUDE.has(f)).sort()
+const assets = withWf ? files.map(f => ({ id: f.slice(0, 7), label: f.replace('.png', '').replace('_tw-', ' · '), file: f, pages: pages.filter(p => p.body.includes(`ref/${f}`) || p.body.includes(f.slice(0, 7))).map(({ id, title }) => ({ id, title })) })) : []
+await build({ entryPoints: ['lab-artifact/app.js'], bundle: true, format: 'iife', target: 'es2020', minify: false, outfile: `${out}/app.js`, legalComments: 'none', loader: { '.json': 'json' }, define: { __ASSETS__: JSON.stringify(assets) } })
 cpSync('lab-artifact/index.html', `${out}/index.html`)
 cpSync('public/lab/design-components.css', `${out}/design-components.css`)
-const lab = readFileSync('app/assets/css/lab.css', 'utf8') + `
+const lab = readFileSync('app/assets/css/lab.css', 'utf8') + readFileSync('lab-artifact/explore.css', 'utf8') + `
 /* 링크판 전용 */
 *, *::before, *::after { box-sizing: border-box; }
 body.lab-body { margin: 0; }
@@ -29,6 +42,9 @@ body.lab-body { margin: 0; }
 .ws-stage.dragging::after { content: "여기에 놓기"; position: absolute; inset: 12px; display: grid; place-items: center; border: 2px dashed var(--vdl-accent); color: #fff; font-size: 18px; font-weight: 700; background: hsla(260,16%,4%,.6); z-index: 6; }
 `
 writeFileSync(`${out}/lab.css`, lab)
-// 화면설계서는 게시물에 싣지 않는다(사용자가 링크판에서 직접 불러옴). 로컬 확인용으로만 --with-wireframe
-if (process.argv.includes('--with-wireframe')) cpSync('docs/wireframe/source.html', `${out}/wireframe.html`)
+if (withWf) {
+  cpSync('docs/wireframe/source.html', `${out}/wireframe.html`)
+  mkdirSync(`${out}/ref`, { recursive: true })
+  for (const f of files) cpSync(`docs/wireframe/ref/${f}`, `${out}/ref/${f}`)
+}
 console.log('✓ .lab-artifact 생성')
