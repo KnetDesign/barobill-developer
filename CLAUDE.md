@@ -45,5 +45,5 @@
 | "사이트 업데이트해 줘" | `publish-preview` |
 
 ## Git
-- 이 클라우드 세션에서 push 가능한 브랜치는 세션 지정 브랜치뿐이다(현재 `claude/dazzling-wozniak-tsfktx`). `design-preview`·`main` push/병합은 사용자 승인 후.
+- 이 클라우드 세션에서 push 가능한 브랜치는 세션 지정 브랜치뿐이다(세션마다 다름 — 시스템 안내의 지정 브랜치 사용). `design-preview`·`main` push/병합은 사용자 승인 후.
 - 커밋 전 `npm run check` 통과. 비밀값·고객 데이터·미승인 로고 파일 커밋 금지.
