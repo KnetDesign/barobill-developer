@@ -49,6 +49,15 @@ const groups = computed(() => (['발행', '조회', '검증', '발송', '구축�
           </ul>
         </div>
       </div>
+      <!-- 문서 카드: 문서 위 </> 아이콘(32, 라인), 회색 배경 없음 -->
+      <div class="bb-container border-t pb-7 pt-5" :class="dark ? 'border-white/10' : 'l-line'">
+        <a href="#" class="group inline-flex items-center gap-4" @click="open = false">
+          <svg viewBox="0 0 32 32" class="size-8 shrink-0" :class="dark ? 'text-[#93b4ff]' : 'l-accent'" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M8 3.5h11l6.5 6.5v18.5H8z" /><path d="M19 3.5V10h6.5" /><path d="M14 16.5l-3 3 3 3M19 16.5l3 3-3 3" />
+          </svg>
+          <span><span class="block text-[12px] font-bold" :class="dark ? 'text-white/45' : 'l-ink-3'">API 개발 문서</span><span class="flex items-center gap-1 text-[15px] font-bold group-hover:underline" :class="dark ? 'text-white' : 'l-ink'">연동에 필요한 문서를 한곳에서<UIcon name="i-tabler-arrow-right" class="size-4" /></span></span>
+        </a>
+      </div>
     </div>
   </header>
 </template>

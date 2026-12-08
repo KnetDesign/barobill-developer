@@ -63,18 +63,17 @@ const stats = [
     <!-- ================= B · Clear Ledger: 대형 타이포 + 4열 헤어라인 지표 ================= -->
     <div v-else-if="c === 'b'" class="relative bg-[var(--l-hero)]">
       <div class="bb-container pt-20 lg:pt-28">
-        <div class="grid gap-10 lg:grid-cols-12">
-          <div class="lg:col-span-9">
+        <div class="grid items-end gap-12 lg:grid-cols-12 lg:gap-10">
+          <div class="lg:col-span-7">
             <p class="l-eyebrow l-rise">{{ h.eyebrow }}</p>
-            <h1 id="hero-title" class="l-display l-rise mt-8 l-ink [animation-delay:80ms]">{{ h.h1[0] }}<br><span class="l-accent">{{ h.h1[1] }}</span></h1>
-          </div>
-          <div class="flex flex-col justify-end lg:col-span-3">
-            <p class="l-body l-rise [animation-delay:160ms]">{{ h.lead[0] }} {{ h.lead[1] }}</p>
-            <div class="l-rise mt-8 flex flex-col gap-2 [animation-delay:240ms]">
-              <NuxtLink to="#" class="l-btn l-btn-primary w-full justify-between">{{ h.ctas[0]!.label }}<UIcon name="i-tabler-arrow-right" class="size-5" /></NuxtLink>
-              <NuxtLink to="#" class="l-btn l-btn-ghost w-full justify-between">{{ h.ctas[1]!.label }}<UIcon name="i-tabler-arrow-right" class="size-5" /></NuxtLink>
+            <h1 id="hero-title" class="l-display l-rise mt-8 l-ink [animation-delay:80ms] lg:!text-[76px]">{{ h.h1[0] }}<br><span class="l-accent">{{ h.h1[1] }}</span></h1>
+            <p class="l-lead l-rise mt-8 max-w-[560px] [animation-delay:160ms]">{{ h.lead[0] }} {{ h.lead[1] }}</p>
+            <div class="l-rise mt-10 flex flex-col gap-3 [animation-delay:240ms] sm:flex-row">
+              <NuxtLink to="#" class="l-btn l-btn-primary sm:min-w-44">{{ h.ctas[0]!.label }}<UIcon name="i-tabler-arrow-right" class="size-5" /></NuxtLink>
+              <NuxtLink to="#" class="l-btn l-btn-ghost sm:min-w-32">{{ h.ctas[1]!.label }}</NuxtLink>
             </div>
           </div>
+          <div class="l-rise lg:col-span-5 [animation-delay:300ms]"><LabGConnect /></div>
         </div>
         <dl class="mt-20 grid grid-cols-2 border-t l-line-strong lg:mt-28 lg:grid-cols-4">
           <div v-for="(s, i) in stats" :key="s.l" class="l-rise border-b border-r py-8 pr-4 l-line lg:border-b-0" :class="[i % 2 === 1 && 'max-lg:border-r-0', i > 0 && 'pl-5 lg:pl-6', i === 2 && 'max-lg:pl-0', i === 3 && 'lg:border-r-0']" :style="{ animationDelay: `${300 + i * 80}ms` }">
