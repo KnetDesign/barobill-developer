@@ -12,7 +12,7 @@ const lead2 = '세금계산서 발행부터 홈택스·계좌·카드 조회, �
 </script>
 
 <template>
-  <section aria-labelledby="hero-title">
+  <section class="bb-r-type-mix" aria-labelledby="hero-title">
     <div class="bb-r-field bb-r-grain overflow-hidden pt-16 text-white" data-depth="1" style="--fx: 78%; --fy: 10%">
       <div class="bb-container grid items-center gap-10 py-16 lg:min-h-[640px] lg:grid-cols-12 lg:gap-8 lg:py-20">
         <div class="lg:col-span-6">

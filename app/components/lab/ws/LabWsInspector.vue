@@ -30,7 +30,7 @@ const recipePreview: Record<string, string> = {
     <div class="min-h-0 flex-1 overflow-y-auto px-5 py-5">
       <!-- 설계 기준 -->
       <template v-if="tab === 'spec'">
-        <p v-if="variant?.id === 'c'" class="lab-cap mb-4 border border-[var(--lab-accent)] px-3 py-2 text-[var(--lab-accent)]">C안은 제안입니다. 컨셉 A판의 목적·우선순위를 기준으로 시각 재료만 바꿨습니다(문구·구조 동일).</p>
+        <p v-if="variant?.id === 'c'" class="lab-cap mb-4 border border-[var(--lab-accent)] px-3 py-2 text-[var(--lab-accent)]">C안은 제안입니다. 컨셉 A판의 목적·우선순위를 기준으로 시각 재료만 바꿨습니다(문구·구조 동일). 영문은 Inter, 한글은 Pretendard로 섞어 쓰는 실험도 함께 들어 있습니다.</p>
         <p v-if="isAll" class="lab-small lab-mute">섹션을 하나 고르면 그 섹션의 기획 의도와 동작 명세가 보입니다.</p>
         <LabWsSpec v-else :section="spec" :concept="specConcept" />
         <p class="lab-cap lab-dim mt-6">출처 · docs/wireframe/source.html (11-21 반응형 2차 사본). 최신 Artifact 링크는 접근되지 않아 로컬 사본 기준입니다.</p>
@@ -46,7 +46,8 @@ const recipePreview: Record<string, string> = {
             </div>
             <button type="button" class="ml-auto grid size-7 shrink-0 place-items-center lab-mute hover:text-[var(--lab-ink)]" aria-label="닫기" @click="emit('close-mat')"><UIcon name="i-lucide-x" class="size-4" /></button>
           </div>
-          <div v-if="matDetail.kind === 'recipe'" class="mt-3 h-16" :class="[recipePreview[matDetail.name], matDetail.name]" />
+          <p v-if="matDetail.name === 'bb-r-type-mix'" class="bb-r-type-mix mt-3 text-[20px] font-semibold leading-snug">SINCE 2009 · 바로빌 API<br><span class="text-[14px] font-normal lab-mute">POST /tax-invoice · 월 약 700만 건</span></p>
+          <div v-else-if="matDetail.kind === 'recipe'" class="mt-3 h-16" :class="[recipePreview[matDetail.name], matDetail.name]" />
           <p v-if="matDetail.kind === 'typo'" class="mt-3 truncate" :class="matDetail.name">기술의 연결</p>
           <a v-if="matDetail.kind === 'ui' || matDetail.kind === 'plan'" :href="nuxtUiDoc(matDetail.name)" target="_blank" rel="noopener" class="lab-small mt-3 inline-flex items-center gap-1 text-[var(--lab-accent)] underline underline-offset-4">Nuxt UI 문서<UIcon name="i-lucide-arrow-up-right" class="size-3.5" /></a>
           <template v-if="matDetail.kind === 'plan'">

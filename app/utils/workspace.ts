@@ -21,13 +21,13 @@ export const mainSections: WsSection[] = [
   { id: 'm01', specId: 'm01', no: '01', name: 'Hero', dark: true, variants: [
     A('HomeHero', '컨셉 A판 = 안 C · 가운데 정렬 면 + 흐르는 로고 띠'),
     B('HomeHero', '컨셉 B판 = 안 A · 6:6 + 연결 도식 + 정지 로고 2줄'),
-    C('HomeHeroC', '딥 블루 필드 + 적층 글래스 판 · 6:6 · 로고 띠는 A판 방식')
+    C('HomeHeroC', '딥 블루 필드 + 적층 글래스 판 · 6:6 · 로고 띠는 A판 방식 · 영문 Inter 혼용')
   ] },
   { id: 'm02', specId: 'm02', no: '02', name: '왜 바로빌인가', variants: [BASE('HomeWhy', '세 기둥 카드 3장 · 컨셉 공통')] },
   { id: 'm02-1', specId: 'm02-1', no: '02-1', name: '운영 안정성', dark: true, variants: [
     A('HomeStability', '시각 패널 + 아코디언 (7:5)'),
     B('HomeStability', '머리말 + 숫자 칸 + 근거 4칸'),
-    C('HomeStabilityC', '필드 면 위 글래스 패널 · 패널 칸과 아코디언이 함께 움직임')
+    C('HomeStabilityC', '필드 면 위 글래스 패널 · 패널 칸과 아코디언이 함께 움직임 · 영문 Inter 혼용')
   ] },
   { id: 'm02-2', specId: 'm02-2', no: '02-2', name: '연동 편의성', variants: [A('HomeIntegration', '문서 화면 + 터미널 이미지 + 아코디언'), B('HomeIntegration', '머리말 + 그래픽 칸 셋 + 지원 한 줄')] },
   { id: 'm02-3', specId: 'm02-3', no: '02-3', name: '비용 경쟁력', variants: [A('HomeCost', '설문 결과 카드 + 아코디언'), B('HomeCost', '머리말 + 0원 카드 · 비교 카드 2칸')] },
@@ -38,7 +38,7 @@ export const mainSections: WsSection[] = [
   { id: 'm06', specId: 'main-s11', no: '06', name: '하단 CTA', dark: true, variants: [
     A('HomeCta', '다크 면 가운데 정렬 · 버튼 3개'),
     B('HomeCta', '다크 면 + 곡선 장식'),
-    C('HomeCtaC', '코발트 필드 + 글래스 판 장식 · 흰 주 버튼')
+    C('HomeCtaC', '코발트 필드 + 글래스 판 장식 · 흰 주 버튼 · 영문 Inter 혼용')
   ] },
   { id: 'mft', specId: 'mft', no: 'FT', name: '푸터', variants: [BASE('AppFooter', '공통 푸터')] }
 ]

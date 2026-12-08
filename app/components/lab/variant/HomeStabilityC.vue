@@ -24,7 +24,7 @@ const lead = '매달 약 700만 건을 처리하는 안정적인 엔진을 그�
 </script>
 
 <template>
-  <section id="m02-1" class="bb-r-field bb-r-grain bb-section scroll-mt-16 text-white" data-depth="0" style="--fx: 18%; --fy: 30%; --glow: .45" aria-labelledby="m02-1-title">
+  <section id="m02-1" class="bb-r-type-mix bb-r-field bb-r-grain bb-section scroll-mt-16 text-white" data-depth="0" style="--fx: 18%; --fy: 30%; --glow: .45" aria-labelledby="m02-1-title">
     <div class="bb-container grid gap-12 lg:grid-cols-12 lg:items-center lg:gap-8">
       <div class="order-2 lg:order-1 lg:col-span-7">
         <div class="bb-r-glass bb-r-edge relative rounded-[28px] p-5 sm:p-8 lg:aspect-[696/640] lg:p-10" aria-label="운영 구성 도식">

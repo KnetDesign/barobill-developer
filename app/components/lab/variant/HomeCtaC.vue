@@ -6,7 +6,7 @@
 </script>
 
 <template>
-  <section class="bb-r-field bb-r-grain relative overflow-hidden py-20 text-white md:py-28" data-depth="2" style="--fx: 50%; --fy: 110%; --glow: .7" aria-labelledby="m06-title">
+  <section class="bb-r-type-mix bb-r-field bb-r-grain relative overflow-hidden py-20 text-white md:py-28" data-depth="2" style="--fx: 50%; --fy: 110%; --glow: .7" aria-labelledby="m06-title">
     <div class="pointer-events-none absolute -right-24 -top-24 hidden w-[420px] opacity-70 lg:block" aria-hidden="true">
       <GraphicPlates :count="3" :glow="0.4" />
     </div>

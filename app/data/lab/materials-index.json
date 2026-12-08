@@ -1127,7 +1127,8 @@
    "recipe": {
     "common": [
      "bb-r-field",
-     "bb-r-grain"
+     "bb-r-grain",
+     "bb-r-type-mix"
     ],
     "a": [],
     "b": []
@@ -1180,7 +1181,8 @@
    "recipe": {
     "common": [
      "bb-r-field",
-     "bb-r-grain"
+     "bb-r-grain",
+     "bb-r-type-mix"
     ],
     "a": [],
     "b": []
@@ -1240,7 +1242,8 @@
      "bb-r-edge",
      "bb-r-field",
      "bb-r-glass",
-     "bb-r-grain"
+     "bb-r-grain",
+     "bb-r-type-mix"
     ],
     "a": [],
     "b": []

@@ -74,3 +74,10 @@
 
 /* 큰 숫자 그래픽 (p05·p06) */
 .bb-r-figure { font-size: clamp(44px, 5vw, 72px); line-height: 1; font-weight: 700; letter-spacing: -.035em; font-feature-settings: "tnum"; }
+
+/* 영문 혼용 타이포 (실험 · C안 전용): 라틴 글자는 Inter, 한글은 Pretendard로 자연스럽게 넘어간다.
+   브랜드 서체 결정 전까지 운영 페이지에 쓰지 않는다. */
+.bb-r-type-mix {
+  font-family: "Inter Variable", Inter, "Pretendard Variable", Pretendard, -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
+  font-feature-settings: "cv11", "ss03";
+}
