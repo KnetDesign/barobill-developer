@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>BAROBILL Design Lab</title>
+<meta name="claude:search" content="바로빌 개발자센터 화면설계서(와이어프레임)를 그대로 띄우고, 이미지·카드 자리를 골라 디자인 조각을 끼워 보며 시안을 다듬는 검토 도구. 지표 링·연동 스택·비용 막대 등 조각을 변형과 톤으로 바꿔 보고 조합으로 저장한다. 어두운 사전(dictionary) 스타일의 디자인 랩, 와이어프레임 위 디자인 목업 편집기.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="stylesheet" href="lab.css">
+<link rel="stylesheet" href="design-components.css">
+</head>
+<body class="lab-body">
+<div class="vdl">
+  <header class="vdl-header">
+    <a href="#workspace" class="vdl-logo">BAROBILL DESIGN LAB</a>
+    <nav class="vdl-nav" aria-label="주 메뉴">
+      <a href="#workspace" class="vdl-nav-a" data-nav="workspace">Workspace</a>
+      <a href="#dictionary" class="vdl-nav-a" data-nav="dictionary">Dictionary</a>
+      <a href="#board" class="vdl-nav-a" data-nav="board">Board</a>
+    </nav>
+  </header>
+
+  <!-- Workspace -->
+  <main id="view-workspace">
+    <section class="vdl-section vdl-section--hero">
+      <div class="vdl-eyebrow"><span>Workspace</span></div>
+      <div class="vdl-row">
+        <div>
+          <h1 class="vdl-h1">Wireframe → Design</h1>
+          <p class="vdl-lead">화면설계서를 그대로 띄우고, 이미지·카드 자리에 디자인 조각을 끼워 보며 시안을 다듬습니다. 와이어프레임의 구조·크기·문구는 바꾸지 않습니다.</p>
+        </div>
+        <span class="ws-stat" id="stat"></span>
+      </div>
+    </section>
+
+    <section class="ws" aria-label="와이어프레임 워크스페이스">
+      <div class="ws-bar">
+        <div class="vseg" role="group" aria-label="모드"><button type="button" id="m-browse">탐색</button><button type="button" id="m-pick">슬롯 선택 <span class="kbd" style="margin-left:6px">S</span></button></div>
+        <div class="vseg" role="group" aria-label="보기"><button type="button" id="v-design">디자인 적용</button><button type="button" id="v-wire">와이어 원본</button></div>
+        <div class="vseg" role="group" aria-label="확대"><button type="button" id="z-fit">맞춤</button><button type="button" id="z-100">100%</button></div>
+        <span class="grow"></span>
+        <span id="warn" class="ed-flex"></span>
+        <span class="ws-stat" id="wf-name"></span>
+        <label class="vbtn vbtn--sm" style="cursor:pointer" title="새 버전의 화면설계서 HTML로 바꿉니다">화면설계서 교체<input type="file" id="wf-file" accept=".html,text/html" hidden></label>
+        <a href="#board" class="vbtn vbtn--sm">Board · 공유</a>
+      </div>
+      <div class="ws-body">
+        <nav class="ws-pages" id="pages" aria-label="와이어프레임 페이지"></nav>
+        <div class="ws-stage" id="stage">
+          <iframe id="wf" title="바로빌 개발자센터 와이어프레임"></iframe>
+          <div class="ws-loading" id="loading">와이어프레임을 불러오는 중…</div>
+          <div class="ws-drop" id="drop" hidden>
+            <div class="ws-drop-in">
+              <span class="vlabel">Wireframe</span>
+              <h3>화면설계서 HTML을 넣어 주세요</h3>
+              <p>개발자센터 와이어프레임 HTML 파일을 이 영역에 끌어다 놓거나 아래 버튼으로 고릅니다. 한 번 넣으면 이 브라우저에 보관돼 다음에는 자동으로 열립니다. 새 버전이 나오면 상단 ‘화면설계서 교체’로 바꾸세요.</p>
+              <label class="vbtn vbtn--accent" style="cursor:pointer;margin-top:8px">HTML 파일 선택<input type="file" accept=".html,text/html" hidden id="wf-file2"></label>
+              <p class="vhint">파일은 서버로 보내지 않고 이 브라우저 안에서만 읽습니다.</p>
+            </div>
+          </div>
+          <div class="ws-pickhint" id="pickhint" hidden>슬롯 선택 모드 · 이미지·카드 자리를 누르세요 (Esc 종료)</div>
+        </div>
+        <aside class="ws-insp" id="insp" aria-label="슬롯 편집"></aside>
+      </div>
+    </section>
+
+    <section id="dictionary" class="vdl-section">
+      <div class="vdl-eyebrow"><span>Dictionary</span></div>
+      <h2 class="vdl-h2">Design Dictionary</h2>
+      <p class="vdl-lead">와이어프레임 슬롯에 넣는 시각 재료입니다. 조각마다 변형·톤·문구를 바꿔 보고, 마음에 드는 조합은 저장해 두었다가 슬롯에 바로 넣습니다.</p>
+      <div class="vdl-grid" id="dict-grid"></div>
+    </section>
+
+    <section id="presets" class="vdl-section" style="padding-top:0" hidden>
+      <div class="vdl-eyebrow"><span>Presets</span></div>
+      <h2 class="vdl-h2">저장한 조합</h2>
+      <div class="vdl-grid" id="preset-grid"></div>
+    </section>
+  </main>
+
+  <!-- 조각 상세 -->
+  <main id="view-detail" hidden>
+    <section class="vdl-section vdl-section--hero">
+      <div class="vdl-eyebrow"><span id="cd-eyebrow">Dictionary</span></div>
+      <div class="vdl-row">
+        <div>
+          <h1 class="vdl-h1" id="cd-title"></h1>
+          <p class="vdl-lead" id="cd-lead"></p>
+          <p class="vhint" style="margin-top:12px" id="cd-fits"></p>
+        </div>
+        <a href="#dictionary" class="vbtn">← 사전 목록</a>
+      </div>
+    </section>
+    <section class="cd">
+      <div class="cd-main">
+        <div class="ed-flex" id="cd-frames" style="margin-bottom:16px"></div>
+        <div class="cd-stage" id="cd-stage"></div>
+        <h3 class="cd-h3">Variants · 현재 톤</h3>
+        <div class="cd-matrix" id="cd-variants"></div>
+        <h3 class="cd-h3">Tones · 현재 변형</h3>
+        <div class="cd-matrix" id="cd-tones"></div>
+        <div id="cd-mine-wrap" hidden><h3 class="cd-h3">저장한 조합</h3><div class="cd-matrix" id="cd-mine"></div></div>
+      </div>
+      <aside class="cd-side">
+        <div class="insp-sec"><span class="vlabel">Edit</span><div id="cd-ed"></div></div>
+        <div class="insp-sec ed-flex">
+          <input class="vinput" id="cd-name" placeholder="조합 이름 (비우면 자동)" style="flex:1;min-width:160px">
+          <button type="button" class="vbtn vbtn--accent" id="cd-save">조합 저장</button>
+          <button type="button" class="vbtn" id="cd-reset">초기화</button>
+          <a href="#workspace" class="vbtn vbtn--ghost">워크스페이스 →</a>
+        </div>
+      </aside>
+    </section>
+  </main>
+
+  <!-- 보드 -->
+  <main id="view-board" hidden>
+    <section class="vdl-section vdl-section--hero">
+      <div class="vdl-eyebrow"><span>Board</span></div>
+      <div class="vdl-row">
+        <div>
+          <h1 class="vdl-h1">Placement Board</h1>
+          <p class="vdl-lead">슬롯에 넣은 조각을 페이지별로 모아 봅니다. 배치는 이 브라우저에만 저장되므로, 팀과 나누려면 JSON을 복사해 전달하고 받은 쪽에서 붙여 넣어 가져옵니다.</p>
+        </div>
+        <div class="ed-flex">
+          <button type="button" class="vbtn" id="bd-copy">JSON 복사</button>
+          <button type="button" class="vbtn" id="bd-show">JSON 보기</button>
+          <label class="vbtn" style="cursor:pointer">파일 가져오기<input type="file" id="bd-file" accept="application/json,.json" hidden></label>
+          <button type="button" class="vbtn vbtn--ghost" id="bd-clear">전체 지우기</button>
+        </div>
+      </div>
+      <div style="margin-top:24px;display:flex;flex-direction:column;gap:8px;max-width:860px">
+        <label class="vlabel" for="bd-text">JSON (붙여 넣고 ‘가져오기’ — 기존 배치와 합칩니다)</label>
+        <textarea class="vtextarea" id="bd-text" style="min-height:120px" spellcheck="false"></textarea>
+        <div><button type="button" class="vbtn vbtn--sm" id="bd-import">가져오기</button></div>
+      </div>
+    </section>
+    <section class="vdl-section" style="padding-top:0">
+      <p class="vdl-lead" id="bd-empty">아직 배치가 없습니다. <a href="#workspace" style="text-decoration:underline">워크스페이스</a>에서 슬롯을 골라 조각을 넣어 보세요.</p>
+      <div id="bd-groups"></div>
+    </section>
+  </main>
+
+  <footer class="vdl-footer">
+    <span>BAROBILL Design Lab · 검토 전용 도구 · 카피는 모두 (제안)</span>
+    <span class="vdl-mono">wireframe: 화면설계서 사본 2026-11-27 · 배치 저장: 이 브라우저</span>
+  </footer>
+  <div class="vdl-toast" id="toast" role="status" hidden></div>
+</div>
+<script src="app.js"></script>
+</body>
+</html>

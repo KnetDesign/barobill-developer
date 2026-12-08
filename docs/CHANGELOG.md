@@ -8,6 +8,9 @@
   - 조각 상세(`/lab/c/:id`): 슬롯 크기별 미리보기, 변형/톤 매트릭스, 조합(Preset) 저장
   - Board(`/lab/board`): 페이지별 배치 현황, JSON 내보내기/가져오기 (저장 위치: 브라우저 localStorage)
   - 크롬 스타일은 vibedesignlab.net/dictionary 실측값(다크 260° 뉴트럴, Pretendard·Inter·IBM Plex Mono, 3열 448/24, 각진 모서리)
+- **claude.ai 링크판** https://claude.ai/artifact/9axScoHxdetDkHikRtxCq4 — 설치 없이 여는 Design Lab(프레임워크 없는 정적판, 소스 `lab-artifact/`, 빌드 `node scripts/lab-artifact.mjs`)
+  - 같은 레지스트리·조각 CSS·저장 키 사용. 화면설계서는 게시물에 싣지 않고 사용자가 HTML 파일을 넣으면 브라우저(IndexedDB)에 보관
+  - 링크판 제약 대응: 이름 입력은 칸으로, 내보내기는 JSON 복사/붙여넣기로
 - `modules/lab-assets.mjs`: 와이어프레임 원본·ref 이미지·Lab 폰트를 `/lab/assets/*`로 서빙(docs의 다른 문서는 노출 안 함)
 
 ## v0.2 — 2026-11-27
