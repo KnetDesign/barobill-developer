@@ -2,12 +2,11 @@
 import { main } from '~/data/lab/content'
 import { isConcept, type LabConcept } from '~/data/lab/concepts'
 
-definePageMeta({ layout: 'lab', validate: route => isConcept(route.params.c) })
+definePageMeta({ layout: 'lab', colorMode: 'light', validate: route => isConcept(route.params.c) })
 const route = useRoute()
 const c = computed(() => route.params.c as LabConcept)
 useHead({ title: () => `[시안 ${c.value.toUpperCase()}] 메인 · 바로빌 개발자센터` })
 
-const dark = computed(() => c.value === 'a')
 </script>
 
 <template>
@@ -48,13 +47,12 @@ const dark = computed(() => c.value === 'a')
     </section>
 
     <!-- ============ 01 운영 안정성 · 시각 패널 + 아코디언 (7:5) ============ -->
-    <section class="bb-section relative overflow-hidden" :class="dark ? 'l-on-dark l-grain bg-[var(--l-hero)] text-white' : c === 'b' ? 'l-bg-alt' : ''">
-      <div v-if="dark" class="pointer-events-none absolute -left-40 top-0 h-[600px] w-[800px] rounded-full bg-[radial-gradient(closest-side,rgba(59,114,255,.35),transparent)]" aria-hidden="true" />
+    <section class="bb-section relative overflow-hidden" :class="c === 'b' ? 'l-bg-alt' : ''">
       <div class="bb-container relative grid items-center gap-12 lg:grid-cols-12 lg:gap-8">
         <div class="max-lg:order-2 lg:col-span-7"><LabGInfra :items="main.stability.items" /></div>
         <div class="lg:col-span-5 lg:pl-6">
-          <LabHead :c="c" :eyebrow="main.stability.eyebrow" :title="main.stability.h2" :lead="main.stability.lead" :on-dark="dark" layout="stack" index="01" />
-          <div class="mt-8"><LabAccordion :c="c" :items="main.stability.items" :on-dark="dark" /></div>
+          <LabHead :c="c" :eyebrow="main.stability.eyebrow" :title="main.stability.h2" :lead="main.stability.lead" layout="stack" index="01" />
+          <div class="mt-8"><LabAccordion :c="c" :items="main.stability.items" /></div>
         </div>
       </div>
     </section>

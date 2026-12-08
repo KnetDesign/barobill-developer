@@ -8,7 +8,7 @@ defineProps<{ title: string; sub?: string; icon?: string; primary?: boolean; sma
     <span class="g-icon" :class="small && '!size-8'"><UIcon :name="icon ?? 'i-tabler-square-rounded'" :class="small ? 'size-4' : 'size-[18px]'" /></span>
     <span class="min-w-0">
       <span class="block truncate font-bold tracking-[-0.01em]" :class="small ? 'text-[13px]' : 'text-[14px]'">{{ title }}</span>
-      <span v-if="sub" class="mt-0.5 block truncate text-[11px] opacity-60">{{ sub }}</span>
+      <span v-if="sub" class="mt-0.5 block truncate text-[12px] opacity-60">{{ sub }}</span>
     </span>
   </div>
 </template>

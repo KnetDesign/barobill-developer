@@ -8,7 +8,7 @@ defineProps<{ tab?: string; label?: string; term?: boolean }>()
     <div class="g-win-bar">
       <span class="g-dot" /><span class="g-dot" /><span class="g-dot" />
       <span v-if="tab" class="g-tab" :class="term && '!bg-white/10 !text-white/70'">{{ tab }}</span>
-      <span v-if="label" class="ml-auto font-mono text-[11px]" :class="term ? 'text-white/40' : 'l-ink-3'">{{ label }}</span>
+      <span v-if="label" class="ml-auto font-mono text-[12px]" :class="term ? 'text-white/60' : 'l-ink-3'">{{ label }}</span>
       <slot name="bar" />
     </div>
     <slot />

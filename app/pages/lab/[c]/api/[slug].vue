@@ -3,13 +3,12 @@
 import { products, catalog, TBD } from '~/data/lab/products'
 import { isConcept, type LabConcept } from '~/data/lab/concepts'
 
-definePageMeta({ layout: 'lab', validate: route => isConcept(route.params.c) && typeof route.params.slug === 'string' && route.params.slug in products })
+definePageMeta({ layout: 'lab', colorMode: 'light', validate: route => isConcept(route.params.c) && typeof route.params.slug === 'string' && route.params.slug in products })
 const route = useRoute()
 const c = computed(() => route.params.c as LabConcept)
 const p = computed(() => products[route.params.slug as string]!)
 useHead({ title: () => `[시안 ${c.value.toUpperCase()}] ${p.value.name} | 바로빌 개발자센터` })
 
-const dark = computed(() => c.value === 'a')
 const capBase = '/' + '/ REST · JSON 요청 예시 자리'
 const capIssue = capBase + ' — 발행 요청 → 상태 조회 2단'
 const tab = ref(0)
@@ -22,28 +21,25 @@ const relIcon = (slug: string) => catalog.find(x => x.slug === slug)?.icon ?? 'i
 <template>
   <div :key="p.slug">
     <!-- ============ HERO ============ -->
-    <section aria-labelledby="p-title" class="relative isolate overflow-hidden" :class="dark ? 'l-on-dark l-grain -mt-16 bg-[var(--l-hero)] pt-16 text-white' : c === 'c' ? 'l-grain -mt-16 pt-16' : 'border-b l-line'">
-      <template v-if="dark">
-        <div class="pointer-events-none absolute -right-40 top-10 -z-10 h-[700px] w-[900px] rounded-full bg-[radial-gradient(closest-side,rgba(59,114,255,.45),transparent)]" aria-hidden="true" />
-      </template>
-      <template v-else-if="c === 'c'">
+    <section aria-labelledby="p-title" class="relative isolate overflow-hidden" :class="c === 'c' ? 'l-grain -mt-16 pt-16' : 'border-b l-line'">
+      <template v-if="c === 'c'">
         <div class="pointer-events-none absolute inset-0 -z-10 bg-[var(--l-hero)]" aria-hidden="true">
-          <div class="absolute -right-[5%] top-[-10%] h-[760px] w-[760px] rounded-full bg-[radial-gradient(closest-side,#a9c4ff,rgba(169,196,255,0))] opacity-90 dark:opacity-40" />
+          <div class="absolute -right-[5%] top-[-10%] h-[760px] w-[760px] rounded-full bg-[radial-gradient(closest-side,#a9c4ff,rgba(169,196,255,0))] opacity-90" />
           <div class="absolute inset-x-0 bottom-0 h-32 bg-[linear-gradient(to_bottom,transparent,var(--l-bg))]" />
         </div>
       </template>
       <div class="bb-container pb-16 pt-10 lg:pb-20 lg:pt-12">
-        <nav class="text-[13px]" :class="dark ? 'text-white/45' : 'l-ink-3'" aria-label="현재 위치">{{ p.breadcrumb }}</nav>
+        <nav class="text-[13px]" :class="'l-ink-3'" aria-label="현재 위치">{{ p.breadcrumb }}</nav>
         <div class="mt-10 grid items-center gap-12 lg:grid-cols-12 lg:gap-10">
           <div class="lg:col-span-7">
-            <p class="l-eyebrow" :class="dark && '!text-[#93b4ff]'">{{ p.name }}</p>
-            <h1 id="p-title" class="mt-5 font-[var(--l-h-weight)] text-[34px] leading-[1.2] tracking-[var(--l-h-track)] md:text-[42px] xl:whitespace-nowrap" :class="[dark ? 'text-white' : 'l-ink', c === 'b' && 'md:text-[46px] md:leading-[1.12]']" :style="{ fontWeight: 'var(--l-h-weight)' }">{{ p.hero.h1[0] }}<br>{{ p.hero.h1[1] }}</h1>
-            <p class="mt-6 text-[17px] leading-[1.7]" :class="dark ? 'text-white/70' : 'l-ink-2'">{{ p.hero.lead }}</p>
-            <p class="mt-6 max-w-[560px] border-l-2 pl-4 text-[14px] leading-[1.7]" :class="dark ? 'border-[#3369e7] text-white/55' : 'border-[var(--l-accent)] l-ink-3'">{{ p.hero.definition }}</p>
+            <p class="l-eyebrow">{{ p.name }}</p>
+            <h1 id="p-title" class="mt-5 font-[var(--l-h-weight)] text-[34px] leading-[1.2] tracking-[var(--l-h-track)] md:text-[42px] xl:whitespace-nowrap" :class="['l-ink', c === 'b' && 'md:text-[46px] md:leading-[1.12]']" :style="{ fontWeight: 'var(--l-h-weight)' }">{{ p.hero.h1[0] }}<br>{{ p.hero.h1[1] }}</h1>
+            <p class="mt-6 text-[17px] leading-[1.7]" :class="'l-ink-2'">{{ p.hero.lead }}</p>
+            <p class="mt-6 max-w-[560px] border-l-2 pl-4 text-[14px] leading-[1.7]" :class="'border-[var(--l-accent)] l-ink-3'">{{ p.hero.definition }}</p>
             <div class="mt-9 flex flex-wrap items-center gap-3">
               <NuxtLink to="#" class="l-btn l-btn-primary">테스트 시작하기</NuxtLink>
-              <NuxtLink to="#" class="l-btn l-btn-ghost" :class="c === 'c' && 'border-white/80 bg-white/50 backdrop-blur dark:border-white/15 dark:bg-white/10'">API 개발 문서</NuxtLink>
-              <a href="#p-code" class="l-link ml-2 text-[15px]" :class="dark && '!text-[#93b4ff]'">코드 바로 보기 ↓</a>
+              <NuxtLink to="#" class="l-btn l-btn-ghost" :class="c === 'c' && 'border-white/80 bg-white/50 backdrop-blur'">API 개발 문서</NuxtLink>
+              <a href="#p-code" class="l-link ml-2 text-[15px]">코드 바로 보기 ↓</a>
             </div>
           </div>
           <div class="lg:col-span-5" :class="c === 'b' && 'lg:pl-6'">
@@ -51,12 +47,12 @@ const relIcon = (slug: string) => catalog.find(x => x.slug === slug)?.icon ?? 'i
           </div>
         </div>
         <!-- 사실 띠 -->
-        <ul class="mt-14 grid gap-px overflow-hidden sm:grid-cols-3" :class="[dark ? 'rounded-[var(--l-r-md)] border border-white/10 bg-white/10' : c === 'b' ? 'border-y l-line-strong' : 'rounded-[var(--l-r-md)] bg-[var(--l-line)]']">
-          <li v-for="(f, i) in p.hero.facts" :key="f" class="flex items-center gap-3 px-5 py-4 text-[14px] font-semibold" :class="[dark ? 'bg-[#071029] text-white/80' : c === 'b' ? 'bg-[var(--l-bg)] l-ink-2 sm:border-r sm:last:border-r-0 l-line' : 'bg-[var(--l-surface)] l-ink-2 backdrop-blur']">
-            <UIcon name="i-tabler-circle-check" class="size-4 shrink-0" :class="dark ? 'text-[#93b4ff]' : 'l-accent'" />{{ f }}
+        <ul class="mt-14 grid gap-px overflow-hidden sm:grid-cols-3" :class="[c === 'b' ? 'border-y l-line-strong' : 'rounded-[var(--l-r-md)] bg-[var(--l-line)]']">
+          <li v-for="(f, i) in p.hero.facts" :key="f" class="flex items-center gap-3 px-5 py-4 text-[14px] font-semibold" :class="[c === 'b' ? 'bg-[var(--l-bg)] l-ink-2 sm:border-r sm:last:border-r-0 l-line' : 'bg-[var(--l-surface)] l-ink-2 backdrop-blur']">
+            <UIcon name="i-tabler-circle-check" class="size-4 shrink-0" :class="'l-accent'" />{{ f }}
             <span v-if="i === 0 && p.no === '1-1'" class="ml-auto"><ConfirmTag label="'2009년 10월 표준인증'과 '41000022 시스템사업자'가 같은 등록인지" /></span>
           </li>
-          <li v-if="p.hero.facts.length < 3" class="grid place-items-center px-5 py-4" :class="dark ? 'bg-[#071029]' : 'bg-[var(--l-bg)]'"><span class="l-tbd">고객사 로고 자리 3~4 · 공개 동의 후</span></li>
+          <li v-if="p.hero.facts.length < 3" class="grid place-items-center px-5 py-4" :class="'bg-[var(--l-bg)]'"><span class="l-tbd">고객사 로고 자리 3~4 · 공개 동의 후</span></li>
         </ul>
       </div>
     </section>
@@ -89,21 +85,20 @@ const relIcon = (slug: string) => catalog.find(x => x.slug === slug)?.icon ?? 'i
               <span class="mt-1 block text-[14px] leading-[1.6] l-ink-3">{{ s.desc }}</span>
             </button>
           </div>
-          <div class="relative overflow-hidden p-8 lg:col-span-8 lg:p-10" :class="[dark ? 'l-grain rounded-[var(--l-r-lg)] bg-[var(--l-hero)] text-white' : 'g-panel']" role="tabpanel">
-            <div v-if="dark" class="pointer-events-none absolute -bottom-32 left-1/2 h-80 w-[600px] -translate-x-1/2 rounded-full bg-[radial-gradient(closest-side,rgba(59,114,255,.45),transparent)]" aria-hidden="true" />
-            <p class="relative text-[13px] font-bold" :class="dark ? 'text-white/50' : 'l-ink-3'">{{ p.scenarios[tab]!.label }} · 업무 플로우</p>
+          <div class="relative overflow-hidden p-8 lg:col-span-8 lg:p-10" :class="['g-panel']" role="tabpanel">
+            <p class="relative text-[13px] font-bold" :class="'l-ink-3'">{{ p.scenarios[tab]!.label }} · 업무 플로우</p>
             <Transition mode="out-in" enter-active-class="transition duration-300" enter-from-class="opacity-0 translate-y-2" leave-active-class="transition duration-150" leave-to-class="opacity-0">
               <ol :key="tab" class="relative mt-10 flex flex-wrap items-center gap-y-5">
                 <template v-for="(st, i) in p.scenarios[tab]!.flow" :key="st">
-                  <li><LabGNode small :title="st" :icon="flowIcon(st)" :primary="st.startsWith('바로빌')" :class="dark ? '!border-white/10 !bg-white/[.05] !shadow-none text-white' : 'l-ink'" /></li>
+                  <li><LabGNode small :title="st" :icon="flowIcon(st)" :primary="st.startsWith('바로빌')" :class="'l-ink'" /></li>
                   <li v-if="i < p.scenarios[tab]!.flow!.length - 1" class="relative mx-1 w-6 sm:w-8" aria-hidden="true">
-                    <span class="block h-px w-full" :class="dark ? 'bg-white/25' : 'g-conn'" />
-                    <span class="absolute right-0 top-1/2 size-1.5 -translate-y-1/2 rotate-45 border-r border-t" :class="dark ? 'border-white/40' : 'border-[var(--g-conn)]'" />
+                    <span class="block h-px w-full" :class="'g-conn'" />
+                    <span class="absolute right-0 top-1/2 size-1.5 -translate-y-1/2 rotate-45 border-r border-t" :class="'border-[var(--g-conn)]'" />
                   </li>
                 </template>
               </ol>
             </Transition>
-            <a href="#" class="l-link relative mt-12 inline-block text-[14px]" :class="dark && '!text-[#93b4ff]'">상황별 솔루션 보기 →</a>
+            <a href="#" class="l-link relative mt-12 inline-block text-[14px]">상황별 솔루션 보기 →</a>
           </div>
         </div>
         <div v-else-if="p.scenarioMode === 'gallery'" class="mt-12 grid gap-5 md:grid-cols-6">
@@ -178,26 +173,26 @@ const relIcon = (slug: string) => catalog.find(x => x.slug === slug)?.icon ?? 'i
       </section>
 
       <!-- ============ 04 시작 절차 · 코드 ============ -->
-      <section id="p-code" class="bb-section scroll-mt-20" :class="[securityFirst ? 'order-2' : 'order-1', dark ? 'l-on-dark l-grain relative bg-[var(--l-hero)] text-white' : c === 'b' ? 'border-t l-line' : 'l-bg-alt']">
+      <section id="p-code" class="bb-section scroll-mt-20" :class="[securityFirst ? 'order-2' : 'order-1', c === 'b' ? 'border-t l-line' : 'l-bg-alt']">
         <div class="bb-container relative">
-          <LabHead :c="c" :title="[p.stepsTitle]" eyebrow="04 · 시작 절차 · 코드" index="04" layout="stack" :on-dark="dark" />
+          <LabHead :c="c" :title="[p.stepsTitle]" eyebrow="04 · 시작 절차 · 코드" index="04" layout="stack" />
           <ol class="mt-12 grid gap-4" :class="[p.steps.length === 4 ? 'sm:grid-cols-2 lg:grid-cols-4' : 'md:grid-cols-3', c === 'b' && 'gap-0 border-t l-line-strong sm:gap-0 md:gap-0']">
-            <li v-for="(s, i) in p.steps" :key="s.title" :class="[dark ? 'rounded-[var(--l-r-lg)] border border-white/[.12] bg-white/[.04] p-6' : c === 'b' ? 'border-b py-6 pr-6 l-line md:border-b-0' : 'l-card p-6']">
-              <span class="l-num text-[13px] font-extrabold" :class="dark ? 'text-[#93b4ff]' : 'l-accent'">STEP {{ i + 1 }}</span>
-              <p class="mt-3 text-[17px] font-bold tracking-[-0.02em]" :class="dark ? 'text-white' : 'l-ink'">{{ s.title }}</p>
-              <p v-if="s.desc" class="mt-1.5 text-[14px] leading-[1.65]" :class="dark ? 'text-white/60' : 'l-ink-2'">{{ s.desc }}</p>
+            <li v-for="(s, i) in p.steps" :key="s.title" :class="[c === 'b' ? 'border-b py-6 pr-6 l-line md:border-b-0' : 'l-card p-6']">
+              <span class="l-num text-[13px] font-extrabold" :class="'l-accent'">STEP {{ i + 1 }}</span>
+              <p class="mt-3 text-[17px] font-bold tracking-[-0.02em]" :class="'l-ink'">{{ s.title }}</p>
+              <p v-if="s.desc" class="mt-1.5 text-[14px] leading-[1.65]" :class="'l-ink-2'">{{ s.desc }}</p>
             </li>
           </ol>
           <div class="mt-10">
             <LabCode :c="c" :caption="p.no === '1-1' ? capIssue : capBase" />
           </div>
           <div v-if="p.stuck" class="mt-6 grid gap-4 md:grid-cols-3">
-            <a v-for="s in p.stuck" :key="s.label" href="#" class="group p-5 transition" :class="dark ? 'rounded-[var(--l-r-lg)] border border-white/[.12] bg-white/[.04] hover:bg-white/[.08]' : c === 'b' ? 'border l-line-strong hover:bg-[var(--l-bg-alt)]' : 'l-card'">
-              <span class="text-[12px] font-bold" :class="dark ? 'text-white/45' : 'l-ink-3'">{{ s.label }}</span>
-              <span class="mt-1 block text-[15px] font-bold" :class="dark ? 'text-white' : 'l-ink'">{{ s.link }}</span>
+            <a v-for="s in p.stuck" :key="s.label" href="#" class="group p-5 transition" :class="c === 'b' ? 'border l-line-strong hover:bg-[var(--l-bg-alt)]' : 'l-card'">
+              <span class="text-[12px] font-bold" :class="'l-ink-3'">{{ s.label }}</span>
+              <span class="mt-1 block text-[15px] font-bold" :class="'l-ink'">{{ s.link }}</span>
             </a>
           </div>
-          <p v-if="p.stuckNote" class="mt-4 text-[12px]" :class="dark ? 'text-white/45' : 'l-ink-3'">{{ p.stuckNote }}</p>
+          <p v-if="p.stuckNote" class="mt-4 text-[12px]" :class="'l-ink-3'">{{ p.stuckNote }}</p>
         </div>
       </section>
     </div>

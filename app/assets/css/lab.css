@@ -49,21 +49,6 @@
   --l-h2: clamp(30px, 3.4vw, 46px);
   --l-h2-lh: 1.18;
 }
-.dark .lab[data-c="a"] {
-  --l-bg: #060b1c;
-  --l-bg-alt: #0a1129;
-  --l-surface: #0d1530;
-  --l-line: rgba(255, 255, 255, .09);
-  --l-line-strong: rgba(255, 255, 255, .16);
-  --l-ink: #eef2ff;
-  --l-ink-2: #b6c0d9;
-  --l-ink-3: #8590ab;
-  --l-accent: #5b8cff;
-  --l-accent-strong: #7aa2ff;
-  --l-accent-soft: rgba(91, 140, 255, .14);
-  --l-hero: #02061a;
-  --l-shadow: 0 0 0 1px rgba(255, 255, 255, .06), 0 20px 40px -20px rgba(0, 0, 0, .6);
-}
 
 /* ---------- B · Clear Ledger : 흰 면 + 헤어라인 격자 + 큰 숫자 + 블루 단일 포인트 ---------- */
 .lab[data-c="b"] {
@@ -95,25 +80,6 @@
   --l-display-lh: 1.02;
   --l-h2: clamp(30px, 3.6vw, 52px);
   --l-h2-lh: 1.1;
-}
-.dark .lab[data-c="b"] {
-  --l-bg: #0c0e12;
-  --l-bg-alt: #121519;
-  --l-surface: #0c0e12;
-  --l-line: #23272e;
-  --l-line-strong: #353a43;
-  --l-ink: #f2f4f7;
-  --l-ink-2: #b7bdc7;
-  --l-ink-3: #868d99;
-  --l-accent: #6592ff;
-  --l-accent-strong: #93b4ff;
-  --l-accent-soft: rgba(101, 146, 255, .12);
-  --l-hero: #0c0e12;
-  --l-hero-2: #121519;
-  --l-hero-ink: #f2f4f7;
-  --l-hero-ink-2: #a3aab5;
-  --l-glass: #121519;
-  --l-glass-line: #23272e;
 }
 
 /* ---------- C · Blue Atmosphere : 쿨 화이트 + 블루 안개 그라디언트·그레인 + 프로스트 카드 ---------- */
@@ -147,26 +113,6 @@
   --l-h2: clamp(28px, 3.2vw, 44px);
   --l-h2-lh: 1.22;
 }
-.dark .lab[data-c="c"] {
-  --l-bg: #070d22;
-  --l-bg-alt: #0b1430;
-  --l-surface: rgba(20, 32, 72, .55);
-  --l-line: rgba(160, 190, 255, .12);
-  --l-line-strong: rgba(160, 190, 255, .22);
-  --l-ink: #eef3ff;
-  --l-ink-2: #b9c5e6;
-  --l-ink-3: #8794b8;
-  --l-accent: #6b97ff;
-  --l-accent-strong: #93b4ff;
-  --l-accent-soft: rgba(107, 151, 255, .16);
-  --l-hero: #081232;
-  --l-hero-2: #13308a;
-  --l-hero-ink: #eef3ff;
-  --l-hero-ink-2: #b4c2e8;
-  --l-glass: rgba(30, 48, 104, .45);
-  --l-glass-line: rgba(170, 196, 255, .18);
-  --l-shadow: 0 0 0 1px rgba(160, 190, 255, .08), 0 24px 60px -28px rgba(0, 0, 0, .7);
-}
 
 /* ---------- 역할 클래스 (페이지 코드는 이것만 쓴다) ---------- */
 .l-bg { background: var(--l-bg); }
@@ -184,7 +130,6 @@
   box-shadow: var(--l-shadow);
 }
 .lab[data-c="c"] .l-card { backdrop-filter: blur(18px) saturate(1.2); -webkit-backdrop-filter: blur(18px) saturate(1.2); border-color: var(--l-glass-line); }
-.dark .lab[data-c="c"] .l-card { border-color: var(--l-line); }
 .l-display {
   font-size: var(--l-display); line-height: var(--l-display-lh);
   font-weight: var(--l-h-weight); letter-spacing: var(--l-h-track);
@@ -288,17 +233,6 @@
   --g-r: 24px; --g-win-r: 16px; --g-node-r: 14px;
   --g-win-shadow: 0 1px 2px rgba(20, 50, 130, .06), 0 24px 50px -24px rgba(20, 60, 170, .35);
 }
-.dark .lab {
-  --g-panel: rgba(255, 255, 255, .025); --g-panel-line: rgba(255, 255, 255, .12);
-  --g-win: #121a30; --g-win-line: rgba(255, 255, 255, .10);
-  --g-win-shadow: 0 0 0 1px rgba(255, 255, 255, .04), 0 24px 50px -24px rgba(0, 0, 0, .8);
-  --g-term: #070b16; --g-node: #141c33; --g-node-line: rgba(255, 255, 255, .10);
-  --g-conn: rgba(255, 255, 255, .18); --g-bar-c: rgba(255, 255, 255, .10); --g-bar-v: rgba(255, 255, 255, .28);
-  --g-ok: #4ade80; --g-ok-soft: rgba(74, 222, 128, .12);
-  --g-dark: #0c1222; --g-dark-node: #141c30; --g-dark-line: rgba(255, 255, 255, .12);
-}
-.dark .lab[data-c="b"] { --g-panel: transparent; --g-panel-line: var(--l-line-strong); --g-win: #121519; --g-win-line: var(--l-line-strong); --g-win-shadow: none; }
-.dark .lab[data-c="c"] { --g-panel: linear-gradient(160deg, rgba(40, 70, 160, .25), rgba(20, 35, 90, .2)); --g-panel-line: rgba(160, 190, 255, .14); }
 
 .g-panel { background: var(--g-panel); border: 1px var(--g-panel-style) var(--g-panel-line); border-radius: var(--g-r); overflow: hidden; }
 .g-win { background: var(--g-win); border: 1px solid var(--g-win-line); border-radius: var(--g-win-r); box-shadow: var(--g-win-shadow); overflow: hidden; }
@@ -343,16 +277,9 @@
   --g-hi: linear-gradient(90deg, #4c9bff, #2f6df0);
 }
 .lab[data-c="b"] { --g-panel-line: transparent; --g-win-line: rgba(255,255,255,.95); --g-win-shadow: 0 18px 40px -22px rgba(30,80,200,.35); --g-win-r: 8px; --g-r: 8px; }
-.dark .lab, .dark .lab[data-c] {
-  --g-panel: radial-gradient(120% 90% at 0% 0%, #2b5fd6 0%, rgba(43,95,214,0) 55%), radial-gradient(90% 80% at 100% 100%, #4b3fa0 0%, rgba(75,63,160,0) 60%), linear-gradient(165deg, #1a3a8a 0%, #12245a 60%, #0c1838 100%);
-  --g-win: rgba(16,26,58,.82); --g-win-line: rgba(160,190,255,.16); --g-node: rgba(16,26,58,.85); --g-node-line: rgba(160,190,255,.16);
-  --g-conn: rgba(160,190,255,.35); --g-bar-c: rgba(160,190,255,.16); --g-bar-v: rgba(160,190,255,.4);
-}
-.dark .lab[data-c="b"] { --g-win-r: 8px; }
 .g-win, .g-node { backdrop-filter: blur(14px) saturate(1.2); -webkit-backdrop-filter: blur(14px) saturate(1.2); }
 .g-hi { background: var(--g-hi); }
 .g-num { background: #e3edff; color: #2f6df0; }
-.dark .g-num { background: rgba(91,140,255,.18); color: #9dbcff; }
 .g-dark { background: var(--g-panel); color: var(--l-ink); }
 .g-dark .g-node { background: var(--g-node); border-color: var(--g-node-line); box-shadow: var(--g-win-shadow); }
 .g-dark .g-node-primary { border-color: #3369e7; }
@@ -373,3 +300,38 @@
 [data-reveal] [data-grow-y] { transform-origin: center bottom; transform: scaleY(0); transition: transform .9s cubic-bezier(.2,.7,.2,1); transition-delay: calc(var(--rd, 0ms) + var(--gd, 250ms)); }
 [data-reveal].is-in [data-grow-y] { transform: scaleY(1); }
 @media (prefers-reduced-motion: reduce) { [data-reveal] [data-grow-y] { transform: none !important; transition: none !important; } }
+
+/* ==========================================================================
+   테마 구성 (2026-12-08 결정) — 사이트 다크모드 없음. 메인 히어로만 다크 면, 본문은 라이트.
+   --l-night: 컨셉별 히어로 다크 면. .l-on-dark: 그 안의 글자·선 색을 다크용으로 바꾼다(대비 AA 이상).
+   그래픽(.g-panel/.g-win/.g-node)은 다크 히어로 안에서도 '밝은 섬'으로 유지 → 글자색을 라이트 값으로 되돌린다.
+   ========================================================================== */
+.lab[data-c="a"] { --l-night: #040a1f; }
+.lab[data-c="b"] { --l-night: #0b0e14; }
+.lab[data-c="c"] { --l-night: #071233; }
+.l-on-dark {
+  --l-ink: #ffffff;
+  --l-ink-2: rgba(230, 236, 250, .82);
+  --l-ink-3: rgba(230, 236, 250, .64);
+  --l-line: rgba(255, 255, 255, .12);
+  --l-line-strong: rgba(255, 255, 255, .22);
+  --l-accent: #8fb0ff;
+  --l-accent-soft: rgba(143, 176, 255, .16);
+  --l-surface: rgba(255, 255, 255, .06);
+  --l-glass-line: rgba(255, 255, 255, .14);
+  --l-shadow: 0 0 0 1px rgba(255, 255, 255, .06), 0 24px 60px -28px rgba(0, 0, 0, .7);
+  color: var(--l-ink);
+}
+.l-on-dark .g-panel, .l-on-dark .g-win, .l-on-dark .g-node {
+  --l-ink: #0b1020; --l-ink-2: #3a4256; --l-ink-3: #566078;
+  --l-accent: #2f6df0; --l-accent-soft: #e3edff;
+  --l-line: #e2e6ef; --l-line-strong: #cfd5e2; --l-bg-alt: #f3f5fa;
+}
+
+/* ---------- 그래픽 가독성 기준 (2026-12-08) ----------
+   1) 하늘색 면 위에 글자를 바로 올리면 딥 네이비만 쓴다(.g-cap / .g-cap-strong, 면 대비 6:1 이상). 흰 글자 금지.
+   2) 의미 있는 글자 12px 이상, 목업 UI 크롬(탭 이름 등)만 11px 허용.
+   3) 진행·비교처럼 그래픽에만 있는 정보는 role="img" + aria-label로 같은 내용을 전달. */
+.g-cap { font-size: 12px; line-height: 1.5; font-weight: 500; color: #26386e; }
+.g-cap-strong { font-size: 13px; font-weight: 700; color: #0b1f5c; }
+.g-tab { font-size: 12px; }

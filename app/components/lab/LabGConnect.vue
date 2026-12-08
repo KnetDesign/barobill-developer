@@ -17,14 +17,14 @@ const ends = [
       <!-- 우리 시스템 -->
       <div class="g-node !flex-col !items-start !gap-3 !p-4">
         <span class="g-icon !bg-[var(--g-node)] !text-[var(--l-ink-2)] ring-1 ring-[var(--g-node-line)]"><UIcon name="i-tabler-layout-dashboard" class="size-[18px]" /></span>
-        <span><span class="block text-[13px] font-bold l-ink">우리 시스템</span><span class="mt-0.5 block text-[11px] l-ink-3">ERP · SaaS</span></span>
+        <span><span class="block text-[13px] font-bold l-ink">우리 시스템</span><span class="mt-0.5 block text-[12px] l-ink-3">ERP · SaaS</span></span>
       </div>
       <!-- ↔ -->
       <div class="relative h-px" aria-hidden="true"><span class="g-conn absolute inset-0" /><span class="absolute -left-0.5 top-1/2 size-1.5 -translate-y-1/2 rotate-45 border-b border-l border-[var(--g-conn)]" /><span class="absolute -right-0.5 top-1/2 size-1.5 -translate-y-1/2 rotate-45 border-r border-t border-[var(--g-conn)]" /></div>
       <!-- 바로빌 -->
       <div class="g-node g-node-primary !flex-col !items-start !gap-3 !p-4">
         <span class="g-icon"><UIcon name="i-tabler-api" class="size-[18px]" /></span>
-        <span><span class="block text-[13px] font-bold l-ink">바로빌 API</span><span class="mt-0.5 block text-[11px] l-ink-3">한 번의 연동</span></span>
+        <span><span class="block text-[13px] font-bold l-ink">바로빌 API</span><span class="mt-0.5 block text-[12px] l-ink-3">한 번의 연동</span></span>
       </div>
       <!-- 모이는 선 -->
       <svg class="h-[216px] w-full overflow-visible" viewBox="0 0 40 216" preserveAspectRatio="none" aria-hidden="true">
@@ -37,6 +37,6 @@ const ends = [
         </li>
       </ul>
     </div>
-    <figcaption class="mt-6 text-center text-[11px] l-ink-3">연동처마다 따로 붙지 않고, 바로빌 API 한곳으로 연결합니다</figcaption>
+    <figcaption class="g-cap mt-6 text-center">연동처마다 따로 붙지 않고, 바로빌 API 한곳으로 연결합니다</figcaption>
   </figure>
 </template>

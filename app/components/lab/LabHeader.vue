@@ -4,7 +4,18 @@ import { catalog } from '~/data/lab/products'
 
 const props = defineProps<{ c: LabConcept }>()
 const base = computed(() => `/lab/${props.c}`)
-const dark = computed(() => props.c === 'a')
+const route = useRoute()
+/** 메인은 히어로가 다크 면 → 히어로 위에서만 헤더도 다크, 본문으로 내려오면 라이트로 전환 */
+const isMain = computed(() => /^\/lab\/[abc]\/?$/.test(route.path))
+const overHero = ref(true)
+const dark = computed(() => isMain.value && overHero.value)
+function syncHero() {
+  const h = document.getElementById('hero-top')
+  overHero.value = !!h && window.scrollY < h.offsetHeight - 64
+}
+onMounted(() => { syncHero(); window.addEventListener('scroll', syncHero, { passive: true }); window.addEventListener('resize', syncHero) })
+onBeforeUnmount(() => { window.removeEventListener('scroll', syncHero); window.removeEventListener('resize', syncHero) })
+watch(() => route.path, () => nextTick(syncHero))
 const open = ref(false)
 const built = new Set(['tax-invoice', 'card'])
 const groups = computed(() => (['발행', '조회', '검증', '발송', '구축형'] as const).map(t => ({ t, items: catalog.filter(p => p.type === t) })))
@@ -14,9 +25,8 @@ const groups = computed(() => (['발행', '조회', '검증', '발송', '구축�
   <header
     class="sticky top-0 z-40 border-b backdrop-blur-xl"
     :class="[
-      c === 'a' && 'border-white/10 bg-[#040a1f]/80 text-white',
-      c === 'b' && 'l-line bg-[var(--l-bg)]/90',
-      c === 'c' && 'border-white/60 bg-[var(--l-bg)]/55 dark:border-white/10'
+      dark ? 'border-white/10 bg-[color-mix(in_srgb,var(--l-night)_72%,transparent)] text-white' : 'l-line bg-[color-mix(in_srgb,var(--l-bg)_90%,transparent)]',
+      'transition-colors duration-300'
     ]"
     @mouseleave="open = false"
   >
@@ -34,7 +44,7 @@ const groups = computed(() => (['발행', '조회', '검증', '발송', '구축�
       </div>
     </div>
     <!-- 메가메뉴 (상품 13종, 발행→조회→검증→발송→구축형) -->
-    <div v-show="open" class="absolute inset-x-0 top-16 border-b backdrop-blur-2xl" :class="dark ? 'border-white/10 bg-[#040a1f]/95' : 'l-line bg-[var(--l-bg)]/97'">
+    <div v-show="open" class="absolute inset-x-0 top-16 border-b backdrop-blur-2xl" :class="dark ? 'border-white/10 bg-[var(--l-night)]/95' : 'l-line bg-[var(--l-bg)]/97'">
       <div class="bb-container grid grid-cols-5 gap-6 py-8">
         <div v-for="g in groups" :key="g.t">
           <p class="text-[12px] font-bold tracking-[.06em]" :class="dark ? 'text-white/40' : 'l-ink-3'">{{ g.t }}</p>

@@ -21,7 +21,7 @@ const term = [
         <LabGWindow tab="developers.barobill.co.kr">
           <div class="flex items-center justify-between border-b border-[var(--g-win-line)] px-4 py-2.5">
             <span class="flex items-center gap-2"><span class="size-3.5 rounded-[3px] bg-[var(--l-accent)]" /><span class="g-bar g-v w-16" /></span>
-            <span class="inline-flex h-6 items-center gap-1 rounded-[6px] border border-[var(--l-accent)] px-2 text-[10px] font-bold text-[var(--l-accent)]"><UIcon name="i-tabler-sparkles" class="size-3" />AI로 열기</span>
+            <span class="inline-flex h-6 items-center gap-1 rounded-[6px] border border-[var(--l-accent)] px-2 text-[11px] font-bold text-[var(--l-accent)]"><UIcon name="i-tabler-sparkles" class="size-3" />AI로 열기</span>
           </div>
           <div class="flex">
             <div class="w-[28%] space-y-3 border-r border-[var(--g-win-line)] p-4" aria-hidden="true">
@@ -41,7 +41,7 @@ const term = [
         <LabGWindow term label="terminal">
           <div class="space-y-2.5 px-4 py-4 text-[12px] leading-[1.55] sm:text-[13px]">
             <p v-for="l in term" :key="l.t" class="flex gap-2.5" :class="l.cls"><span class="w-3 shrink-0 font-mono" :class="l.p === '✓' ? 'text-[#4ade80]' : 'text-[#7aa2ff]'">{{ l.p }}</span><span>{{ l.t }}</span></p>
-            <p class="flex gap-2.5 border-t border-white/10 pt-2.5 text-white/45"><span>↳</span><span>참조: 현금영수증 발행 API 문서</span></p>
+            <p class="flex gap-2.5 border-t border-white/10 pt-2.5 text-white/60"><span>↳</span><span>참조: 현금영수증 발행 API 문서</span></p>
           </div>
         </LabGWindow>
       </div>
@@ -50,7 +50,7 @@ const term = [
     <figure v-reveal="500" class="g-win relative z-10 -mt-14 ml-4 w-[min(320px,86%)] p-5 lg:absolute lg:-bottom-8 lg:-left-6 lg:m-0">
       <blockquote class="text-[15px] font-bold leading-[1.55] tracking-[-0.01em] l-ink">{{ quote.text }}</blockquote>
       <figcaption class="mt-4 flex items-center gap-3">
-        <span class="grid size-8 shrink-0 place-items-center rounded-full border border-dashed l-line-strong text-[9px] l-ink-3" title="파비콘 자리">ICO</span>
+        <span class="grid size-8 shrink-0 place-items-center rounded-full border border-dashed l-line-strong text-[11px] l-ink-3" title="파비콘 자리">ICO</span>
         <span><span class="block text-[13px] font-bold l-ink">{{ quote.who }}</span><span class="block text-[12px] l-ink-3">{{ quote.src }}</span></span>
       </figcaption>
     </figure>

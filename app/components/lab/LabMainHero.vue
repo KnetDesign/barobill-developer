@@ -20,7 +20,7 @@ const stats = [
 <template>
   <section aria-labelledby="hero-title">
     <!-- ================= A · Deep Signal: 가운데 메시지 + 수평 신호선(연결 지평선) ================= -->
-    <div v-if="c === 'a'" class="l-on-dark l-grain relative isolate -mt-16 overflow-hidden bg-[var(--l-hero)] pt-16 text-white">
+    <div v-if="c === 'a'" id="hero-top" class="l-on-dark l-grain relative isolate -mt-16 overflow-hidden bg-[var(--l-night)] pt-16 text-white">
       <div class="pointer-events-none absolute inset-0 -z-10" aria-hidden="true">
         <div class="absolute left-1/2 top-[58%] h-[720px] w-[1400px] -translate-x-1/2 rounded-[50%] bg-[radial-gradient(closest-side,rgba(59,114,255,.55),rgba(31,79,209,.25)_45%,transparent_75%)] [animation:l-pulse_8s_ease-in-out_infinite]" />
         <div class="absolute inset-x-0 bottom-0 h-1/2 bg-[linear-gradient(to_bottom,transparent,rgba(4,10,31,.9))]" />
@@ -61,8 +61,9 @@ const stats = [
     </div>
 
     <!-- ================= B · Clear Ledger: 대형 타이포 + 4열 헤어라인 지표 ================= -->
-    <div v-else-if="c === 'b'" class="relative bg-[var(--l-hero)]">
-      <div class="bb-container pt-20 lg:pt-28">
+    <div v-else-if="c === 'b'" id="hero-top" class="l-on-dark relative isolate -mt-16 overflow-hidden bg-[var(--l-night)] pt-16">
+      <div class="pointer-events-none absolute -right-40 -top-40 -z-10 h-[720px] w-[900px] rounded-full bg-[radial-gradient(closest-side,rgba(51,105,231,.32),transparent)]" aria-hidden="true" />
+      <div class="bb-container pb-4 pt-20 lg:pt-28">
         <div class="grid items-end gap-12 lg:grid-cols-12 lg:gap-10">
           <div class="lg:col-span-7">
             <p class="l-eyebrow l-rise">{{ h.eyebrow }}</p>
@@ -92,20 +93,19 @@ const stats = [
     </div>
 
     <!-- ================= C · Blue Atmosphere: 안개 면 + 떠 있는 UI 카드 묶음 ================= -->
-    <div v-else class="l-grain relative isolate -mt-16 overflow-hidden pt-16">
-      <div class="pointer-events-none absolute inset-0 -z-10 bg-[var(--l-hero)]" aria-hidden="true">
-        <div class="absolute -right-[10%] -top-[20%] h-[900px] w-[900px] rounded-full bg-[radial-gradient(closest-side,#9dbbff,rgba(157,187,255,0))] opacity-90 dark:opacity-40" />
-        <div class="absolute -bottom-[30%] left-[15%] h-[700px] w-[1100px] rounded-full bg-[radial-gradient(closest-side,rgba(59,114,255,.75),rgba(59,114,255,0))] opacity-80 dark:opacity-60" />
-        <div class="absolute inset-x-0 bottom-0 h-40 bg-[linear-gradient(to_bottom,transparent,var(--l-bg))]" />
+    <div v-else id="hero-top" class="l-on-dark l-grain relative isolate -mt-16 overflow-hidden pt-16">
+      <div class="pointer-events-none absolute inset-0 -z-10 bg-[var(--l-night)]" aria-hidden="true">
+        <div class="absolute -right-[10%] -top-[20%] h-[900px] w-[900px] rounded-full bg-[radial-gradient(closest-side,#9dbbff,rgba(157,187,255,0))] opacity-30" />
+        <div class="absolute -bottom-[30%] left-[15%] h-[700px] w-[1100px] rounded-full bg-[radial-gradient(closest-side,rgba(59,114,255,.75),rgba(59,114,255,0))] opacity-55" />
       </div>
       <div class="bb-container grid items-center gap-14 py-20 lg:min-h-[720px] lg:grid-cols-[1.05fr_1fr] lg:py-24">
         <div>
-          <p class="l-rise inline-flex items-center gap-2 rounded-full bg-white/60 px-3.5 py-1.5 text-[13px] font-semibold l-ink-2 ring-1 ring-white/80 backdrop-blur dark:bg-white/10 dark:ring-white/10"><span class="size-1.5 rounded-full bg-[var(--l-accent)]" />{{ h.eyebrow }}</p>
+          <p class="l-rise inline-flex items-center gap-2 rounded-full bg-white/10 px-3.5 py-1.5 text-[13px] font-semibold l-ink-2 ring-1 ring-white/15 backdrop-blur"><span class="size-1.5 rounded-full bg-[var(--l-accent)]" />{{ h.eyebrow }}</p>
           <h1 id="hero-title" class="l-display l-rise mt-7 l-ink [animation-delay:80ms]">{{ h.h1[0] }}<br>{{ h.h1[1] }}</h1>
           <p class="l-lead l-rise mt-7 max-w-[540px] [animation-delay:160ms]">{{ h.lead[0] }} {{ h.lead[1] }}</p>
           <div class="l-rise mt-10 flex flex-col gap-3 [animation-delay:240ms] sm:flex-row">
             <NuxtLink to="#" class="l-btn l-btn-primary shadow-[0_12px_30px_-10px_rgba(51,105,231,.7)] sm:min-w-44">{{ h.ctas[0]!.label }}</NuxtLink>
-            <NuxtLink to="#" class="l-btn border border-white/80 bg-white/60 font-bold l-ink backdrop-blur hover:bg-white/80 dark:border-white/15 dark:bg-white/10 sm:min-w-32">{{ h.ctas[1]!.label }}</NuxtLink>
+            <NuxtLink to="#" class="l-btn l-btn-ghost backdrop-blur sm:min-w-32">{{ h.ctas[1]!.label }}</NuxtLink>
           </div>
         </div>
         <div class="relative mx-auto aspect-[5/4] w-full max-w-[560px]" aria-label="바로빌 API로 처리되는 업무 예시: 세금계산서 발행, 카드 승인내역 수집, 문자 발송" role="img">
@@ -127,7 +127,7 @@ const stats = [
     </div>
 
     <!-- 고객사 로고 띠 -->
-    <div class="relative border-b l-line" :class="c === 'a' ? 'bg-[var(--l-bg)]' : c === 'b' ? 'bg-[var(--l-hero)]' : ''" aria-label="바로빌을 이용하는 고객사">
+    <div class="relative border-b l-line" :class="'bg-[var(--l-bg)]'" aria-label="바로빌을 이용하는 고객사">
       <ul v-if="c === 'b'" class="bb-container grid grid-cols-3 sm:grid-cols-6">
         <li v-for="(l, i) in main.logos.items" :key="l" class="grid h-20 place-items-center text-[15px] font-extrabold tracking-[-0.02em] l-ink-3" :class="[(i % 6) !== 5 && 'sm:border-r', i < 6 && 'border-b', 'l-line']">{{ l }}</li>
       </ul>

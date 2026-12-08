@@ -4,7 +4,7 @@ import { concepts } from '~/data/lab/concepts'
 import { pins } from '~/data/lab/pins'
 import { products } from '~/data/lab/products'
 
-definePageMeta({ layout: 'lab' })
+definePageMeta({ layout: 'lab', colorMode: 'light' })
 useHead({ title: '컨셉 보드 · 바로빌 개발자센터 Design Lab' })
 const subject = products['tax-invoice']!.graphic
 </script>

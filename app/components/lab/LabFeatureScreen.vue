@@ -16,14 +16,14 @@ const flows: Record<string, { t: string; i: string; p?: boolean }[]> = {
       <template v-for="(n, i) in flows[kind]" :key="n.t">
         <div class="flex flex-col items-center gap-2">
           <span class="g-icon" :class="!n.p && '!bg-[var(--g-node)] !text-[var(--l-ink-3)] ring-1 ring-[var(--g-node-line)]'"><UIcon :name="n.i" class="size-[18px]" /></span>
-          <span class="whitespace-nowrap text-[11px] font-semibold" :class="n.p ? 'l-ink' : 'l-ink-3'">{{ n.t }}</span>
+          <span class="whitespace-nowrap text-[12px] font-semibold" :class="n.p ? 'l-ink' : 'l-ink-3'">{{ n.t }}</span>
         </div>
         <div v-if="i < flows[kind]!.length - 1" class="relative mx-2 -mt-5 flex-1">
           <span class="g-conn block h-px w-full" />
           <!-- 역발행: 요청(←) 위, 발행(→) 아래 -->
           <template v-if="kind === 'reverse'">
-            <span class="absolute -top-6 left-1/2 -translate-x-1/2 whitespace-nowrap text-[10px] font-bold text-[var(--l-accent)]">← 요청</span>
-            <span class="absolute left-1/2 top-2 -translate-x-1/2 whitespace-nowrap text-[10px] l-ink-3">발행 →</span>
+            <span class="absolute -top-6 left-1/2 -translate-x-1/2 whitespace-nowrap text-[11px] font-bold text-[var(--l-accent)]">← 요청</span>
+            <span class="absolute left-1/2 top-2 -translate-x-1/2 whitespace-nowrap text-[11px] l-ink-3">발행 →</span>
           </template>
           <span v-else class="g-win absolute left-1/2 top-1/2 grid h-7 w-6 -translate-x-1/2 -translate-y-1/2 place-items-center !rounded-[4px] !shadow-none">
             <span class="space-y-[3px]"><span class="g-bar !h-[2px] w-3 bg-[var(--l-accent)]" /><span class="g-bar g-c !h-[2px] w-3" /><span class="g-bar g-c !h-[2px] w-2" /></span>
@@ -37,8 +37,8 @@ const flows: Record<string, { t: string; i: string; p?: boolean }[]> = {
     <div v-else-if="kind === 'approval'" class="w-full max-w-[280px]">
       <div class="g-win">
         <div class="flex items-center gap-1 border-b border-[var(--g-win-line)] p-2">
-          <span class="rounded-[6px] bg-[var(--l-accent)] px-3 py-1 text-[11px] font-bold text-white">승인</span>
-          <span class="rounded-[6px] px-3 py-1 text-[11px] font-semibold l-ink-3">매입</span>
+          <span class="rounded-[6px] bg-[var(--l-accent)] px-3 py-1 text-[12px] font-bold text-white">승인</span>
+          <span class="rounded-[6px] px-3 py-1 text-[12px] font-semibold l-ink-3">매입</span>
         </div>
         <div class="space-y-2.5 p-3">
           <p v-for="n in 3" :key="n" class="flex items-center gap-2"><span class="g-bar g-c w-10" /><span class="g-bar g-v flex-1" /><span class="g-bar g-k w-8" /></p>
@@ -51,7 +51,7 @@ const flows: Record<string, { t: string; i: string; p?: boolean }[]> = {
       <div class="g-win absolute -top-2 left-3 right-3 h-10 opacity-60" />
       <div class="g-win relative">
         <div class="flex items-center justify-between border-b border-[var(--g-win-line)] px-3 py-2">
-          <span class="text-[11px] font-bold l-ink">카드 등록</span><span class="text-[10px] l-ink-3">1회 최대 100장</span>
+          <span class="text-[12px] font-bold l-ink">카드 등록</span><span class="text-[11px] l-ink-3">1회 최대 100장</span>
         </div>
         <div class="space-y-2 p-3">
           <p v-for="n in 3" :key="n" class="flex items-center gap-2.5">
@@ -68,7 +68,7 @@ const flows: Record<string, { t: string; i: string; p?: boolean }[]> = {
         <span class="g-icon !size-8" :class="r.t === '해외' && '!bg-[var(--g-node)] !text-[var(--l-accent)] ring-1 ring-[var(--g-node-line)]'"><UIcon :name="r.t === '국내' ? 'i-tabler-credit-card' : 'i-tabler-world'" class="size-4" /></span>
         <span class="text-[12px] font-bold l-ink">{{ r.t }} 승인</span>
         <span class="g-bar g-c ml-auto w-12" />
-        <span class="g-chip !h-5 !px-2 !text-[10px]">{{ r.u }}</span>
+        <span class="g-chip !h-5 !px-2 !text-[11px]">{{ r.u }}</span>
       </div>
     </div>
   </div>
