@@ -13,3 +13,4 @@ dist
 .qa
 design-explorations/out
 design/references/pins/
+__pycache__/
