@@ -99,6 +99,7 @@ const gnbOpen = ref<string | null>(null)
 const lnbOpen = ref(false)
 const inspOpen = ref(false)
 const tools = [
+  { to: '/lab/assembly', label: '조립도' },
   { to: '/lab/about', label: '개요' },
   { to: '/lab/references', label: '레퍼런스' },
   { to: '/lab/dna', label: '스타일 DNA' },

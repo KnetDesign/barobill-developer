@@ -6,6 +6,7 @@ const artifact = useRuntimeConfig().public.labArtifact
 const { theme: labTheme, isDark, toggle: toggleTheme, overlay } = useLabTheme()
 const nav = [
   { to: '/lab', label: '워크스페이스' },
+  { to: '/lab/assembly', label: '조립도' },
   { to: '/lab/picks', label: '채택함' },
   { to: '/lab/about', label: '개요' },
   { to: '/lab/references', label: '레퍼런스' },
