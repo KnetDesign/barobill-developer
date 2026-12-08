@@ -54,7 +54,7 @@ body{width:1440px;font-family:Pretendard,sans-serif;color:var(--ink-900);backgro
 .why-head .l{width:592px}
 .why-head .l .h2{margin-top:12px}
 .why-head .r{width:488px}
-.why-cards{margin-top:72px;display:grid;grid-template-columns:repeat(3,384px);gap:32px}
+.why-cards{margin-top:64px;display:grid;grid-template-columns:repeat(3,384px);gap:32px}
 .wc-label{display:flex;align-items:center;justify-content:center;gap:10px;font-size:22px;line-height:32px;font-weight:700}
 .wc-label i{width:28px;height:28px;border-radius:8px;background:var(--sky-100);display:flex;align-items:center;justify-content:center;font-style:normal;font-size:14px;color:var(--brand-600);font-weight:800}
 .wc{margin-top:24px;height:320px;border:1px solid var(--air-line);box-shadow:0 1px 2px rgba(30,80,150,.04),0 12px 32px -18px rgba(30,90,170,.18);border-radius:16px;background:#fff;padding:32px;display:flex;flex-direction:column}
@@ -84,6 +84,40 @@ body{width:1440px;font-family:Pretendard,sans-serif;color:var(--ink-900);backgro
 .zero{margin-top:14px;display:flex;gap:6px}
 .zero em{font-style:normal;font-size:11.5px;font-weight:600;color:var(--brand-700);background:var(--sky-100);padding:4px 8px;border-radius:6px}
 
+
+/* WHY 타일 (v1.4 레퍼런스 스타일: 카드 자체가 그래픽) */
+.tile{position:relative;height:320px;border-radius:16px;overflow:hidden;background-size:cover;background-position:center;box-shadow:0 18px 40px -24px rgba(20,70,170,.45)}
+.tile .tt{position:absolute;left:32px;top:30px;font-size:22px;line-height:32px;font-weight:700;letter-spacing:-0.02em;z-index:2}
+.t1{background-image:url(/*TILE1*/);color:#fff}
+.t1 .big{position:absolute;left:32px;top:78px;font-size:64px;line-height:72px;font-weight:700;letter-spacing:-0.04em;z-index:2}
+.t1 .big span{font-size:34px;margin-left:2px}
+.t1 .cap{position:absolute;left:32px;top:152px;font-size:16px;font-weight:500;color:rgba(255,255,255,.88);z-index:2}
+.t1 .ring{position:absolute;inset:0}
+.t1 .fn{position:absolute;left:32px;bottom:26px;font-size:12px;color:rgba(255,255,255,.78);z-index:2}
+.t2{background-image:url(/*TILE2*/);color:var(--ink-900)}
+.t2 .pills{position:absolute;left:24px;top:94px;display:flex;flex-direction:column;gap:10px;width:116px}
+.t2 .pills i{font-style:normal;height:34px;border-radius:999px;background:#fff;display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:700;color:var(--ink-900);box-shadow:0 6px 14px -8px rgba(20,70,170,.4)}
+.t2 .pills i.on{background:linear-gradient(90deg,#2E74F2,#4E9BFA);color:#fff}
+.t2 .pills span{display:flex;gap:6px;margin-top:2px}
+.t2 .pills em{font-style:normal;font-size:10.5px;font-weight:600;color:var(--ink-500);background:rgba(255,255,255,.62);border-radius:999px;padding:5px 7px;white-space:nowrap}
+.t2 .brk{position:absolute;inset:0}
+.t2 .cwin{position:absolute;left:180px;top:82px;right:0;bottom:0;background:#fff;border-radius:12px 0 0 0;padding:14px 0 0 18px;line-height:0;box-shadow:-10px 10px 30px -18px rgba(20,70,170,.45)}
+.t2 .cwin .dots{display:flex;gap:5px;margin-bottom:10px}
+.t2 .cwin .dots i{width:7px;height:7px;border-radius:50%;background:#C9D3E2;display:block}
+.t2 .cwin .pr{font-size:10.5px;line-height:16px;color:var(--ink-500);margin-bottom:12px;white-space:nowrap;overflow:hidden}
+.t2 .cwin b{display:inline-block;height:8px;border-radius:4px;margin-bottom:12px}
+.t2 .cwin b.g{background:#DCE6F5}
+.t3{background-image:url(/*TILE3*/);color:var(--ink-900)}
+.t3 .cpanel{position:absolute;left:56px;top:96px;right:0;bottom:0;background:#fff;border-radius:14px 0 0 0;padding:22px 24px 0 26px;box-shadow:-10px 10px 30px -18px rgba(20,70,170,.35)}
+.t3 .ct{font-size:13px;color:var(--ink-500);font-weight:500;margin-bottom:14px}
+.t3 .cb{display:flex;align-items:center;gap:10px;margin-bottom:8px}
+.t3 .cb span{width:40px;font-size:11px;font-weight:700;color:#5C86D6}
+.t3 .cb b{height:26px;border-radius:6px;background:#DCE3EF}
+.t3 .cb.me b{background:linear-gradient(90deg,#2E74F2,#5AA2FA)}
+.t3 .cb.me span{color:#2E63D8}
+.t3 .zero{margin-top:12px}
+.t3 .fn2{position:absolute;left:26px;bottom:14px;font-size:11px;color:var(--ink-500)}
+
 /* split 7:5 */
 .split{display:flex;justify-content:space-between;align-items:center}
 .panel{position:relative;width:696px;height:712px;border-radius:16px;overflow:hidden;flex:none}
@@ -107,9 +141,9 @@ body{width:1440px;font-family:Pretendard,sans-serif;color:var(--ink-900);backgro
 
 /* 02-1 dark */
 .trust{background:#fff}
-.trust .panel{background:linear-gradient(160deg,#EEF5FD,#DCEBFA)}
+.trust .panel{background:url(/*SKY1*/) center/cover}
 .tp{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center}
-.tcard{background:rgba(255,255,255,.86);border:1px solid #fff;border-radius:12px;color:var(--ink-900);box-shadow:0 1px 2px rgba(30,80,150,.06),0 16px 32px -18px rgba(30,90,170,.28);display:flex;flex-direction:column;justify-content:center;gap:12px;padding:0 24px}
+.tcard{background:rgba(255,255,255,.9);border:1px solid rgba(255,255,255,.9);border-radius:12px;color:var(--ink-900);box-shadow:0 1px 2px rgba(30,80,150,.06),0 16px 32px -18px rgba(30,90,170,.28);display:flex;flex-direction:column;justify-content:center;gap:12px;padding:0 24px}
 .tcard i{width:36px;height:36px;border-radius:10px;background:var(--brand-50);color:var(--brand-600);display:flex;align-items:center;justify-content:center;flex:none}
 .tcard b{font-size:16px;font-weight:600}
 .tcard.top{width:400px;height:104px;flex-direction:row;align-items:center;gap:16px}
@@ -118,8 +152,8 @@ body{width:1440px;font-family:Pretendard,sans-serif;color:var(--ink-900);backgro
 .trow .tcard{width:192px;height:148px;gap:16px}
 
 /* 02-2 / 02-3 light panels */
-.air1{background:linear-gradient(160deg,#EEF5FD,#DCEBFA)}
-.air2{background:linear-gradient(160deg,#EEF5FD,#DCEBFA)}
+.air1{background:url(/*SKY2*/) center/cover}
+.air2{background:url(/*SKY3*/) center/cover}
 .cost{position:absolute;right:48px;top:48px;width:380px;background:#fff;border-radius:14px;padding:28px;box-shadow:0 1px 2px rgba(10,26,74,.06),0 24px 48px -20px rgba(10,26,74,.22)}
 .cost h6{font-size:14px;font-weight:700;color:var(--ink-700)}
 .cost .tot{margin-top:6px;font-size:44px;line-height:52px;font-weight:800;letter-spacing:-0.04em;color:var(--brand-800)}
@@ -267,6 +301,11 @@ body{width:1440px;font-family:Pretendard,sans-serif;color:var(--ink-900);backgro
 .cs .rw b{color:var(--ink-700);font-weight:600;margin-right:8px}
 .biz{padding-top:32px;font-size:14px;line-height:22px;color:var(--ink-500)}
 .biz .c{margin-top:8px;font-size:12px}
+
+/* 하늘 패널 위 유리 카드 */
+.cost,.quote,.survey{background:rgba(255,255,255,.9)!important;border:1px solid rgba(255,255,255,.85);box-shadow:0 30px 60px -24px rgba(8,40,130,.45)!important}
+.docwin{box-shadow:0 30px 60px -24px rgba(8,40,130,.45)!important}
+.tcard{box-shadow:0 20px 40px -20px rgba(8,40,130,.45)!important}
 </style>
 </head>
 <body>
@@ -295,36 +334,39 @@ body{width:1440px;font-family:Pretendard,sans-serif;color:var(--ink-900);backgro
     </div>
     <div class="why-cards">
       <div>
-        <div class="wc-label"><i>01</i>운영 안정성</div>
-        <div class="wc"><div class="t">연동 고객 유지율</div>
-          <div class="frag"><div class="big">93.3<span style="font-size:32px">%</span></div><div class="meter"><b></b></div><div class="cap">2009년 연동 고객 유지율</div></div>
-          <div class="wfoot">2026년 11월 조사 기준</div></div>
+        <div class="tile t1"><div class="tt">운영 안정성</div>
+          <div class="big">93.3<span>%</span></div><div class="cap">2009년 연동 고객 유지율</div>
+          <svg class="ring" width="384" height="320" viewBox="0 0 384 320"><circle cx="318" cy="318" r="168" fill="rgba(255,255,255,.08)"/><g fill="none" stroke-width="44"><path d="M318 198 A120 120 0 0 1 367.04 208.47" stroke="rgba(255,255,255,.28)"/><path d="M367.04 208.47 A120 120 0 1 1 318 198" stroke="#E4EFFC"/></g></svg>
+          <div class="fn">2026년 11월 조사 기준</div>
+        </div>
         <p class="wc-desc">오랜 운영 경험과 안정적인 처리 환경을 바탕으로 기업의 지속적인 서비스 운영을 지원합니다.</p>
       </div>
       <div>
-        <div class="wc-label"><i>02</i>연동 편의성</div>
-        <div class="wc" style="padding:24px"><div class="int">
-          <div class="prompt">전자세금계산서 발행 코드 작성해 줘</div>
-          <svg width="336" height="272" viewBox="0 0 336 272"><g fill="none" stroke="#9FC3EE" stroke-width="1"><path d="M150 92 C190 92 196 62 222 62"/><path d="M150 106 C195 106 200 104 230 104"/><path d="M150 120 C192 120 198 146 222 146"/><path d="M150 134 C188 134 194 186 216 186"/><path d="M150 148 C180 148 186 226 210 226"/><path d="M150 148 C170 160 140 230 112 230"/></g></svg>
-          <div class="code"><b style="width:52%;background:#7FA8FF"></b><b style="width:78%"></b><b style="width:64%;margin-left:12px"></b><b style="width:70%;margin-left:12px;background:#9FE3C4"></b><b style="width:44%;margin-left:12px"></b><b style="width:30%"></b></div>
-          <div class="node k" style="left:222px;top:50px">Docs</div>
-          <div class="node" style="left:230px;top:92px">OpenAPI</div>
-          <div class="node" style="left:222px;top:134px">SDK</div>
-          <div class="node mini" style="left:216px;top:176px">Sandbox</div>
-          <div class="node mini" style="left:210px;top:216px">REST API</div>
-          <div class="node mini" style="left:52px;top:220px">SOAP API</div>
-        </div></div>
+        <div class="tile t2"><div class="tt">연동 편의성</div>
+          <div class="pills"><i>Docs</i><i>OpenAPI</i><i class="on">SDK</i><i>REST API</i><span><em>Sandbox</em><em>SOAP API</em></span></div>
+          <svg class="brk" width="384" height="320" viewBox="0 0 384 320"><g fill="none" stroke="#6F9BEA" stroke-width="1.5"><path d="M138 112 H156 V244 H138"/><path d="M142 156 H156"/><path d="M142 200 H156"/><path d="M156 178 H176"/></g><circle cx="176" cy="178" r="3.5" fill="#2B6BF0"/></svg>
+          <div class="cwin"><div class="dots"><i></i><i></i><i></i></div><div class="pr">전자세금계산서 발행 코드 작성해 줘</div>
+            <b style="width:72px;background:#2E74F2"></b><b class="g" style="width:52px;margin-left:8px"></b><br>
+            <b class="g" style="width:120px;margin-left:16px"></b><br>
+            <b style="width:46px;margin-left:16px;background:#6E9EF0"></b><b class="g" style="width:90px;margin-left:8px"></b><br>
+            <b class="g" style="width:140px;margin-left:16px"></b><br>
+            <b style="width:66px;margin-left:32px;background:#2E74F2"></b><b class="g" style="width:52px;margin-left:8px"></b><br>
+            <b class="g" style="width:108px;margin-left:32px"></b><br>
+            <b style="width:40px;margin-left:16px;background:#6E9EF0"></b>
+          </div>
+        </div>
         <p class="wc-desc">인증키 즉시 발급부터 무료 테스트, AI 친화적인 개발 문서까지. 개발 부담을 줄이고 효율적인 연동을 지원합니다.</p>
       </div>
       <div>
-        <div class="wc-label"><i>03</i>비용 경쟁력</div>
-        <div class="wc"><div class="t">월 이용 비용 비교</div>
-          <div class="frag"><div class="bars">
-            <div class="bar me"><span>바로빌</span><b style="width:78px"></b></div>
-            <div class="bar"><span>A사</span><b style="width:155px"></b></div>
-            <div class="bar"><span>B사</span><b style="width:272px"></b></div>
-          </div><div class="zero"><em>도입비 0원</em><em>기본료 0원</em><em>유지보수비 0원</em></div></div>
-          <div class="wfoot">연출용 비율 · 실제 요금 비율 아님</div></div>
+        <div class="tile t3"><div class="tt">비용 경쟁력</div>
+          <div class="cpanel"><div class="ct">월 이용 비용 비교</div>
+            <div class="cb me"><span>바로빌</span><b style="width:68px"></b></div>
+            <div class="cb"><span>A사</span><b style="width:135px"></b></div>
+            <div class="cb"><span>B사</span><b style="width:236px"></b></div>
+            <div class="zero"><em>도입비 0원</em><em>기본료 0원</em><em>유지보수비 0원</em></div>
+            <div class="fn2">연출용 비율 · 실제 요금 비율 아님</div>
+          </div>
+        </div>
         <p class="wc-desc">합리적인 이용 단가로 초기 도입부터 지속적인 서비스 운영까지 기업의 비용 부담을 줄입니다.</p>
       </div>
     </div>
@@ -335,7 +377,7 @@ body{width:1440px;font-family:Pretendard,sans-serif;color:var(--ink-900);backgro
   <div class="wrap split">
     <div class="panel"><div class="tp">
       <div class="tcard top"><i><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M7 18h10.5a3.5 3.5 0 0 0 .4-6.98A6 6 0 0 0 6.3 9.6 4.2 4.2 0 0 0 7 18z"/><path d="M10.5 14v-1.2a1.5 1.5 0 0 1 3 0V14"/><rect x="9.5" y="14" width="5" height="3" rx=".6"/></svg></i><b>AWS 서울 리전 운영</b></div>
-      <svg class="tlines" viewBox="0 0 624 112"><g fill="none" stroke="#C5CCD5" stroke-width="1"><path d="M312 0 V48"/><path d="M96 112 V64 Q96 48 112 48 H512 Q528 48 528 64 V112"/><path d="M312 48 V112"/></g></svg>
+      <svg class="tlines" viewBox="0 0 624 112"><g fill="none" stroke="rgba(255,255,255,.85)" stroke-width="1.5"><path d="M312 0 V48"/><path d="M96 112 V64 Q96 48 112 48 H512 Q528 48 528 64 V112"/><path d="M312 48 V112"/></g></svg>
       <div class="trow"><div class="tcard"><i><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h6"/><path d="M9 12c3 0 3-6 6-6h5"/><path d="M9 12c3 0 3 6 6 6h5"/><path d="M9 12h11"/><path d="M18 4l2 2-2 2M18 10l2 2-2 2M18 16l2 2-2 2"/></svg></i><b>트래픽 분산 처리</b></div><div class="tcard"><i><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="13" rx="2"/><path d="M6 11h3l1.5-3 3 6 1.5-3h3"/><path d="M9 21h6M12 17v4"/></svg></i><b>실시간 모니터링</b></div><div class="tcard"><i><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="11" cy="6" rx="7" ry="2.5"/><path d="M4 6v6c0 1.4 3.1 2.5 7 2.5"/><path d="M4 12v6c0 1.4 3.1 2.5 7 2.5"/><path d="M18 6v4"/><path d="M15 17.5a3.5 3.5 0 1 0 1-2.5"/><path d="M15 13.5v2h2"/></svg></i><b>자동 백업</b></div></div>
     </div></div>
     <div class="side">

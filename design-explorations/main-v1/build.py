@@ -4,7 +4,7 @@ import os
 d=os.path.dirname(os.path.abspath(__file__))+'/'
 o=d+'out/'
 t=open(d+'main.tpl.html').read()
-for k,f in [('HERO','hero'),('TRUST','trust'),('AIR1','air1'),('AIR2','air2'),('CASE','case'),('CTA','cta'),('AIR3','air3')]:
+for k,f in [('HERO','hero'),('TRUST','trust'),('AIR1','air1'),('AIR2','air2'),('CASE','case'),('CTA','cta'),('AIR3','air3'),('TILE1','tile1'),('TILE2','tile2'),('TILE3','tile3'),('SKY1','sky1'),('SKY2','sky2'),('SKY3','sky3')]:
     b=io.BytesIO(); Image.open(o+f+'.png').convert('RGB').save(b,'JPEG',quality=88)
     t=t.replace('/*%s*/'%k,'data:image/jpeg;base64,'+base64.b64encode(b.getvalue()).decode())
 fd=os.environ.get('PRETENDARD_WOFF2', d+'../../node_modules/pretendard/dist/web/static/woff2/')
