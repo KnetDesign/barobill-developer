@@ -107,9 +107,10 @@ body.lab-body:has(.vdl[data-theme="light"]) { background: #fff; }
 /* 나란히 비교 */
 .ws-stage #wf2, .ws-stage .ws-cap { display: none; }
 .ws-stage.split #wf2 { display: block; }
-.ws-stage.split .ws-cap { display: block; position: absolute; top: 12px; z-index: 5; padding: 5px 10px; border-radius: 999px; font-size: 12px; font-weight: 600; background: rgba(17,17,20,.78); color: #fff; pointer-events: none; }
+.ws-stage.split .ws-cap { display: flex; align-items: center; gap: 8px; position: absolute; top: 0; height: 36px; z-index: 5; font-size: 13px; font-weight: 600; color: var(--vdl-200); pointer-events: none; }
+.ws-stage.split .ws-cap::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: var(--vdl-400); }
 .ws-stage.split .ws-cap--l { left: 12px; }
-.ws-stage.split .ws-cap--r { left: calc(50% + 16px); background: var(--vdl-accent); }
+.ws-stage.split .ws-cap--r::before { background: var(--vdl-accent); }
 .vseg button:disabled { opacity: .4; cursor: default; }
 /* 나란히 보기에서는 양옆 패널을 접는다 (슬롯을 고르면 편집 패널만 다시 열림) */
 #view-workspace .ws-body.wide { grid-template-columns: 0 minmax(0, 1fr) 0; }

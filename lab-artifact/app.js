@@ -94,6 +94,7 @@ html:not(.bbl-wire) .bbl-host { color: transparent !important; background: none 
 html:not(.bbl-wire) .bbl-host > :not(.bbl-mount) { visibility: hidden !important; }
 html:not(.bbl-wire) .bbl-host::before, html:not(.bbl-wire) .bbl-host::after { visibility: hidden !important; }
 html.bbl-wire .bbl-mount { display: none !important; }
+html.bbl-split .topbar { display: none !important; }
 .bbl-mount { position: absolute; inset: 0; z-index: 3; display: block; }`
 
 const CSS_URL = new URL('design-components.css', location.href).href
@@ -247,6 +248,7 @@ function setView(v) {
   if (v === 'split' && W.annAuto && W.ann) { W.ann = false; applyAnn(W.doc); applyAnn($('#wf2').contentDocument); if (W.doc) W.natW = natWidth(W.doc) }
   W.view = v
   W.doc?.documentElement.classList.toggle('bbl-wire', v === 'wire')
+  W.doc?.documentElement.classList.toggle('bbl-split', v === 'split')
   $('#stage').classList.toggle('split', v === 'split')
   if (v === 'split') loadTwin()
   drawInspector()
@@ -262,12 +264,27 @@ function loadTwin() {
     const d = f.contentDocument
     if (!d) return
     const st = d.createElement('style'); st.textContent = IFRAME_CSS; d.head.appendChild(st)
-    d.documentElement.classList.add('bbl-wire')
+    d.documentElement.classList.add('bbl-wire', 'bbl-split')
     applyAnn(d)
     d.defaultView.addEventListener('scroll', () => syncTwin(d.defaultView, W.doc?.defaultView), { passive: true })
     syncTwin(W.doc?.defaultView, d.defaultView)
   }
   f.srcdoc = W.html
+}
+/* 원본에서 누른 전환(안 A/B, 탭, 아코디언, 컨셉…)을 비교용 사본에도 똑같이 누른다 */
+function domPath(el) {
+  const idx = []
+  for (let n = el; n && n.parentElement; n = n.parentElement) idx.unshift(kids(n.parentElement).indexOf(n))
+  return idx
+}
+function mirrorClick(e) {
+  if (W.view !== 'split' || W.pick || e.altKey || !e.isTrusted) return
+  const twin = $('#wf2').contentDocument
+  const t = e.target.closest?.('button, summary, a, input[type=checkbox], input[type=radio], [role=tab], .js-acc .hd, [onclick]')
+  if (!twin || !t || t.closest('.bbl-mount')) return
+  let n = twin.documentElement
+  for (const i of domPath(t)) { n = n && kids(n)[i]; if (!n) return }
+  if (n && n.tagName === t.tagName) n.click()
 }
 function syncTwin(from, to) {
   if (W.view !== 'split' || !from || !to || syncing) return
@@ -280,13 +297,16 @@ let zoom = 'fit'
 function layoutFrame() {
   const stage = $('#stage'), f = $('#wf'), f2 = $('#wf2')
   const split = W.view === 'split'
-  const sw = split ? (stage.clientWidth - 8) / 2 : stage.clientWidth, sh = stage.clientHeight
+  const CAP = split ? 36 : 0
+  const sw = split ? (stage.clientWidth - 8) / 2 : stage.clientWidth, sh = stage.clientHeight - CAP
   const s = (zoom === 'fit' || split) && sw ? Math.min(1, sw / W.natW) : 1
   for (const el of split ? [f, f2] : [f]) {
     el.style.width = `${W.natW}px`
     el.style.height = `${Math.max(400, sh / s)}px`
     el.style.transform = `scale(${s})`
+    el.style.top = `${CAP}px`
   }
+  $('.ws-cap--r').style.left = `${sw + 8 + 12}px`
   f.style.left = split ? `${sw + 8}px` : '0'
   stage.classList.toggle('zoom100', zoom === '100' && !split)
 }
@@ -316,6 +336,8 @@ function onFrameLoad() {
   W.pages = Array.from(doc.querySelectorAll('.page')).filter(p => p.id).map(p => ({ id: p.id, title: clean(p.querySelector('.page-title h2')?.textContent) || p.id }))
   W.mounts.clear(); W.missing.clear(); W.stale.clear()
   doc.documentElement.classList.toggle('bbl-wire', W.view === 'wire')
+  doc.documentElement.classList.toggle('bbl-split', W.view === 'split')
+  doc.addEventListener('click', mirrorClick)
   applyAnn(doc)
   W.natW = natWidth(doc)
   layoutFrame()
@@ -354,7 +376,7 @@ function counts() {
 function drawBar() {
   $('#m-browse').classList.toggle('on', !W.pick); $('#m-pick').classList.toggle('on', W.pick)
   $('#v-design').classList.toggle('on', W.view === 'design'); $('#v-wire').classList.toggle('on', W.view === 'wire'); $('#v-split').classList.toggle('on', W.view === 'split')
-  $('#z-fit').disabled = $('#z-100').disabled = W.view === 'split'
+  $('#z-fit').parentElement.hidden = W.view === 'split'
   $('#ann').classList.toggle('on', W.ann)
   $('#z-fit').classList.toggle('on', zoom === 'fit'); $('#z-100').classList.toggle('on', zoom === '100')
   const miss = W.missing.size, stale = W.stale.size
