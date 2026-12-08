@@ -71,3 +71,12 @@ export function onPinError(e: Event, p: Parameters<typeof pinPlaceholder>[0]) {
   const img = e.target as HTMLImageElement
   if (!img.src.startsWith('data:')) img.src = pinPlaceholder(p)
 }
+
+/** Lab 화면 테마 — 사이트 컬러 모드와 분리. 기본 다크(참고 사이트 기본 셋팅) */
+export function useLabTheme() {
+  const theme = useStorage<'dark' | 'light'>('bb-lab-theme', 'dark', undefined, { initOnMounted: true })
+  const isDark = computed(() => theme.value === 'dark')
+  const toggle = () => { theme.value = isDark.value ? 'light' : 'dark' }
+  const overlay = computed(() => (isDark.value ? 'lab' : 'lab lab-light'))
+  return { theme, isDark, toggle, overlay }
+}

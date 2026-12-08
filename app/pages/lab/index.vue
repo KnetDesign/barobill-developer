@@ -12,7 +12,7 @@ useHead({ title: 'Design Lab · 워크스페이스', meta: [{ name: 'robots', co
 
 const route = useRoute()
 const router = useRouter()
-const colorMode = useColorMode()
+const { theme: labTheme, isDark, toggle: toggleTheme, overlay } = useLabTheme()
 const artifact = useRuntimeConfig().public.labArtifact
 const { picks, get: getPick, setVerdict, setMemo, count, adoptedMap, exportText } = useWsPicks()
 
@@ -98,7 +98,6 @@ const sectionStatus = (s: WsSection) => {
 const gnbOpen = ref<string | null>(null)
 const lnbOpen = ref(false)
 const inspOpen = ref(false)
-const isDark = computed(() => colorMode.value === 'dark')
 const tools = [
   { to: '/lab/about', label: '개요' },
   { to: '/lab/references', label: '레퍼런스' },
@@ -116,7 +115,7 @@ onMounted(() => {
 </script>
 
 <template>
-  <div class="lab flex h-dvh flex-col overflow-hidden">
+  <div class="lab flex h-dvh flex-col overflow-hidden" :data-theme="labTheme">
     <div class="relative shrink-0" style="z-index: 30">
     <!-- ============ 상단 바 ============ -->
     <header class="relative flex h-14 shrink-0 items-center gap-4 border-b border-[var(--lab-line)] px-4">
@@ -130,7 +129,7 @@ onMounted(() => {
         <UIcon name="i-lucide-archive" class="size-4" /><span class="max-sm:sr-only">채택함</span>
         <span class="lab-mono whitespace-nowrap text-[12px]">{{ count.adopt }}<span class="max-sm:hidden"> · {{ count.reject }}</span></span>
       </NuxtLink>
-      <button type="button" class="grid size-9 place-items-center lab-mute hover:text-[var(--lab-ink)]" :aria-label="isDark ? '워크스페이스 라이트 모드' : '워크스페이스 다크 모드'" @click="colorMode.preference = isDark ? 'light' : 'dark'">
+      <button type="button" class="grid size-9 place-items-center lab-mute hover:text-[var(--lab-ink)]" :aria-label="isDark ? '워크스페이스 라이트 모드' : '워크스페이스 다크 모드'" @click="toggleTheme">
         <UIcon :name="isDark ? 'i-lucide-sun' : 'i-lucide-moon'" class="size-[18px]" />
       </button>
       <button type="button" class="grid size-9 place-items-center 2xl:hidden" aria-label="인스펙터 열기" @click="inspOpen = true"><UIcon name="i-lucide-panel-right" class="size-5" /></button>
@@ -292,10 +291,10 @@ onMounted(() => {
     </div>
 
     <!-- 작은 화면: LNB · 인스펙터를 서랍으로 -->
-    <USlideover v-model:open="lnbOpen" side="left" title="재료" :ui="{ content: 'lab max-w-[300px]', body: '!p-0', header: 'border-b border-[var(--lab-line)]' }">
+    <USlideover v-model:open="lnbOpen" side="left" title="재료" :ui="{ content: `${overlay} max-w-[300px]`, body: '!p-0', header: 'border-b border-[var(--lab-line)]' }">
       <template #body><LabWsLnb :current="currentMats" :selected="selectedMat" @select="selectMat" /></template>
     </USlideover>
-    <USlideover v-model:open="inspOpen" side="right" title="인스펙터" :ui="{ content: 'lab max-w-[380px]', body: '!p-0 flex flex-col', header: 'border-b border-[var(--lab-line)]' }">
+    <USlideover v-model:open="inspOpen" side="right" title="인스펙터" :ui="{ content: `${overlay} max-w-[380px]`, body: '!p-0 flex flex-col', header: 'border-b border-[var(--lab-line)]' }">
       <template #body>
         <LabWsInspector
           v-model:tab="inspectorTab" v-model:memo="memo" :page-name="page.name" :section="section" :variant="variant" :is-all="isAll" :ready="page.ready"

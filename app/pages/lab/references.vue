@@ -2,6 +2,7 @@
 import refs from '~/data/lab/references.json'
 
 definePageMeta({ layout: 'lab' })
+const { overlay } = useLabTheme()
 useHead({ title: '레퍼런스 · BAROBILL Design Lab' })
 
 type Pin = typeof refs.pins[number]
@@ -76,7 +77,7 @@ const markTone = (m?: string) => m === 'core' ? 'accent' : m === 'exclude' ? 'wa
       </div>
     </div>
 
-    <USlideover v-model:open="open" :title="active ? `${active.id.toUpperCase()} · ${active.title}` : ''" :description="active?.note" :ui="{ content: 'lab max-w-xl', header: 'border-b border-[var(--lab-line)]', title: 'text-[var(--lab-ink)]', description: 'text-[var(--lab-mute)]' }">
+    <USlideover v-model:open="open" :title="active ? `${active.id.toUpperCase()} · ${active.title}` : ''" :description="active?.note" :ui="{ content: `${overlay} max-w-xl`, header: 'border-b border-[var(--lab-line)]', title: 'text-[var(--lab-ink)]', description: 'text-[var(--lab-mute)]' }">
       <template #body>
         <div v-if="active" class="space-y-8">
           <img :src="pinSrc(active)" @error="onPinError($event, active)" :alt="active.title" referrerpolicy="no-referrer" class="block h-auto w-full">

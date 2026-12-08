@@ -3,7 +3,7 @@ import { LAB } from '~/utils/lab'
 
 const route = useRoute()
 const artifact = useRuntimeConfig().public.labArtifact
-const colorMode = useColorMode()
+const { theme: labTheme, isDark, toggle: toggleTheme, overlay } = useLabTheme()
 const nav = [
   { to: '/lab', label: '워크스페이스' },
   { to: '/lab/picks', label: '채택함' },
@@ -16,12 +16,11 @@ const nav = [
 ]
 const open = ref(false)
 watch(() => route.path, () => (open.value = false))
-const isDark = computed(() => colorMode.value === 'dark')
 useHead({ meta: [{ name: 'robots', content: 'noindex, nofollow' }] })
 </script>
 
 <template>
-  <div class="lab min-h-dvh">
+  <div class="lab min-h-dvh" :data-theme="labTheme">
     <a href="#lab-main" class="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[60] focus:bg-[var(--lab-tag-bg)] focus:px-4 focus:py-2 focus:text-[var(--lab-tag-ink)]">본문 바로가기</a>
     <header class="sticky top-0 z-40 border-b border-[var(--lab-line)] bg-[color-mix(in_srgb,var(--lab-bg)_88%,transparent)] backdrop-blur-md">
       <div class="lab-wrap flex h-16 items-center gap-6">
@@ -32,7 +31,7 @@ useHead({ meta: [{ name: 'robots', content: 'noindex, nofollow' }] })
           <NuxtLink v-for="n in nav" :key="n.to" :to="n.to" class="text-[14.5px] text-[var(--lab-mute)] transition-colors hover:text-[var(--lab-ink)]" :class="route.path === n.to && '!text-[var(--lab-ink)] font-semibold'">{{ n.label }}</NuxtLink>
           <NuxtLink v-if="!artifact" to="/studio" class="flex items-center gap-1 text-[14.5px] text-[var(--lab-mute)] hover:text-[var(--lab-ink)]">시안 보기<UIcon name="i-lucide-arrow-up-right" class="size-3.5" /></NuxtLink>
         </nav>
-        <button type="button" class="ml-auto grid size-10 place-items-center text-[var(--lab-mute)] hover:text-[var(--lab-ink)] lg:ml-0" :aria-label="isDark ? '라이트 모드로' : '다크 모드로'" @click="colorMode.preference = isDark ? 'light' : 'dark'">
+        <button type="button" class="ml-auto grid size-10 place-items-center text-[var(--lab-mute)] hover:text-[var(--lab-ink)] lg:ml-0" :aria-label="isDark ? '라이트 모드로' : '다크 모드로'" @click="toggleTheme">
           <UIcon :name="isDark ? 'i-lucide-sun' : 'i-lucide-moon'" class="size-[18px]" />
         </button>
         <button type="button" class="grid size-10 place-items-center lg:hidden" aria-label="메뉴" :aria-expanded="open" @click="open = !open">

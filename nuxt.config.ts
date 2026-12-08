@@ -3,7 +3,7 @@ export default defineNuxtConfig({
   compatibilityDate: '2026-11-01',
   devtools: { enabled: false },
   modules: ['@nuxt/ui'],
-  css: ['~/assets/css/main.css'],
+  css: ['~/assets/css/main.css', '@fontsource-variable/inter/wght.css', '@fontsource/ibm-plex-mono/latin-400.css', '@fontsource/ibm-plex-mono/latin-500.css'],
   components: [{ path: '~/components', pathPrefix: false }],
   ui: {
     // 외부 폰트 CDN 대신 로컬 Pretendard 패키지를 사용
