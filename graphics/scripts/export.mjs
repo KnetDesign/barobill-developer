@@ -154,7 +154,14 @@ function domToSvg(root) {
     if (cur) inner = inner.replace(/currentColor/g, cur.hex)
     const tx = r.left - R.left - (vb ? vb.x * s : 0), ty = r.top - R.top - (vb ? vb.y * s : 0)
     const name = svg.dataset.layer ? ` id="${esc(svg.dataset.layer)}"` : ''
-    out.push(`<g${name} transform="translate(${n(tx)} ${n(ty)}) scale(${n(s * 1e4) / 1e4})">${inner}</g>`)
+    // 루트 <svg>에 걸린 표현 속성(fill·stroke 등)을 그룹으로 옮긴다
+    const pres = ['fill', 'stroke', 'stroke-width', 'stroke-linecap', 'stroke-linejoin', 'stroke-dasharray', 'opacity'].map(a => {
+      let v = svg.getAttribute(a)
+      if (v == null) return ''
+      if (v === 'currentColor' && cur) v = cur.hex
+      return ` ${a}="${esc(v)}"`
+    }).join('')
+    out.push(`<g${name}${pres} transform="translate(${n(tx)} ${n(ty)}) scale(${n(s * 1e4) / 1e4})">${inner}</g>`)
   }
 
   function walk(el, out) {

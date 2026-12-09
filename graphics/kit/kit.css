@@ -105,13 +105,14 @@ body { font-family: var(--g-font); -webkit-font-smoothing: antialiased; color: v
 
 /* =========================================================
  * 모션 프리셋 — <body class="motion"> 일 때만 동작(내보내기에는 영향 없음)
- * data-motion="rise" : 아래에서 떠오름 / "type" : 왼쪽부터 드러남(글자) / "grow" : 막대가 자람 / "pop" : 튀어나옴
+ * data-motion="rise" : 아래에서 떠오름 / "type" : 왼쪽부터 드러남(글자) / "grow" : 막대가 자람 / "drop" : 위에서 아래로 그려짐(연결선) / "pop" : 튀어나옴
  * data-delay="1..8"  : 120ms 단위 지연
  * ========================================================= */
 @media (prefers-reduced-motion: no-preference) {
   .motion [data-motion="rise"] { animation: g-rise 720ms cubic-bezier(.2,.7,.2,1) both; }
   .motion [data-motion="type"] { animation: g-type 560ms steps(24, end) both; }
   .motion [data-motion="pop"]  { animation: g-pop 420ms cubic-bezier(.3,1.4,.5,1) both; }
+  .motion [data-motion="drop"] { animation: g-drop 700ms cubic-bezier(.4,0,.2,1) both; }
   .motion [data-motion="grow"] { animation: g-grow 900ms cubic-bezier(.2,.7,.2,1) both; }
 }
 .motion [data-delay="1"] { animation-delay: 120ms; } .motion [data-delay="2"] { animation-delay: 240ms; }
@@ -120,5 +121,6 @@ body { font-family: var(--g-font); -webkit-font-smoothing: antialiased; color: v
 .motion [data-delay="7"] { animation-delay: 840ms; } .motion [data-delay="8"] { animation-delay: 960ms; }
 @keyframes g-rise { from { opacity: 0; translate: 0 24px; } to { opacity: 1; translate: 0 0; } }
 @keyframes g-type { from { clip-path: inset(0 100% 0 0); } to { clip-path: inset(0 0 0 0); } }
+@keyframes g-drop { from { clip-path: inset(0 0 100% 0); } to { clip-path: inset(0 0 0 0); } }
 @keyframes g-grow { from { clip-path: inset(0 100% 0 0 round 6px); } to { clip-path: inset(0 0 0 0 round 6px); } }
 @keyframes g-pop  { from { opacity: 0; scale: .6; } to { opacity: 1; scale: 1; } }

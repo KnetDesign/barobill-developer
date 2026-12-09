@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<!--
+  name: infra-aws
+  size: 720x462 (1x 설계 단위, PNG는 2x)
+  원본: 사용자 와이어프레임 캡처 "AWS 서울 리전 운영" 구성도(2026-12-09)
+  모션 미리보기: ?motion=1  (상위 카드 → 연결선 → 하위 카드 순)
+-->
+<title>infra-aws</title>
+<link rel="stylesheet" href="../kit/kit.css">
+<script>if (location.search.includes('motion=1')) document.documentElement.classList.add('motion')</script>
+</head>
+<body>
+<div class="gfx" id="infra-aws" style="width:720px;height:462px">
+
+  <!-- 상위: 운영 환경 -->
+  <div class="card" data-layer="root-node" data-motion="rise" style="left:180px;top:40px;width:360px;height:96px">
+    <div style="position:absolute;left:24px;top:24px;width:48px;height:48px;border-radius:12px;background:var(--g-brand-500)"></div>
+    <svg viewBox="0 0 24 24" style="position:absolute;left:36px;top:36px;width:24px;height:24px;color:#FFFFFF" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M17.5 19H9a7 7 0 1 1 6.71-9h1.79a4.5 4.5 0 1 1 0 9Z"/><rect x="9.5" y="12.5" width="5" height="4" rx="1"/><path d="M10.5 12.5v-1a1.5 1.5 0 0 1 3 0v1"/></svg>
+    <span class="t" style="left:88px;--cy:38px;font-size:17px;font-weight:700;color:var(--g-ink-900);letter-spacing:-0.02em">AWS 서울 리전 운영</span>
+    <span class="t" style="left:88px;--cy:62px;font-size:13px;color:var(--g-ink-500)">VPC 내부망 · 보안 그룹 접근 통제</span>
+  </div>
+
+  <!-- 하위: 운영 기능 -->
+  <div class="card card--soft" data-layer="node-1" data-motion="rise" data-delay="3" style="left:36px;top:260px;width:200px;height:136px">
+    <div style="position:absolute;left:20px;top:20px;width:40px;height:40px;border-radius:10px;background:var(--g-brand-50)"></div>
+    <svg viewBox="0 0 24 24" style="position:absolute;left:30px;top:30px;width:20px;height:20px;color:var(--g-brand-700)" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2v20M2 12h20M5 9l-3 3 3 3M9 5l3-3 3 3M15 19l-3 3-3-3M19 9l3 3-3 3"/></svg>
+    <span class="t" style="left:20px;--cy:88px;font-size:15px;font-weight:700;color:var(--g-ink-900);letter-spacing:-0.02em">트래픽 분산 처리</span>
+    <span class="t" style="left:20px;--cy:110px;font-size:12px;color:var(--g-ink-500)">로드밸런서 분산</span>
+  </div>
+  <div class="card card--soft" data-layer="node-2" data-motion="rise" data-delay="4" style="left:260px;top:260px;width:200px;height:136px">
+    <div style="position:absolute;left:20px;top:20px;width:40px;height:40px;border-radius:10px;background:var(--g-brand-50)"></div>
+    <svg viewBox="0 0 24 24" style="position:absolute;left:30px;top:30px;width:20px;height:20px;color:var(--g-brand-700)" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8M12 17v4M6 10h2.5L10 7l3 6 1.5-3H18"/></svg>
+    <span class="t" style="left:20px;--cy:88px;font-size:15px;font-weight:700;color:var(--g-ink-900);letter-spacing:-0.02em">실시간 모니터링</span>
+    <span class="t" style="left:20px;--cy:110px;font-size:12px;color:var(--g-ink-500)">APM 실시간 알림</span>
+  </div>
+  <div class="card card--soft" data-layer="node-3" data-motion="rise" data-delay="5" style="left:484px;top:260px;width:200px;height:136px">
+    <div style="position:absolute;left:20px;top:20px;width:40px;height:40px;border-radius:10px;background:var(--g-brand-50)"></div>
+    <svg viewBox="0 0 24 24" style="position:absolute;left:30px;top:30px;width:20px;height:20px;color:var(--g-brand-700)" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M3 5v14a9 3 0 0 0 18 0V5M3 12a9 3 0 0 0 18 0"/></svg>
+    <span class="t" style="left:20px;--cy:88px;font-size:15px;font-weight:700;color:var(--g-ink-900);letter-spacing:-0.02em">자동 백업</span>
+    <span class="t" style="left:20px;--cy:110px;font-size:12px;color:var(--g-ink-500)">DB 정기 자동 백업</span>
+  </div>
+
+  <!-- 연결선 -->
+  <svg data-layer="connector" data-motion="drop" data-delay="2" viewBox="0 0 720 128" style="position:absolute;left:0;top:134px;width:720px;height:128px" fill="none">
+    <path d="M360 2V126" stroke="#DFE3E8" stroke-width="2"/>
+    <path d="M360 2V52Q360 64 348 64H148Q136 64 136 76V126" stroke="#DFE3E8" stroke-width="2"/>
+    <path d="M360 2V52Q360 64 372 64H572Q584 64 584 76V126" stroke="#DFE3E8" stroke-width="2"/>
+    <circle cx="360" cy="2" r="4" fill="#3B72FF" stroke="#FFFFFF" stroke-width="2"/>
+    <circle cx="136" cy="126" r="4" fill="#3B72FF" stroke="#FFFFFF" stroke-width="2"/>
+    <circle cx="360" cy="126" r="4" fill="#3B72FF" stroke="#FFFFFF" stroke-width="2"/>
+    <circle cx="584" cy="126" r="4" fill="#3B72FF" stroke="#FFFFFF" stroke-width="2"/>
+  </svg>
+</div>
+</body>
+</html>
