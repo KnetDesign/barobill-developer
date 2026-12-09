@@ -25,3 +25,12 @@
 | Hover 변형 컴포넌트 | 같은 페이지 오른쪽 `Proto/Dark/*`, `Proto/Light/*` | State=Default / State=Hover |
 
 임포트 후처리(누락 폰트 교정 등): `scripts/figma/post-import.figma.js`. 주의: html_to_figma는 Pretendard 600/800을 "Semi Bold"/"Extra Bold"로 만들어 누락 폰트가 됨 → 반드시 교정.
+
+## 메인 v7 베리에이션 (2026-12-09 · 같은 구성, 다른 디자인 언어 4종)
+생성기: `design-explorations/build-v7.mjs` → html_to_figma (페이지 10:2)
+| 시안 | 노드 | 요지 |
+|---|---|---|
+| D1 Graphite (Dark) | 60:3774 | 그래파이트+라임·에메랄드, 블루프린트 그리드, 아웃라인·코너틱 카드, API 콘솔 히어로 |
+| D2 Aurora (Dark) | 61:3774 | 인디고+바이올렛·코랄, 글로우 오브, 글래스 카드, 궤도 연결 히어로 |
+| L1 Paper (Light) | 62:3774 | 웜 페이퍼+오렌지·틸·버터, 플랫 기하, 컬러 블록 카드, 9타일 모자이크 히어로 |
+| L2 Bento (Light) | 63:3774 | 화이트+민트·스카이·앰버, UI 위젯 콜라주, 소프트 섀도 카드, 벤토 히어로 |
