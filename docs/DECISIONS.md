@@ -11,6 +11,8 @@
 | 2026-11-27 | 기술 | Nuxt 4 / Nuxt UI v4 / Tailwind v4 / Pretendard | 지침 |
 | 2026-11-27 | 토큰 | 원본 `design-tokens/tokens.json`, Figma↔코드 단방향 승인 흐름(무조건 덮어쓰기 금지) | 지침 |
 
+| 2026-12-09 | **메인 디자인 확정** | Figma type1 고도화 v2 (yGYhaCA4xRfoqc9znPgsff · 44:3268) = 코드 `app/pages/index.vue`. 이후 페이지 기준 디자인 | 사용자 승인 |
+
 ## 디렉터 판단 (사용자 확인 대기)
 | 항목 | 판단 | 이유 |
 |---|---|---|

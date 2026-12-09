@@ -23,10 +23,10 @@
       },
       "status": {
         "plan": "기획 확정",
-        "design": "디자인 검토",
+        "design": "디자인 확정",
         "dev": "개발 구현"
       },
-      "approvedVersion": null,
+      "approvedVersion": "v2026-12-09-4a034ad",
       "concepts": [],
       "components": [
         "HomeHero",
@@ -44,7 +44,7 @@
         "GlassCard"
       ],
       "updated": "2026-12-09",
-      "notes": "Figma type1(팀 시안) 고도화본을 실구현. 와이어프레임 A판 구조. 고객 사진·로고는 코드에서 자리표시(Figma에는 실제 소스). 사용자 검토 대기."
+      "notes": "디자인 확정(2026-12-09 사용자 승인): Figma type1 고도화 v2 = 코드 구현본. 이후 페이지의 기준 디자인."
     },
     {
       "id": "api-rules",
