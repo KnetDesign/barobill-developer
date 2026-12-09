@@ -50,7 +50,7 @@ function page(k) {
   /* 02 WHY (컨셉 공통 · 안 A) — 라벨(아이콘+H3) → 카드(제목·화면 조각·보조 줄) → 설명 */
   const cards = [
     { k: 'shield', mt: '', mv: `<div class="ring"><svg viewBox="0 0 120 120"><circle cx="60" cy="60" r="50" stroke-width="10" fill="none" class="rb"/><circle cx="60" cy="60" r="50" stroke-width="10" fill="none" stroke-linecap="round" stroke-dasharray="293 314" transform="rotate(-90 60 60)" class="rf"/></svg><b>93.3%</b></div><p class="mvt">2009년 연동 고객 유지율</p>`, mf: '2026년 11월 조사 기준' },
-    { k: 'plug', mt: '', mv: `<div class="snip"><div class="code"><span class="m">POST</span> /tax-invoice<i style="width:70%"></i><i style="width:48%"></i><i style="width:60%"></i></div><div class="nodes">${['Docs', 'OpenAPI MCP', 'SDK', 'Sandbox', 'REST API', 'SOAP API'].map((n, i) => `<span class="${i > 1 && i < 4 ? 'sm' : ''}">${n}</span>`).join('')}</div></div>`, mf: '' },
+    { k: 'plug', mt: '', mv: `<div class="snip"><div class="code"><span class="cth"><i></i><i></i><i></i></span><span class="cpr">전자세금계산서 발행 코드 작성해 줘</span><span class="cl lt"><i class="k1" style="width:26px"></i><i class="k2" style="width:60px"></i></span><span class="cl lt"><i class="k4" style="width:14px"></i><i class="k3" style="width:48px"></i><i class="k2" style="width:30px"></i></span><span class="cl lt"><i class="k4" style="width:14px"></i><i class="k5" style="width:64px"></i></span></div><div class="nodes">${['Docs', 'OpenAPI MCP', 'SDK', 'Sandbox', 'REST API', 'SOAP API'].map((n, i) => `<span class="${i > 1 && i < 4 ? 'sm' : ''}">${n}</span>`).join('')}</div></div>`, mf: '' },
     { k: 'coin', mt: '월 이용 비용 비교', mv: `<div class="cmp"><div class="r me"><span>바로빌</span><i style="width:28.7%"></i></div><div class="z0"><em>도입비 0원</em><em>기본료 0원</em><em>유지보수비 0원</em></div><div class="r"><span>A사</span><i style="width:57%"></i></div><div class="r"><span>B사</span><i style="width:100%"></i></div></div>`, mf: '' }
   ]
   const why = `<section class="sec why">
@@ -73,7 +73,7 @@ function page(k) {
   const s22h = 'AI로 더 빠르게,<br>기술지원은 확실하게'
   const s22l = 'AI 도구를 쓰든, 직접 개발하든 바로빌 문서 하나로 막힘없이 연동할 수 있습니다.'
   const term = `<div class="term"><div class="tb"><i></i><i></i><i></i></div><p><span class="pr">&gt;</span> 바로빌 현금영수증 발행 연동 코드 작성해 줘</p><p class="mu">· llms.txt에서 관련 문서를 찾았습니다</p><p class="mu">· 현금영수증 문서(.md)를 읽었습니다</p><p><span class="ok">✓</span> 코드 작성 완료</p><p class="mu">참조: 현금영수증 발행 API 문서</p></div>`
-  const doc = `<div class="doc"><div class="db">${logo(t.ink, 13)}<span class="aib">${ic('sparkle', 11, '#fff')}AI로 열기</span></div><div class="dbd"><div class="dn">${[64, 50, 78, 58, 70].map((w, i) => `<i style="width:${w}%" class="${i === 2 ? 'on' : ''}"></i>`).join('')}</div><div class="dm"><b>현금영수증 발행</b><i style="width:88%"></i><i style="width:70%"></i><div class="dc"><i style="width:66%"></i><i style="width:44%"></i><i style="width:58%"></i></div></div></div></div>`
+  const doc = `<div class="doc"><div class="db">${logo(t.ink, 13)}<span class="aib">${ic('sparkle', 11, '#fff')}AI로 열기</span></div><div class="dbd"><div class="dn">${['시작하기', '인증키 발급', '현금영수증 발행', '발행 취소', '오류 코드'].map((w, i) => `<span class="${i === 2 ? 'on' : ''}">${w}</span>`).join('')}</div><div class="dm"><small>API 레퍼런스 · 현금영수증</small><b>현금영수증 발행</b><p>주문·결제 시스템에서 현금영수증을 발행하고 국세청에 전송합니다.</p><div class="dc"><span class="dct">요청 예시</span><span class="cl"><i class="k1" style="width:34px"></i><i class="k2" style="width:72px"></i><i class="k3" style="width:40px"></i></span><span class="cl"><i class="k4" style="width:18px"></i><i class="k2" style="width:96px"></i></span><span class="cl"><i class="k4" style="width:18px"></i><i class="k3" style="width:58px"></i><i class="k2" style="width:44px"></i></span><span class="cl"><i class="k4" style="width:18px"></i><i class="k5" style="width:80px"></i></span><span class="cl"><i class="k1" style="width:22px"></i></span></div></div></div></div>`
   const support = `<p class="note">${ic('headset', 16)} 연동 개발 중 막히면 전담 엔지니어가 1:1로 도와드립니다.</p>`
   const s22 = A
     ? `<section class="sec s22"><div class="wrap g75">
@@ -108,13 +108,13 @@ function page(k) {
 
   /* 03 상황별 솔루션 (컨셉 공통 · 톤만: B는 아이콘) */
   const s03 = `<section class="sec s03"><div class="wrap">${eyeH2('상황별 솔루션', '우리 회사에 필요한 API, 업무 목적에 맞게 선택하세요')}
-    ${C.sol.map(g => `<h3>${g.g}</h3><div class="sg3">${g.items.map(s => `<div class="pc">${A ? '' : `<span class="pci">${ic(s.k, 22)}</span>`}<b>${s.t}</b><p>${s.d}</p>${s.chips.length ? `<div class="chp">${s.chips.map(c => `<span>${c}</span>`).join('')}</div>` : ''}<span class="pl2">${s.l}${ic('arrow', 15)}</span></div>`).join('')}</div>`).join('')}</div></section>`
+    ${C.sol.map(g => `<h3>${g.g}</h3><div class="sg3">${g.items.map(s => `<div class="pc"><span class="pci">${ic(s.k, 22)}</span><b>${s.t}</b><p>${s.d}</p>${s.chips.length ? `<div class="chp">${s.chips.map(c => `<span>${c}</span>`).join('')}</div>` : ''}<span class="pl2">${s.l}${ic('arrow', 15)}</span></div>`).join('')}</div>`).join('')}</div></section>`
 
   /* 04 고객 사례 — A판: 피처 카드 + 인터뷰 카드 2 / B판: 큰 인용 + 로고 탭 */
   const c0 = C.cases[0]
   const s04 = A
     ? `<section class="sec s04"><div class="wrap"><div class="c">${eyeH2('고객 사례', '고객이 직접 경험한 효과를<br>도입 사례로 확인하세요')}</div>
-        <div class="cg"><div class="feat" data-slot="case-photo"><div class="ft"><p>${c0.q}</p><span><b>${c0.c}</b> · ${c0.i}</span><small><em>전자세금계산서</em><em>휴폐업조회</em>도입 시기 ${c0.y}</small></div></div>
+        <div class="cg"><div class="feat" data-slot="case-photo"><span class="qg">“</span><span class="wm">${c0.m || ''}</span><div class="ft"><p>${c0.q}</p><span><b>${c0.c}</b> · ${c0.i}</span><small><em>전자세금계산서</em><em>휴폐업조회</em>도입 시기 ${c0.y}</small></div></div>
         <div class="sm2">${C.cases.slice(1).map(c => `<div><p>${c.q}</p><div class="sf"><span><b>${c.c}</b> · ${c.i}</span><small>도입 시기 ${c.y}</small></div></div>`).join('')}</div></div>
         <div class="c mt48">${lnk('고객사 레퍼런스 더보기')}</div></div></section>`
     : `<section class="sec s04"><div class="wrap"><div class="c">${eyeH2('고객 사례', '고객이 직접 경험한 효과를<br>도입 사례로 확인하세요')}</div>
@@ -138,7 +138,7 @@ function page(k) {
       <div class="cc"><small>고객센터</small><b>1544-9256</b><span>이메일 barobill@knetbiz.com</span><span>운영시간 평일 09:00~18:00(점심 12:00~13:00) / 주말·공휴일 제외</span></div></div>
     <div class="fbk biz"><p>(주)케이넷 · 대표 이천호 · 사업자등록번호 416-81-38772 · 통신판매업신고 제2010-75호</p><p>광주광역시 북구 첨단과기로208번길 43-22, B1901~1903 (오룡동, 와이어스파크(지식산업센터))</p><small>© 2026 BAROBILL (KNET Co., Ltd.) All rights reserved.</small></div></div></footer>`
 
-  return `<!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=1440"><title>Main v7 ${t.name}</title><style>${css(t, A)}</style></head><body class="k${k}">${gnb}${hero}${why}${s21}${s22}${s23}${s24}${s03}${s04}${s05}${s06}${foot}</body></html>`
+  return `<!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=1440"><title>Main v7.1 ${t.name}</title><style>${css(t, A)}</style></head><body class="k${k}">${gnb}${hero}${why}${s21}${s22}${s23}${s24}${s03}${s04}${s05}${s06}${foot}</body></html>`
 }
 
 function css(t, A) {
@@ -330,6 +330,23 @@ footer{background:#f6f7f9}
 .s05{padding-top:96px}.s04{padding-bottom:112px}
 .mq{color:#73809a}
 .s23{padding-top:96px}.code .m,.files .hi{color:${A ? '#2a5bd7' : '#08707a'}}.mf{color:var(--mute)}.lg2 span{color:#7d8aa1}
+/* R3: 레퍼런스(포트원·네이버웍스·카카오뱅크) 대비 — 스켈레톤 막대 → 실제 UI 문구·문법 색 토큰, 아이콘 타일, 파스텔 그라데이션 면 */
+.cl{display:flex;gap:6px;margin-top:9px}.cl i{display:block;height:7px;border-radius:4px}
+.k1{background:#c792ea}.k2{background:#82aaff}.k3{background:#c3e88d}.k4{background:transparent}.k5{background:#f78c6c}
+.cl.lt .k1{background:#b07bd6}.cl.lt .k2{background:#5b8def}.cl.lt .k3{background:#7cbf5b}.cl.lt .k5{background:#e6875f}
+.dn span{display:block;font-size:12.5px;line-height:18px;padding:7px 10px;border-radius:8px;color:var(--sub);margin-bottom:2px}.dn span.on{background:${A ? '#edf2fc' : '#e8f0ff'};color:${accent};font-weight:700}
+.dm small{display:block;font-size:11px;color:var(--mute);margin-bottom:6px}.dm b{font-size:18px;letter-spacing:-.02em}.dm p{margin-top:8px;font-size:12.5px;line-height:19px;color:var(--sub)}
+.dc{margin-top:18px;background:#0b1630;border-radius:10px;padding:14px 16px 16px}.dct{display:block;font-size:10.5px;font-weight:700;color:#7d8bb0;margin-bottom:4px}
+.code{padding:14px 16px}.cth{display:flex;gap:5px;margin-bottom:10px}.cth i{width:7px;height:7px;border-radius:50%;background:var(--line)}.cpr{display:block;font:600 11.5px/16px Pretendard,sans-serif;color:var(--ink);padding:8px 10px;border-radius:8px;background:var(--surf);margin-bottom:6px}
+.pci{width:44px;height:44px;border-radius:12px}
+.sg3:first-of-type .pci{background:#e8f0ff;color:#2a5bd7}
+.sg3:last-of-type .pci{background:#e9f7f1;color:#16855a}
+.pc{background:#fff}
+.m1{background:linear-gradient(160deg,${A ? '#eef3fb,#e3ebf8' : '#e9f2ff,#dff3fb'})}.m2{background:linear-gradient(160deg,${A ? '#f5f7fa,#eaeef4' : '#f1f6ff,#e9f6fb'})}.m0{background:linear-gradient(160deg,${A ? '#eef3fb,#e3ebf8' : '#e9f2ff,#dcebff'})}
+.cmp{background:transparent;box-shadow:none;padding:4px 0}.cmp .r i{height:26px;border-radius:0 8px 8px 0}.r{grid-template-columns:60px 1fr}.z0{padding-left:60px}.z0 em{background:#fff;border-color:transparent;box-shadow:0 0 0 1px rgba(42,91,215,.18)}
+.feat{align-items:flex-end}.qg{position:absolute;left:40px;top:8px;font-size:160px;line-height:160px;font-weight:800;color:rgba(255,255,255,.12)}.wm{position:absolute;right:40px;top:40px;font-size:15px;font-weight:800;letter-spacing:.08em;color:rgba(255,255,255,.75);padding:10px 14px;border-radius:10px;box-shadow:inset 0 0 0 1px rgba(255,255,255,.2)}
+.pb>div svg,.pt svg{width:28px;height:28px;padding:6px;border-radius:10px;background:${A ? '#edf2fc' : '#e8f0ff'};color:${accent};box-sizing:content-box}
+.hz .g1{background:radial-gradient(ellipse at 50% 75%,${A ? 'rgba(64,110,210,.55)' : t.glow1},transparent 65%)}
 /* 접근성: 포커스 링(문서 전역 규칙과 동일) */
 a:focus-visible,button:focus-visible,.btn:focus-visible{outline:2px solid ${accent};outline-offset:3px}
 `
