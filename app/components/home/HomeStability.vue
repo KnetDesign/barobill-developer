@@ -1,4 +1,5 @@
 <script setup lang="ts">
+const concept = useConcept() // b = Light 메인: 시각물을 어두운 콘솔 패널로
 const items = [
   { label: 'AWS 서울 리전 운영', content: '외부에서 함부로 접근할 수 없도록, 서버를 분리된 내부망에 두고 접근을 통제합니다.' },
   { label: '트래픽 분산 처리', content: '요청이 몰려도 로드밸런서가 API 요청을 여러 서버로 나눠 안정적으로 처리합니다.' },
@@ -15,7 +16,7 @@ const subs = [
 <template>
   <SplitFeature id="m02-1" eyebrow="01 운영 안정성" :title="['연동 후, 운영은', '바로빌이 함께 합니다']" lead="매달 약 700만 건을 처리하는 안정적인 엔진을 그대로 연동하세요. 서버·장애 대응·백업과 국세청·은행·카드사 정책 변화 대응까지 바로빌이 맡습니다." :items="items">
     <template #visual>
-      <MeshPanel tone="sky" class="flex aspect-[6/5] flex-col items-center justify-center px-6 py-10 sm:px-10" role="img" aria-label="AWS 서울 리전 운영 아래 트래픽 분산·실시간 모니터링·자동 백업 구성">
+      <MeshPanel :tone="concept === 'b' ? 'console' : 'sky'" class="flex aspect-[6/5] flex-col items-center justify-center px-6 py-10 sm:px-10" role="img" aria-label="AWS 서울 리전 운영 아래 트래픽 분산·실시간 모니터링·자동 백업 구성">
         <GlassCard class="flex w-full max-w-[340px] items-center gap-4 px-5 py-5">
           <span class="grid size-11 shrink-0 place-items-center rounded-xl bg-brand-50 text-brand-600 dark:bg-brand-950 dark:text-brand-300"><UIcon name="i-tabler-cloud-lock" class="size-6" /></span>
           <span><b class="block text-[17px] text-highlighted">AWS 서울 리전 운영</b><span class="text-[13px] text-muted">내부망 분리 · 접근 통제</span></span>

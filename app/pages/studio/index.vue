@@ -167,7 +167,7 @@ const figmaUrl = computed(() => entry.value?.figma?.fileKey ? `https://www.figma
       <div class="flex justify-center gap-6">
         <div v-for="c in (compare ? (['a','b'] as const) : [concept])" :key="c + frameKey" class="shrink-0" :style="{ width: `${frameW * scale}px` }">
           <div class="mb-2 flex items-center justify-between text-caption text-ink-600">
-            <span class="font-bold">컨셉 {{ c.toUpperCase() }} <span class="font-normal text-ink-500">· {{ c === 'a' ? '신뢰·명료 (화면 중심)' : '연결·도식 (그래픽 중심)' }}</span></span>
+            <span class="font-bold">컨셉 {{ c.toUpperCase() }} <span class="font-normal text-ink-500">· {{ c === 'a' ? 'Dark · 확정 v2' : 'Light 버전' }}</span></span>
             <span class="tabular-nums">{{ Math.round(frameW) }}px<template v-if="scale < 1"> · {{ Math.round(scale * 100) }}%</template></span>
           </div>
           <div class="overflow-hidden rounded-md bg-white shadow-[0_0_0_1px_rgba(10,15,24,.08),0_8px_24px_rgba(10,15,24,.08)]" :style="{ height: `${frameH * scale}px` }">

@@ -27,7 +27,10 @@
         "dev": "개발 구현"
       },
       "approvedVersion": "v2026-12-09-4a034ad",
-      "concepts": [],
+      "concepts": [
+        "a",
+        "b"
+      ],
       "components": [
         "HomeHero",
         "HomeWhy",
@@ -44,7 +47,7 @@
         "GlassCard"
       ],
       "updated": "2026-12-09",
-      "notes": "디자인 확정(2026-12-09 사용자 승인): Figma type1 고도화 v2 = 코드 구현본. 이후 페이지의 기준 디자인."
+      "notes": "디자인 확정(2026-12-09 사용자 승인): Figma type1 고도화 v2 = 코드 구현본. 이후 페이지의 기준 디자인. 컨셉 b = Light 버전(Figma ligth) 제작 중."
     },
     {
       "id": "api-rules",
