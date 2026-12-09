@@ -14,7 +14,7 @@ const groups = [
 <template>
   <section class="bb-section bg-default" aria-labelledby="m03-title">
     <div class="bb-container">
-      <p class="text-eyebrow text-accent">상황별 솔루션</p>
+      <p class="eyebrow-mono">상황별 솔루션</p>
       <h2 id="m03-title" class="mt-3 text-h2">우리 회사에 필요한 API,<br class="lg:hidden"> 업무 목적에 맞게 선택하세요</h2>
       <div v-for="g in groups" :key="g.title" class="mt-12">
         <h3 class="text-[20px] font-bold leading-[30px] text-highlighted">{{ g.title }}</h3>

@@ -11,7 +11,7 @@ const smalls = [
   <section class="bb-section bg-default" aria-labelledby="m04-title">
     <div class="bb-container">
       <div class="text-center">
-        <p class="text-eyebrow text-accent">고객 사례</p>
+        <p class="eyebrow-mono">고객 사례</p>
         <h2 id="m04-title" class="mt-3 text-h2">고객이 직접 경험한 효과를<br>도입 사례로 확인하세요<ConfirmTag label="고객사 게재 동의 · 도입 연도 · 사진 사용 동의 확인" /></h2>
       </div>
       <div class="mt-12 grid gap-6 lg:grid-cols-12 lg:gap-8">

@@ -5,7 +5,7 @@ const items = [
   { label: '구현용이성을 높이는 명료한 문서', content: '연동이 처음이어도, 친절한 가이드와 바로 호출해 볼 수 있는 Playground로 API를 쉽게 이해합니다.' },
   { label: '풍부한 SDK와 18개 언어 예제코드', content: '어떤 언어를 쓰든, 18개 언어 예제 코드를 그대로 가져다 바로 시작합니다.' }
 ]
-const nav = ['시작하기', 'API 레퍼런스', '연동 가이드', '샘플 코드', 'FAQ']
+const nav = ['시작하기', '문서 발행', '데이터 조회', '메시지 전송', '오류 코드']
 </script>
 
 <template>
@@ -19,11 +19,13 @@ const nav = ['시작하기', 'API 레퍼런스', '연동 가이드', '샘플 코
           <div class="flex items-center justify-between border-b border-default px-4 py-2.5"><AppLogo :height="13" /><span class="flex items-center gap-1 rounded-md bg-primary px-2 py-1 text-[10px] font-bold text-white"><UIcon name="i-tabler-sparkles" class="size-3" />AI로 열기</span></div>
           <div class="grid grid-cols-[32%_1fr] gap-4 p-4">
             <ul class="space-y-1.5 text-[11px] text-muted"><li v-for="(n, i) in nav" :key="n" class="flex items-center gap-1.5 rounded px-1.5 py-1" :class="i === 0 && 'bg-brand-50 font-semibold text-brand-700 dark:bg-brand-950 dark:text-brand-300'"><UIcon name="i-tabler-folder" class="size-3" />{{ n }}</li></ul>
-            <div><b class="text-[15px] text-highlighted">개발자 문서</b><i class="mt-3 block h-2 w-11/12 rounded bg-elevated" /><i class="mt-2 block h-2 w-3/4 rounded bg-elevated" /><div class="mt-4 rounded-lg bg-muted p-3 font-mono text-[10px] text-muted">&lt;/&gt;<i class="ml-2 inline-block h-1.5 w-24 rounded bg-accented align-middle" /></div></div>
+            <div><p class="font-mono text-[10px] text-muted">문서 발행 · 현금영수증</p><b class="mt-1 block text-[15px] text-highlighted">현금영수증 발행</b><p class="mt-2 text-[11px] leading-[17px] text-toned">주문이 완료되면 현금영수증을 발행하고, 국세청 전송 결과를 확인합니다.</p><div class="mt-3 flex gap-1 text-[10px] font-semibold"><span class="rounded bg-primary px-1.5 py-0.5 text-white">Java</span><span class="rounded bg-elevated px-1.5 py-0.5 text-muted">Node.js</span><span class="rounded bg-elevated px-1.5 py-0.5 text-muted">Python</span></div><pre class="mt-2 overflow-hidden rounded-lg bg-[#0b1b47] p-3 font-mono text-[10px] leading-[16px] text-[#c7d6ff]"><span class="text-[#7a8bbd]">// 1. 테스트 인증키 설정</span>
+<span class="text-[#7a8bbd]">// 2. 발행 요청 보내기</span>
+<span class="text-[#7a8bbd]">// 3. 결과 확인</span> <span class="text-emerald-300">200 OK</span></pre></div>
           </div>
         </GlassCard>
         <!-- 터미널 -->
-        <div class="absolute right-[5%] top-[44%] w-[46%] rounded-xl bg-[#0b1b47] p-4 font-mono text-[11px] leading-[20px] text-[#c7d6ff] shadow-[0_24px_48px_-20px_rgba(11,27,71,.7)] sm:text-[12px]">
+        <div class="absolute right-[5%] top-[56%] w-[46%] rounded-xl bg-[#0b1b47] p-4 font-mono text-[11px] leading-[20px] text-[#c7d6ff] shadow-[0_24px_48px_-20px_rgba(11,27,71,.7)] sm:text-[12px]">
           <div class="mb-2 flex gap-1.5"><i class="size-2 rounded-full bg-[#ff5f57]" /><i class="size-2 rounded-full bg-[#febc2e]" /><i class="size-2 rounded-full bg-[#28c840]" /></div>
           <p class="tl" style="--d:.2s"><span class="text-[#6d94ff]">&gt;</span> 바로빌 현금영수증 발행 연동 코드 작성해 줘</p>
           <p class="tl text-[#8796c4]" style="--d:1.1s">· llms.txt에서 관련 문서를 찾았습니다</p>

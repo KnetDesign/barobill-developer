@@ -3,6 +3,7 @@
     <div class="pointer-events-none absolute inset-0 -z-10" aria-hidden="true">
       <div class="absolute left-1/2 top-[30%] h-full w-[120%] -translate-x-1/2 bg-[radial-gradient(ellipse_at_50%_70%,rgba(41,98,255,.65),transparent_60%)]" />
       <div class="cta-arc absolute left-1/2 aspect-square w-[220%] -translate-x-1/2 rounded-full md:w-[160%]" />
+      <div class="absolute left-1/2 top-12 -translate-x-1/2 opacity-[.08]"><CapsuleSymbol :size="300" mono :glow="false" /></div>
     </div>
     <div class="bb-container">
       <h2 id="m06-title" class="text-h1 text-white">바로빌 API<br>지금 무료로 시작하세요</h2>

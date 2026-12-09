@@ -45,25 +45,46 @@ const logos = ['kakao', 'toss mobile', 'KB신용정보', 'KORAIL', 'FUJIFILM', '
       </div>
     </div>
 
-    <!-- ===== Dark 히어로 (확정) ===== -->
-    <div v-else class="relative isolate overflow-hidden bg-[#050d2e] text-white">
-      <!-- 지평선 글로우 (type1 히어로 그래픽을 CSS로 재현: 이미지 없이 선명, 반응형) -->
+    <!-- ===== Dark 히어로 (확정 v2 → v3: 로고 심볼 연결 도식) ===== -->
+    <div v-else class="relative isolate overflow-hidden bg-[#040b26] text-white">
       <div class="pointer-events-none absolute inset-0 -z-10" aria-hidden="true">
-        <div class="absolute left-1/2 top-[-30%] h-[80%] w-[120%] -translate-x-1/2 bg-[radial-gradient(ellipse_at_50%_30%,rgba(41,98,255,.38),transparent_62%)]" />
-        <div class="absolute left-1/2 top-[52%] h-[70%] w-[110%] -translate-x-1/2 bg-[radial-gradient(ellipse_at_50%_60%,rgba(41,98,255,.75),transparent_60%)] md:top-[48%]" />
-        <div class="stars absolute inset-0 opacity-60" />
-        <div class="horizon absolute left-1/2 aspect-square w-[260%] -translate-x-1/2 rounded-full bg-[#050d2e] md:w-[190%]" />
+        <div class="stars absolute inset-0 opacity-50" />
+        <div class="absolute left-1/2 top-[38%] h-[780px] w-[1200px] -translate-x-1/2 bg-[radial-gradient(ellipse_at_50%_50%,rgba(41,98,255,.45),transparent_60%)]" />
+        <div class="absolute left-1/2 top-[52%] h-[420px] w-[620px] -translate-x-1/2 bg-[radial-gradient(ellipse_at_50%_50%,rgba(0,174,255,.30),transparent_65%)]" />
+        <div class="absolute inset-x-0 bottom-0 h-40 bg-gradient-to-b from-transparent to-[#040b26]" />
       </div>
-      <div class="bb-container flex min-h-[600px] flex-col items-center pt-20 pb-56 text-center md:min-h-[720px] md:pt-28">
-        <p data-reveal class="inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/[.07] py-1.5 pl-3 pr-4 text-[13px] font-semibold text-white/85 backdrop-blur"><span class="size-1.5 rounded-full bg-emerald-400 [animation:bb-pulse-dot_2s_ease-out_infinite]" aria-hidden="true" />기업 업무·데이터 연동 · SINCE 2009</p>
+      <div class="bb-container pt-20 pb-16 text-center md:pt-24 md:pb-20">
+        <p data-reveal class="inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/[.06] py-1.5 pl-3 pr-4 font-mono text-[12px] font-medium tracking-[.04em] text-white/80 backdrop-blur"><span class="size-1.5 rounded-full bg-emerald-400 [animation:bb-pulse-dot_2s_ease-out_infinite]" aria-hidden="true" />기업 업무·데이터 연동 · SINCE 2009</p>
         <h1 id="hero-title" data-reveal data-reveal-delay="1" class="headline mt-6 text-display">기술의 연결,<br>더 큰 비즈니스 가치</h1>
-        <p data-reveal data-reveal-delay="2" class="mt-6 max-w-[620px] text-[16px] leading-[26px] text-white/72 md:text-[18px] md:leading-[30px]">
-          기업에 필요한 기술을 하나로, 더 나은 비즈니스를 위한 연결.<br class="max-sm:hidden"> 세금계산서 발행부터 홈택스·계좌·카드 조회, 문자·팩스 발송까지 바로빌 API로 완성하세요.
-        </p>
-        <div data-reveal data-reveal-delay="3" class="mt-10 flex w-full flex-col gap-3 sm:w-auto sm:flex-row">
-          <UButton to="/signup" size="xl" color="neutral" variant="solid" class="h-12 justify-center rounded-[10px] bg-white px-7 text-[16px] font-semibold text-[#0b1b47] hover:bg-white/90 sm:w-44">테스트 시작하기</UButton>
-          <UButton to="/support/contact" size="xl" color="neutral" variant="outline" trailing-icon="i-tabler-arrow-right" class="h-12 justify-center rounded-[10px] bg-white/5 px-6 text-[16px] font-semibold text-white ring-white/30 hover:bg-white/10 sm:w-36">견적 문의</UButton>
+        <p data-reveal data-reveal-delay="2" class="mx-auto mt-6 max-w-[620px] text-[16px] leading-[26px] text-white/70 md:text-[18px] md:leading-[30px]">기업에 필요한 기술을 하나로, 더 나은 비즈니스를 위한 연결.<br class="max-sm:hidden"> 세금계산서 발행부터 홈택스·계좌·카드 조회, 문자·팩스 발송까지 바로빌 API로 완성하세요.</p>
+        <div data-reveal data-reveal-delay="3" class="mt-10 flex flex-col justify-center gap-3 sm:flex-row">
+          <UButton to="/signup" size="xl" color="neutral" class="h-12 justify-center rounded-[10px] bg-white px-7 text-[16px] font-semibold text-[#0b1b47] hover:bg-white/90 sm:w-44">테스트 시작하기</UButton>
+          <UButton to="/support/contact" size="xl" color="neutral" variant="outline" trailing-icon="i-tabler-arrow-right" class="h-12 justify-center rounded-[10px] bg-white/5 px-6 text-[16px] font-semibold text-white ring-white/25 hover:bg-white/10 sm:w-36">견적 문의</UButton>
         </div>
+
+        <!-- 연결 도식: 우리 시스템 ↔ 바로빌(로고 심볼) ↔ 국세청·은행·카드사·통신사 -->
+        <figure data-reveal data-reveal-delay="3" class="relative mx-auto mt-16 hidden h-[300px] max-w-[1080px] md:block" aria-label="우리 시스템(ERP·SaaS·쇼핑몰)이 바로빌 API를 거쳐 국세청·은행·카드사·통신사와 연결됩니다">
+          <svg class="absolute inset-0 h-full w-full" viewBox="0 0 1080 300" fill="none" aria-hidden="true">
+            <defs>
+              <linearGradient id="hl" x1="0" x2="1"><stop offset="0" stop-color="#6d94ff" stop-opacity="0" /><stop offset="1" stop-color="#6d94ff" /></linearGradient>
+              <linearGradient id="hr" x1="0" x2="1"><stop offset="0" stop-color="#00aeff" /><stop offset="1" stop-color="#00aeff" stop-opacity="0" /></linearGradient>
+            </defs>
+            <g stroke="url(#hl)" stroke-width="2"><path d="M190 70 C 330 70, 360 150, 470 150" /><path d="M190 150 H470" /><path d="M190 230 C 330 230, 360 150, 470 150" /></g>
+            <g stroke="url(#hr)" stroke-width="2"><path d="M610 150 C 720 150, 740 45, 890 45" /><path d="M610 150 C 720 150, 750 115, 890 115" /><path d="M610 150 C 720 150, 750 185, 890 185" /><path d="M610 150 C 720 150, 740 255, 890 255" /></g>
+            <g class="flow" stroke-width="2" stroke-linecap="round" stroke-dasharray="2 14"><path d="M190 150 H470" stroke="#a5bdff" /><path d="M610 150 C 720 150, 750 115, 890 115" stroke="#7fe0ff" /><path d="M610 150 C 720 150, 740 255, 890 255" stroke="#7fe0ff" /></g>
+          </svg>
+          <div class="absolute left-0 top-0 flex h-full w-[190px] flex-col justify-between py-[46px]">
+            <span v-for="s in ['ERP', 'SaaS', '쇼핑몰']" :key="s" class="node node-l">{{ s }}</span>
+          </div>
+          <p class="absolute left-0 -top-1 w-[190px] text-left font-mono text-[11px] tracking-[.08em] text-white/45">우리 시스템</p>
+          <div class="absolute left-1/2 top-1/2 grid size-[156px] -translate-x-1/2 -translate-y-1/2 place-items-center rounded-[44px] border border-white/20 bg-white/[.08] shadow-[0_0_0_10px_rgba(41,98,255,.08),0_0_80px_rgba(0,174,255,.35)] backdrop-blur-md">
+            <CapsuleSymbol :size="72" />
+            <span class="absolute -bottom-8 whitespace-nowrap font-mono text-[11px] tracking-[.12em] text-white/60">BAROBILL API</span>
+          </div>
+          <div class="absolute right-0 top-0 flex h-full w-[190px] flex-col justify-between py-[22px]">
+            <span v-for="s in ['국세청', '은행', '카드사', '통신사']" :key="s" class="node node-r">{{ s }}</span>
+          </div>
+        </figure>
       </div>
     </div>
     <div class="relative overflow-hidden border-b border-default bg-default" aria-label="바로빌을 이용하는 고객사">
@@ -82,4 +103,10 @@ const logos = ['kakao', 'toss mobile', 'KB신용정보', 'KORAIL', 'FUJIFILM', '
 .stars { background-image: radial-gradient(1px 1px at 12% 22%, rgba(255,255,255,.7), transparent), radial-gradient(1px 1px at 28% 64%, rgba(255,255,255,.5), transparent), radial-gradient(1.5px 1.5px at 46% 18%, rgba(255,255,255,.6), transparent), radial-gradient(1px 1px at 63% 42%, rgba(255,255,255,.5), transparent), radial-gradient(1px 1px at 78% 16%, rgba(255,255,255,.7), transparent), radial-gradient(1.5px 1.5px at 88% 58%, rgba(255,255,255,.45), transparent), radial-gradient(1px 1px at 6% 70%, rgba(255,255,255,.4), transparent), radial-gradient(1px 1px at 94% 30%, rgba(255,255,255,.5), transparent); mask-image: linear-gradient(180deg, #000 0%, transparent 70%); }
 .horizon { animation: bb-breathe 6s ease-in-out infinite; top: calc(100% - 150px); box-shadow: 0 -2px 0 rgba(200, 225, 255, .95), 0 -14px 40px rgba(120, 170, 255, .9), 0 -60px 140px rgba(41, 98, 255, .85); }
 @media (min-width: 768px) { .horizon { top: calc(100% - 190px); } }
+
+.node { display: inline-flex; align-items: center; gap: 10px; height: 48px; padding: 0 20px; border-radius: 14px; font-size: 15px; font-weight: 600; color: rgba(255,255,255,.9); background: rgba(255,255,255,.05); border: 1px solid rgba(255,255,255,.12); backdrop-filter: blur(8px); }
+.node::before { content: ''; width: 6px; height: 6px; border-radius: 50%; }
+.node-l { align-self: flex-start; } .node-l::before { background: #a5bdff; }
+.node-r { align-self: flex-end; } .node-r::before { background: #00aeff; box-shadow: 0 0 0 4px rgba(0,174,255,.15); }
+.flow path { animation: bb-flow 1.4s linear infinite; }
 </style>

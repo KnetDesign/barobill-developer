@@ -21,7 +21,7 @@ const accItems = computed(() => props.items.map((x, i) => ({ ...x, value: String
         <slot name="visual" />
       </div>
       <div data-reveal data-reveal-delay="1" class="order-1 lg:order-2 lg:col-span-5">
-        <p class="text-eyebrow text-accent">{{ eyebrow }}</p>
+        <p class="eyebrow-mono"><span>{{ eyebrow.split(' ')[0] }}</span>{{ eyebrow.split(' ').slice(1).join(' ') }}</p>
         <h2 :id="`${id}-title`" class="mt-3 text-h2"><template v-for="(l, i) in title" :key="i">{{ l }}<br v-if="i < title.length - 1"></template></h2>
         <p class="mt-4 text-[16px] leading-[26px] text-toned">{{ lead }}</p>
         <UAccordion

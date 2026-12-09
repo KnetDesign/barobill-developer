@@ -11,7 +11,7 @@ const items = [
     <div class="bb-container">
       <div data-reveal class="grid gap-4 lg:grid-cols-12 lg:items-end lg:gap-8">
         <div class="lg:col-span-7">
-          <p class="text-eyebrow text-accent">WHY BAROBILL</p>
+          <p class="eyebrow-mono"><span>00</span>WHY BAROBILL</p>
           <h2 id="m02-title" class="mt-3 text-h2">기업이 원하는 API,<br>바로빌을 선택하는 이유 3가지</h2>
         </div>
         <p class="text-[16px] leading-[26px] text-toned lg:col-span-5 lg:text-right">바로빌은 2009년부터 쌓아 온 운영 노하우,<br class="max-lg:hidden"> 빠르고 간편한 연동, 합리적인 단가로 선택받습니다.</p>
@@ -35,9 +35,9 @@ const items = [
               <template v-else-if="i === 1">
                 <div class="absolute inset-x-6 bottom-6 top-16 lg:inset-x-7" aria-hidden="true">
                   <svg class="absolute inset-0 h-full w-full" viewBox="0 0 300 160" preserveAspectRatio="none"><path d="M128 52 C 158 52, 158 34, 180 34 M128 52 C 158 52, 158 110, 180 110" stroke="rgba(255,255,255,.55)" stroke-width="1.2" fill="none" vector-effect="non-scaling-stroke" /></svg>
-                  <div class="absolute left-0 top-[18%] w-[44%] rounded-xl bg-white p-3 text-ink-900 shadow-lg"><span class="flex items-center gap-1.5"><i class="size-2 rounded-full bg-primary" /><i class="h-1.5 w-2/3 rounded bg-ink-200" /></span><i class="mt-2 block h-1.5 w-4/5 rounded bg-ink-100" /><span class="mt-3 flex items-center gap-1 rounded-md bg-brand-50 px-2 py-1.5 text-[10px] font-bold text-brand-700"><UIcon name="i-tabler-key" class="size-3" />인증키 발급</span></div>
-                  <div class="absolute right-0 top-[4%] w-[40%] rounded-xl bg-white/95 p-3 text-ink-900 shadow-lg"><span class="flex items-center gap-1.5"><i class="size-2 rounded-full bg-emerald-500" /><b class="text-[10px]">테스트</b></span><i class="mt-2 block h-1.5 w-3/4 rounded bg-ink-100" /></div>
-                  <div class="absolute bottom-[6%] right-0 w-[40%] rounded-xl bg-white/95 p-3 text-ink-900 shadow-lg"><span class="flex items-center gap-1.5"><i class="size-2 rounded-full bg-emerald-500" /><b class="text-[10px]">운영 전환</b></span><i class="mt-2 block h-1.5 w-2/3 rounded bg-ink-100" /></div>
+                  <div class="absolute left-0 top-[18%] w-[44%] rounded-xl bg-white p-3 text-ink-900 shadow-lg"><span class="flex items-center gap-1.5 text-[10px] font-bold"><i class="size-2 rounded-full bg-primary" />파트너 등록</span><span class="mt-1 block text-[9px] text-ink-500">테스트·운영 인증키 동시 발급</span><span class="mt-3 flex items-center gap-1 rounded-md bg-brand-50 px-2 py-1.5 text-[10px] font-bold text-brand-700"><UIcon name="i-tabler-key" class="size-3" />인증키 발급</span></div>
+                  <div class="absolute right-0 top-[4%] w-[40%] rounded-xl bg-white/95 p-3 text-ink-900 shadow-lg"><span class="flex items-center gap-1.5"><i class="size-2 rounded-full bg-emerald-500" /><b class="text-[10px]">테스트</b></span><span class="mt-1 block text-[9px] text-ink-500">포인트 1만 점 지급</span></div>
+                  <div class="absolute bottom-[6%] right-0 w-[40%] rounded-xl bg-white/95 p-3 text-ink-900 shadow-lg"><span class="flex items-center gap-1.5"><i class="size-2 rounded-full bg-emerald-500" /><b class="text-[10px]">운영 전환</b></span><span class="mt-1 block text-[9px] text-ink-500">인증키만 교체</span></div>
                 </div>
               </template>
 

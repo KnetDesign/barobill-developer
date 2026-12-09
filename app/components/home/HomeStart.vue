@@ -9,10 +9,11 @@ const steps = [
 <template>
   <section id="m02-4" class="relative isolate scroll-mt-16 overflow-hidden bg-[#2962ff] text-white" aria-labelledby="m02-4-title">
     <div class="pointer-events-none absolute -right-40 -top-40 -z-10 size-[640px] rounded-full bg-[radial-gradient(circle,rgba(165,189,255,.55),transparent_65%)]" aria-hidden="true" />
+    <div class="pointer-events-none absolute -bottom-24 -left-16 -z-10 opacity-[.12]" aria-hidden="true"><CapsuleSymbol :size="420" mono :glow="false" /></div>
     <div class="bb-container bb-section">
       <div class="grid gap-5 lg:grid-cols-12 lg:items-end lg:gap-8">
         <div class="lg:col-span-7">
-          <p class="text-eyebrow text-white/70">시작도 간단하게</p>
+          <p class="eyebrow-mono !text-white/80">시작도 간단하게</p>
           <h2 id="m02-4-title" class="mt-3 text-h2 text-white">테스트부터 운영까지,<br>간편하게 바로 시작하세요</h2>
         </div>
         <p class="text-[16px] leading-[26px] text-white/80 lg:col-span-5">파트너 등록하면 테스트·운영 인증키가 바로 발급됩니다. 연동 상담이 필요하시면 운영팀이 신속하게 도와드립니다.</p>
