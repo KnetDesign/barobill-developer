@@ -8,6 +8,7 @@ import type { LabConcept } from '~/data/lab/concepts'
 const props = defineProps<{ c: LabConcept }>()
 const base = computed(() => `/lab/${props.c}`)
 const open = ref(false)
+const dark = computed(() => props.c === 'd')
 type Item = { t: string; to?: string }
 /** to = 시안이 만들어진 페이지만 링크, 나머지는 흐리게 */
 const products: { g: string; items: Item[] }[] = [
@@ -24,10 +25,15 @@ watch(() => route.path, () => { open.value = false })
 </script>
 
 <template>
-  <header class="sticky top-0 z-40 border-b l-line bg-white/95 backdrop-blur-xl" @mouseleave="open = false" @keydown.esc="open = false">
+  <!-- D안만 다크 헤더(사용자 결정 2026-12-09): 히어로 면(#101828)과 이어짐. 나머지 컨셉은 와이어프레임대로 흰 GNB -->
+  <header
+    class="sticky top-0 z-40 border-b backdrop-blur-xl"
+    :class="dark ? 'l-on-dark border-white/10 bg-[#101828]/95' : 'l-line bg-white/95'"
+    @mouseleave="open = false" @keydown.esc="open = false"
+  >
     <div class="flex h-16 items-center gap-[22px] px-5 md:px-8 2xl:mx-auto 2xl:max-w-[1440px]">
       <NuxtLink :to="base" class="flex shrink-0 items-center" aria-label="바로빌 개발자센터 홈">
-        <AppLogo class="h-5 w-auto l-ink" />
+        <AppLogo class="h-5 w-auto" :class="dark ? 'text-white' : 'l-ink'" />
       </NuxtLink>
       <nav class="hidden flex-1 items-center gap-1 lg:flex" aria-label="주 메뉴">
         <button type="button" class="flex h-10 items-center gap-1 rounded-[var(--l-r-sm)] px-3 text-[15px] font-semibold l-ink-2 hover:text-[var(--l-ink)]" :aria-expanded="open" @click="open = !open" @mouseenter="open = true">
@@ -45,7 +51,7 @@ watch(() => route.path, () => { open.value = false })
     <!-- 메가메뉴: 열리면 아래 화면을 어둡게 덮음 -->
     <template v-if="open">
       <div class="fixed inset-x-0 bottom-0 top-16 -z-10 bg-black/30" aria-hidden="true" @click="open = false" />
-      <div class="absolute inset-x-0 top-16 border-b l-line bg-white">
+      <div class="l-light-island absolute inset-x-0 top-16 border-b l-line bg-white">
         <div class="flex flex-wrap gap-x-12 gap-y-8 px-8 pb-8 pt-10 xl:pl-[164px] 2xl:mx-auto 2xl:max-w-[1440px]">
           <div>
             <p class="text-[12px] font-bold l-ink-3">API 상품 소개</p>

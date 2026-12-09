@@ -17,12 +17,13 @@ const whyTo: Record<string, string> = { stability: '#m02-1', integration: '#m02-
     <!-- ============ 01 HERO · DARK 면 640 + 흰 로고 띠 96 ============ -->
     <section id="hero-top">
       <div class="l-on-dark relative isolate overflow-hidden bg-[#101828]">
+        <!-- 빛나는 지평선(행성 가장자리) 스타일 · 색은 D 팔레트(#101828 면 + #2962FF 광원) -->
         <div class="pointer-events-none absolute inset-0 -z-10" aria-hidden="true">
-          <div class="absolute left-1/2 top-[-40%] size-[1000px] -translate-x-1/2 rounded-full bg-[radial-gradient(closest-side,rgba(41,98,255,.42),rgba(41,98,255,0))]" />
-          <div class="absolute bottom-[-78%] left-1/2 h-[720px] w-[150%] -translate-x-1/2 rounded-[50%] border-t border-[rgba(140,171,255,.5)] shadow-[0_-40px_120px_-20px_rgba(41,98,255,.5)]" />
-          <div class="l-grain absolute inset-0 opacity-60" />
+          <div class="absolute inset-x-0 bottom-0 h-[70%] bg-[radial-gradient(60%_80%_at_50%_100%,rgba(41,98,255,.55),rgba(41,98,255,0)_70%)]" />
+          <div class="absolute left-1/2 top-[72%] aspect-square w-[180%] -translate-x-1/2 rounded-full bg-[#0b1220] shadow-[0_0_0_2px_rgba(214,226,255,.9),0_0_24px_4px_rgba(140,171,255,.9),0_0_90px_24px_rgba(41,98,255,.75),inset_0_40px_80px_-30px_rgba(41,98,255,.6)] max-md:top-[80%] max-md:w-[320%]" />
+          <div class="l-grain absolute inset-0 opacity-50" />
         </div>
-        <div class="bb-container flex flex-col items-center py-16 text-center lg:min-h-[640px] lg:justify-center lg:py-0">
+        <div class="bb-container flex flex-col items-center pb-36 pt-16 text-center lg:min-h-[640px] lg:justify-center lg:pb-28 lg:pt-0">
           <p class="text-[15px] font-semibold text-[#8cabff]">{{ main.hero.eyebrow }}</p>
           <h1 class="l-display mt-4 text-white">
             <template v-for="(t, i) in main.hero.h1" :key="t">{{ t }}<br v-if="i < main.hero.h1.length - 1"></template>
@@ -32,7 +33,7 @@ const whyTo: Record<string, string> = { stability: '#m02-1', integration: '#m02-
           </p>
           <div class="mt-10 flex w-full flex-col gap-3 sm:w-auto sm:flex-row">
             <NuxtLink to="#" class="l-btn l-btn-primary sm:w-44">{{ main.hero.ctas[0]!.label }}</NuxtLink>
-            <NuxtLink to="#" class="l-btn l-btn-ghost sm:w-32">{{ main.hero.ctas[1]!.label }}</NuxtLink>
+            <NuxtLink to="#" class="l-btn l-btn-ghost sm:w-36">{{ main.hero.ctas[1]!.label }}<UIcon name="i-tabler-arrow-right" class="size-4" /></NuxtLink>
           </div>
         </div>
       </div>
@@ -64,20 +65,20 @@ const whyTo: Record<string, string> = { stability: '#m02-1', integration: '#m02-
       </div>
     </section>
 
-    <!-- ============ 02-1 운영 안정성 · DARK · 시각 패널(7) + 아코디언(5) ============ -->
-    <section id="m02-1" class="bb-section l-on-dark relative isolate overflow-hidden bg-[#101828]">
-      <div class="pointer-events-none absolute -left-40 top-1/2 -z-10 size-[640px] -translate-y-1/2 rounded-full bg-[radial-gradient(closest-side,rgba(41,98,255,.3),rgba(41,98,255,0))]" aria-hidden="true" />
+    <!-- ============ 02-1 운영 안정성 · 시각 패널(7) + 아코디언(5) ============
+         와이어프레임은 DARK 면이지만 사용자 결정(2026-12-09)으로 D안은 흰 면 -->
+    <section id="m02-1" class="bb-section border-t l-line">
       <div class="bb-container grid items-center gap-12 lg:grid-cols-12 lg:gap-8">
         <div class="max-lg:order-2 lg:col-span-7"><LabGInfra :items="main.stability.items" /></div>
         <div class="lg:col-span-5 lg:pl-6">
-          <LabHead c="d" :eyebrow="main.stability.eyebrow" :title="main.stability.h2" :lead="main.stability.lead" layout="stack" on-dark />
-          <div class="mt-8"><LabAccordion c="d" :items="main.stability.items" on-dark /></div>
+          <LabHead c="d" :eyebrow="main.stability.eyebrow" :title="main.stability.h2" :lead="main.stability.lead" layout="stack" />
+          <div class="mt-8"><LabAccordion c="d" :items="main.stability.items" /></div>
         </div>
       </div>
     </section>
 
     <!-- ============ 02-2 연동 편의성 · 흰 면 · 이미지+인용 노드(7) + 아코디언(5) ============ -->
-    <section id="m02-2" class="bb-section">
+    <section id="m02-2" class="bb-section border-t l-line">
       <div class="bb-container grid items-center gap-12 lg:grid-cols-12 lg:gap-8">
         <div class="max-lg:order-2 lg:col-span-7"><LabGDocsAI :quote="main.integration.quote" /></div>
         <div class="lg:col-span-5 lg:pl-6">

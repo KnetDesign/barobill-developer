@@ -428,3 +428,5 @@
 .d-glass { background: rgba(255, 255, 255, .06); border: 1px solid rgba(255, 255, 255, .12); backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px); }
 /* 탭(사례·솔루션) */
 .d-tab { height: 40px; padding: 0 18px; border-radius: 999px; font-size: 15px; font-weight: 700; white-space: nowrap; transition: background .2s, color .2s; }
+/* 다크 헤더 안의 흰 메가메뉴 패널: 글자·선 색을 라이트 값으로 되돌림(D안) */
+.l-on-dark .l-light-island { --l-ink: #101828; --l-ink-2: #344054; --l-ink-3: #667085; --l-line: #e5eaf2; --l-line-strong: #d3dae6; --l-accent: #2962ff; color: var(--l-ink); }
