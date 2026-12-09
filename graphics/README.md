@@ -50,7 +50,7 @@ Figma에서 SVG를 열려면 PC에 **Pretendard**, **JetBrains Mono**(터미널 
 **아트보드** — 배경 투명. 그림자가 잘리지 않게 카드 바깥 여백을 좌우 36·아래 66 이상 확보.
 
 ## 모션 설계 규칙
-요소에 `data-motion="rise|type|pop"` + `data-delay="1~8"`(120ms 단위)를 달아두면 `?motion=1`에서 재생된다. 순서는 주인공 카드 → 겹치는 패널 → 패널 안 텍스트(타이핑) → 보조 카드. 사이트에 옮길 때는 같은 클래스를 Vue 컴포넌트로 가져가 IntersectionObserver로 `.motion`만 켜면 된다.
+요소에 `data-motion="rise|type|grow|pop"` + `data-delay="1~8"`(120ms 단위)를 달아두면 `?motion=1`에서 재생된다. 순서는 주인공 카드 → 겹치는 패널 → 패널 안 텍스트(타이핑) → 보조 카드. 사이트에 옮길 때는 같은 클래스를 Vue 컴포넌트로 가져가 IntersectionObserver로 `.motion`만 켜면 된다.
 
 ## 변환기가 읽는 CSS 범위
 단색 배경 · 균일/한 변 border · border-radius · box-shadow(복수) · opacity · overflow:hidden · 인라인 `<svg>` · 텍스트(한 줄 권장). transform·그라디언트·filter·배경 이미지는 SVG로 옮겨지지 않으니 쓰지 않는다(모션용 translate/scale은 `.motion`에서만).
@@ -60,3 +60,4 @@ Figma에서 SVG를 열려면 PC에 **Pretendard**, **JetBrains Mono**(터미널 
 |---|---|---|
 | docs-ai | API 문서 화면 + AI 터미널 + 후기 카드 | 레퍼런스 재구성(스타일 기준) |
 | rest-ai-terminal | REST API 문서(세금계산서 등록) + AI로 열기 → AI 터미널 코드 생성 | 캡처 기반 1차안 (2026-12-09) |
+| why-barobill | "바로빌을 선택한 이유" 순위 막대 카드 | 와이어프레임 기반 1차안 · 막대 비율은 캡처 그대로(실수치 미확정) |
