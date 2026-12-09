@@ -14,6 +14,7 @@
     "registry": "node scripts/registry.mjs",
     "registry:check": "node scripts/registry.mjs --check",
     "qa:smoke": "node scripts/qa/smoke.cjs",
+    "graphics": "node graphics/scripts/export.mjs",
     "check": "npm run tokens:check && npm run registry:check && nuxt typecheck"
   },
   "dependencies": {

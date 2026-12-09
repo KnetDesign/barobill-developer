@@ -30,7 +30,7 @@
 - 컨셉 전환: `?concept=a|b`, 테마: `?theme=light|dark|system`, 로그인 Mock: `?auth=1`.
 
 ## 명령
-- `npm run dev` · `npm run build` · `npm run check`(토큰·레지스트리·타입 검사) · `npm run qa:smoke`(폭×모드×컨셉 스크린샷, `.qa/`)
+- `npm run dev` · `npm run build` · `npm run check`(토큰·레지스트리·타입 검사) · `npm run qa:smoke`(폭×모드×컨셉 스크린샷, `.qa/`) · `npm run graphics`(그래픽 PNG/SVG/HTML 내보내기)
 - `npm run tokens` / `tokens:check` · `npm run registry` / `registry:check`
 
 ## 자연어 → 작업 (Skills: `.claude/skills/`)
@@ -43,6 +43,7 @@
 | "다음 페이지 진행해 줘", "○○ 페이지 만들어 줘" | `build-page` |
 | "검수해 줘" | `design-qa` |
 | "사이트 업데이트해 줘" | `publish-preview` |
+| "이 캡처 그래픽으로 만들어 줘", "이 스타일로 이미지 만들어 줘" | `make-graphic` (키트: `graphics/README.md`) |
 
 ## Git
 - 이 클라우드 세션에서 push 가능한 브랜치는 세션 지정 브랜치뿐이다(현재 `claude/dazzling-wozniak-tsfktx`). `design-preview`·`main` push/병합은 사용자 승인 후.
