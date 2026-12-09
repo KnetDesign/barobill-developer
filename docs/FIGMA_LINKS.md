@@ -21,7 +21,7 @@
 | 프레임 | 노드 | 인터랙션 |
 |---|---|---|
 | Main v3 · Dark | `yGYhaCA4xRfoqc9znPgsff` 52:3454 | 플로우 시작점 '메인 v3 · Dark' · GNB 고정 · WHY 카드/솔루션 카드/버튼 Hover(Smart animate) · WHY 카드 클릭 → 02-1/02-2/02-3 스크롤 |
-| Main v3 · Light | 53:3454 | 동일 (플로우 '메인 v3 · Light') |
+| Main v3 · Light | 58:3774 | 동일 (플로우 '메인 v3 · Light') |
 | Hover 변형 컴포넌트 | 같은 페이지 오른쪽 `Proto/Dark/*`, `Proto/Light/*` | State=Default / State=Hover |
 
 임포트 후처리(누락 폰트 교정 등): `scripts/figma/post-import.figma.js`. 주의: html_to_figma는 Pretendard 600/800을 "Semi Bold"/"Extra Bold"로 만들어 누락 폰트가 됨 → 반드시 교정.

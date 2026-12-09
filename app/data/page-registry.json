@@ -21,7 +21,7 @@
         "nodeId": "52:3454",
         "base": "15:13500 (type1 원본)",
         "confirmedV2": "44:3268",
-        "light": "53:3454"
+        "light": "58:3774"
       },
       "status": {
         "plan": "기획 확정",
@@ -49,7 +49,7 @@
         "GlassCard"
       ],
       "updated": "2026-12-09",
-      "notes": "확정 v2(44:3268) → v3 Dark(52:3454)·Light(53:3454) 프로토타입. 코드 = v3 (concept a=Dark, b=Light). 라운드 축소(base 6px)."
+      "notes": "확정 v2(44:3268) → v3 Dark(52:3454)·Light(58:3774) 프로토타입. 코드 = v3 (concept a=Dark, b=Light). 라운드 축소(base 6px)."
     },
     {
       "id": "api-rules",
