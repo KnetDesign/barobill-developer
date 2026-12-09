@@ -16,3 +16,12 @@
 ## Code → Figma 전송 방법 (검증됨 2026-11-27)
 `node scripts/figma/serialize.cjs <url> <out.html> [width]` → MCP `html_to_figma`(대상 nodeId=1:34) submitUrl에 POST. 네트워크 허용 호스트 `mcp.figma.com`, `www.figma.com` 필요(환경에 추가됨). 결과는 픽셀 정확한 일반 레이어 — 변수·컴포넌트 연결은 별도(use_figma).
 - 확인된 제약: 임포트 폭이 1280으로 고정되어 들어옴(1440 지정 무시). 1440/모바일 프레임은 후속 확인.
+
+## 메인 v3 프로토타입 (2026-12-09)
+| 프레임 | 노드 | 인터랙션 |
+|---|---|---|
+| Main v3 · Dark | `yGYhaCA4xRfoqc9znPgsff` 52:3454 | 플로우 시작점 '메인 v3 · Dark' · GNB 고정 · WHY 카드/솔루션 카드/버튼 Hover(Smart animate) · WHY 카드 클릭 → 02-1/02-2/02-3 스크롤 |
+| Main v3 · Light | 53:3454 | 동일 (플로우 '메인 v3 · Light') |
+| Hover 변형 컴포넌트 | 같은 페이지 오른쪽 `Proto/Dark/*`, `Proto/Light/*` | State=Default / State=Hover |
+
+임포트 후처리(누락 폰트 교정 등): `scripts/figma/post-import.figma.js`. 주의: html_to_figma는 Pretendard 600/800을 "Semi Bold"/"Extra Bold"로 만들어 누락 폰트가 됨 → 반드시 교정.

@@ -9,7 +9,7 @@
 
 | ID | 페이지 | Route | 화면설계서 | Figma (file / node) | 기획 | 디자인 | 개발 | 승인 버전 | 갱신 | 메모 |
 |---|---|---|---|---|---|---|---|---|---|---|
-| `main` | 메인 | `/` | [#p-main](https://claude.ai/artifact/Pmisymx82VPD4n1Xt8pcBW#p-main) | yGYhaCA4xRfoqc9znPgsff / 50:3268 | 기획 확정 | 디자인 검토 | 개발 구현 | v2026-12-09-4a034ad | 2026-12-09 | 확정 v2(44:3268) 기반 고도화 v3(50:3268) 검토 중 · Light 버전(49:3268, concept b). 코드 = v3. |
+| `main` | 메인 | `/` | [#p-main](https://claude.ai/artifact/Pmisymx82VPD4n1Xt8pcBW#p-main) | yGYhaCA4xRfoqc9znPgsff / 52:3454 | 기획 확정 | 디자인 검토 | 개발 구현 | v2026-12-09-4a034ad | 2026-12-09 | 확정 v2(44:3268) → v3 Dark(52:3454)·Light(53:3454) 프로토타입. 코드 = v3 (concept a=Dark, b=Light). 라운드 축소(base 6px). |
 | `api-rules` | 상품 상세 공통 규칙 | — | [#p-api-rules](https://claude.ai/artifact/Pmisymx82VPD4n1Xt8pcBW#p-api-rules) | — | 기획 검토 | 기획 대기 | 미착수 | — | 2026-11-27 | 라우트 없음(템플릿 규칙) |
 | `api` | 1-1 전자세금계산서 발행 | `/api/tax-invoice` | [#p-api](https://claude.ai/artifact/Pmisymx82VPD4n1Xt8pcBW#p-api) | — | 기획 검토 | 기획 대기 | 미착수 | — | 2026-11-27 | Phase 3 우선 제작 대상 |
 | `cashbill` | 1-2 현금영수증 발행 | `/api/cash-receipt` | [#p-cashbill](https://claude.ai/artifact/Pmisymx82VPD4n1Xt8pcBW#p-cashbill) | — | 기획 검토 | 기획 대기 | 미착수 | — | 2026-11-27 |  |
