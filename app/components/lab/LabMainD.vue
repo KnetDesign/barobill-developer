@@ -1,7 +1,7 @@
 <script setup lang="ts">
 /**
  * 메인 D · Product Clarity — 섹션 구조·카피는 와이어프레임(docs/wireframe/MAIN.md) 그대로, 시각 언어만 D 토큰.
- * 순서·면: GNB(흰) → 01 Hero(DARK + 흰 로고 띠) → 02 WHY(흰) → 02-1(DARK) → 02-2(흰) → 02-3(흰) → 02-4(연한 면)
+ * 순서·면: GNB(다크) → 01 Hero(DARK + 흰 로고 띠) → 02 WHY(흰) → 02-1(흰·사용자 결정) → 02-2(흰) → 02-3(흰) → 02-4(파란 면·사용자 결정)
  *          → 03 솔루션(흰) → 04 사례(흰) → 05 FAQ(흰) → 06 CTA(DARK) → 푸터
  * 히어로 = A판(안 C, PortOne 골격: 가운데 정렬 면 + 흰 로고 띠) · 04 사례 = A판(안 D: 피처 1 + 인터뷰 2)
  */
@@ -10,6 +10,11 @@ import { main } from '~/data/lab/content'
 const why = main.why.pillars
 const whyIcon: Record<string, string> = { stability: 'i-tabler-shield-check', integration: 'i-tabler-code', cost: 'i-tabler-coin' }
 const whyTo: Record<string, string> = { stability: '#m02-1', integration: '#m02-2', cost: '#m02-3' }
+/** 단계 설명을 첫 문장(본문)과 나머지(보조 설명)로 나눈다 — 문구 자체는 바꾸지 않음 */
+const splitStep = (d: string): [string, string] => {
+  const k = d.indexOf('다. ')
+  return k < 0 ? [d, ''] : [d.slice(0, k + 2), d.slice(k + 3)]
+}
 </script>
 
 <template>
@@ -105,25 +110,23 @@ const whyTo: Record<string, string> = { stability: '#m02-1', integration: '#m02-
       </div>
     </section>
 
-    <!-- ============ 02-4 시작 절차 · 연한 면 · 머리말 좌우 분할 + 가로 Stepper(정적, 같은 무게) ============ -->
-    <section id="m02-4" class="bb-section l-bg-alt">
+    <!-- ============ 02-4 시작 절차 · 파란 면(#2962FF) · 머리말 좌우 분할 + 번호 원 카드 3개 ============
+         Figma type1 797:21499 스타일 반영(2026-12-09 사용자 요청). 문구는 content.ts 원문. -->
+    <section id="m02-4" class="d-blue l-on-dark relative isolate overflow-hidden bg-[#2962ff] bb-section">
+      <div class="pointer-events-none absolute -right-24 -top-40 -z-10 size-[620px] rounded-full bg-[radial-gradient(closest-side,rgba(255,255,255,.28),rgba(255,255,255,0))]" aria-hidden="true" />
       <div class="bb-container">
-        <LabHead c="d" :eyebrow="main.start.eyebrow" :title="main.start.h2" :lead="main.start.lead" />
-        <ol class="relative mt-20 grid gap-10 md:grid-cols-3 md:gap-8 max-md:mt-12 max-md:gap-0">
-          <li v-for="(s, i) in main.start.steps" :key="s.t" v-reveal class="relative flex gap-5 md:flex-col md:items-center md:text-center max-md:pb-10 max-md:last:pb-0" :style="{ '--rd': `${i * 80}ms` }">
-            <!-- 연결선 2px: 가로(md 이상) / 세로(모바일) -->
-            <span v-if="i < 2" class="absolute left-[calc(50%+40px)] top-7 hidden h-0.5 w-[calc(100%-80px+2rem)] bg-[var(--l-line-strong)] md:block" aria-hidden="true" />
-            <span v-if="i < 2" class="absolute bottom-0 left-5 top-10 w-0.5 bg-[var(--l-line-strong)] md:hidden" aria-hidden="true" />
-            <span class="relative z-10 grid size-10 shrink-0 place-items-center rounded-full border-2 border-[var(--l-accent)] bg-white md:size-14"><UIcon :name="s.icon" class="size-5 l-accent md:size-6" /></span>
-            <div>
-              <h3 class="text-[18px] font-bold leading-7 tracking-[-0.02em] l-ink md:mt-5"><span class="l-num l-accent">{{ i + 1 }}.</span> {{ s.t }}</h3>
-              <p class="l-body mt-2 max-w-[340px] max-md:text-[14px] max-md:leading-[22px]">{{ s.d }}</p>
-            </div>
+        <LabHead c="d" :eyebrow="main.start.eyebrow" :title="main.start.h2" :lead="main.start.lead" on-dark />
+        <ol class="mt-20 grid gap-10 md:grid-cols-3 md:gap-6 max-md:mt-14">
+          <li v-for="(s, i) in main.start.steps" :key="s.t" v-reveal class="flex flex-col items-center rounded-[12px] md:min-h-[200px] bg-white/10 px-6 pb-8 text-center" :style="{ '--rd': `${i * 80}ms` }">
+            <span class="grid size-12 place-items-center rounded-full bg-white text-[18px] font-bold text-[#2962ff]" aria-hidden="true">{{ i + 1 }}</span>
+            <h3 class="mt-9 text-[24px] font-bold leading-[1.4] tracking-[-0.02em] text-white max-md:mt-6 max-md:text-[20px]"><span class="sr-only">{{ i + 1 }}단계. </span>{{ s.t }}</h3>
+            <p class="mt-2 text-[18px] leading-[1.5] text-white max-md:text-[16px]">{{ splitStep(s.d)[0] }}</p>
+            <p v-if="splitStep(s.d)[1]" class="mt-3 text-[14px] leading-[1.5] text-white/80">{{ splitStep(s.d)[1] }}</p>
           </li>
         </ol>
         <div class="mt-16 flex flex-col items-center gap-4 sm:flex-row sm:justify-center max-md:mt-12">
-          <NuxtLink to="#" class="l-btn l-btn-primary max-sm:w-full">{{ main.start.cta }}</NuxtLink>
-          <a href="#" class="l-link text-[15px]">{{ main.start.link }}</a>
+          <NuxtLink to="#" class="l-btn bg-white text-[#2962ff] hover:bg-white/90 max-sm:w-full">{{ main.start.cta }}</NuxtLink>
+          <a href="#" class="text-[15px] font-bold text-white hover:underline hover:underline-offset-4">{{ main.start.link }}</a>
         </div>
       </div>
     </section>

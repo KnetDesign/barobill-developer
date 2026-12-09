@@ -420,6 +420,10 @@
 }
 .lab[data-c="d"] .l-eyebrow { letter-spacing: 0; text-transform: none; font-size: 15px; font-weight: 700; }
 .lab[data-c="d"] .l-on-dark { --l-accent: #8cabff; }
+/* D 02-4 파란 면: 눈썹·강조색도 흰색(파란 면 위 하늘색은 대비 부족) */
+.lab[data-c="d"] .d-blue { --l-accent: #ffffff; }
+.lab[data-c="d"] .d-blue .l-eyebrow { color: #fff; }
+.lab[data-c="d"] .d-blue .l-body { color: #fff !important; }
 /* 다우오피스식 연회색 카드 */
 .d-card { position: relative; overflow: hidden; background: var(--l-bg-alt); border-radius: var(--l-r-lg); }
 .d-card-hover { transition: background .2s, transform .2s; }
