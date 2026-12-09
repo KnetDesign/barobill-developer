@@ -17,7 +17,7 @@
 2. `docs/DECISIONS.md` — 확정/미확정/변경 이력
 3. `docs/PAGE_REGISTRY.md` — 페이지별 상태 (원본 `app/data/page-registry.json`)
 4. 필요 시: `docs/PROJECT.md`(사업·전략), `docs/wireframe/MAIN.md`·`PRODUCT.md`·`SUBPAGES.md`(화면설계 빌드 스펙), `docs/DESIGN_TOKENS.md`, `docs/COMPONENT_MAPPING.md`, `docs/FIGMA_LINKS.md`, `docs/DEPLOYMENT_GUIDE.md`, `docs/CHANGELOG.md`
-- 화면설계 원본: `docs/wireframe/source.html`(브라우저로 열어 확인), `source.md`, 레퍼런스 이미지 `docs/wireframe/ref/`. 최신 Artifact: https://claude.ai/artifact/Pmisymx82VPD4n1Xt8pcBW
+- 화면설계 원본: `docs/wireframe/source.html`(브라우저로 열어 확인), `source.md`, 레퍼런스 이미지 `docs/wireframe/ref/`. 최신 Artifact: https://claude.ai/artifact/65Q314p6XRUUnDYX2jsXEM (원본 · 이 세션 도구로는 접근 불가 → 로컬 사본은 내 계정 복사본 https://claude.ai/artifact/7uMmW5zeaz4N2JKgEpM5iP 에서 받음)
 
 ## 기술 스택 / 규칙
 - Nuxt 4 · Vue 3 · Nuxt UI v4 · Tailwind CSS v4 · TypeScript · Pretendard(로컬 패키지). 다른 프레임워크로 바꾸지 않는다. Figma MCP/Claude Design이 주는 React 코드는 의도만 살려 Vue로 변환.

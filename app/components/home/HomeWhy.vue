@@ -60,8 +60,8 @@ const nodes = [
           <span class="mt-4 flex aspect-[2/1] max-h-[220px] w-full flex-col justify-center rounded-xl border border-default bg-muted p-6 transition-colors group-hover:border-accent-line md:mt-6 md:aspect-[6/5] md:max-h-none lg:p-8">
             <span class="text-left text-small font-semibold text-default">월 이용 비용 비교<ConfirmTag label="비교 막대 법무 확인 · 실제 요금 비율 아님(연출)" /></span>
             <span class="mt-4 grid grid-cols-[48px_1fr] items-center gap-x-2 gap-y-3 text-left text-small">
+              <span class="col-start-2 -mb-1.5"><i class="inline-block rounded-xs border border-accent-line bg-default px-1.5 text-[11px] font-bold not-italic leading-5 text-accent">기본료·도입비·유지보수비 0원</i></span>
               <b class="font-bold text-accent">바로빌</b><span class="h-5 w-[28.7%] rounded-r bg-primary" />
-              <span class="col-start-2 -mt-1 flex flex-wrap gap-1"><i v-for="z in ['도입비 0원','기본료 0원','유지보수비 0원']" :key="z" class="rounded-xs border border-accent-line bg-default px-1.5 text-[11px] font-bold not-italic leading-5 text-accent">{{ z }}</i></span>
               <span class="text-muted">A사</span><span class="h-5 w-[57%] rounded-r bg-ink-300" />
               <span class="text-muted">B사</span><span class="h-5 w-full rounded-r bg-ink-300" />
             </span>

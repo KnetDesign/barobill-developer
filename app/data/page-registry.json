@@ -1,10 +1,11 @@
 {
   "$schema": "상태 값: plan=기획 대기|기획 검토|기획 확정 · design=기획 대기|디자인 진행|디자인 검토|디자인 확정|업데이트 필요 · dev=미착수|개발 구현|QA 완료|업데이트 필요",
   "source": {
-    "wireframe": "https://claude.ai/artifact/Pmisymx82VPD4n1Xt8pcBW",
+    "wireframe": "https://claude.ai/artifact/65Q314p6XRUUnDYX2jsXEM",
     "wireframeLocal": "docs/wireframe/source.html",
     "pageIdsInSource": 27,
-    "checkedAt": "2026-11-27"
+    "checkedAt": "2026-12-09",
+    "wireframeCopy": "https://claude.ai/artifact/7uMmW5zeaz4N2JKgEpM5iP (로컬 사본 출처, sha256 3987e0cd…)"
   },
   "pages": [
     {
@@ -14,7 +15,7 @@
       "group": "메인",
       "wireframe": {
         "anchor": "p-main",
-        "url": "https://claude.ai/artifact/Pmisymx82VPD4n1Xt8pcBW#p-main"
+        "url": "https://claude.ai/artifact/65Q314p6XRUUnDYX2jsXEM#p-main"
       },
       "figma": {
         "fileKey": "ajX49szVrasTlY1awTMPD6",
@@ -46,8 +47,8 @@
         "AppHeader",
         "AppFooter"
       ],
-      "updated": "2026-11-27",
-      "notes": "화면설계 확정안(2026-11-27 H1 확정) 기준. 레이아웃 미선택 섹션은 컨셉 A/B로 비교 중. 미확정 카피·정책은 docs/DECISIONS.md 참조. Figma Page 4에 컨셉 A(4:2)·B(5:2) 1280 코드 임포트(편집 가능 레이어, 변수 미연결)."
+      "updated": "2026-12-09",
+      "notes": "화면설계 확정안(2026-11-27 H1 확정) 기준. 레이아웃 미선택 섹션은 컨셉 A/B로 비교 중. 미확정 카피·정책은 docs/DECISIONS.md 참조. Figma Page 4에 컨셉 A(4:2)·B(5:2) 1280 코드 임포트(편집 가능 레이어, 변수 미연결). · 12-09 화면설계서 동기화: 솔루션 묶음명·03 눈썹·재판매 명칭·비용 막대 라벨 반영"
     },
     {
       "id": "api-rules",
@@ -56,22 +57,22 @@
       "group": "API 상품",
       "wireframe": {
         "anchor": "p-api-rules",
-        "url": "https://claude.ai/artifact/Pmisymx82VPD4n1Xt8pcBW#p-api-rules"
+        "url": "https://claude.ai/artifact/65Q314p6XRUUnDYX2jsXEM#p-api-rules"
       },
       "figma": {
         "fileKey": null,
         "nodeId": null
       },
       "status": {
-        "plan": "기획 검토",
+        "plan": "기획 확정",
         "design": "기획 대기",
         "dev": "미착수"
       },
       "approvedVersion": null,
       "concepts": [],
       "components": [],
-      "updated": "2026-11-27",
-      "notes": "라우트 없음(템플릿 규칙)"
+      "updated": "2026-12-09",
+      "notes": "라우트 없음(템플릿 규칙) · 화면설계서 12-08 기준 기획완료(문안 확정) — PRODUCT.md 재추출 필요"
     },
     {
       "id": "api",
@@ -80,22 +81,22 @@
       "group": "API 상품",
       "wireframe": {
         "anchor": "p-api",
-        "url": "https://claude.ai/artifact/Pmisymx82VPD4n1Xt8pcBW#p-api"
+        "url": "https://claude.ai/artifact/65Q314p6XRUUnDYX2jsXEM#p-api"
       },
       "figma": {
         "fileKey": null,
         "nodeId": null
       },
       "status": {
-        "plan": "기획 검토",
+        "plan": "기획 확정",
         "design": "기획 대기",
         "dev": "미착수"
       },
       "approvedVersion": null,
       "concepts": [],
       "components": [],
-      "updated": "2026-11-27",
-      "notes": "Phase 3 우선 제작 대상"
+      "updated": "2026-12-09",
+      "notes": "Phase 3 우선 제작 대상 · 화면설계서 12-08 기준 기획완료(문안 확정) — PRODUCT.md 재추출 필요"
     },
     {
       "id": "cashbill",
@@ -104,22 +105,22 @@
       "group": "API 상품",
       "wireframe": {
         "anchor": "p-cashbill",
-        "url": "https://claude.ai/artifact/Pmisymx82VPD4n1Xt8pcBW#p-cashbill"
+        "url": "https://claude.ai/artifact/65Q314p6XRUUnDYX2jsXEM#p-cashbill"
       },
       "figma": {
         "fileKey": null,
         "nodeId": null
       },
       "status": {
-        "plan": "기획 검토",
+        "plan": "기획 확정",
         "design": "기획 대기",
         "dev": "미착수"
       },
       "approvedVersion": null,
       "concepts": [],
       "components": [],
-      "updated": "2026-11-27",
-      "notes": ""
+      "updated": "2026-12-09",
+      "notes": "화면설계서 12-08 기준 기획완료(문안 확정) — PRODUCT.md 재추출 필요"
     },
     {
       "id": "hometax",
@@ -128,22 +129,22 @@
       "group": "API 상품",
       "wireframe": {
         "anchor": "p-hometax",
-        "url": "https://claude.ai/artifact/Pmisymx82VPD4n1Xt8pcBW#p-hometax"
+        "url": "https://claude.ai/artifact/65Q314p6XRUUnDYX2jsXEM#p-hometax"
       },
       "figma": {
         "fileKey": null,
         "nodeId": null
       },
       "status": {
-        "plan": "기획 검토",
+        "plan": "기획 확정",
         "design": "기획 대기",
         "dev": "미착수"
       },
       "approvedVersion": null,
       "concepts": [],
       "components": [],
-      "updated": "2026-11-27",
-      "notes": ""
+      "updated": "2026-12-09",
+      "notes": "화면설계서 12-08 기준 기획완료(문안 확정) — PRODUCT.md 재추출 필요"
     },
     {
       "id": "card",
@@ -152,22 +153,22 @@
       "group": "API 상품",
       "wireframe": {
         "anchor": "p-card",
-        "url": "https://claude.ai/artifact/Pmisymx82VPD4n1Xt8pcBW#p-card"
+        "url": "https://claude.ai/artifact/65Q314p6XRUUnDYX2jsXEM#p-card"
       },
       "figma": {
         "fileKey": null,
         "nodeId": null
       },
       "status": {
-        "plan": "기획 검토",
+        "plan": "기획 확정",
         "design": "기획 대기",
         "dev": "미착수"
       },
       "approvedVersion": null,
       "concepts": [],
       "components": [],
-      "updated": "2026-11-27",
-      "notes": "Phase 3 우선 제작 대상"
+      "updated": "2026-12-09",
+      "notes": "Phase 3 우선 제작 대상 · 화면설계서 12-08 기준 기획완료(문안 확정) — PRODUCT.md 재추출 필요"
     },
     {
       "id": "bank",
@@ -176,22 +177,22 @@
       "group": "API 상품",
       "wireframe": {
         "anchor": "p-bank",
-        "url": "https://claude.ai/artifact/Pmisymx82VPD4n1Xt8pcBW#p-bank"
+        "url": "https://claude.ai/artifact/65Q314p6XRUUnDYX2jsXEM#p-bank"
       },
       "figma": {
         "fileKey": null,
         "nodeId": null
       },
       "status": {
-        "plan": "기획 검토",
+        "plan": "기획 확정",
         "design": "기획 대기",
         "dev": "미착수"
       },
       "approvedVersion": null,
       "concepts": [],
       "components": [],
-      "updated": "2026-11-27",
-      "notes": "Phase 3 우선 제작 대상"
+      "updated": "2026-12-09",
+      "notes": "Phase 3 우선 제작 대상 · 화면설계서 12-08 기준 기획완료(문안 확정) — PRODUCT.md 재추출 필요"
     },
     {
       "id": "corp",
@@ -200,22 +201,22 @@
       "group": "API 상품",
       "wireframe": {
         "anchor": "p-corp",
-        "url": "https://claude.ai/artifact/Pmisymx82VPD4n1Xt8pcBW#p-corp"
+        "url": "https://claude.ai/artifact/65Q314p6XRUUnDYX2jsXEM#p-corp"
       },
       "figma": {
         "fileKey": null,
         "nodeId": null
       },
       "status": {
-        "plan": "기획 검토",
+        "plan": "기획 확정",
         "design": "기획 대기",
         "dev": "미착수"
       },
       "approvedVersion": null,
       "concepts": [],
       "components": [],
-      "updated": "2026-11-27",
-      "notes": ""
+      "updated": "2026-12-09",
+      "notes": "화면설계서 12-08 기준 기획완료(문안 확정) — PRODUCT.md 재추출 필요"
     },
     {
       "id": "sms",
@@ -224,22 +225,22 @@
       "group": "API 상품",
       "wireframe": {
         "anchor": "p-sms",
-        "url": "https://claude.ai/artifact/Pmisymx82VPD4n1Xt8pcBW#p-sms"
+        "url": "https://claude.ai/artifact/65Q314p6XRUUnDYX2jsXEM#p-sms"
       },
       "figma": {
         "fileKey": null,
         "nodeId": null
       },
       "status": {
-        "plan": "기획 검토",
+        "plan": "기획 확정",
         "design": "기획 대기",
         "dev": "미착수"
       },
       "approvedVersion": null,
       "concepts": [],
       "components": [],
-      "updated": "2026-11-27",
-      "notes": "화면설계: 내용 채우기 전 게시 불가"
+      "updated": "2026-12-09",
+      "notes": "화면설계: 내용 채우기 전 게시 불가 · 화면설계서 12-08 기준 기획완료(문안 확정) — PRODUCT.md 재추출 필요"
     },
     {
       "id": "kakao",
@@ -248,22 +249,22 @@
       "group": "API 상품",
       "wireframe": {
         "anchor": "p-kakao",
-        "url": "https://claude.ai/artifact/Pmisymx82VPD4n1Xt8pcBW#p-kakao"
+        "url": "https://claude.ai/artifact/65Q314p6XRUUnDYX2jsXEM#p-kakao"
       },
       "figma": {
         "fileKey": null,
         "nodeId": null
       },
       "status": {
-        "plan": "기획 검토",
+        "plan": "기획 확정",
         "design": "기획 대기",
         "dev": "미착수"
       },
       "approvedVersion": null,
       "concepts": [],
       "components": [],
-      "updated": "2026-11-27",
-      "notes": ""
+      "updated": "2026-12-09",
+      "notes": "화면설계서 12-08 기준 기획완료(문안 확정) — PRODUCT.md 재추출 필요"
     },
     {
       "id": "fax",
@@ -272,31 +273,31 @@
       "group": "API 상품",
       "wireframe": {
         "anchor": "p-fax",
-        "url": "https://claude.ai/artifact/Pmisymx82VPD4n1Xt8pcBW#p-fax"
+        "url": "https://claude.ai/artifact/65Q314p6XRUUnDYX2jsXEM#p-fax"
       },
       "figma": {
         "fileKey": null,
         "nodeId": null
       },
       "status": {
-        "plan": "기획 검토",
+        "plan": "기획 확정",
         "design": "기획 대기",
         "dev": "미착수"
       },
       "approvedVersion": null,
       "concepts": [],
       "components": [],
-      "updated": "2026-11-27",
-      "notes": ""
+      "updated": "2026-12-09",
+      "notes": "화면설계서 12-08 기준 기획완료(문안 확정) — PRODUCT.md 재추출 필요"
     },
     {
       "id": "holder",
-      "name": "1-10 예금주 성명·실명 조회",
+      "name": "1-10 예금주 성명 조회",
       "route": "/api/account-holder",
       "group": "API 상품",
       "wireframe": {
         "anchor": "p-holder",
-        "url": "https://claude.ai/artifact/Pmisymx82VPD4n1Xt8pcBW#p-holder"
+        "url": "https://claude.ai/artifact/65Q314p6XRUUnDYX2jsXEM#p-holder"
       },
       "figma": {
         "fileKey": null,
@@ -310,8 +311,8 @@
       "approvedVersion": null,
       "concepts": [],
       "components": [],
-      "updated": "2026-11-27",
-      "notes": ""
+      "updated": "2026-12-09",
+      "notes": "명칭 \"예금주 성명 조회\"로 변경"
     },
     {
       "id": "third",
@@ -320,22 +321,22 @@
       "group": "API 상품",
       "wireframe": {
         "anchor": "p-third",
-        "url": "https://claude.ai/artifact/Pmisymx82VPD4n1Xt8pcBW#p-third"
+        "url": "https://claude.ai/artifact/65Q314p6XRUUnDYX2jsXEM#p-third"
       },
       "figma": {
         "fileKey": null,
         "nodeId": null
       },
       "status": {
-        "plan": "기획 검토",
+        "plan": "기획 확정",
         "design": "기획 대기",
         "dev": "미착수"
       },
       "approvedVersion": null,
       "concepts": [],
       "components": [],
-      "updated": "2026-11-27",
-      "notes": ""
+      "updated": "2026-12-09",
+      "notes": "화면설계서 12-08 기준 기획완료(문안 확정) — PRODUCT.md 재추출 필요"
     },
     {
       "id": "edoc",
@@ -344,22 +345,22 @@
       "group": "API 상품",
       "wireframe": {
         "anchor": "p-edoc",
-        "url": "https://claude.ai/artifact/Pmisymx82VPD4n1Xt8pcBW#p-edoc"
+        "url": "https://claude.ai/artifact/65Q314p6XRUUnDYX2jsXEM#p-edoc"
       },
       "figma": {
         "fileKey": null,
         "nodeId": null
       },
       "status": {
-        "plan": "기획 검토",
+        "plan": "기획 확정",
         "design": "기획 대기",
         "dev": "미착수"
       },
       "approvedVersion": null,
       "concepts": [],
       "components": [],
-      "updated": "2026-11-27",
-      "notes": "화면설계: 내용 채우기 전 게시 불가"
+      "updated": "2026-12-09",
+      "notes": "화면설계: 내용 채우기 전 게시 불가 · 화면설계서 12-08 기준 기획완료(문안 확정) — PRODUCT.md 재추출 필요"
     },
     {
       "id": "onprem",
@@ -368,7 +369,7 @@
       "group": "API 상품",
       "wireframe": {
         "anchor": "p-onprem",
-        "url": "https://claude.ai/artifact/Pmisymx82VPD4n1Xt8pcBW#p-onprem"
+        "url": "https://claude.ai/artifact/65Q314p6XRUUnDYX2jsXEM#p-onprem"
       },
       "figma": {
         "fileKey": null,
@@ -382,8 +383,8 @@
       "approvedVersion": null,
       "concepts": [],
       "components": [],
-      "updated": "2026-11-27",
-      "notes": ""
+      "updated": "2026-12-09",
+      "notes": "화면설계서 작업표: 진행 중"
     },
     {
       "id": "sol-work",
@@ -392,7 +393,7 @@
       "group": "상황별 솔루션",
       "wireframe": {
         "anchor": "p-sol-work",
-        "url": "https://claude.ai/artifact/Pmisymx82VPD4n1Xt8pcBW#p-sol-work"
+        "url": "https://claude.ai/artifact/65Q314p6XRUUnDYX2jsXEM#p-sol-work"
       },
       "figma": {
         "fileKey": null,
@@ -406,7 +407,7 @@
       "approvedVersion": null,
       "concepts": [],
       "components": [],
-      "updated": "2026-11-27",
+      "updated": "2026-12-09",
       "notes": ""
     },
     {
@@ -464,7 +465,7 @@
       "group": "상황별 솔루션",
       "wireframe": {
         "anchor": "p-sol-saas",
-        "url": "https://claude.ai/artifact/Pmisymx82VPD4n1Xt8pcBW#p-sol-saas"
+        "url": "https://claude.ai/artifact/65Q314p6XRUUnDYX2jsXEM#p-sol-saas"
       },
       "figma": {
         "fileKey": null,
@@ -478,17 +479,17 @@
       "approvedVersion": null,
       "concepts": [],
       "components": [],
-      "updated": "2026-11-27",
+      "updated": "2026-12-09",
       "notes": ""
     },
     {
       "id": "resell",
-      "name": "재판매",
+      "name": "재판매로 수익 내기",
       "route": "/solutions/resell",
       "group": "상황별 솔루션",
       "wireframe": {
         "anchor": "p-resell",
-        "url": "https://claude.ai/artifact/Pmisymx82VPD4n1Xt8pcBW#p-resell"
+        "url": "https://claude.ai/artifact/65Q314p6XRUUnDYX2jsXEM#p-resell"
       },
       "figma": {
         "fileKey": null,
@@ -502,8 +503,8 @@
       "approvedVersion": null,
       "concepts": [],
       "components": [],
-      "updated": "2026-11-27",
-      "notes": ""
+      "updated": "2026-12-09",
+      "notes": "페이지명 \"재판매로 수익 내기\"(PM 결정 12-04)"
     },
     {
       "id": "sol-si",
@@ -536,7 +537,7 @@
       "group": "문서 · 요금",
       "wireframe": {
         "anchor": "p-docs",
-        "url": "https://claude.ai/artifact/Pmisymx82VPD4n1Xt8pcBW#p-docs"
+        "url": "https://claude.ai/artifact/65Q314p6XRUUnDYX2jsXEM#p-docs"
       },
       "figma": {
         "fileKey": null,
@@ -560,7 +561,7 @@
       "group": "문서 · 요금",
       "wireframe": {
         "anchor": "p-mcp",
-        "url": "https://claude.ai/artifact/Pmisymx82VPD4n1Xt8pcBW#p-mcp"
+        "url": "https://claude.ai/artifact/65Q314p6XRUUnDYX2jsXEM#p-mcp"
       },
       "figma": {
         "fileKey": null,
@@ -584,7 +585,7 @@
       "group": "문서 · 요금",
       "wireframe": {
         "anchor": "p-pricing",
-        "url": "https://claude.ai/artifact/Pmisymx82VPD4n1Xt8pcBW#p-pricing"
+        "url": "https://claude.ai/artifact/65Q314p6XRUUnDYX2jsXEM#p-pricing"
       },
       "figma": {
         "fileKey": null,
@@ -608,7 +609,7 @@
       "group": "고객지원 · 계정",
       "wireframe": {
         "anchor": "p-support",
-        "url": "https://claude.ai/artifact/Pmisymx82VPD4n1Xt8pcBW#p-support"
+        "url": "https://claude.ai/artifact/65Q314p6XRUUnDYX2jsXEM#p-support"
       },
       "figma": {
         "fileKey": null,
@@ -632,7 +633,7 @@
       "group": "고객지원 · 계정",
       "wireframe": {
         "anchor": "p-contact",
-        "url": "https://claude.ai/artifact/Pmisymx82VPD4n1Xt8pcBW#p-contact"
+        "url": "https://claude.ai/artifact/65Q314p6XRUUnDYX2jsXEM#p-contact"
       },
       "figma": {
         "fileKey": null,
@@ -656,7 +657,7 @@
       "group": "고객지원 · 계정",
       "wireframe": {
         "anchor": "p-proposal",
-        "url": "https://claude.ai/artifact/Pmisymx82VPD4n1Xt8pcBW#p-proposal"
+        "url": "https://claude.ai/artifact/65Q314p6XRUUnDYX2jsXEM#p-proposal"
       },
       "figma": {
         "fileKey": null,
@@ -680,7 +681,7 @@
       "group": "고객지원 · 계정",
       "wireframe": {
         "anchor": "p-notice",
-        "url": "https://claude.ai/artifact/Pmisymx82VPD4n1Xt8pcBW#p-notice"
+        "url": "https://claude.ai/artifact/65Q314p6XRUUnDYX2jsXEM#p-notice"
       },
       "figma": {
         "fileKey": null,
@@ -704,7 +705,7 @@
       "group": "고객지원 · 계정",
       "wireframe": {
         "anchor": "p-signup",
-        "url": "https://claude.ai/artifact/Pmisymx82VPD4n1Xt8pcBW#p-signup"
+        "url": "https://claude.ai/artifact/65Q314p6XRUUnDYX2jsXEM#p-signup"
       },
       "figma": {
         "fileKey": null,
@@ -728,7 +729,7 @@
       "group": "고객지원 · 계정",
       "wireframe": {
         "anchor": "p-leave",
-        "url": "https://claude.ai/artifact/Pmisymx82VPD4n1Xt8pcBW#p-leave"
+        "url": "https://claude.ai/artifact/65Q314p6XRUUnDYX2jsXEM#p-leave"
       },
       "figma": {
         "fileKey": null,
