@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<!--
+  name: why-barobill-c
+  size: 592x362 · 시안 C: 세그먼트 막대 + 순위 배지
+  막대 비율은 와이어프레임 그대로(100 : 50 : 17) — 실제 설문 수치 아님
+  모션 미리보기: ?motion=1
+-->
+<title>why-barobill-c</title>
+<style>
+/*
+ * BAROBILL Graphic Kit — 제품 UI 목업 일러스트 스타일
+ * 기준: 사용자 제공 레퍼런스 "Group 2610339.svg"(2026-12-09)에서 추출한 값.
+ * 원본 SVG는 0.72배 축소 export였고, 여기 값은 1x 설계 단위로 환산한 것이다.
+ *
+ * 규칙: 그래픽 HTML은 이 파일의 변수·클래스만 쓴다. 임의 색·그림자 금지.
+ * SVG 변환기(scripts/export.mjs)가 해석하는 CSS 범위:
+ *   단색 배경, 균일/한 변 border, border-radius, box-shadow(복수), opacity,
+ *   overflow:hidden(클립), 인라인 <svg>, 텍스트. → 그라디언트·transform·blur는 쓰지 않는다.
+ */
+
+
+:root {
+  /* ink — 레퍼런스 회색 계열 그대로 */
+  --g-ink-900: #141B26;   /* 제목·다크 버튼 */
+  --g-ink-700: #374150;   /* 강조 본문 */
+  --g-ink-500: #5F6A79;   /* 본문·메뉴 */
+  --g-ink-400: #98A2B0;   /* 보조·비활성 탭·그룹 라벨 */
+  --g-line-300: #DFE3E8;  /* 표 안 스켈레톤·입력 테두리 */
+  --g-line-200: #EEF0F3;  /* 구분선·본문 스켈레톤 */
+  --g-surface-100: #F6F7F9; /* 표 헤더·검색창 */
+  --g-surface: #FFFFFF;
+
+  /* brand */
+  --g-brand-700: #2652C7; /* 활성 메뉴·탭 글자 */
+  --g-brand-500: #3B72FF; /* 포인트 */
+  --g-brand-50:  #EEF4FF; /* 활성 메뉴 배경 */
+
+  /* dark panel (터미널·AI 패널) */
+  --g-night: #0B1430;
+  --g-night-line: #1F2A4D;
+  --g-night-dot: #3C435A;
+  --g-night-text: #E5E6E9;
+  --g-night-dim: #7D8291;
+  --g-night-accent: #AFC3FF;
+  --g-ok: #6EE7B7;
+
+  /* shape */
+  --g-r-card: 12px;
+  --g-r-inner: 8px;
+  --g-r-chip: 6px;
+
+  /* elevation — Figma Drop shadow(y30 blur60 spread-24) 그대로 */
+  --g-shadow-card: 0 30px 60px -24px rgba(8, 40, 130, 0.45);
+  --g-shadow-soft: 0 30px 60px -24px rgba(8, 40, 130, 0.18);
+  --g-shadow-night: 0 30px 60px -20px rgba(3, 8, 23, 0.55);
+
+  --g-font: 'Pretendard', system-ui, sans-serif;
+  --g-mono: 'JetBrains Mono', 'Pretendard', monospace;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html, body { background: transparent; }
+body { font-family: var(--g-font); -webkit-font-smoothing: antialiased; color: var(--g-ink-500); }
+
+/* 아트보드: 투명 배경. 그림자가 잘리지 않도록 내용 바깥 여백은 최소 48px 둔다. */
+.gfx { position: relative; overflow: hidden; }
+.gfx > * { position: absolute; }
+
+/* ---------- 카드 ---------- */
+.card { background: var(--g-surface); border-radius: var(--g-r-card); box-shadow: var(--g-shadow-card); overflow: hidden; }
+.card--soft { box-shadow: var(--g-shadow-soft); }
+.card--night { background: var(--g-night); box-shadow: var(--g-shadow-night); }
+
+/* ---------- 앱 창(헤더) ---------- */
+.win-head { position: absolute; left: 0; top: 0; right: 0; height: 48px; border-bottom: 1px solid var(--g-line-200); }
+
+/* ---------- 스켈레톤(텍스트 대용 바) ---------- */
+.skel { position: absolute; height: 6px; border-radius: 3px; background: var(--g-line-200); }
+.skel--dark { background: var(--g-line-300); }
+
+/* ---------- 텍스트 ---------- */
+.t { position: absolute; white-space: nowrap; line-height: 1; letter-spacing: -0.01em; }
+/* --cy: 글자 세로 중심 좌표. 좌표를 중심 기준으로 적으면 크기를 바꿔도 정렬이 유지된다. */
+.t[style*="--cy"] { top: calc(var(--cy) - 0.5em); }
+.t-title { font-size: 20px; font-weight: 700; color: var(--g-ink-900); letter-spacing: -0.02em; }
+.t-label { font-size: 13px; font-weight: 700; color: var(--g-ink-700); }
+.t-body  { font-size: 13px; font-weight: 400; color: var(--g-ink-500); }
+.t-group { font-size: 12px; font-weight: 500; color: var(--g-ink-400); }
+.t-meta  { font-size: 11px; font-weight: 400; color: var(--g-ink-400); }
+.t-active { color: var(--g-brand-700); font-weight: 700; }
+.t-mono  { font-family: var(--g-mono); font-size: 12px; color: var(--g-night-text); letter-spacing: 0; }
+
+/* ---------- 칩·버튼·입력 ---------- */
+.chip-active { position: absolute; background: var(--g-brand-50); border-radius: var(--g-r-chip); }
+.btn-dark { position: absolute; background: var(--g-ink-900); border-radius: var(--g-r-chip); }
+.input { position: absolute; background: var(--g-surface-100); border: 1px solid var(--g-line-200); border-radius: var(--g-r-chip); }
+
+/* ---------- 표 ---------- */
+.table { position: absolute; border: 1px solid var(--g-line-200); border-radius: var(--g-r-inner); overflow: hidden; background: var(--g-surface); }
+.table-row { position: absolute; left: 0; right: 0; border-bottom: 1px solid var(--g-line-200); }
+.table-row--head { background: var(--g-surface-100); }
+
+/* ---------- 터미널 ---------- */
+.term-head { position: absolute; left: 0; right: 0; top: 0; height: 35px; border-bottom: 1px solid var(--g-night-line); }
+.dot { position: absolute; width: 7px; height: 7px; border-radius: 50%; background: var(--g-night-dot); }
+
+/* ---------- 아바타 ---------- */
+.avatar { position: absolute; border-radius: 50%; background: var(--g-line-200); }
+
+/* =========================================================
+ * 모션 프리셋 — <body class="motion"> 일 때만 동작(내보내기에는 영향 없음)
+ * data-motion="rise" : 아래에서 떠오름 / "type" : 왼쪽부터 드러남(글자) / "grow" : 막대가 자람 / "pop" : 튀어나옴
+ * data-delay="1..8"  : 120ms 단위 지연
+ * ========================================================= */
+@media (prefers-reduced-motion: no-preference) {
+  .motion [data-motion="rise"] { animation: g-rise 720ms cubic-bezier(.2,.7,.2,1) both; }
+  .motion [data-motion="type"] { animation: g-type 560ms steps(24, end) both; }
+  .motion [data-motion="pop"]  { animation: g-pop 420ms cubic-bezier(.3,1.4,.5,1) both; }
+  .motion [data-motion="grow"] { animation: g-grow 900ms cubic-bezier(.2,.7,.2,1) both; }
+}
+.motion [data-delay="1"] { animation-delay: 120ms; } .motion [data-delay="2"] { animation-delay: 240ms; }
+.motion [data-delay="3"] { animation-delay: 360ms; } .motion [data-delay="4"] { animation-delay: 480ms; }
+.motion [data-delay="5"] { animation-delay: 600ms; } .motion [data-delay="6"] { animation-delay: 720ms; }
+.motion [data-delay="7"] { animation-delay: 840ms; } .motion [data-delay="8"] { animation-delay: 960ms; }
+@keyframes g-rise { from { opacity: 0; translate: 0 24px; } to { opacity: 1; translate: 0 0; } }
+@keyframes g-type { from { clip-path: inset(0 100% 0 0); } to { clip-path: inset(0 0 0 0); } }
+@keyframes g-grow { from { clip-path: inset(0 100% 0 0 round 6px); } to { clip-path: inset(0 0 0 0 round 6px); } }
+@keyframes g-pop  { from { opacity: 0; scale: .6; } to { opacity: 1; scale: 1; } }
+</style>
+<script>if (location.search.includes('motion=1')) document.documentElement.classList.add('motion')</script>
+</head>
+<body>
+<div class="gfx" id="why-barobill-c" style="width:592px;height:362px">
+  <div class="card card--soft" data-layer="survey-card" data-motion="rise" style="left:36px;top:12px;width:520px;height:280px">
+    <span class="t" style="left:40px;--cy:56px;font-size:20px;font-weight:700;color:var(--g-ink-900);letter-spacing:-0.02em">바로빌을 선택한 이유</span>
+    <div data-layer="rank-1" style="position:absolute;left:40px;top:94px;width:24px;height:24px;border-radius:12px;background:var(--g-brand-500)"></div>
+    <span class="t" style="left:48.5px;--cy:106px;font-size:12px;font-weight:700;color:#FFFFFF">1</span>
+    <span class="t" style="left:76px;--cy:106px;font-size:14px;font-weight:700;color:var(--g-ink-900)">단가</span>
+    <div data-layer="cells-1" data-motion="grow" data-delay="2" style="position:absolute;left:212px;top:98px;width:268px;height:16px">
+      <div style="position:absolute;left:0.0px;top:0;width:11px;height:16px;border-radius:3px;background:var(--g-brand-500)"></div>
+      <div style="position:absolute;left:13.5px;top:0;width:11px;height:16px;border-radius:3px;background:var(--g-brand-500)"></div>
+      <div style="position:absolute;left:27.0px;top:0;width:11px;height:16px;border-radius:3px;background:var(--g-brand-500)"></div>
+      <div style="position:absolute;left:40.5px;top:0;width:11px;height:16px;border-radius:3px;background:var(--g-brand-500)"></div>
+      <div style="position:absolute;left:54.0px;top:0;width:11px;height:16px;border-radius:3px;background:var(--g-brand-500)"></div>
+      <div style="position:absolute;left:67.5px;top:0;width:11px;height:16px;border-radius:3px;background:var(--g-brand-500)"></div>
+      <div style="position:absolute;left:81.0px;top:0;width:11px;height:16px;border-radius:3px;background:var(--g-brand-500)"></div>
+      <div style="position:absolute;left:94.5px;top:0;width:11px;height:16px;border-radius:3px;background:var(--g-brand-500)"></div>
+      <div style="position:absolute;left:108.0px;top:0;width:11px;height:16px;border-radius:3px;background:var(--g-brand-500)"></div>
+      <div style="position:absolute;left:121.5px;top:0;width:11px;height:16px;border-radius:3px;background:var(--g-brand-500)"></div>
+      <div style="position:absolute;left:135.0px;top:0;width:11px;height:16px;border-radius:3px;background:var(--g-brand-500)"></div>
+      <div style="position:absolute;left:148.5px;top:0;width:11px;height:16px;border-radius:3px;background:var(--g-brand-500)"></div>
+      <div style="position:absolute;left:162.0px;top:0;width:11px;height:16px;border-radius:3px;background:var(--g-brand-500)"></div>
+      <div style="position:absolute;left:175.5px;top:0;width:11px;height:16px;border-radius:3px;background:var(--g-brand-500)"></div>
+      <div style="position:absolute;left:189.0px;top:0;width:11px;height:16px;border-radius:3px;background:var(--g-brand-500)"></div>
+      <div style="position:absolute;left:202.5px;top:0;width:11px;height:16px;border-radius:3px;background:var(--g-brand-500)"></div>
+      <div style="position:absolute;left:216.0px;top:0;width:11px;height:16px;border-radius:3px;background:var(--g-brand-500)"></div>
+      <div style="position:absolute;left:229.5px;top:0;width:11px;height:16px;border-radius:3px;background:var(--g-brand-500)"></div>
+      <div style="position:absolute;left:243.0px;top:0;width:11px;height:16px;border-radius:3px;background:var(--g-brand-500)"></div>
+      <div style="position:absolute;left:256.5px;top:0;width:11px;height:16px;border-radius:3px;background:var(--g-brand-500)"></div>
+    </div>
+    <div data-layer="rank-2" style="position:absolute;left:40px;top:140px;width:24px;height:24px;border-radius:12px;background:var(--g-surface-100)"></div>
+    <span class="t" style="left:48px;--cy:152px;font-size:12px;font-weight:700;color:var(--g-ink-500)">2</span>
+    <span class="t" style="left:76px;--cy:152px;font-size:14px;font-weight:400;color:var(--g-ink-500)">개발 환경</span>
+    <div data-layer="cells-2" data-motion="grow" data-delay="3" style="position:absolute;left:212px;top:144px;width:268px;height:16px">
+      <div style="position:absolute;left:0.0px;top:0;width:11px;height:16px;border-radius:3px;background:var(--g-night-accent)"></div>
+      <div style="position:absolute;left:13.5px;top:0;width:11px;height:16px;border-radius:3px;background:var(--g-night-accent)"></div>
+      <div style="position:absolute;left:27.0px;top:0;width:11px;height:16px;border-radius:3px;background:var(--g-night-accent)"></div>
+      <div style="position:absolute;left:40.5px;top:0;width:11px;height:16px;border-radius:3px;background:var(--g-night-accent)"></div>
+      <div style="position:absolute;left:54.0px;top:0;width:11px;height:16px;border-radius:3px;background:var(--g-night-accent)"></div>
+      <div style="position:absolute;left:67.5px;top:0;width:11px;height:16px;border-radius:3px;background:var(--g-night-accent)"></div>
+      <div style="position:absolute;left:81.0px;top:0;width:11px;height:16px;border-radius:3px;background:var(--g-night-accent)"></div>
+      <div style="position:absolute;left:94.5px;top:0;width:11px;height:16px;border-radius:3px;background:var(--g-night-accent)"></div>
+      <div style="position:absolute;left:108.0px;top:0;width:11px;height:16px;border-radius:3px;background:var(--g-night-accent)"></div>
+      <div style="position:absolute;left:121.5px;top:0;width:11px;height:16px;border-radius:3px;background:var(--g-night-accent)"></div>
+      <div style="position:absolute;left:135.0px;top:0;width:11px;height:16px;border-radius:3px;background:var(--g-surface-100)"></div>
+      <div style="position:absolute;left:148.5px;top:0;width:11px;height:16px;border-radius:3px;background:var(--g-surface-100)"></div>
+      <div style="position:absolute;left:162.0px;top:0;width:11px;height:16px;border-radius:3px;background:var(--g-surface-100)"></div>
+      <div style="position:absolute;left:175.5px;top:0;width:11px;height:16px;border-radius:3px;background:var(--g-surface-100)"></div>
+      <div style="position:absolute;left:189.0px;top:0;width:11px;height:16px;border-radius:3px;background:var(--g-surface-100)"></div>
+      <div style="position:absolute;left:202.5px;top:0;width:11px;height:16px;border-radius:3px;background:var(--g-surface-100)"></div>
+      <div style="position:absolute;left:216.0px;top:0;width:11px;height:16px;border-radius:3px;background:var(--g-surface-100)"></div>
+      <div style="position:absolute;left:229.5px;top:0;width:11px;height:16px;border-radius:3px;background:var(--g-surface-100)"></div>
+      <div style="position:absolute;left:243.0px;top:0;width:11px;height:16px;border-radius:3px;background:var(--g-surface-100)"></div>
+      <div style="position:absolute;left:256.5px;top:0;width:11px;height:16px;border-radius:3px;background:var(--g-surface-100)"></div>
+    </div>
+    <div data-layer="rank-3" style="position:absolute;left:40px;top:186px;width:24px;height:24px;border-radius:12px;background:var(--g-surface-100)"></div>
+    <span class="t" style="left:48px;--cy:198px;font-size:12px;font-weight:700;color:var(--g-ink-500)">3</span>
+    <span class="t" style="left:76px;--cy:198px;font-size:14px;font-weight:400;color:var(--g-ink-500)">서비스 범위</span>
+    <div data-layer="cells-3" data-motion="grow" data-delay="4" style="position:absolute;left:212px;top:190px;width:268px;height:16px">
+      <div style="position:absolute;left:0.0px;top:0;width:11px;height:16px;border-radius:3px;background:var(--g-night-accent)"></div>
+      <div style="position:absolute;left:13.5px;top:0;width:11px;height:16px;border-radius:3px;background:var(--g-night-accent)"></div>
+      <div style="position:absolute;left:27.0px;top:0;width:11px;height:16px;border-radius:3px;background:var(--g-night-accent)"></div>
+      <div style="position:absolute;left:40.5px;top:0;width:11px;height:16px;border-radius:3px;background:var(--g-surface-100)"></div>
+      <div style="position:absolute;left:54.0px;top:0;width:11px;height:16px;border-radius:3px;background:var(--g-surface-100)"></div>
+      <div style="position:absolute;left:67.5px;top:0;width:11px;height:16px;border-radius:3px;background:var(--g-surface-100)"></div>
+      <div style="position:absolute;left:81.0px;top:0;width:11px;height:16px;border-radius:3px;background:var(--g-surface-100)"></div>
+      <div style="position:absolute;left:94.5px;top:0;width:11px;height:16px;border-radius:3px;background:var(--g-surface-100)"></div>
+      <div style="position:absolute;left:108.0px;top:0;width:11px;height:16px;border-radius:3px;background:var(--g-surface-100)"></div>
+      <div style="position:absolute;left:121.5px;top:0;width:11px;height:16px;border-radius:3px;background:var(--g-surface-100)"></div>
+      <div style="position:absolute;left:135.0px;top:0;width:11px;height:16px;border-radius:3px;background:var(--g-surface-100)"></div>
+      <div style="position:absolute;left:148.5px;top:0;width:11px;height:16px;border-radius:3px;background:var(--g-surface-100)"></div>
+      <div style="position:absolute;left:162.0px;top:0;width:11px;height:16px;border-radius:3px;background:var(--g-surface-100)"></div>
+      <div style="position:absolute;left:175.5px;top:0;width:11px;height:16px;border-radius:3px;background:var(--g-surface-100)"></div>
+      <div style="position:absolute;left:189.0px;top:0;width:11px;height:16px;border-radius:3px;background:var(--g-surface-100)"></div>
+      <div style="position:absolute;left:202.5px;top:0;width:11px;height:16px;border-radius:3px;background:var(--g-surface-100)"></div>
+      <div style="position:absolute;left:216.0px;top:0;width:11px;height:16px;border-radius:3px;background:var(--g-surface-100)"></div>
+      <div style="position:absolute;left:229.5px;top:0;width:11px;height:16px;border-radius:3px;background:var(--g-surface-100)"></div>
+      <div style="position:absolute;left:243.0px;top:0;width:11px;height:16px;border-radius:3px;background:var(--g-surface-100)"></div>
+      <div style="position:absolute;left:256.5px;top:0;width:11px;height:16px;border-radius:3px;background:var(--g-surface-100)"></div>
+    </div>
+    <span class="t" style="left:40px;--cy:254px;font-size:12px;color:var(--g-ink-400)">2026년 10월 연동 경험 설문</span>
+  </div>
+</div>
+</body>
+</html>
