@@ -17,21 +17,17 @@
         "url": "https://claude.ai/artifact/Pmisymx82VPD4n1Xt8pcBW#p-main"
       },
       "figma": {
-        "fileKey": "ajX49szVrasTlY1awTMPD6",
-        "nodeId": "4:2",
-        "nodeIdB": "5:2",
-        "page": "Page 4 (1:34)"
+        "fileKey": "yGYhaCA4xRfoqc9znPgsff",
+        "nodeId": "42:3175",
+        "base": "15:13500 (type1 원본)"
       },
       "status": {
         "plan": "기획 확정",
-        "design": "디자인 진행",
+        "design": "디자인 검토",
         "dev": "개발 구현"
       },
       "approvedVersion": null,
-      "concepts": [
-        "a",
-        "b"
-      ],
+      "concepts": [],
       "components": [
         "HomeHero",
         "HomeWhy",
@@ -43,11 +39,12 @@
         "HomeCases",
         "HomeFaq",
         "HomeCta",
-        "AppHeader",
-        "AppFooter"
+        "SplitFeature",
+        "MeshPanel",
+        "GlassCard"
       ],
-      "updated": "2026-11-27",
-      "notes": "화면설계 확정안(2026-11-27 H1 확정) 기준. 레이아웃 미선택 섹션은 컨셉 A/B로 비교 중. 미확정 카피·정책은 docs/DECISIONS.md 참조. Figma Page 4에 컨셉 A(4:2)·B(5:2) 1280 코드 임포트(편집 가능 레이어, 변수 미연결)."
+      "updated": "2026-12-09",
+      "notes": "Figma type1(팀 시안) 고도화본을 실구현. 와이어프레임 A판 구조. 고객 사진·로고는 코드에서 자리표시(Figma에는 실제 소스). 사용자 검토 대기."
     },
     {
       "id": "api-rules",

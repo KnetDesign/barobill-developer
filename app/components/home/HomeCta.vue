@@ -1,21 +1,21 @@
-<script setup lang="ts">
-import type { Concept } from '~/composables/useReview'
-defineProps<{ concept: Concept }>()
-</script>
-
 <template>
-  <section class="relative isolate overflow-hidden bg-brand-surface py-20 text-center text-white md:py-28" aria-labelledby="m06-title">
-    <svg v-if="concept === 'b'" class="pointer-events-none absolute inset-0 -z-10 h-full w-full opacity-[.08]" aria-hidden="true" preserveAspectRatio="none" viewBox="0 0 1440 400">
-      <g fill="none" stroke="#fff"><path d="M0 320 C 360 320, 400 120, 720 120 S 1080 320, 1440 320" /><path d="M0 360 C 360 360, 420 180, 720 180 S 1080 360, 1440 360" /><path d="M0 80 C 360 80, 420 260, 720 260 S 1080 80, 1440 80" /></g>
-    </svg>
+  <section class="relative isolate overflow-hidden bg-[#050d2e] py-24 text-center text-white md:py-32" aria-labelledby="m06-title">
+    <div class="pointer-events-none absolute inset-0 -z-10" aria-hidden="true">
+      <div class="absolute left-1/2 top-[30%] h-full w-[120%] -translate-x-1/2 bg-[radial-gradient(ellipse_at_50%_70%,rgba(41,98,255,.65),transparent_60%)]" />
+      <div class="cta-arc absolute left-1/2 aspect-square w-[220%] -translate-x-1/2 rounded-full md:w-[160%]" />
+    </div>
     <div class="bb-container">
       <h2 id="m06-title" class="text-h1 text-white">바로빌 API<br>지금 무료로 시작하세요</h2>
-      <div class="mx-auto mt-10 flex max-w-[680px] flex-col gap-3 md:flex-row md:justify-center">
-        <UButton to="/signup" size="xl" class="h-12 justify-center px-6 text-body md:w-52">바로 시작하기</UButton>
-        <UButton to="/support/contact" size="xl" color="neutral" variant="outline" class="bg-transparent h-12 justify-center px-6 text-body text-white ring-white/40 hover:bg-white/10 md:w-52">문의하기</UButton>
-        <UButton to="/support/proposal" size="xl" color="neutral" variant="outline" class="bg-transparent h-12 justify-center px-6 text-body text-white ring-white/40 hover:bg-white/10 md:w-52">소개자료 요청하기</UButton>
+      <div class="mx-auto mt-10 flex max-w-[640px] flex-col gap-3 md:flex-row md:justify-center">
+        <UButton to="/signup" size="xl" color="neutral" class="h-12 justify-center rounded-[10px] bg-white text-[16px] font-semibold text-[#0b1b47] hover:bg-white/90 md:w-48">바로 시작하기</UButton>
+        <UButton to="/support/contact" size="xl" color="neutral" variant="outline" class="h-12 justify-center rounded-[10px] bg-white/5 text-[16px] font-semibold text-white ring-white/30 hover:bg-white/10 md:w-48">문의하기</UButton>
+        <UButton to="/support/proposal" size="xl" color="neutral" variant="outline" class="h-12 justify-center rounded-[10px] bg-white/5 text-[16px] font-semibold text-white ring-white/30 hover:bg-white/10 md:w-48">소개자료 요청하기</UButton>
       </div>
-      <p class="mt-8 text-small text-white/60">문서부터 보고 싶다면 <NuxtLink to="/docs" class="font-semibold text-white underline underline-offset-4 hover:text-brand-200">API 개발 문서</NuxtLink></p>
+      <p class="mt-8 text-[14px] text-white/60">문서부터 보고 싶다면 <NuxtLink to="/docs" class="font-semibold text-white underline underline-offset-4">API 개발 문서</NuxtLink></p>
     </div>
   </section>
 </template>
+
+<style scoped>
+.cta-arc { top: calc(100% - 90px); background: #050d2e; box-shadow: 0 -2px 0 rgba(200, 225, 255, .9), 0 -16px 50px rgba(120, 170, 255, .85), 0 -60px 140px rgba(41, 98, 255, .8); }
+</style>

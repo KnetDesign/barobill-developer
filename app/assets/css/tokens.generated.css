@@ -1,20 +1,20 @@
 /* ⚠ 자동 생성 파일 — 직접 수정하지 마세요.
  * 원본: design-tokens/tokens.json · 생성: npm run tokens
- * version 0.2.0 */
+ * version 0.3.0 */
 
 /* Primitive (모드 없음) */
 @theme static {
-  --color-brand-50: #eef4ff;
-  --color-brand-100: #dce7ff;
-  --color-brand-200: #bfd3ff;
-  --color-brand-300: #93b4ff;
-  --color-brand-400: #6592ff;
-  --color-brand-500: #3b72ff;
-  --color-brand-600: #3369e7;
-  --color-brand-700: #2652c7;
-  --color-brand-800: #0033a1;
-  --color-brand-900: #0b2a7a;
-  --color-brand-950: #0a1a4a;
+  --color-brand-50: #f2f6ff;
+  --color-brand-100: #e5ecff;
+  --color-brand-200: #ccd9ff;
+  --color-brand-300: #a5bdff;
+  --color-brand-400: #6d94ff;
+  --color-brand-500: #2962ff;
+  --color-brand-600: #2354db;
+  --color-brand-700: #1d45b2;
+  --color-brand-800: #17378f;
+  --color-brand-900: #122b70;
+  --color-brand-950: #0b1b47;
   --color-ink-50: #f6f7f9;
   --color-ink-100: #eef0f3;
   --color-ink-200: #dfe3e8;
@@ -27,9 +27,9 @@
   --color-ink-900: #141b26;
   --color-ink-950: #0a0f18;
   --color-white: #ffffff;
-  --color-navy-700: #16243f;
-  --color-navy-800: #111d33;
-  --color-navy-900: #0b1424;
+  --color-navy-700: #1a2e7a;
+  --color-navy-800: #111c4a;
+  --color-navy-900: #0a1236;
   --color-sky-500: #00aeff;
   --font-sans: "Pretendard Variable", Pretendard, -apple-system, BlinkMacSystemFont, system-ui, "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
   --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
@@ -52,7 +52,7 @@
 
 /* Semantic · Component — Light */
 :root, .light {
-  --ui-primary: var(--color-brand-600);
+  --ui-primary: var(--color-brand-500);
   --ui-text-dimmed: var(--color-ink-400);
   --ui-text-muted: var(--color-ink-500);
   --ui-text-toned: var(--color-ink-600);

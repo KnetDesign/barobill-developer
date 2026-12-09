@@ -10,7 +10,7 @@
           "name": "Color/brand/50",
           "type": "COLOR",
           "values": {
-            "Value": "#eef4ff"
+            "Value": "#f2f6ff"
           },
           "codeSyntax": {
             "WEB": "var(--color-brand-50)"
@@ -20,7 +20,7 @@
           "name": "Color/brand/100",
           "type": "COLOR",
           "values": {
-            "Value": "#dce7ff"
+            "Value": "#e5ecff"
           },
           "codeSyntax": {
             "WEB": "var(--color-brand-100)"
@@ -30,7 +30,7 @@
           "name": "Color/brand/200",
           "type": "COLOR",
           "values": {
-            "Value": "#bfd3ff"
+            "Value": "#ccd9ff"
           },
           "codeSyntax": {
             "WEB": "var(--color-brand-200)"
@@ -40,7 +40,7 @@
           "name": "Color/brand/300",
           "type": "COLOR",
           "values": {
-            "Value": "#93b4ff"
+            "Value": "#a5bdff"
           },
           "codeSyntax": {
             "WEB": "var(--color-brand-300)"
@@ -50,7 +50,7 @@
           "name": "Color/brand/400",
           "type": "COLOR",
           "values": {
-            "Value": "#6592ff"
+            "Value": "#6d94ff"
           },
           "codeSyntax": {
             "WEB": "var(--color-brand-400)"
@@ -60,7 +60,7 @@
           "name": "Color/brand/500",
           "type": "COLOR",
           "values": {
-            "Value": "#3b72ff"
+            "Value": "#2962ff"
           },
           "codeSyntax": {
             "WEB": "var(--color-brand-500)"
@@ -70,7 +70,7 @@
           "name": "Color/brand/600",
           "type": "COLOR",
           "values": {
-            "Value": "#3369e7"
+            "Value": "#2354db"
           },
           "codeSyntax": {
             "WEB": "var(--color-brand-600)"
@@ -80,7 +80,7 @@
           "name": "Color/brand/700",
           "type": "COLOR",
           "values": {
-            "Value": "#2652c7"
+            "Value": "#1d45b2"
           },
           "codeSyntax": {
             "WEB": "var(--color-brand-700)"
@@ -90,7 +90,7 @@
           "name": "Color/brand/800",
           "type": "COLOR",
           "values": {
-            "Value": "#0033a1"
+            "Value": "#17378f"
           },
           "codeSyntax": {
             "WEB": "var(--color-brand-800)"
@@ -100,7 +100,7 @@
           "name": "Color/brand/900",
           "type": "COLOR",
           "values": {
-            "Value": "#0b2a7a"
+            "Value": "#122b70"
           },
           "codeSyntax": {
             "WEB": "var(--color-brand-900)"
@@ -110,7 +110,7 @@
           "name": "Color/brand/950",
           "type": "COLOR",
           "values": {
-            "Value": "#0a1a4a"
+            "Value": "#0b1b47"
           },
           "codeSyntax": {
             "WEB": "var(--color-brand-950)"
@@ -240,7 +240,7 @@
           "name": "Color/navy/700",
           "type": "COLOR",
           "values": {
-            "Value": "#16243f"
+            "Value": "#1a2e7a"
           },
           "codeSyntax": {
             "WEB": "var(--color-navy-700)"
@@ -250,7 +250,7 @@
           "name": "Color/navy/800",
           "type": "COLOR",
           "values": {
-            "Value": "#111d33"
+            "Value": "#111c4a"
           },
           "codeSyntax": {
             "WEB": "var(--color-navy-800)"
@@ -260,7 +260,7 @@
           "name": "Color/navy/900",
           "type": "COLOR",
           "values": {
-            "Value": "#0b1424"
+            "Value": "#0a1236"
           },
           "codeSyntax": {
             "WEB": "var(--color-navy-900)"
@@ -351,7 +351,7 @@
           "type": "COLOR",
           "values": {
             "Light": {
-              "alias": "Color/brand/600"
+              "alias": "Color/brand/500"
             },
             "Dark": {
               "alias": "Color/brand/400"

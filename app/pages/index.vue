@@ -1,20 +1,19 @@
 <script setup lang="ts">
-definePageMeta({ headerTransparent: true })
+// 메인 — Figma type1(261208 디자인시안) 고도화본 · 와이어프레임 p-main 구조
 useHead({ title: '바로빌 개발자센터 · 기업 업무·데이터 연동 API' })
-const concept = useConcept()
 </script>
 
 <template>
   <div>
-    <HomeHero :concept="concept" />
+    <HomeHero />
     <HomeWhy />
-    <HomeStability :concept="concept" />
-    <HomeIntegration :concept="concept" />
-    <HomeCost :concept="concept" />
+    <HomeStability />
+    <HomeIntegration />
+    <HomeCost />
     <HomeStart />
-    <HomeSolutions :concept="concept" />
-    <HomeCases :concept="concept" />
+    <HomeSolutions />
+    <HomeCases />
     <HomeFaq />
-    <HomeCta :concept="concept" />
+    <HomeCta />
   </div>
 </template>
