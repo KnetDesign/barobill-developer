@@ -1,5 +1,5 @@
 <script setup lang="ts">
-const concept = useConcept() // b = Light 메인: 시각물을 어두운 콘솔 패널로
+const concept = useConcept() // b = Light 메인: 밝은 미스트 패널
 const items = [
   { label: '월 기본료 0원', content: '사용하지 않아도 내야하는 월 기본료는 없습니다.' },
   { label: '연동비 · 도입비 · 유지보수비 · 기술지원비 0원', content: '연동부터 기술 지원까지, API 사용료 외에 추가로 드는 비용은 없습니다.' },
@@ -12,7 +12,7 @@ const reasons = [{ t: '단가', w: 100 }, { t: '개발 환경', w: 50 }, { t: '�
   <SplitFeature id="m02-3" eyebrow="03 비용 경쟁력" :title="['도입 비용은 ZERO', '운영은 경제적으로']" lead="합리적인 이용 단가는 물론, 별도의 도입비·유지보수비·기술지원비도 없습니다. 비용의 차이를 경험하세요." :items="items" note="파트너 등록 후 콘솔에서 단가를 확인할 수 있습니다." :link="{ label: '요금 안내 보기', to: '/pricing' }">
     <template #note-tag><ConfirmTag label="0원 네 항목 전 상품 적용 여부 운영팀 확인" /></template>
     <template #visual>
-      <MeshPanel :tone="concept === 'b' ? 'console' : 'ocean'" class="flex aspect-[6/5] items-center justify-center p-6 sm:p-10">
+      <MeshPanel :tone="concept === 'b' ? 'mist' : 'ocean'" class="flex aspect-[6/5] items-center justify-center p-6 sm:p-10">
         <GlassCard class="w-full max-w-[440px] p-6 sm:p-8">
           <p class="text-[17px] font-bold text-highlighted sm:text-[19px]">바로빌을 선택한 이유</p>
           <ol class="mt-6 space-y-4">

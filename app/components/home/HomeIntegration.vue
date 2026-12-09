@@ -1,5 +1,5 @@
 <script setup lang="ts">
-const concept = useConcept() // b = Light 메인: 시각물을 어두운 콘솔 패널로
+const concept = useConcept() // b = Light 메인: 밝은 미스트 패널
 const items = [
   { label: 'AI로 더 빠르게 개발', content: 'AI 도구가 마크다운 원문 · llms.txt · OpenAPI 3.0으로 바로빌 문서를 추측 없이 읽어, 개발 시간을 줄일 수 있습니다.' },
   { label: '구현용이성을 높이는 명료한 문서', content: '연동이 처음이어도, 친절한 가이드와 바로 호출해 볼 수 있는 Playground로 API를 쉽게 이해합니다.' },
@@ -12,7 +12,7 @@ const nav = ['시작하기', '문서 발행', '데이터 조회', '메시지 전
   <SplitFeature id="m02-2" surface="muted" eyebrow="02 연동 편의성" :title="['AI로 더 빠르게,', '기술지원은 확실하게']" lead="AI 도구를 쓰든, 직접 개발하든 바로빌 문서 하나로 막힘없이 연동할 수 있습니다." :items="items" note="연동 개발 중 막히면 전담 엔지니어가 1:1로 도와드립니다." note-icon="i-tabler-headset" :link="{ label: 'API 개발 문서 보기', to: '/docs' }">
     <template #note-tag><ConfirmTag label="'18개 언어'(제안서 9종) · OpenAPI 3.0 · Playground · 전담 엔지니어 확인" /></template>
     <template #visual>
-      <MeshPanel :tone="concept === 'b' ? 'console' : 'iris'" class="relative aspect-[6/5]" role="img" aria-label="바로빌 개발자 문서 화면과 AI 코딩 도구 터미널">
+      <MeshPanel :tone="concept === 'b' ? 'mist' : 'iris'" class="relative aspect-[6/5]" role="img" aria-label="바로빌 개발자 문서 화면과 AI 코딩 도구 터미널">
         <!-- 브라우저: 개발자 문서 -->
         <GlassCard class="absolute left-[6%] right-[10%] top-[9%] overflow-hidden">
           <div class="flex h-8 items-center gap-1.5 border-b border-default px-3"><i class="size-2 rounded-full bg-[#ff5f57]" /><i class="size-2 rounded-full bg-[#febc2e]" /><i class="size-2 rounded-full bg-[#28c840]" /><span class="ml-3 rounded bg-muted px-2 py-0.5 text-[10px] text-muted">dev.barobill.co.kr/docs</span></div>

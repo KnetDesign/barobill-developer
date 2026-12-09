@@ -21,7 +21,7 @@ const items = [
       <ul class="mt-12 grid gap-8 md:mt-14 md:grid-cols-3 md:gap-6 lg:gap-8">
         <li v-for="(it, i) in items" :key="it.t" data-reveal :data-reveal-delay="i + 1">
           <a :href="it.to" class="group block focus-visible:outline-offset-4" :aria-label="it.t">
-            <div :class="concept === 'b' ? 'why-light' : 'why-card'" class="relative aspect-[6/5] overflow-hidden rounded-xl p-6 text-white transition-transform duration-300 ease-out-soft group-hover:-translate-y-1 group-hover:shadow-[0_24px_48px_-20px_rgba(29,69,178,.55)] lg:p-7">
+            <div :class="concept === 'b' ? 'why-light' : 'why-card text-white'" class="relative aspect-[6/5] overflow-hidden rounded-xl p-6 transition-transform duration-300 ease-out-soft group-hover:-translate-y-1 group-hover:shadow-[0_24px_48px_-20px_rgba(29,69,178,.55)] lg:p-7">
               <p class="relative z-10 text-[18px] font-bold leading-[28px]">{{ it.t }}</p>
 
               <!-- 1 운영 안정성 -->
@@ -64,6 +64,12 @@ const items = [
 </template>
 
 <style scoped>
-.why-light { background: radial-gradient(at 90% 0%, rgba(127,224,255,.55), transparent 50%), linear-gradient(155deg, #3d74ff 0%, #2962ff 45%, #1d45b2 100%); }
+.why-light { background: radial-gradient(at 90% 0%, #ffffff, transparent 55%), linear-gradient(155deg, #f2f6ff 0%, #e5ecff 60%, #ccd9ff 100%); color: #0b1b47; box-shadow: inset 0 0 0 1px #ccd9ff; }
+.why-light .text-white\/80 { color: #3d4d6e; } .why-light .text-white\/60 { color: #61708e; }
+.why-light :deep(circle[stroke='rgba(255,255,255,.12)']) { stroke: rgba(41,98,255,.12); }
+.why-light :deep(circle[stroke='rgba(255,255,255,.08)']) { stroke: rgba(41,98,255,.1); }
+.why-light :deep(stop[stop-color='#e5ecff']) { stop-color: #6d94ff; } .why-light :deep(stop[stop-color='#6d94ff']) { stop-color: #2962ff; }
+.why-light :deep(path[stroke='rgba(255,255,255,.55)']) { stroke: rgba(41,98,255,.45); }
+:global(.dark) .why-light { background: linear-gradient(155deg, #13213f, #0f1d3a); color: #fff; box-shadow: inset 0 0 0 1px rgba(109,148,255,.25); }
 .why-card { background: radial-gradient(at 85% 0%, rgba(109, 148, 255, .55), transparent 55%), linear-gradient(160deg, #1d45b2 0%, #122b70 55%, #0b1b47 100%); }
 </style>

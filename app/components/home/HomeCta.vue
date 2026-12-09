@@ -6,15 +6,15 @@ const concept = useConcept()
   <!-- Light: 밝은 면 위 블루 패널 -->
   <section v-if="concept === 'b'" class="bg-default py-20 md:py-28" aria-labelledby="m06-title">
     <div class="bb-container">
-      <div class="relative isolate overflow-hidden rounded-2xl bg-[radial-gradient(at_85%_0%,rgba(127,224,255,.5),transparent_45%),linear-gradient(135deg,#3d74ff,#2962ff_45%,#1d45b2)] px-6 py-16 text-center text-white md:py-20">
-        <div class="pointer-events-none absolute -right-10 -top-16 -z-10 opacity-[.14]"><CapsuleSymbol :size="320" mono :glow="false" /></div>
-        <h2 id="m06-title" class="text-h1 text-white">바로빌 API<br>지금 무료로 시작하세요</h2>
+      <div class="relative isolate overflow-hidden rounded-2xl bg-[radial-gradient(at_85%_0%,#ffffff,transparent_45%),radial-gradient(at_10%_100%,#ccd9ff,transparent_50%),linear-gradient(135deg,#f2f6ff,#e5ecff)] px-6 py-16 text-center text-[#0b1b47] ring-1 ring-[#ccd9ff] md:py-20 dark:bg-none dark:bg-[#0f1d3a] dark:text-white dark:ring-[#1d45b2]">
+        <div class="pointer-events-none absolute -right-10 -top-16 -z-10 opacity-[.10]"><CapsuleSymbol :size="320" :glow="false" /></div>
+        <h2 id="m06-title" class="text-h1">바로빌 API<br>지금 무료로 시작하세요</h2>
         <div class="mx-auto mt-10 flex max-w-[640px] flex-col gap-3 md:flex-row md:justify-center">
-          <UButton to="/signup" size="xl" color="neutral" class="h-12 justify-center rounded-lg bg-white text-[16px] font-semibold text-[#1d45b2] hover:bg-white/90 md:w-48">바로 시작하기</UButton>
-          <UButton to="/support/contact" size="xl" color="neutral" variant="outline" class="h-12 justify-center rounded-lg bg-white/10 text-[16px] font-semibold text-white ring-white/40 hover:bg-white/20 md:w-48">문의하기</UButton>
-          <UButton to="/support/proposal" size="xl" color="neutral" variant="outline" class="h-12 justify-center rounded-lg bg-white/10 text-[16px] font-semibold text-white ring-white/40 hover:bg-white/20 md:w-48">소개자료 요청하기</UButton>
+          <UButton to="/signup" size="xl" class="h-12 justify-center rounded-lg text-[16px] font-semibold shadow-[0_10px_24px_-10px_rgba(41,98,255,.6)] md:w-48">바로 시작하기</UButton>
+          <UButton to="/support/contact" size="xl" color="neutral" variant="outline" class="h-12 justify-center rounded-lg bg-white text-[16px] font-semibold md:w-48 dark:bg-transparent">문의하기</UButton>
+          <UButton to="/support/proposal" size="xl" color="neutral" variant="outline" class="h-12 justify-center rounded-lg bg-white text-[16px] font-semibold md:w-48 dark:bg-transparent">소개자료 요청하기</UButton>
         </div>
-        <p class="mt-8 text-[14px] text-white/75">문서부터 보고 싶다면 <NuxtLink to="/docs" class="font-semibold text-white underline underline-offset-4">API 개발 문서</NuxtLink></p>
+        <p class="mt-8 text-[14px] text-toned">문서부터 보고 싶다면 <NuxtLink to="/docs" class="font-semibold text-accent underline underline-offset-4">API 개발 문서</NuxtLink></p>
       </div>
     </div>
   </section>
