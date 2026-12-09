@@ -87,7 +87,7 @@ useHead({ title: () => `[시안 ${c.value.toUpperCase()}] 메인 · 바로빌 �
     <!-- ============ 04 시작하기 ============ -->
     <section class="bb-section">
       <div class="bb-container">
-        <LabHead :c="c" :eyebrow="main.start.eyebrow" :title="main.start.h2" layout="center" index="04" />
+        <LabHead :c="c" :eyebrow="main.start.eyebrow" :title="main.start.h2" :lead="main.start.lead" index="04" />
         <ol class="relative mt-14 grid gap-5 md:grid-cols-3 lg:mt-16" :class="c === 'b' && 'gap-0 border-t l-line-strong md:gap-0'">
           <li
             v-for="(s, i) in main.start.steps" :key="s.t"
@@ -104,8 +104,8 @@ useHead({ title: () => `[시안 ${c.value.toUpperCase()}] 메인 · 바로빌 �
           </li>
         </ol>
         <div class="mt-10 flex justify-center gap-3">
-          <NuxtLink to="#" class="l-btn l-btn-primary">테스트 시작하기</NuxtLink>
-          <NuxtLink to="#" class="l-btn l-btn-ghost">개발 문서 보기</NuxtLink>
+          <NuxtLink to="#" class="l-btn l-btn-primary">{{ main.start.cta }}</NuxtLink>
+          <a href="#" class="l-link inline-flex items-center px-3 text-[15px]">{{ main.start.link }}</a>
         </div>
       </div>
     </section>
@@ -162,22 +162,23 @@ useHead({ title: () => `[시안 ${c.value.toUpperCase()}] 메인 · 바로빌 �
           <div class="grid gap-5 lg:col-span-5">
             <figure v-for="s in main.cases.smalls" :key="s.company" class="flex flex-col justify-between p-7" :class="c === 'b' ? 'border-t l-line-strong !px-0' : 'l-card'">
               <blockquote class="text-[16px] font-medium leading-[1.7] l-ink">{{ s.quote }}</blockquote>
-              <figcaption class="mt-6 text-[14px] l-ink-3"><b class="l-ink">{{ s.company }}</b> · {{ s.industry }} · {{ s.since }}</figcaption>
+              <figcaption class="mt-6 text-[14px] l-ink-3"><b class="l-ink">{{ s.company }}</b> · {{ s.industry }} · 도입 시기 {{ s.since }}</figcaption>
             </figure>
           </div>
         </div>
+        <p class="mt-12 text-center"><a href="#" class="l-link text-[15px]">{{ main.cases.link }}</a></p>
       </div>
     </section>
 
     <!-- ============ FAQ ============ -->
     <section class="bb-section" :class="c === 'b' ? 'border-t l-line' : 'l-bg-alt'">
       <div class="bb-container grid gap-10 lg:grid-cols-12">
-        <div class="lg:col-span-5"><LabHead :c="c" eyebrow="FAQ" :title="['시작하기 전에', '많이 묻는 것']" layout="stack" index="07" /></div>
+        <div class="lg:col-span-5"><LabHead :c="c" :eyebrow="main.faq.eyebrow" :title="main.faq.h2" layout="stack" index="07" /><a href="#" class="l-link mt-6 inline-block text-[15px]">{{ main.faq.link }}</a></div>
         <div class="lg:col-span-7"><LabFaq :c="c" :items="main.faq.items" /></div>
       </div>
     </section>
 
     <!-- ============ CTA ============ -->
-    <LabCta :c="c" :title="main.cta.h2" :sub="main.cta.sub" :secondary="'견적 문의'" />
+    <LabCta :c="c" />
   </div>
 </template>

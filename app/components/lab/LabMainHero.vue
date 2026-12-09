@@ -20,7 +20,7 @@ const stats = [
 <template>
   <section aria-labelledby="hero-title">
     <!-- ================= A · Deep Signal: 가운데 메시지 + 수평 신호선(연결 지평선) ================= -->
-    <div v-if="c === 'a'" id="hero-top" class="l-on-dark l-grain relative isolate -mt-16 overflow-hidden bg-[var(--l-night)] pt-16 text-white">
+    <div v-if="c === 'a'" id="hero-top" class="l-on-dark l-grain relative isolate overflow-hidden bg-[var(--l-night)] text-white">
       <div class="pointer-events-none absolute inset-0 -z-10" aria-hidden="true">
         <div class="absolute left-1/2 top-[58%] h-[720px] w-[1400px] -translate-x-1/2 rounded-[50%] bg-[radial-gradient(closest-side,rgba(59,114,255,.55),rgba(31,79,209,.25)_45%,transparent_75%)] [animation:l-pulse_8s_ease-in-out_infinite]" />
         <div class="absolute inset-x-0 bottom-0 h-1/2 bg-[linear-gradient(to_bottom,transparent,rgba(4,10,31,.9))]" />
@@ -61,7 +61,7 @@ const stats = [
     </div>
 
     <!-- ================= B · Clear Ledger: 대형 타이포 + 4열 헤어라인 지표 ================= -->
-    <div v-else-if="c === 'b'" id="hero-top" class="l-on-dark relative isolate -mt-16 overflow-hidden bg-[var(--l-night)] pt-16">
+    <div v-else-if="c === 'b'" id="hero-top" class="l-on-dark relative isolate overflow-hidden bg-[var(--l-night)]">
       <div class="pointer-events-none absolute -right-40 -top-40 -z-10 h-[720px] w-[900px] rounded-full bg-[radial-gradient(closest-side,rgba(51,105,231,.32),transparent)]" aria-hidden="true" />
       <div class="bb-container pb-4 pt-20 lg:pt-28">
         <div class="grid items-end gap-12 lg:grid-cols-12 lg:gap-10">
@@ -93,7 +93,7 @@ const stats = [
     </div>
 
     <!-- ================= C · Blue Atmosphere: 안개 면 + 떠 있는 UI 카드 묶음 ================= -->
-    <div v-else id="hero-top" class="l-on-dark l-grain relative isolate -mt-16 overflow-hidden pt-16">
+    <div v-else id="hero-top" class="l-on-dark l-grain relative isolate overflow-hidden">
       <div class="pointer-events-none absolute inset-0 -z-10 bg-[var(--l-night)]" aria-hidden="true">
         <div class="absolute -right-[10%] -top-[20%] h-[900px] w-[900px] rounded-full bg-[radial-gradient(closest-side,#9dbbff,rgba(157,187,255,0))] opacity-30" />
         <div class="absolute -bottom-[30%] left-[15%] h-[700px] w-[1100px] rounded-full bg-[radial-gradient(closest-side,rgba(59,114,255,.75),rgba(59,114,255,0))] opacity-55" />
@@ -129,10 +129,10 @@ const stats = [
     <!-- 고객사 로고 띠 -->
     <div class="relative border-b l-line" :class="'bg-[var(--l-bg)]'" aria-label="바로빌을 이용하는 고객사">
       <ul v-if="c === 'b'" class="bb-container grid grid-cols-3 sm:grid-cols-6">
-        <li v-for="(l, i) in main.logos.items" :key="l" class="grid h-20 place-items-center text-[15px] font-extrabold tracking-[-0.02em] l-ink-3" :class="[(i % 6) !== 5 && 'sm:border-r', i < 6 && 'border-b', 'l-line']">{{ l }}</li>
+        <li v-for="(l, i) in main.logos.items.slice(0, 12)" :key="l" class="grid h-20 place-items-center text-[15px] font-extrabold tracking-[-0.02em] l-ink-3" :class="[(i % 6) !== 5 && 'sm:border-r', i < 6 && 'border-b', 'l-line']">{{ l }}</li>
       </ul>
-      <div v-else class="relative h-24 overflow-hidden [mask-image:linear-gradient(90deg,transparent,#000_10%,#000_90%,transparent)]">
-        <ul class="flex h-full w-max items-center gap-20 pr-20 [animation:bb-marquee_70s_linear_infinite]">
+      <div v-else class="relative h-24 overflow-hidden [mask-image:linear-gradient(90deg,transparent,#000_8%,#000_92%,transparent)]">
+        <ul class="flex h-full w-max items-center gap-20 pr-20 [animation:bb-marquee_80s_linear_infinite] motion-reduce:[animation:none]">
           <li v-for="(l, i) in [...main.logos.items, ...main.logos.items]" :key="i" class="whitespace-nowrap text-[19px] font-extrabold tracking-[-0.02em] l-ink-3 opacity-70" :aria-hidden="i >= main.logos.items.length">{{ l }}</li>
         </ul>
       </div>

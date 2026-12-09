@@ -8,7 +8,7 @@
  */
 const props = defineProps<{ kind: string; title?: string; metric?: string; label?: string; note?: string }>()
 const aria = computed(() => props.kind === 'stability' ? `${props.label} ${props.metric}${props.note ? ` (${props.note})` : ''}`
-  : props.kind === 'cost' ? '기본료·도입비·유지보수비 비교 막대 — 바로빌 0원' : '문서·OpenAPI·SDK·REST API·SOAP API·테스트 환경으로 연동 코드 작성')
+  : props.kind === 'cost' ? '월 이용 비용 비교 막대(바로빌 · A사 · B사, 금액 없음) — 바로빌 도입비·기본료·유지보수비 0원' : '문서·OpenAPI·SDK·REST API·SOAP API·테스트 환경으로 연동 코드 작성')
 const pct = 0.933
 const R = 92
 const circ = 2 * Math.PI * R
@@ -60,13 +60,16 @@ const circ = 2 * Math.PI * R
 
     <!-- ③ 비용 경쟁력 -->
     <div v-else class="g-win absolute -bottom-6 -right-6 left-[16%] top-[30%] !rounded-[14px] p-5 pr-10" aria-hidden="true" data-pop style="--pd: 150ms">
-      <p class="text-[13px] font-medium text-[#475467]">기본료·도입비·유지보수비</p>
+      <!-- 와이어프레임 3-1: 제목 '월 이용 비용 비교' · 막대 3행(금액 없음, 바로빌만 강조) · 바로빌 막대 아래 0원 3항목. 연출 비율 28.7 : 57 : 100(실제 요금 비율 아님) -->
+      <p class="text-[13px] font-medium text-[#475467]">{{ label || '월 이용 비용 비교' }}</p>
       <div class="relative mt-4 space-y-3 pl-12">
         <span class="absolute bottom-0 left-11 top-0 w-px bg-[#d5dceb]" />
-        <div v-for="(b, j) in [{ t: '바로빌', w: 30 }, { t: 'A사', w: 64 }, { t: 'B사', w: 98 }]" :key="b.t" class="relative flex h-7 items-center gap-2">
-          <span class="absolute -left-12 w-10 text-[12px] font-bold" :class="j === 0 ? 'text-[#1d4fd8]' : 'text-[#667085]'">{{ b.t }}</span>
-          <span class="block h-full rounded-r-[6px]" :class="j === 0 ? 'g-hi' : 'bg-[#dde3f0]'" :style="{ width: `${b.w}%`, '--gd': `${300 + j * 120}ms` }" data-grow />
-          <span v-if="j === 0" class="text-[13px] font-extrabold text-[#1d4fd8]">0원</span>
+        <div v-for="(b, j) in [{ t: '바로빌', w: 28.7 }, { t: 'A사', w: 57 }, { t: 'B사', w: 100 }]" :key="b.t" class="relative">
+          <div class="flex h-7 items-center">
+            <span class="absolute -left-12 w-10 text-[12px] font-bold" :class="j === 0 ? 'text-[#1d4fd8]' : 'text-[#667085]'">{{ b.t }}</span>
+            <span class="block h-full rounded-r-[6px]" :class="j === 0 ? 'g-hi' : 'bg-[#dde3f0]'" :style="{ width: `${b.w}%`, '--gd': `${300 + j * 120}ms` }" data-grow />
+          </div>
+          <p v-if="j === 0" class="mt-1.5 flex flex-wrap gap-1"><span v-for="z in ['도입비 0원', '기본료 0원', '유지보수비 0원']" :key="z" class="rounded-[4px] bg-[#e3edff] px-1.5 py-0.5 text-[11px] font-bold text-[#1d4fd8]">{{ z }}</span></p>
         </div>
       </div>
     </div>
