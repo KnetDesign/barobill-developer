@@ -59,3 +59,4 @@ Figma에서 SVG를 열려면 PC에 **Pretendard**, **JetBrains Mono**(터미널 
 | name | 내용 | 상태 |
 |---|---|---|
 | docs-ai | API 문서 화면 + AI 터미널 + 후기 카드 | 레퍼런스 재구성(스타일 기준) |
+| rest-ai-terminal | REST API 문서(세금계산서 등록) + AI로 열기 → AI 터미널 코드 생성 | 캡처 기반 1차안 (2026-12-09) |

@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<!--
+  name: rest-ai-terminal
+  size: 1000x640 (1x 설계 단위, PNG는 2x로 내보냄)
+  원본: 사용자 캡처(REST API 문서 + AI Terminal, 2026-12-09) → 키트 스타일로 재구성
+  모션 미리보기: 파일 주소 뒤에 ?motion=1
+-->
+<title>rest-ai-terminal</title>
+<link rel="stylesheet" href="../kit/kit.css">
+<script>if (location.search.includes('motion=1')) document.documentElement.classList.add('motion')</script>
+</head>
+<body>
+<div class="gfx" id="rest-ai-terminal" style="width:1000px;height:640px">
+
+  <!-- 1. REST API 문서 카드 -->
+  <div class="card" data-layer="docs-window" data-motion="rise" style="left:40px;top:24px;width:640px;height:480px">
+    <div class="win-head" data-layer="header">
+      <svg data-layer="logo" viewBox="0 0 281 57" style="position:absolute;left:20px;top:17px;height:14px;width:69px;color:var(--g-ink-700)" fill="none"><path d="M5.61942 36.66C2.40833 36.66 0 33.9841 0 31.0406V5.61941C0 2.40832 2.67592 0 5.61942 0C8.56292 0 11.2388 2.67591 11.2388 5.61941V31.0406C11.2388 34.2517 8.56292 36.66 5.61942 36.66Z" fill="#0033A1"/>
+<path d="M5.61861 56.4619C3.74547 56.4619 1.87233 55.3915 0.801969 53.5184C-0.803578 50.8424 0.266784 47.3638 2.9427 45.7582L25.1528 32.9138C27.8287 31.3083 31.3074 32.3787 32.9129 35.0546C34.5184 37.7305 33.4481 41.2092 30.7722 42.8147L8.5621 55.6591C7.75933 56.1943 6.68897 56.4619 5.61861 56.4619Z" fill="#00AEFF"/>
+<path d="M44.955 33.7163C43.8847 33.7163 43.0819 33.7163 42.0115 32.9135L19.8015 20.0691C17.1255 18.4636 16.0552 14.9849 17.6607 12.309C19.2663 9.63309 22.745 8.56272 25.4209 10.1683L47.6309 23.0126C50.3069 24.6182 51.3772 28.0969 49.7717 30.7728C48.7013 32.6459 46.8282 33.7163 44.955 33.7163Z" fill="#3369E7"/>
+<g fill="currentColor">
+<path d="M119.876 22.1933C122.5 22.1933 125.495 22.6782 125.495 26.5005C125.495 29.524 122.643 29.9804 117.566 30.5223C112.745 31.0072 110.035 31.8344 108.21 33.3747C106.584 34.7724 105.785 36.712 105.785 39.2792C105.785 44.5276 109.408 47.6367 115.455 47.6367C119.591 47.6367 122.928 46.4387 125.124 44.1568L125.78 43.5007L125.837 44.4135C125.895 45.1551 126.037 45.9538 126.294 46.8666H133.596C132.883 45.0696 132.797 42.0175 132.797 41.0477V25.5592C132.797 20.3108 128.576 17.658 120.275 17.658C111.975 17.658 107.268 20.9098 106.755 26.6431H114.086C114.485 23.6766 116.396 22.2219 119.876 22.2219V22.1933ZM118.507 43.0444C114.941 43.0444 113.116 41.6467 113.116 38.9084C113.116 35.1147 116.567 34.3731 120.104 33.9452C122.785 33.6029 124.126 33.2321 124.811 32.6331L125.495 32.0056V36.0275C125.495 40.5628 123.014 43.0444 118.507 43.0444Z"/>
+<path d="M141.926 46.838H149.256V34.0593C149.256 27.6699 152.166 24.2756 157.671 24.2756C158.555 24.2756 159.411 24.3326 160.181 24.4752V17.8006C159.81 17.715 159.382 17.601 158.812 17.601C154.961 17.601 151.224 20.054 149.741 23.5625L149.627 23.8192H148.828V18.3996H141.897V46.8095L141.926 46.838Z"/>
+<path d="M179.149 17.601C170.107 17.601 164.259 23.5054 164.259 32.6331C164.259 41.7608 170.107 47.6082 179.149 47.6082C188.191 47.6082 194.096 41.7322 194.096 32.6331C194.096 23.5339 188.22 17.601 179.149 17.601ZM179.149 42.3598C174.328 42.3598 171.59 38.8228 171.59 32.6331C171.59 26.4434 174.328 22.8494 179.092 22.8494C183.855 22.8494 186.765 26.3293 186.765 32.6331C186.765 38.9369 183.998 42.3598 179.149 42.3598Z"/>
+<path d="M209.099 43.301C211.809 46.239 214.433 47.6082 218.997 47.6082C224.93 47.6082 231.205 42.9588 231.205 32.576C231.205 22.1933 225.244 17.6009 219.368 17.6009C215.489 17.6009 211.381 19.1698 209.641 21.7654L209.527 21.9366V5.13596H202.196V46.8095H209.099V43.301ZM216.544 42.3598C212.094 42.3598 209.213 38.5375 209.213 32.6331C209.213 26.7286 212.066 22.8493 216.487 22.8493C220.908 22.8493 223.875 26.586 223.875 32.6331C223.875 38.6802 220.994 42.3598 216.544 42.3598Z"/>
+<path d="M76.9761 43.301C79.6859 46.239 82.3101 47.6082 86.8739 47.6082C92.8069 47.6082 99.0822 42.9588 99.0822 32.576C99.0822 22.1933 93.1207 17.6009 87.2447 17.6009C83.3655 17.6009 79.258 19.1698 77.5181 21.7654L77.404 21.9366V5.13596H70.0733V46.8095H76.9761V43.301ZM84.4209 42.3598C79.9711 42.3598 77.0902 38.5375 77.0902 32.6331C77.0902 26.7286 79.9426 22.8493 84.3638 22.8493C88.785 22.8493 91.7515 26.586 91.7515 32.6331C91.7515 38.6802 88.8706 42.3598 84.4209 42.3598Z"/>
+<path d="M239.392 46.8377H246.723V18.4279H239.392V46.8377Z"/>
+<path d="M256.192 46.838H263.523V5.13596H256.192V46.8095V46.838Z"/>
+<path d="M272.964 46.838H280.295V5.13596H272.964V46.8095V46.838Z"/>
+</g>
+<path d="M243.071 3.9664C240.476 3.9664 238.393 6.04865 238.393 8.58729C238.393 11.1259 240.504 13.2082 243.071 13.2082C245.638 13.2082 247.749 11.1259 247.749 8.58729C247.749 6.04865 245.638 3.9664 243.071 3.9664Z" fill="#3B72FF"/></svg>
+      <span class="t t-body" style="left:98px;--cy:24px;color:var(--g-ink-700)">개발자 문서</span>
+    </div>
+    <div data-layer="tabs" style="position:absolute;left:0;right:0;top:48px;height:38px;border-bottom:1px solid var(--g-line-200)"></div>
+    <span class="t t-body" style="left:20px;--cy:67px;font-size:12px;color:var(--g-ink-400)">가이드</span>
+    <span class="t t-body t-active" style="left:72px;--cy:67px;font-size:12px">REST API</span>
+    <div data-layer="tab-indicator" style="position:absolute;left:66px;top:84px;width:64px;height:2px;background:var(--g-brand-500)"></div>
+    <span class="t t-body" style="left:148px;--cy:67px;font-size:12px;color:var(--g-ink-400)">SOAP API</span>
+
+    <!-- 사이드바 -->
+    <div data-layer="sidebar" style="position:absolute;left:0;top:86px;width:182px;bottom:0;border-right:1px solid var(--g-line-200)"></div>
+    <div data-layer="select" style="position:absolute;left:15px;top:100px;width:152px;height:30px;border:1px solid var(--g-line-300);border-radius:6px;background:var(--g-surface)"></div>
+    <span class="t" style="left:26px;--cy:115px;font-size:12px;font-weight:600;color:var(--g-ink-900)">세금계산서</span>
+    <svg data-layer="chevron" viewBox="0 0 16 16" style="position:absolute;left:143px;top:108px;width:14px;height:14px" fill="none"><path d="M4 6L8 10L12 6" stroke="#5F6A79" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    <span class="t t-group" style="left:15px;--cy:150px;font-size:12px">REST API 공통</span>
+    <span class="t t-body" style="left:23px;--cy:172px;font-size:12px">개요</span>
+    <span class="t t-body" style="left:23px;--cy:194px;font-size:12px">인증</span>
+    <span class="t t-body" style="left:23px;--cy:216px;font-size:12px">오류 코드</span>
+    <div style="position:absolute;left:15px;top:232px;width:150px;height:1px;background:var(--g-line-200)"></div>
+    <span class="t t-group" style="left:15px;--cy:252px;font-size:12px">세금계산서 안내</span>
+    <span class="t t-body" style="left:23px;--cy:274px;font-size:12px">개요</span>
+    <span class="t t-body" style="left:23px;--cy:296px;font-size:12px">세금계산서 발급하기</span>
+    <div style="position:absolute;left:15px;top:312px;width:150px;height:1px;background:var(--g-line-200)"></div>
+    <span class="t t-group" style="left:15px;--cy:332px;font-size:12px">API 레퍼런스</span>
+    <span class="t t-body" style="left:23px;--cy:354px;font-size:12px;font-weight:600;color:var(--g-ink-700)">등록</span>
+    <div class="chip-active" style="left:15px;top:366px;width:152px;height:24px"></div>
+    <span class="t t-body t-active" style="left:23px;--cy:378px;font-size:12px">정발급 세금계산서 등록</span>
+    <span class="t t-body" style="left:23px;--cy:402px;font-size:12px">정발급 세금계산서 등록 + 발급</span>
+    <span class="t t-body" style="left:23px;--cy:426px;font-size:12px">역발행 세금계산서 등록</span>
+    <span class="t t-body" style="left:23px;--cy:450px;font-size:12px">위수탁 세금계산서 등록</span>
+
+    <!-- 본문 -->
+    <span class="t t-meta" style="left:204px;--cy:108px">REST API › 세금계산서 › 등록</span>
+    <span class="t t-title" style="left:204px;--cy:132px">정발급 세금계산서 등록</span>
+    <div class="btn-dark" data-layer="ai-button" data-motion="pop" data-delay="2" style="left:528px;top:116px;width:88px;height:28px"></div>
+    <svg viewBox="0 0 24 24" data-motion="pop" data-delay="2" style="position:absolute;left:540px;top:124px;width:12px;height:12px;color:#FFFFFF" fill="none"><path d="M12 2C12.7 7.3 16.7 11.3 22 12C16.7 12.7 12.7 16.7 12 22C11.3 16.7 7.3 12.7 2 12C7.3 11.3 11.3 7.3 12 2Z" fill="currentColor"/><path d="M19.5 1.5C19.8 3.4 20.6 4.2 22.5 4.5C20.6 4.8 19.8 5.6 19.5 7.5C19.2 5.6 18.4 4.8 16.5 4.5C18.4 4.2 19.2 3.4 19.5 1.5Z" fill="currentColor"/></svg>
+    <span class="t" data-motion="pop" data-delay="2" style="left:558px;--cy:130px;font-size:12px;font-weight:700;color:#FFFFFF">AI로 열기</span>
+    <div class="chip-active" data-layer="method" style="left:204px;top:156px;width:38px;height:18px;border-radius:4px"></div>
+    <span class="t" style="left:211px;--cy:165px;font-size:10px;font-weight:700;color:var(--g-brand-700)">POST</span>
+    <span class="t" style="left:250px;--cy:165px;font-family:var(--g-mono);font-size:11px;color:var(--g-ink-500);letter-spacing:0">/api/v1/taxinvoices/normal</span>
+    <div style="position:absolute;left:204px;top:190px;width:412px;height:1px;background:var(--g-line-200)"></div>
+
+    <span class="t" style="left:204px;--cy:211px;font-size:14px;font-weight:700;color:var(--g-ink-900)">Header</span>
+    <div class="table" data-layer="header-params" style="left:204px;top:226px;width:412px;height:133px">
+      <div class="table-row" style="top:0;height:44px"></div>
+      <div class="table-row" style="top:44px;height:44px"></div>
+      <span class="t" data-layer="param" style="left:12px;--cy:20px;font-size:12px;font-weight:700;color:var(--g-ink-900)">Authorization<span style="margin-left:8px;font-size:10px;font-weight:400;color:var(--g-ink-400)">string · Bearer {REST API 키}</span><span style="margin-left:8px;font-size:10px;font-weight:600;color:var(--g-brand-700)">필수</span></span>
+      <div class="skel" style="left:12px;top:31px;width:250px"></div>
+      <span class="t" data-layer="param" style="left:12px;--cy:64px;font-size:12px;font-weight:700;color:var(--g-ink-900)">Barobill-User-Id<span style="margin-left:8px;font-size:10px;font-weight:400;color:var(--g-ink-400)">string · ≤ 20</span><span style="margin-left:8px;font-size:10px;font-weight:600;color:var(--g-brand-700)">필수</span></span>
+      <div class="skel" style="left:12px;top:75px;width:210px"></div>
+      <span class="t" data-layer="param" style="left:12px;--cy:108px;font-size:12px;font-weight:700;color:var(--g-ink-900)">Barobill-Error-Mode<span style="margin-left:8px;font-size:10px;font-weight:400;color:var(--g-ink-400)">string · enum</span></span>
+      <div class="skel" style="left:12px;top:119px;width:230px"></div>
+    </div>
+    <span class="t" style="left:204px;--cy:384px;font-size:14px;font-weight:700;color:var(--g-ink-900)">Request Body</span>
+    <span class="t t-meta" style="left:304px;--cy:385px;font-family:var(--g-mono);font-size:10px;letter-spacing:0">application/json</span>
+    <div class="table" data-layer="body-params" style="left:204px;top:400px;width:412px;height:56px">
+      <span class="t" data-layer="param" style="left:12px;--cy:20px;font-size:12px;font-weight:700;color:var(--g-ink-900)">mgtKey<span style="margin-left:8px;font-size:10px;font-weight:400;color:var(--g-ink-400)">string · ≤ 100</span><span style="margin-left:8px;font-size:10px;font-weight:600;color:var(--g-brand-700)">필수</span></span>
+      <div class="skel" style="left:12px;top:31px;width:280px"></div>
+    </div>
+  </div>
+
+  <!-- 2. 연결 화살표: AI로 열기 → 터미널 -->
+  <svg data-layer="connector" data-motion="pop" data-delay="3" viewBox="0 0 100 80" style="position:absolute;left:600px;top:170px;width:100px;height:80px" fill="none">
+    <path d="M14 4C14 44 78 30 78 70" stroke="#3B72FF" stroke-width="1.5" stroke-linecap="round" stroke-dasharray="4 4"/>
+    <path d="M72 64L78 71L84 64" stroke="#3B72FF" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+  </svg>
+
+  <!-- 3. AI 터미널 -->
+  <div class="card card--night" data-layer="ai-terminal" data-motion="rise" data-delay="3" style="left:430px;top:248px;width:530px;height:318px">
+    <div class="term-head" style="height:38px">
+      <div class="dot" style="left:16px;top:15.5px"></div>
+      <div class="dot" style="left:30px;top:15.5px"></div>
+      <div class="dot" style="left:44px;top:15.5px"></div>
+    </div>
+    <span class="t" style="left:66px;--cy:19px;font-size:12px;font-weight:600;color:var(--g-night-text)">AI Terminal</span>
+    <span class="t t-mono" data-motion="type" data-delay="4" style="left:20px;--cy:62px"><span style="color:var(--g-night-dim)">›</span> llms.txt를 읽어 API 연동 코드를 작성해줘.</span>
+    <span class="t t-mono" data-motion="type" data-delay="5" style="left:32px;--cy:86px;color:var(--g-night-accent)"><span style="color:var(--g-ok)">✓</span> llms.txt 읽는 중…</span>
+    <span class="t t-mono" data-motion="type" data-delay="6" style="left:32px;--cy:106px;color:var(--g-night-accent)"><span style="color:var(--g-ok)">✓</span> 바로빌 API 스펙 분석 중…</span>
+    <span class="t t-mono" data-motion="type" data-delay="7" style="left:32px;--cy:126px;color:var(--g-night-accent)"><span style="color:var(--g-ok)">✓</span> 정발급 세금계산서 등록 코드 생성 중…</span>
+
+    <div data-layer="code-block" data-motion="rise" data-delay="8" style="position:absolute;left:20px;top:144px;width:490px;height:158px;border:1px solid var(--g-night-line);border-radius:8px">
+      <div style="position:absolute;left:0;right:0;top:0;height:30px;border-bottom:1px solid var(--g-night-line)"></div>
+      <span class="t" style="left:14px;--cy:15px;font-size:11px;font-weight:500;color:var(--g-night-dim)">Python</span>
+      <span class="t t-mono" style="left:14px;--cy:48px;font-size:11px"><span style="color:var(--g-night-accent)">import</span> requests</span>
+      <span class="t t-mono" style="left:14px;--cy:68px;font-size:11px">url = <span style="color:var(--g-ok)">"https://open-api.dev.barobill.co.kr/api/v1/taxinvoices/normal"</span></span>
+      <span class="t t-mono" style="left:14px;--cy:90px;font-size:11px">headers = {</span>
+      <span class="t t-mono" style="left:40px;--cy:108px;font-size:11px"><span style="color:var(--g-ok)">"Authorization"</span>: <span style="color:var(--g-ok)">"Bearer {REST_API_KEY}"</span>,</span>
+      <span class="t t-mono" style="left:40px;--cy:126px;font-size:11px"><span style="color:var(--g-ok)">"Barobill-User-Id"</span>: <span style="color:var(--g-ok)">"{USER_ID}"</span></span>
+      <span class="t t-mono" style="left:14px;--cy:144px;font-size:11px">}</span>
+    </div>
+  </div>
+
+  <!-- 4. AI 배지 -->
+  <div data-layer="ai-badge" data-motion="pop" data-delay="5" style="position:absolute;left:908px;top:222px;width:48px;height:48px;border-radius:50%;background:var(--g-brand-500);box-shadow:var(--g-shadow-card)"></div>
+  <svg data-motion="pop" data-delay="5" viewBox="0 0 24 24" style="position:absolute;left:921px;top:235px;width:22px;height:22px;color:#FFFFFF" fill="none"><path d="M12 2C12.7 7.3 16.7 11.3 22 12C16.7 12.7 12.7 16.7 12 22C11.3 16.7 7.3 12.7 2 12C7.3 11.3 11.3 7.3 12 2Z" fill="currentColor"/><path d="M19.5 1.5C19.8 3.4 20.6 4.2 22.5 4.5C20.6 4.8 19.8 5.6 19.5 7.5C19.2 5.6 18.4 4.8 16.5 4.5C18.4 4.2 19.2 3.4 19.5 1.5Z" fill="currentColor"/></svg>
+
+</div>
+</body>
+</html>
