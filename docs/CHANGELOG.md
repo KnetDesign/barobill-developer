@@ -1,5 +1,11 @@
 # CHANGELOG
 
+## v0.3 — 2026-12-09
+- 레퍼런스 8개 사이트 실측 벤치마크 → `docs/design/MAIN_BENCHMARK.md`
+- 메인 시안 v7 A/B(`design-explorations/build-v7.mjs`): 타입·여백·라운드·층 재정의, 결함 3건 수정, 02-3 이미지 제안, WCAG AA 대비 전체 통과
+- Figma 작업공간 `gWL2gDtKdFYdEIMMVUre6n`에 v7 A(3:2)·B(4:2) 1440 임포트
+- 결정: 사이트 다크모드는 문서 페이지에만 적용
+
 ## v0.2 — 2026-11-27
 - 공식 barobill developers 로고 SVG 적용(Figma 사이트리뉴얼 파일 Cover)
 - 브랜드 팔레트를 공식 로고 컬러 기반으로 교체(tokens v0.2.0)
