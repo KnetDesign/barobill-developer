@@ -138,7 +138,7 @@ function page(k) {
       <div class="cc"><small>고객센터</small><b>1544-9256</b><span>이메일 barobill@knetbiz.com</span><span>운영시간 평일 09:00~18:00(점심 12:00~13:00) / 주말·공휴일 제외</span></div></div>
     <div class="fbk biz"><p>(주)케이넷 · 대표 이천호 · 사업자등록번호 416-81-38772 · 통신판매업신고 제2010-75호</p><p>광주광역시 북구 첨단과기로208번길 43-22, B1901~1903 (오룡동, 와이어스파크(지식산업센터))</p><small>© 2026 BAROBILL (KNET Co., Ltd.) All rights reserved.</small></div></div></footer>`
 
-  return `<!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=1440"><title>Main v7.1 ${t.name}</title><style>${css(t, A)}</style></head><body class="k${k}">${gnb}${hero}${why}${s21}${s22}${s23}${s24}${s03}${s04}${s05}${s06}${foot}</body></html>`
+  return `<!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=1440"><title>Main v7.2 ${t.name}</title><style>${css(t, A)}</style></head><body class="k${k}">${gnb}${hero}${why}${s21}${s22}${s23}${s24}${s03}${s04}${s05}${s06}${foot}</body></html>`
 }
 
 function css(t, A) {
@@ -347,6 +347,9 @@ footer{background:#f6f7f9}
 .feat{align-items:flex-end}.qg{position:absolute;left:40px;top:8px;font-size:160px;line-height:160px;font-weight:800;color:rgba(255,255,255,.12)}.wm{position:absolute;right:40px;top:40px;font-size:15px;font-weight:800;letter-spacing:.08em;color:rgba(255,255,255,.75);padding:10px 14px;border-radius:10px;box-shadow:inset 0 0 0 1px rgba(255,255,255,.2)}
 .pb>div svg,.pt svg{width:28px;height:28px;padding:6px;border-radius:10px;background:${A ? '#edf2fc' : '#e8f0ff'};color:${accent};box-sizing:content-box}
 .hz .g1{background:radial-gradient(ellipse at 50% 75%,${A ? 'rgba(64,110,210,.55)' : t.glow1},transparent 65%)}
+/* R4: 02-1 A판 패널을 명세대로 '연한 면 + 흰 카드 + 회색조 선'으로 — 다크 블록 3연속의 무게 완화, 대비로 시선 집중 */
+${A ? `.pnl{background:linear-gradient(165deg,#f4f7fc,#e6ecf6);border:0}.pnl::before{background-image:linear-gradient(rgba(15,35,80,.05) 1px,transparent 1px),linear-gradient(90deg,rgba(15,35,80,.05) 1px,transparent 1px)}
+.pl path{stroke:#b9c4d6}.pt,.pb>div{box-shadow:0 0 0 1px rgba(14,21,37,.06),0 16px 32px -18px rgba(14,21,37,.25)}` : ''}
 /* 접근성: 포커스 링(문서 전역 규칙과 동일) */
 a:focus-visible,button:focus-visible,.btn:focus-visible{outline:2px solid ${accent};outline-offset:3px}
 `
