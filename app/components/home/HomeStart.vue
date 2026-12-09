@@ -17,7 +17,7 @@ const steps = [
         </div>
         <p class="text-[16px] leading-[26px] text-white/80 lg:col-span-5">파트너 등록하면 테스트·운영 인증키가 바로 발급됩니다. 연동 상담이 필요하시면 운영팀이 신속하게 도와드립니다.</p>
       </div>
-      <ol class="mt-12 grid gap-4 md:mt-14 md:grid-cols-3 md:gap-5">
+      <ol data-reveal class="mt-12 grid gap-4 md:mt-14 md:grid-cols-3 md:gap-5">
         <li v-for="(s, i) in steps" :key="s.t" class="relative rounded-2xl bg-white/12 p-6 text-center ring-1 ring-white/20 backdrop-blur-sm md:p-8">
           <span class="mx-auto grid size-10 place-items-center rounded-full bg-white text-[15px] font-bold text-[#2962ff]">{{ i + 1 }}</span>
           <p class="mt-5 text-[18px] font-bold leading-[28px]">{{ s.t }}</p>

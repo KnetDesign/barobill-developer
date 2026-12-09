@@ -9,7 +9,7 @@ const items = [
 <template>
   <section id="m02" class="bb-section bg-default" aria-labelledby="m02-title">
     <div class="bb-container">
-      <div class="grid gap-4 lg:grid-cols-12 lg:items-end lg:gap-8">
+      <div data-reveal class="grid gap-4 lg:grid-cols-12 lg:items-end lg:gap-8">
         <div class="lg:col-span-7">
           <p class="text-eyebrow text-accent">WHY BAROBILL</p>
           <h2 id="m02-title" class="mt-3 text-h2">기업이 원하는 API,<br>바로빌을 선택하는 이유 3가지</h2>
@@ -18,9 +18,9 @@ const items = [
       </div>
 
       <ul class="mt-12 grid gap-8 md:mt-14 md:grid-cols-3 md:gap-6 lg:gap-8">
-        <li v-for="(it, i) in items" :key="it.t">
+        <li v-for="(it, i) in items" :key="it.t" data-reveal :data-reveal-delay="i + 1">
           <a :href="it.to" class="group block focus-visible:outline-offset-4" :aria-label="it.t">
-            <div class="why-card relative aspect-[6/5] overflow-hidden rounded-2xl p-6 text-white transition-transform duration-300 ease-out-soft group-hover:-translate-y-1 lg:p-7">
+            <div class="why-card relative aspect-[6/5] overflow-hidden rounded-2xl p-6 text-white transition-transform duration-300 ease-out-soft group-hover:-translate-y-1 group-hover:shadow-[0_24px_48px_-20px_rgba(29,69,178,.55)] lg:p-7">
               <p class="relative z-10 text-[18px] font-bold leading-[28px]">{{ it.t }}</p>
 
               <!-- 1 운영 안정성 -->
@@ -28,7 +28,7 @@ const items = [
                 <p class="relative z-10 mt-5 text-[44px] font-extrabold leading-none tracking-[-0.03em] lg:text-[52px]">93.3<span class="text-[24px]">%</span></p>
                 <p class="relative z-10 mt-2 text-[14px] text-white/80">2009년 연동 고객 유지율<ConfirmTag label="02-1 표현과 통일 · 법무 확인" /></p>
                 <p class="absolute bottom-6 left-6 z-10 text-[12px] text-white/60 lg:left-7">2026년 11월 조사 기준</p>
-                <svg class="absolute -bottom-16 -right-12 size-56 lg:size-64" viewBox="0 0 120 120" aria-hidden="true"><circle cx="60" cy="60" r="44" fill="none" stroke="rgba(255,255,255,.14)" stroke-width="22" /><circle cx="60" cy="60" r="44" fill="none" stroke="rgba(229,236,255,.9)" stroke-width="22" stroke-dasharray="258 277" transform="rotate(-90 60 60)" /></svg>
+                <svg class="absolute -bottom-10 -right-8 size-48 lg:size-56" viewBox="0 0 120 120" aria-hidden="true"><defs><linearGradient id="rg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#e5ecff" /><stop offset="1" stop-color="#6d94ff" /></linearGradient></defs><circle cx="60" cy="60" r="46" fill="none" stroke="rgba(255,255,255,.12)" stroke-width="8" /><circle cx="60" cy="60" r="46" fill="none" stroke="url(#rg)" stroke-width="8" stroke-linecap="round" stroke-dasharray="270 289" transform="rotate(-90 60 60)" style="filter:drop-shadow(0 0 8px rgba(165,189,255,.7))" /><circle cx="60" cy="60" r="30" fill="none" stroke="rgba(255,255,255,.08)" stroke-width="1" /></svg>
               </template>
 
               <!-- 2 연동 편의성: 요청 → 인증키 → 테스트 흐름 -->

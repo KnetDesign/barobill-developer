@@ -18,7 +18,7 @@ const groups = [
       <h2 id="m03-title" class="mt-3 text-h2">우리 회사에 필요한 API,<br class="lg:hidden"> 업무 목적에 맞게 선택하세요</h2>
       <div v-for="g in groups" :key="g.title" class="mt-12">
         <h3 class="text-[20px] font-bold leading-[30px] text-highlighted">{{ g.title }}</h3>
-        <ul class="mt-5 grid gap-4 md:grid-cols-3 md:gap-5">
+        <ul data-reveal class="mt-5 grid gap-4 md:grid-cols-3 md:gap-5">
           <li v-for="it in g.items" :key="it.t">
             <NuxtLink :to="it.to" class="group flex h-full flex-col rounded-2xl border border-default bg-default p-6 transition-[border-color,box-shadow,transform] duration-200 hover:-translate-y-0.5 hover:border-accent-line hover:shadow-[0_16px_32px_-20px_rgba(18,43,112,.35)] lg:p-7">
               <span class="grid size-10 place-items-center rounded-xl bg-accent-soft text-accent"><UIcon :name="it.icon" class="size-5" /></span>

@@ -15,18 +15,22 @@ const smalls = [
         <h2 id="m04-title" class="mt-3 text-h2">고객이 직접 경험한 효과를<br>도입 사례로 확인하세요<ConfirmTag label="고객사 게재 동의 · 도입 연도 · 사진 사용 동의 확인" /></h2>
       </div>
       <div class="mt-12 grid gap-6 lg:grid-cols-12 lg:gap-8">
-        <NuxtLink to="/support/customers" class="group flex flex-col overflow-hidden rounded-2xl border border-default bg-muted lg:col-span-7">
-          <div class="relative aspect-[16/7] overflow-hidden bg-[linear-gradient(140deg,#1d45b2,#0b1b47)]">
-            <span class="absolute inset-0 grid place-items-center text-[13px] text-white/60 transition-transform duration-500 group-hover:scale-[1.03]">고객 인터뷰 사진 · 실제 이미지 수급 후 교체</span>
+        <NuxtLink data-reveal to="/support/customers" class="group flex flex-col overflow-hidden rounded-2xl border border-default bg-muted lg:col-span-7">
+          <!-- 고객 이미지 자리: 사진 수급 전에도 완성된 면으로 보이도록 (사진이 들어오면 img로 교체) -->
+          <div class="relative aspect-[16/7] overflow-hidden">
+            <div class="absolute inset-0 bg-[radial-gradient(at_80%_20%,#6d94ff_0,transparent_50%),radial-gradient(at_10%_90%,#122b70_0,transparent_55%),linear-gradient(140deg,#2354db,#0b1b47)] transition-transform duration-700 ease-out-soft group-hover:scale-[1.04]" />
+            <span class="absolute left-8 top-1/2 -translate-y-1/2 select-none text-[120px] font-black leading-none text-white/10" aria-hidden="true">“</span>
+            <span class="absolute bottom-6 right-8 text-[28px] font-black tracking-[.18em] text-white/85">W CONCEPT</span>
+            <span class="absolute left-6 top-5 rounded-full bg-white/15 px-3 py-1 text-[12px] font-semibold text-white backdrop-blur">이커머스 · 패션 플랫폼</span>
           </div>
           <div class="flex flex-1 flex-col p-6 lg:p-8">
             <p class="text-[18px] font-bold leading-[28px] text-highlighted lg:text-[20px] lg:leading-[30px]">{{ feature.q }}</p>
             <p class="mt-auto pt-6 text-[13px] text-muted">{{ feature.c }} · {{ feature.i }}<br>도입 시기 {{ feature.y }}</p>
           </div>
         </NuxtLink>
-        <div class="grid gap-6 lg:col-span-5 lg:gap-8">
+        <div data-reveal data-reveal-delay="1" class="grid gap-6 lg:col-span-5 lg:gap-8">
           <NuxtLink v-for="c in smalls" :key="c.c" to="/support/customers" class="flex flex-col rounded-2xl border border-default bg-default p-6 transition-[border-color,box-shadow] hover:border-accented hover:shadow-[0_8px_24px_-16px_rgba(18,43,112,.3)] lg:p-8">
-            <p class="text-[16px] font-semibold leading-[25px] text-highlighted">{{ c.q }}</p>
+            <UIcon name="i-tabler-quote" class="size-6 text-accent" /><p class="mt-3 text-[16px] font-semibold leading-[25px] text-highlighted">{{ c.q }}</p>
             <p class="mt-auto pt-6 text-[13px] text-muted">{{ c.c }} · {{ c.i }}<br>도입 시기 {{ c.y }}</p>
           </NuxtLink>
         </div>

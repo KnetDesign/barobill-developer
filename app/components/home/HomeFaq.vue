@@ -9,19 +9,19 @@ const items = [
 </script>
 
 <template>
-  <section class="bb-section bg-default pt-0" aria-labelledby="m05-title">
-    <div class="bb-container">
-      <div class="grid gap-8 lg:grid-cols-12 lg:gap-8">
-        <div class="lg:col-span-4">
-          <p class="text-eyebrow text-accent">자주 묻는 질문</p>
-          <h2 id="m05-title" class="mt-4 text-h2">시작하기 전에<br class="max-lg:hidden"> 많이 묻는 것</h2>
-          <ULink to="/support/faq" class="group mt-6 inline-flex items-center gap-1 text-body font-bold text-default hover:text-accent">질문 전체 보기 <UIcon name="i-tabler-arrow-right" class="size-4 transition-transform group-hover:translate-x-1" /></ULink>
-        </div>
+  <section class="bb-section bg-muted" aria-labelledby="m05-title">
+    <div class="bb-container grid gap-10 lg:grid-cols-12 lg:gap-8">
+      <div data-reveal class="lg:col-span-4">
+        <p class="text-eyebrow text-accent">자주 묻는 질문</p>
+        <h2 id="m05-title" class="mt-3 text-h2">시작하기 전에<br>많이 묻는 것</h2>
+        <ULink to="/support/faq" class="group mt-6 inline-flex items-center gap-1 text-[15px] font-bold text-highlighted hover:text-accent">질문 전체 보기<UIcon name="i-tabler-arrow-right" class="size-4 transition-transform group-hover:translate-x-1" /></ULink>
+      </div>
+      <div data-reveal data-reveal-delay="1" class="lg:col-span-8">
         <UAccordion
-          class="lg:col-span-8"
           :items="items"
           default-value="0"
-          :ui="{ root: 'border-t border-inverted', item: 'border-b border-default', trigger: 'py-5 text-left text-[16px]/[24px] font-semibold text-highlighted md:text-[18px]/[28px]', trailingIcon: 'size-5', body: 'pb-6 pr-8 text-[14px]/[22px] text-toned md:text-[16px]/[26px]' }"
+          trailing-icon="i-tabler-plus"
+          :ui="{ root: 'space-y-3', item: 'rounded-2xl border border-default bg-default px-6 transition-shadow data-[state=open]:shadow-[0_16px_32px_-24px_rgba(18,43,112,.35)] border-b', trigger: 'py-5 text-left text-[16px]/[24px] font-bold text-highlighted md:text-[17px]/[26px]', trailingIcon: 'size-5 text-muted group-data-[state=open]:rotate-45 transition-transform', body: 'pb-6 pr-6 text-[15px]/[25px] text-toned' }"
         />
       </div>
     </div>
