@@ -20,7 +20,7 @@ const groups = [
         <h3 class="text-[20px] font-bold leading-[30px] text-highlighted">{{ g.title }}</h3>
         <ul data-reveal class="mt-5 grid gap-4 md:grid-cols-3 md:gap-5">
           <li v-for="it in g.items" :key="it.t">
-            <NuxtLink :to="it.to" class="group flex h-full flex-col rounded-2xl border border-default bg-default p-6 transition-[border-color,box-shadow,transform] duration-200 hover:-translate-y-0.5 hover:border-accent-line hover:shadow-[0_16px_32px_-20px_rgba(18,43,112,.35)] lg:p-7">
+            <NuxtLink :to="it.to" class="group flex h-full flex-col rounded-xl border border-default bg-default p-6 transition-[border-color,box-shadow,transform] duration-200 hover:-translate-y-0.5 hover:border-accent-line hover:shadow-[0_16px_32px_-20px_rgba(18,43,112,.35)] lg:p-7">
               <span class="grid size-10 place-items-center rounded-xl bg-accent-soft text-accent"><UIcon :name="it.icon" class="size-5" /></span>
               <span class="mt-5 text-[17px] font-bold leading-[26px] text-highlighted">{{ it.t }}</span>
               <span class="mt-2 text-[15px] leading-[24px] text-toned">{{ it.d }}</span>

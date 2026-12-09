@@ -35,8 +35,8 @@
 | `semantic.color.border.inverted` | Color/Border/Inverted | `--ui-border-inverted` | `border-inverted` | {primitive.color.ink.900}<br>#141b26 | {primitive.color.white}<br>#ffffff | 반전 테두리 |
 | `semantic.color.border.accent` | Color/Border/Accent | `--bb-accent-line` | `border-accent-line` | {primitive.color.brand.300}<br>#a5bdff | {primitive.color.brand.700}<br>#1d45b2 | 브랜드 테두리(hover·선택) |
 | `component.focusRing` | Component/Focus Ring | `--bb-focus-ring` | — | {primitive.color.brand.500}<br>#2962ff | {primitive.color.brand.400}<br>#6d94ff | 키보드 포커스 링 |
-| `component.radius.default` | Radius/Default | `--ui-radius` | — | {primitive.radius.md}<br>8px | —<br> | Nuxt UI 기본 라운드(버튼·입력) |
-| `component.radius.card` | Radius/Card | `--bb-radius-card` | — | {primitive.radius.lg}<br>12px | —<br> | 카드·패널 |
+| `component.radius.default` | Radius/Default | `--ui-radius` | — | {primitive.radius.sm}<br>6px | —<br> | Nuxt UI 기본 라운드(버튼·입력) |
+| `component.radius.card` | Radius/Card | `--bb-radius-card` | — | {primitive.radius.md}<br>8px | —<br> | 카드·패널 |
 | `component.header.height` | Layout/Header Height | `--ui-header-height` | — | 64px<br>64px | —<br> |  |
 | `component.container.content` | Layout/Content Width | `--bb-content` | — | 1216px<br>1216px | —<br> | 1440 기준 콘텐츠 폭(좌우 112) |
 | `component.container.wide` | Layout/Content Width Max | `--bb-content-wide` | — | 1376px<br>1376px | —<br> | 1440 초과 시 최대 콘텐츠 폭 |

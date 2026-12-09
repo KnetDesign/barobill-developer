@@ -21,7 +21,7 @@ const items = [
           :items="items"
           default-value="0"
           trailing-icon="i-tabler-plus"
-          :ui="{ root: 'space-y-3', item: 'rounded-2xl border border-default bg-default px-6 transition-shadow data-[state=open]:shadow-[0_16px_32px_-24px_rgba(18,43,112,.35)] border-b', trigger: 'py-5 text-left text-[16px]/[24px] font-bold text-highlighted md:text-[17px]/[26px]', trailingIcon: 'size-5 text-muted group-data-[state=open]:rotate-45 transition-transform', body: 'pb-6 pr-6 text-[15px]/[25px] text-toned' }"
+          :ui="{ root: 'space-y-3', item: 'rounded-xl border border-default bg-default px-6 transition-shadow data-[state=open]:shadow-[0_16px_32px_-24px_rgba(18,43,112,.35)] border-b', trigger: 'py-5 text-left text-[16px]/[24px] font-bold text-highlighted md:text-[17px]/[26px]', trailingIcon: 'size-5 text-muted group-data-[state=open]:rotate-45 transition-transform', body: 'pb-6 pr-6 text-[15px]/[25px] text-toned' }"
         />
       </div>
     </div>

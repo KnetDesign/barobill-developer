@@ -269,9 +269,9 @@
     "figmaVariableId": null,
     "cssVar": "--ui-radius",
     "tailwind": null,
-    "light": "8px",
+    "light": "6px",
     "dark": null,
-    "lightAlias": "{primitive.radius.md}",
+    "lightAlias": "{primitive.radius.sm}",
     "darkAlias": null,
     "description": "Nuxt UI 기본 라운드(버튼·입력)"
   },
@@ -281,9 +281,9 @@
     "figmaVariableId": null,
     "cssVar": "--bb-radius-card",
     "tailwind": null,
-    "light": "12px",
+    "light": "8px",
     "dark": null,
-    "lightAlias": "{primitive.radius.lg}",
+    "lightAlias": "{primitive.radius.md}",
     "darkAlias": null,
     "description": "카드·패널"
   },

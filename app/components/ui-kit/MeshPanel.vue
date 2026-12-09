@@ -4,7 +4,7 @@ withDefaults(defineProps<{ tone?: 'sky' | 'iris' | 'ocean' | 'console' }>(), { t
 </script>
 
 <template>
-  <div class="mesh relative isolate overflow-hidden rounded-3xl" :class="`mesh-${tone}`">
+  <div class="mesh relative isolate overflow-hidden rounded-2xl" :class="`mesh-${tone}`">
     <slot />
   </div>
 </template>

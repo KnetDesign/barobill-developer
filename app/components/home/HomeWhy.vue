@@ -1,4 +1,5 @@
 <script setup lang="ts">
+const concept = useConcept()
 const items = [
   { t: '운영 안정성', to: '#m02-1', d: '오랜 운영 경험과 안정적인 처리 환경을 바탕으로 기업의 지속적인 서비스 운영을 지원합니다.' },
   { t: '연동 편의성', to: '#m02-2', d: '인증키 즉시 발급부터 무료 테스트, AI 친화적인 개발 문서까지. 개발 부담을 줄이고 효율적인 연동을 지원합니다.' },
@@ -20,7 +21,7 @@ const items = [
       <ul class="mt-12 grid gap-8 md:mt-14 md:grid-cols-3 md:gap-6 lg:gap-8">
         <li v-for="(it, i) in items" :key="it.t" data-reveal :data-reveal-delay="i + 1">
           <a :href="it.to" class="group block focus-visible:outline-offset-4" :aria-label="it.t">
-            <div class="why-card relative aspect-[6/5] overflow-hidden rounded-2xl p-6 text-white transition-transform duration-300 ease-out-soft group-hover:-translate-y-1 group-hover:shadow-[0_24px_48px_-20px_rgba(29,69,178,.55)] lg:p-7">
+            <div :class="concept === 'b' ? 'why-light' : 'why-card'" class="relative aspect-[6/5] overflow-hidden rounded-xl p-6 text-white transition-transform duration-300 ease-out-soft group-hover:-translate-y-1 group-hover:shadow-[0_24px_48px_-20px_rgba(29,69,178,.55)] lg:p-7">
               <p class="relative z-10 text-[18px] font-bold leading-[28px]">{{ it.t }}</p>
 
               <!-- 1 운영 안정성 -->
@@ -63,5 +64,6 @@ const items = [
 </template>
 
 <style scoped>
+.why-light { background: radial-gradient(at 90% 0%, rgba(127,224,255,.55), transparent 50%), linear-gradient(155deg, #3d74ff 0%, #2962ff 45%, #1d45b2 100%); }
 .why-card { background: radial-gradient(at 85% 0%, rgba(109, 148, 255, .55), transparent 55%), linear-gradient(160deg, #1d45b2 0%, #122b70 55%, #0b1b47 100%); }
 </style>

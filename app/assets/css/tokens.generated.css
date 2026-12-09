@@ -74,8 +74,8 @@
   --ui-border-inverted: var(--color-ink-900);
   --bb-accent-line: var(--color-brand-300);
   --bb-focus-ring: var(--color-brand-500);
-  --ui-radius: var(--radius-md);
-  --bb-radius-card: var(--radius-lg);
+  --ui-radius: var(--radius-sm);
+  --bb-radius-card: var(--radius-md);
   --ui-header-height: 64px;
   --bb-content: 1216px;
   --bb-content-wide: 1376px;
