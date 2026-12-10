@@ -54,3 +54,15 @@
 | V2 Dusk (Dark) | 77:4910 | 네이비→피치 해 질 녘 히어로 · 블루→골드·스틸 · 패널 따뜻하게 |
 | V3 Mist (Light) | 77:5674 | 크림-블루 그레인 라이트 히어로 · 밝은 타일+진한 텍스트 · 라벤더 02-4 |
 | V4 Steel (Light) | 77:6438 | 화이트→블루 라이트 히어로 · 스틸 그레이 · 패널 채도 낮춤 · #F5F5F5 02-4 |
+
+## Nuxt 구현 화면 Figma 이관 (2026-12-10 · 페이지 10:2, y 57000 행)
+생성: `scripts/figma/serialize.cjs <url> <width>` → html_to_figma. 폭별 미디어쿼리만 남기고 vw를 px로 환산해 실제 브라우저 렌더와 일치시킴. 인덱스 보드: **90:5382**.
+| 화면 | 노드 |
+|---|---|
+| Main v3 Dark · Tablet 768 | 81:5382 |
+| Main v3 Dark · Mobile 360 | 82:5382 |
+| Main v3 Light · Tablet 768 | 83:5382 |
+| Main v3 Light · Mobile 360 | 84:5382 |
+| Main v3 Dark · 사이트 다크모드 1440 | 85:5382 |
+| Main v3 Light · 사이트 다크모드 1440 | 86:5382 |
+| Design Guide (/studio/guide) 1440 | 87:5382 |
