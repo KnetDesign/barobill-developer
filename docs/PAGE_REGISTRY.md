@@ -4,14 +4,14 @@
 > 화면설계서: https://claude.ai/artifact/Pmisymx82VPD4n1Xt8pcBW (로컬 사본 `docs/wireframe/source.html`, 페이지 식별자 27개, 확인 2026-11-27)
 
 - 기획: 기획 확정 1 · 기획 검토 26 · 기획 대기 3
-- 디자인: 디자인 검토 1 · 기획 대기 29
-- 개발: 개발 구현 1 · 미착수 29
+- 디자인: 디자인 검토 2 · 기획 대기 28
+- 개발: 개발 구현 2 · 미착수 28
 
 | ID | 페이지 | Route | 화면설계서 | Figma (file / node) | 기획 | 디자인 | 개발 | 승인 버전 | 갱신 | 메모 |
 |---|---|---|---|---|---|---|---|---|---|---|
-| `main` | 메인 | `/` | [#p-main](https://claude.ai/artifact/Pmisymx82VPD4n1Xt8pcBW#p-main) | yGYhaCA4xRfoqc9znPgsff / 52:3454 | 기획 확정 | 디자인 검토 | 개발 구현 | v2026-12-09-4a034ad | 2026-12-09 | 확정 v2(44:3268) → v3 Dark(52:3454)·Light(58:3774) 프로토타입. 코드 = v3 (concept a=Dark, b=Light). 라운드 축소(base 6px). |
+| `main` | 메인 | `/` | [#p-main](https://claude.ai/artifact/Pmisymx82VPD4n1Xt8pcBW#p-main) | yGYhaCA4xRfoqc9znPgsff / 52:3454 | 기획 확정 | 디자인 검토 | 개발 구현 | v2026-12-09-4a034ad | 2026-12-10 | 12-10 토스페이먼츠 레퍼런스 + 와이어프레임 고정 기준으로 재구성(단일안, 컨셉 토글 없음). 이전 확정본 v2026-12-09는 이력. Figma 작업 파일 BwnalgNTmqhpjy9uGIZGt8 / 00 메인 |
 | `api-rules` | 상품 상세 공통 규칙 | — | [#p-api-rules](https://claude.ai/artifact/Pmisymx82VPD4n1Xt8pcBW#p-api-rules) | — | 기획 검토 | 기획 대기 | 미착수 | — | 2026-11-27 | 라우트 없음(템플릿 규칙) |
-| `api` | 1-1 전자세금계산서 발행 | `/api/tax-invoice` | [#p-api](https://claude.ai/artifact/Pmisymx82VPD4n1Xt8pcBW#p-api) | — | 기획 검토 | 기획 대기 | 미착수 | — | 2026-11-27 | Phase 3 우선 제작 대상 |
+| `api` | 1-1 전자세금계산서 발행 | `/api/tax-invoice` | [#p-api](https://claude.ai/artifact/Pmisymx82VPD4n1Xt8pcBW#p-api) | — | 기획 검토 | 디자인 검토 | 개발 구현 | — | 2026-12-10 | 상품 상세 공통 템플릿(pages/api/[slug].vue + data/products/*.ts)의 기준 페이지. 이미지 박스는 자리 표시. |
 | `cashbill` | 1-2 현금영수증 발행 | `/api/cash-receipt` | [#p-cashbill](https://claude.ai/artifact/Pmisymx82VPD4n1Xt8pcBW#p-cashbill) | — | 기획 검토 | 기획 대기 | 미착수 | — | 2026-11-27 |  |
 | `hometax` | 1-3 홈택스 매입매출조회 | `/api/hometax` | [#p-hometax](https://claude.ai/artifact/Pmisymx82VPD4n1Xt8pcBW#p-hometax) | — | 기획 검토 | 기획 대기 | 미착수 | — | 2026-11-27 |  |
 | `card` | 1-4 카드 통합 조회 | `/api/card` | [#p-card](https://claude.ai/artifact/Pmisymx82VPD4n1Xt8pcBW#p-card) | — | 기획 검토 | 기획 대기 | 미착수 | — | 2026-11-27 | Phase 3 우선 제작 대상 |

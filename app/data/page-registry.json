@@ -29,27 +29,24 @@
         "dev": "개발 구현"
       },
       "approvedVersion": "v2026-12-09-4a034ad",
-      "concepts": [
-        "a",
-        "b"
-      ],
+      "concepts": [],
       "components": [
         "HomeHero",
         "HomeWhy",
         "HomeStability",
         "HomeIntegration",
         "HomeCost",
-        "HomeStart",
+        "BbStartSection",
         "HomeSolutions",
         "HomeCases",
         "HomeFaq",
         "HomeCta",
-        "SplitFeature",
-        "MeshPanel",
-        "GlassCard"
+        "BbSectionHeader",
+        "BbFeatureSplit",
+        "Graphic*"
       ],
-      "updated": "2026-12-09",
-      "notes": "확정 v2(44:3268) → v3 Dark(52:3454)·Light(58:3774) 프로토타입. 코드 = v3 (concept a=Dark, b=Light). 라운드 축소(base 6px)."
+      "updated": "2026-12-10",
+      "notes": "12-10 토스페이먼츠 레퍼런스 + 와이어프레임 고정 기준으로 재구성(단일안, 컨셉 토글 없음). 이전 확정본 v2026-12-09는 이력. Figma 작업 파일 BwnalgNTmqhpjy9uGIZGt8 / 00 메인"
     },
     {
       "id": "api-rules",
@@ -90,14 +87,25 @@
       },
       "status": {
         "plan": "기획 검토",
-        "design": "기획 대기",
-        "dev": "미착수"
+        "design": "디자인 검토",
+        "dev": "개발 구현"
       },
       "approvedVersion": null,
       "concepts": [],
-      "components": [],
-      "updated": "2026-11-27",
-      "notes": "Phase 3 우선 제작 대상"
+      "components": [
+        "ProductHero",
+        "ProductProof",
+        "ProductUseCases",
+        "ProductFeatures",
+        "ProductSecurity",
+        "BbStartSection",
+        "ProductRelated",
+        "ProductFaq",
+        "ProductCta",
+        "BbImageBox"
+      ],
+      "updated": "2026-12-10",
+      "notes": "상품 상세 공통 템플릿(pages/api/[slug].vue + data/products/*.ts)의 기준 페이지. 이미지 박스는 자리 표시."
     },
     {
       "id": "cashbill",
