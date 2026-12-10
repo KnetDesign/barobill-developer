@@ -4,9 +4,9 @@ import { stability as s } from '~/data/home'
 </script>
 
 <template>
-  <section :id="s.id" class="bb-section bg-brand-surface" :aria-labelledby="`${s.id}-title`" data-section="stability">
+  <section :id="s.id" class="bb-section bg-brand-surface bb-surface-dark" :aria-labelledby="`${s.id}-title`" data-section="stability">
     <div class="bb-container">
-      <BbFeatureSplit :id="s.id" :eyebrow="s.eyebrow" :title="s.title" :lead="s.lead" :items="s.items" tone="inverse">
+      <BbFeatureSplit :id="s.id" :eyebrow="s.eyebrow" :title="s.title" :lead="s.lead" :items="s.items">
         <template #visual>
           <GraphicInfraTree :items="s.items" />
         </template>

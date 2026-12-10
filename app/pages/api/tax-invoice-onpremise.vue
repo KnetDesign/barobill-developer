@@ -5,7 +5,6 @@
  * 기능·사양·FAQ·CTA는 상품 공통 컴포넌트를 그대로 쓴다.
  */
 import { onprem as d } from '~/data/products/onprem'
-import { type } from '~/ui.generated'
 useSeoMeta({ title: d.seo.title, description: d.seo.description })
 const steps = d.steps.items.map((s, i) => ({ ...s, value: i }))
 </script>
@@ -33,12 +32,7 @@ const steps = d.steps.items.map((s, i) => ({ ...s, value: i }))
       <div class="bb-container">
         <BbSectionHeader id="op-fit-title" :eyebrow="d.fit.eyebrow" :title="d.fit.title" layout="center" />
         <ul class="mt-12 grid gap-4 lg:mt-16 lg:grid-cols-3 lg:gap-6">
-          <li v-for="c in d.fit.items" :key="c.title" class="rounded-2xl bg-default p-6 lg:p-8">
-            <span class="grid size-12 place-items-center rounded-xl bg-accent-soft text-accent"><UIcon :name="c.icon" class="size-6" /></span>
-            <p class="type-small mt-6 font-semibold text-accent">{{ c.label }}</p>
-            <h3 class="type-title mt-2 text-highlighted">{{ c.title }}</h3>
-            <p class="type-body mt-2 text-toned">{{ c.desc }}</p>
-          </li>
+          <BbIconCard v-for="c in d.fit.items" :key="c.title" :icon="c.icon" :label="c.label" :title="c.title" :desc="c.desc" surface="default" icon-tone="soft" />
         </ul>
         <p class="type-body mt-8 text-center text-toned">
           {{ d.fit.note }}
@@ -146,8 +140,8 @@ const steps = d.steps.items.map((s, i) => ({ ...s, value: i }))
       <div class="bb-container">
         <BbSectionHeader id="op-steps-title" :eyebrow="d.steps.eyebrow" :title="d.steps.title" layout="center" />
         <div class="mt-12 rounded-2xl bg-muted p-6 sm:p-10 lg:mt-16">
-          <UStepper :items="steps" :model-value="-1" :linear="false" class="w-full max-md:hidden" :ui="{ title: `${type.title} text-highlighted`, description: `${type.body} text-toned max-w-[320px] mx-auto`, trigger: 'size-12 bg-accent-soft text-accent ring-0', icon: 'size-6', separator: 'bg-accented h-0.5', wrapper: 'mt-4' }" />
-          <UStepper :items="steps" :model-value="-1" :linear="false" orientation="vertical" class="w-full md:hidden" :ui="{ title: `${type.title} text-highlighted`, description: `${type.body} text-toned`, trigger: 'size-10 bg-accent-soft text-accent ring-0', icon: 'size-5', separator: 'bg-accented w-0.5' }" />
+          <UStepper :items="steps" :model-value="-1" :linear="false" class="w-full max-md:hidden" />
+          <UStepper :items="steps" :model-value="-1" :linear="false" orientation="vertical" class="w-full md:hidden" size="md" />
         </div>
       </div>
     </section>

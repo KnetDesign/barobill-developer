@@ -99,6 +99,31 @@
   --bb-focus-ring: var(--color-brand-400);
 }
 
+/* 브랜드 다크 면 스코프 — bg-brand-surface 섹션에 함께 붙인다. 안쪽의 Nuxt UI 컴포넌트·시맨틱 클래스가
+   다크 값으로 바뀐다. 브랜드 블루(primary)와 그 위 글자색(inverted)은 라이트 값 유지(Figma: 해당 프레임에 '3 - Tokens' Dark 모드 지정). 면 색(--bb-surface-*)은 바꾸지 않는다. */
+.bb-surface-dark {
+  color-scheme: dark;
+  --ui-text-dimmed: var(--color-neutral-500);
+  --ui-text-muted: var(--color-neutral-400);
+  --ui-text-toned: var(--color-neutral-300);
+  --ui-text: var(--color-neutral-200);
+  --ui-text-highlighted: var(--color-white);
+  --bb-accent: var(--color-brand-300);
+  --ui-bg: var(--color-neutral-900);
+  --ui-bg-muted: var(--color-neutral-800);
+  --ui-bg-elevated: var(--color-neutral-800);
+  --ui-bg-accented: var(--color-neutral-700);
+  --ui-bg-inverted: var(--color-white);
+  --bb-accent-soft: #132045;
+  --ui-border: var(--color-neutral-800);
+  --ui-border-muted: var(--color-neutral-700);
+  --ui-border-accented: var(--color-neutral-700);
+  --ui-border-inverted: var(--color-white);
+  --bb-accent-line: var(--color-brand-700);
+  --bb-focus-ring: var(--color-brand-400);
+  color: var(--ui-text);
+}
+
 /* Layout · Typography — 반응형 토큰 (와이어프레임 고정 기준) */
 :root {
   --bb-content: 1216px;

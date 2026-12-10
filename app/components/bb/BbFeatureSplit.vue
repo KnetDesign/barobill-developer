@@ -30,11 +30,11 @@ const inverse = computed(() => props.tone === 'inverse')
         :default-value="'0'"
         class="mt-8"
         :ui="{
-          item: inverse ? 'border-b border-white/15 last:border-b-0' : 'border-b border-default last:border-b-0',
+          item: 'border-b border-default last:border-b-0',
           trigger: 'py-5',
-          label: inverse ? 'text-white' : '',
-          trailingIcon: inverse ? 'text-neutral-400' : 'text-muted',
-          body: inverse ? 'text-neutral-300 pb-5' : 'pb-5'
+          label: '',
+          trailingIcon: 'text-muted',
+          body: 'pb-5'
         }"
       >
         <template #body="{ item }">

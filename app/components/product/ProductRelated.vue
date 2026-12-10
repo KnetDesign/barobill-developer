@@ -18,25 +18,7 @@ defineProps<{ data: NonNullable<ProductPage['related']> }>()
           </p>
           <ul class="mt-4 grid gap-3">
             <li v-for="item in stage.items" :key="item.title">
-              <div v-if="item.current" class="flex h-full min-h-[132px] flex-col rounded-2xl bg-muted p-6" data-component="ProductRelatedCard" aria-current="page">
-                <div class="flex items-center gap-2">
-                  <UIcon :name="item.icon" class="size-6 text-muted" />
-                  <UBadge label="현재 보고 있는 API" color="neutral" variant="subtle" size="sm" />
-                </div>
-                <h3 class="type-title mt-4 text-toned">{{ item.title }}</h3>
-                <p class="type-small mt-1 line-clamp-2 text-muted">{{ item.desc }}</p>
-              </div>
-              <NuxtLink
-                v-else
-                :to="item.to"
-                class="group relative flex h-full min-h-[132px] flex-col rounded-2xl bg-default p-6 ring ring-default transition-shadow hover:ring-accented"
-                data-component="ProductRelatedCard"
-              >
-                <UIcon :name="item.icon" class="size-6 text-accent" />
-                <h3 class="type-title mt-4 text-highlighted">{{ item.title }}</h3>
-                <p class="type-small mt-1 line-clamp-2 text-toned">{{ item.desc }}</p>
-                <UIcon name="i-tabler-arrow-up-right" class="absolute top-6 right-6 size-5 text-muted transition-transform group-hover:-translate-y-1 group-hover:translate-x-1 group-hover:text-highlighted" aria-hidden="true" />
-              </NuxtLink>
+              <BbLinkCard :to="item.to" :icon="item.icon" :title="item.title" :desc="item.desc" :current="item.current" />
             </li>
           </ul>
         </li>

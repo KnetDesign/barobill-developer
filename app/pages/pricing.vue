@@ -119,7 +119,7 @@ const faq = [
       </div>
     </section>
 
-    <SubFaq :items="faq" />
+    <BbFaqSection :items="faq" />
     <SubCta primary-label="파트너 등록하고 단가 확인" />
   </div>
 </template>

@@ -9,9 +9,9 @@ defineProps<{ data: NonNullable<ProductPage['security']> }>()
 </script>
 
 <template>
-  <section class="bb-section bg-brand-surface" aria-labelledby="p032-title" data-section="product-security">
+  <section class="bb-section bg-brand-surface bb-surface-dark" aria-labelledby="p032-title" data-section="product-security">
     <div class="bb-container">
-      <BbSectionHeader id="p032-title" :eyebrow="data.eyebrow" :title="data.title" :lead="data.lead" layout="center" tone="inverse">
+      <BbSectionHeader id="p032-title" :eyebrow="data.eyebrow" :title="data.title" :lead="data.lead" layout="center">
         <p v-if="data.review" class="mt-3"><ConfirmTag :label="data.review" /></p>
       </BbSectionHeader>
       <ul class="mt-12 grid gap-4 sm:grid-cols-2 lg:mt-16 lg:grid-cols-3 lg:gap-6">
@@ -28,28 +28,29 @@ defineProps<{ data: NonNullable<ProductPage['security']> }>()
             :ref-id="c.image.ref"
             :icon="c.image.icon"
             tone="inverse"
+           
             ratio="aspect-video lg:aspect-auto"
             class="rounded-none lg:h-full"
             :class="c.wide === 'image-right' ? 'order-last' : 'order-first'"
           />
           <div class="flex flex-1 flex-col p-6 lg:p-8">
-            <span class="grid size-11 place-items-center rounded-xl bg-white/10 text-brand-300">
+            <span class="grid size-11 place-items-center rounded-xl bg-accented text-accent">
               <UIcon :name="c.icon" class="size-6" />
             </span>
-            <h3 class="type-title mt-6 text-white">{{ c.title }}</h3>
-            <p class="type-body mt-2 text-neutral-300">{{ c.desc }}</p>
+            <h3 class="type-title mt-6 text-highlighted">{{ c.title }}</h3>
+            <p class="type-body mt-2 text-toned">{{ c.desc }}</p>
             <ul v-if="c.chips" class="mt-5 flex flex-wrap gap-2">
               <li v-for="chip in c.chips" :key="chip">
-                <UBadge :label="chip" color="neutral" variant="outline" size="md" class="bg-transparent text-neutral-200 ring-white/20" />
+                <UBadge :label="chip" color="neutral" variant="outline" size="md" />
               </li>
             </ul>
             <ul v-if="c.list" class="mt-5 space-y-2">
-              <li v-for="item in c.list" :key="item" class="type-small flex gap-2 text-neutral-200">
-                <UIcon name="i-tabler-check" class="mt-0.5 size-4 shrink-0 text-brand-300" />{{ item }}
+              <li v-for="item in c.list" :key="item" class="type-small flex gap-2 text-default">
+                <UIcon name="i-tabler-check" class="mt-0.5 size-4 shrink-0 text-accent" />{{ item }}
               </li>
             </ul>
             <div v-if="c.link" class="mt-auto pt-6">
-              <UButton :to="c.link.to" :target="c.link.external ? '_blank' : undefined" :label="c.link.label" trailing-icon="i-lucide-arrow-right" variant="link" color="neutral" class="px-0 text-white hover:text-brand-200" />
+              <UButton :to="c.link.to" :target="c.link.external ? '_blank' : undefined" :label="c.link.label" trailing-icon="i-lucide-arrow-right" variant="link" color="neutral" class="px-0" />
             </div>
           </div>
         </li>

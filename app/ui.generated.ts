@@ -54,6 +54,33 @@ export const uiTheme = {
       "body": "text-(length:--bb-type-body-size) leading-(--bb-type-body-lh) font-(--bb-type-body-weight) tracking-(--bb-type-body-tracking) text-toned"
     }
   },
+  "stepper": {
+    "slots": {
+      "trigger": "bg-accent-soft text-accent ring-0",
+      "separator": "bg-accented"
+    },
+    "variants": {
+      "size": {
+        "md": {
+          "title": "text-(length:--bb-type-title-size) leading-(--bb-type-title-lh) font-(--bb-type-title-weight) tracking-(--bb-type-title-tracking) text-highlighted",
+          "description": "text-(length:--bb-type-body-size) leading-(--bb-type-body-lh) font-(--bb-type-body-weight) tracking-(--bb-type-body-tracking) text-toned"
+        },
+        "lg": {
+          "title": "text-(length:--bb-type-title-size) leading-(--bb-type-title-lh) font-(--bb-type-title-weight) tracking-(--bb-type-title-tracking) text-highlighted",
+          "description": "text-(length:--bb-type-body-size) leading-(--bb-type-body-lh) font-(--bb-type-body-weight) tracking-(--bb-type-body-tracking) text-toned",
+          "wrapper": "mt-4"
+        }
+      },
+      "orientation": {
+        "horizontal": {
+          "description": "max-w-[320px] mx-auto"
+        }
+      }
+    },
+    "defaultVariants": {
+      "size": "lg"
+    }
+  },
   "button": {
     "defaultVariants": {
       "size": "lg",

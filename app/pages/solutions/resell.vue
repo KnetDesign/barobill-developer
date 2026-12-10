@@ -49,11 +49,7 @@ const faq = [
       <div class="bb-container">
         <BbSectionHeader id="rs-fit" title="이런 고객에게 맞습니다" layout="center" />
         <ul class="mt-12 grid gap-4 lg:mt-16 lg:grid-cols-3 lg:gap-6">
-          <li v-for="f in fits" :key="f.title" class="rounded-2xl bg-default p-6 lg:p-8">
-            <span class="grid size-12 place-items-center rounded-xl bg-accent-soft text-accent"><UIcon :name="f.icon" class="size-6" /></span>
-            <h3 class="type-title mt-6 text-highlighted">{{ f.title }}</h3>
-            <p class="type-body mt-2 text-toned">{{ f.desc }}</p>
-          </li>
+          <BbIconCard v-for="f in fits" :key="f.title" :icon="f.icon" :title="f.title" :desc="f.desc" surface="default" icon-tone="soft" />
         </ul>
       </div>
     </section>
@@ -87,7 +83,7 @@ const faq = [
 
     <SubSteps id="rs-settle" title="매월 정산" :steps="settle" note="정산 내역은 파트너 관리 페이지(콘솔)에서 확인" />
     <SubSteps id="rs-steps" title="시작 절차" :steps="steps" tone="muted" />
-    <SubFaq :items="faq" tone="default" />
+    <BbFaqSection :items="faq" tone="default" />
     <SubCta />
   </div>
 </template>

@@ -13,7 +13,7 @@
 |---|---|
 | 확정(와이어프레임·라이브러리) | 31 |
 | 라이브러리 값 채택 · 확정 필요 | 19 |
-| 디자인 후 확정 | 35 |
+| 디자인 후 확정 | 36 |
 
 ## 확정(와이어프레임·라이브러리)
 | 그룹 | 토큰 | 현재 값 | CSS 변수 | Figma 변수 | 근거 |
@@ -111,3 +111,4 @@
 | 컴포넌트 기본값 | `componentDefaults.accordion` | (Nuxt UI 기본) | `app/ui.generated.ts` | — | 디자인 후 확정 |
 | 컴포넌트 기본값 | `componentDefaults.card` | variant: soft | `app/ui.generated.ts` | — | 디자인 후 확정 |
 | 컴포넌트 기본값 | `componentDefaults.pageCard` | variant: soft | `app/ui.generated.ts` | — | 디자인 후 확정 |
+| 컴포넌트 기본값 | `componentDefaults.stepper` | size: lg | `app/ui.generated.ts` | — | 디자인 후 확정 |

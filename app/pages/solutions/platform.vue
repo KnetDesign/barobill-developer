@@ -53,12 +53,9 @@ const faq = [
       <div class="bb-container">
         <BbSectionHeader id="ss-fit" title="이런 서비스를 만들고 있다면" layout="center" />
         <ul class="mt-12 grid gap-4 lg:mt-16 lg:grid-cols-3 lg:gap-6">
-          <li v-for="f in fits" :key="f.title" class="rounded-2xl bg-default p-6 lg:p-8">
-            <span class="grid size-12 place-items-center rounded-xl bg-accent-soft text-accent"><UIcon :name="f.icon" class="size-6" /></span>
-            <h3 class="type-title mt-6 text-highlighted">{{ f.title }}</h3>
-            <p v-if="f.desc" class="type-body mt-2 text-toned">{{ f.desc }}</p>
+          <BbIconCard v-for="f in fits" :key="f.title" :icon="f.icon" :title="f.title" :desc="f.desc" surface="default" icon-tone="soft">
             <ul v-if="f.chips" class="mt-3 flex flex-wrap gap-2"><li v-for="c in f.chips" :key="c"><UBadge :label="c" color="neutral" variant="outline" /></li></ul>
-          </li>
+          </BbIconCard>
         </ul>
         <p class="type-body mt-8 text-center text-toned">우리 회사 업무에 쓰려는 거라면 <NuxtLink to="/solutions/accounting-data" class="ml-1 inline-flex items-center gap-1 font-semibold text-accent hover:underline">회계·경비 데이터 수집<UIcon name="i-lucide-arrow-right" class="size-4" /></NuxtLink></p>
       </div>
@@ -108,7 +105,7 @@ const faq = [
       </div>
     </section>
 
-    <SubFaq title="이 구조에서 자주 묻는 질문" :items="faq" />
+    <BbFaqSection title="이 구조에서 자주 묻는 질문" :items="faq" />
     <SubCta />
   </div>
 </template>

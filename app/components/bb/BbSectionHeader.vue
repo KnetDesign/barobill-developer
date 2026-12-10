@@ -2,7 +2,7 @@
 /**
  * 섹션 머리말 — 눈썹 · 제목(H2) · 리드.
  * layout: stack(위아래) · center(가운데) · split(좌 제목 6열 / 우 리드 5열, 아래 정렬 — ≥1280에서만 분할)
- * tone: default(흰·연한 면) · inverse(DARK 면)
+ * tone: 호환용(무시) — 다크 면은 섹션의 bb-surface-dark 스코프가 색을 바꾼다
  * 글자 크기·굵기는 토큰(type-*)에서 온다.
  */
 withDefaults(defineProps<{
@@ -26,11 +26,11 @@ withDefaults(defineProps<{
     ]"
   >
     <div :class="layout === 'split' && 'xl:col-span-6'">
-      <p v-if="eyebrow" class="type-eyebrow" :class="tone === 'inverse' ? 'text-brand-300' : 'text-accent'">{{ eyebrow }}</p>
+      <p v-if="eyebrow" class="type-eyebrow text-accent">{{ eyebrow }}</p>
       <component
         :is="as"
         :id="id"
-        :class="[size === 'h1' ? 'type-h1' : 'type-h2', tone === 'inverse' ? 'text-white' : 'text-highlighted', eyebrow && 'mt-3']"
+        :class="[size === 'h1' ? 'type-h1' : 'type-h2', 'text-highlighted', eyebrow && 'mt-3']"
       >
         <template v-if="Array.isArray(title)">
           <template v-for="(line, i) in title" :key="i">{{ line }}<br v-if="i < title.length - 1"></template>
@@ -42,7 +42,7 @@ withDefaults(defineProps<{
       v-if="lead"
       class="type-lead"
       :class="[
-        tone === 'inverse' ? 'text-neutral-300' : 'text-toned',
+        'text-toned',
         layout === 'split' ? 'xl:col-span-5 xl:col-start-8' : 'mt-4',
         layout === 'center' && 'mx-auto max-w-2xl'
       ]"

@@ -11,13 +11,7 @@ withDefaults(defineProps<{ data: NonNullable<ProductPage['features']>, sectionId
     <div class="bb-container">
       <BbSectionHeader :id="sectionId" :eyebrow="data.eyebrow" :title="data.title" layout="center" />
       <ul v-if="data.items.length" class="mt-12 grid gap-4 sm:grid-cols-2 lg:mt-16 lg:grid-cols-3 lg:gap-6">
-        <li v-for="f in data.items" :key="f.title" :class="['rounded-2xl p-6 lg:p-8', tone === 'muted' ? 'bg-default' : 'bg-muted']" data-component="ProductFeatureCard">
-          <span class="grid size-12 place-items-center rounded-xl bg-default text-accent">
-            <UIcon :name="f.icon" class="size-6" />
-          </span>
-          <h3 class="type-title mt-6 text-highlighted">{{ f.title }}</h3>
-          <p class="type-body mt-2 text-toned">{{ f.desc }}</p>
-        </li>
+        <BbIconCard v-for="f in data.items" :key="f.title" :icon="f.icon" :title="f.title" :desc="f.desc" :surface="tone === 'muted' ? 'default' : 'muted'" />
       </ul>
       <p v-if="data.note" class="type-small mt-4 text-muted">{{ data.note }}</p>
 

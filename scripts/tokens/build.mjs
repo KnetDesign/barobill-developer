@@ -137,6 +137,14 @@ ${lightLines.join('\n')}
 ${darkLines.join('\n')}
 }
 
+/* 브랜드 다크 면 스코프 — bg-brand-surface 섹션에 함께 붙인다. 안쪽의 Nuxt UI 컴포넌트·시맨틱 클래스가
+   다크 값으로 바뀐다. 브랜드 블루(primary)와 그 위 글자색(inverted)은 라이트 값 유지(Figma: 해당 프레임에 '3 - Tokens' Dark 모드 지정). 면 색(--bb-surface-*)은 바꾸지 않는다. */
+.bb-surface-dark {
+  color-scheme: dark;
+${darkLines.filter(l => !/--bb-surface-|--ui-primary:|--ui-text-inverted:/.test(l)).join('\n')}
+  color: var(--ui-text);
+}
+
 /* Layout · Typography — 반응형 토큰 (와이어프레임 고정 기준) */
 ${bpBlocks}
 
@@ -258,7 +266,18 @@ const uiTheme = {
   pageCTA: { slots: { title: `${T('h2')} text-highlighted`, description: `${T('lead')} text-toned` } },
   pageCard: { slots: { title: `${T('title')} text-highlighted`, description: `${T('body')} text-toned` } },
   pageFeature: { slots: { title: `${T('title')} text-highlighted`, description: `${T('body')} text-toned` } },
-  accordion: { slots: { label: `${T('title')} text-highlighted`, body: `${T('body')} text-toned` } }
+  accordion: { slots: { label: `${T('title')} text-highlighted`, body: `${T('body')} text-toned` } },
+  // 시작 절차(정적 3단계) — 진행 상태 없이 세 단계를 같은 모양으로. 가로 lg · 세로 md
+  stepper: {
+    slots: { trigger: 'bg-accent-soft text-accent ring-0', separator: 'bg-accented' },
+    variants: {
+      size: {
+        md: { title: `${T('title')} text-highlighted`, description: `${T('body')} text-toned` },
+        lg: { title: `${T('title')} text-highlighted`, description: `${T('body')} text-toned`, wrapper: 'mt-4' }
+      },
+      orientation: { horizontal: { description: 'max-w-[320px] mx-auto' } }
+    }
+  }
 }
 // 기본 Variant(componentDefaults)를 슬롯 설정과 깊은 병합(같은 키 덮어쓰기 방지)
 for (const [k, v] of Object.entries(dv)) uiTheme[k] = { ...(uiTheme[k] || {}), ...v }

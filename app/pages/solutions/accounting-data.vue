@@ -160,7 +160,7 @@ const faq = [
       </div>
     </section>
 
-    <SubFaq title="이 상황에서 자주 묻는 질문" :items="faq" />
+    <BbFaqSection title="이 상황에서 자주 묻는 질문" :items="faq" />
     <SubCta :next="[{ label: '매출증빙 발행', to: '/solutions/sales-evidence' }, { label: '입금 확인·정산', to: '/solutions/settlement' }]" />
   </div>
 </template>
