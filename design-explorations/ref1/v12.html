@@ -1,0 +1,274 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Main v12 · Glow Dev</title>
+<style>
+@font-face{font-family:Pretendard;src:url(../assets/PretendardVariable.woff2) format('woff2');font-weight:100 900;font-display:swap}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:Pretendard,sans-serif;background:#fff;color:#14161c;-webkit-font-smoothing:antialiased;letter-spacing:-.01em;overflow-x:hidden}
+a{color:inherit;text-decoration:none}
+button{font:inherit;border:0;background:none;cursor:pointer;color:inherit}
+.wrap{max-width:1216px;margin:0 auto;padding:0 24px}
+/* ---------- HERO ---------- */
+.hero{position:relative;background:#02050f;color:#fff;overflow:hidden;isolation:isolate}
+.hero:before{content:"";position:absolute;inset:0;z-index:-2;
+ background:
+  radial-gradient(60% 55% at 50% 100%,rgba(120,170,255,.95) 0%,rgba(46,98,255,.85) 28%,rgba(16,50,190,.55) 52%,rgba(2,5,15,0) 78%),
+  radial-gradient(40% 40% at 50% 8%,rgba(40,90,255,.35) 0%,rgba(2,5,15,0) 70%),
+  linear-gradient(180deg,#02050f 0%,#061033 40%,#0a2a9a 100%)}
+.hero:after{content:"";position:absolute;left:50%;bottom:-38%;width:150%;aspect-ratio:3/1;transform:translateX(-50%);z-index:-1;
+ background:radial-gradient(closest-side,rgba(190,215,255,.7),rgba(90,140,255,.25) 55%,transparent 75%);filter:blur(30px);animation:breathe 7s ease-in-out infinite}
+@keyframes breathe{0%,100%{opacity:.75;transform:translateX(-50%) scale(1)}50%{opacity:1;transform:translateX(-50%) scale(1.06)}}
+.nav{display:flex;align-items:center;height:72px;gap:40px}
+.nav .logo svg{display:block;height:22px;width:auto}
+.nav .logo path[fill="#14161c"]{fill:#fff}
+.nav ul{display:flex;gap:32px;list-style:none;font-size:14px;color:rgba(255,255,255,.78)}
+.nav ul a:hover{color:#fff}
+.nav .r{margin-left:auto;display:flex;align-items:center;gap:10px;font-size:14px}
+.nav .r .ln{color:rgba(255,255,255,.78);padding:0 10px}
+.pill{display:inline-flex;align-items:center;justify-content:center;gap:8px;height:40px;padding:0 20px;border-radius:999px;font-size:14px;font-weight:600;white-space:nowrap;transition:transform .2s,background .2s}
+.pill:hover{transform:translateY(-1px)}
+.pill.w{background:#fff;color:#0b1020}
+.pill.g{background:rgba(255,255,255,.12);color:#fff;box-shadow:inset 0 0 0 1px rgba(255,255,255,.18);backdrop-filter:blur(8px)}
+.pill.k{background:#14161c;color:#fff}
+.burger{display:none;margin-left:auto;width:40px;height:40px;border-radius:10px;align-items:center;justify-content:center}
+.burger i,.burger i:before,.burger i:after{display:block;width:18px;height:2px;background:#fff;border-radius:2px;position:relative}
+.burger i:before,.burger i:after{content:"";position:absolute;left:0}
+.burger i:before{top:-6px}.burger i:after{top:6px}
+.hcopy{text-align:center;padding:84px 0 56px}
+.chip{display:inline-flex;align-items:center;gap:8px;height:30px;padding:0 12px 0 5px;border-radius:999px;font-size:13px;color:rgba(255,255,255,.85);background:rgba(255,255,255,.08);box-shadow:inset 0 0 0 1px rgba(255,255,255,.16)}
+.chip b{font-size:11px;font-weight:700;background:rgba(255,255,255,.16);border-radius:999px;padding:3px 8px;color:#fff}
+.hcopy h1{margin-top:22px;font-size:72px;line-height:1.12;font-weight:500;letter-spacing:-.035em}
+.hcopy p{margin:22px auto 0;max-width:620px;font-size:18px;line-height:1.65;color:rgba(255,255,255,.72)}
+.hcopy .btns{margin-top:32px;display:flex;justify-content:center;gap:10px}
+.code{position:relative;max-width:720px;margin:0 auto;border-radius:16px 16px 0 0;background:rgba(10,12,20,.92);box-shadow:0 0 0 1px rgba(255,255,255,.1),0 -20px 80px rgba(70,120,255,.35);padding:22px 28px 64px;font:14px/1.9 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;color:#c9d1e3;overflow:hidden}
+.code:after{content:"";position:absolute;left:0;right:0;bottom:0;height:110px;background:linear-gradient(180deg,rgba(10,12,20,0),rgba(40,80,200,.55))}
+.code .bar{display:flex;align-items:center;gap:8px;margin-bottom:12px;font-family:Pretendard,sans-serif;font-size:12px;color:#7d8597}
+.code .bar i{width:10px;height:10px;border-radius:50%;background:#2b3040}
+.code .bar span{margin-left:10px}
+.code .ln{display:flex}
+.code .ln em{font-style:normal;color:#4a5165;width:30px;flex:none;user-select:none}
+.k1{color:#8fb3ff}.k2{color:#7ee0b5}.k3{color:#f3c97a}.k4{color:#6b7389}
+.logos{position:relative;display:flex;justify-content:space-between;align-items:center;gap:24px;padding:22px 0 26px;font-size:15px;font-weight:700;color:rgba(255,255,255,.88);letter-spacing:-.02em;border-top:1px solid rgba(255,255,255,.12)}
+.logos span{opacity:.92;white-space:nowrap}
+.trust{position:relative;text-align:center;font-size:13px;color:rgba(255,255,255,.7);padding-top:34px}
+/* ---------- EVERYTHING ---------- */
+.sec{padding:112px 0 120px;background:linear-gradient(180deg,#fff 0%,#f6f8fc 100%)}
+.eyebrow{font-size:13px;font-weight:700;color:#2f6bff;letter-spacing:.02em}
+.shead{display:flex;align-items:flex-end;justify-content:space-between;gap:24px}
+.shead h2{margin-top:12px;font-size:44px;line-height:1.25;font-weight:500;letter-spacing:-.03em}
+.shead h2 em{font-style:normal;color:#2f6bff}
+.shead p{margin-top:14px;font-size:16px;line-height:1.7;color:#5b6272;max-width:560px}
+.lm{display:inline-flex;align-items:center;gap:8px;height:40px;padding:0 18px 0 6px;border-radius:999px;background:#14161c;color:#fff;font-size:14px;font-weight:600;box-shadow:0 6px 18px rgba(20,22,28,.18)}
+.lm i{width:28px;height:28px;border-radius:50%;background:#fff;color:#14161c;display:grid;place-items:center;font-style:normal;font-size:14px}
+.feat{margin-top:56px;display:grid;gap:28px}
+.fc{display:grid;grid-template-columns:1fr 1.02fr;min-height:520px;border-radius:20px;overflow:hidden;background:#fff;box-shadow:0 1px 0 rgba(20,22,28,.04),0 24px 60px rgba(30,45,90,.10)}
+.fc .tx{display:flex;flex-direction:column;padding:56px 56px 52px}
+.fc .ic{display:flex;align-items:center;gap:10px;color:#3b4150}
+.fc .ic svg{width:20px;height:20px}
+.fc .ic s{width:1px;height:14px;background:#c9ced8}
+.fc h3{margin-top:22px;font-size:32px;line-height:1.35;font-weight:500;letter-spacing:-.025em}
+.fc .bd{margin-top:auto;font-size:16px;line-height:1.75;color:#3b4150;max-width:440px}
+.fc .bt{margin-top:28px;align-self:flex-start;height:44px;padding:0 20px;border-radius:10px;background:#1c1f27;color:#fff;font-size:14px;font-weight:600;display:inline-flex;align-items:center}
+.fc .vis{position:relative;display:grid;place-items:center;padding:48px;overflow:hidden}
+.v-green{background:radial-gradient(80% 70% at 75% 15%,#f2f7c6 0%,rgba(242,247,198,0) 60%),radial-gradient(90% 80% at 20% 90%,#a6d98a 0%,rgba(166,217,138,0) 70%),linear-gradient(135deg,#d8eab0,#b7dd95)}
+.v-orange{background:radial-gradient(70% 60% at 85% 10%,#ff8a3d 0%,rgba(255,138,61,0) 70%),radial-gradient(60% 80% at 0% 100%,#ffb36b 0%,rgba(255,179,107,0) 70%),linear-gradient(160deg,#f6c99a 0%,#ff9a4f 60%,#ff7a2e 100%)}
+.panel{width:100%;max-width:420px;background:#fff;border-radius:12px;box-shadow:0 20px 50px rgba(40,60,20,.18);padding:18px 18px 14px;font-size:13px}
+.panel .ph{display:flex;align-items:center;gap:8px;font-weight:600;color:#14161c;margin-bottom:12px}
+.panel .ph i{width:14px;height:14px;border-radius:4px;border:1.5px solid #9aa1ae}
+.step{display:flex;align-items:center;gap:10px;height:40px;padding:0 12px;border-radius:8px;border:1px solid #eceef2;margin-top:8px;color:#2b303b;opacity:0;transform:translateY(8px);transition:all .5s}
+.in .step{opacity:1;transform:none}
+.in .step:nth-child(3){transition-delay:.08s}.in .step:nth-child(4){transition-delay:.16s}.in .step:nth-child(5){transition-delay:.24s}.in .step:nth-child(6){transition-delay:.32s}
+.step b{width:16px;height:16px;border-radius:50%;background:#ffe2c2;color:#f07a12;font-size:10px;display:grid;place-items:center}
+.step.ok b{background:#dcf5e5;color:#1f9d55}
+.step span{flex:1}
+.step small{font-size:11px;color:#8a91a0}
+.step:after{content:"›";color:#9aa1ae;font-size:16px}
+.panel .pf{display:flex;justify-content:space-between;margin-top:12px;font-size:11px;color:#8a91a0}
+.panel .pf b{color:#2f6bff;font-weight:600}
+.dash{position:absolute;left:48px;top:56px;width:640px;background:#fff;border-radius:12px 0 0 12px;box-shadow:0 20px 50px rgba(120,50,0,.22);display:grid;grid-template-columns:150px 1fr;font-size:12px;overflow:hidden}
+.dash .sd{border-right:1px solid #eef0f3;padding:14px 12px;color:#4a5060}
+.dash .sd .br{display:flex;align-items:center;gap:6px;font-weight:700;color:#14161c;margin-bottom:14px}
+.dash .sd .br i{width:18px;height:18px;border-radius:5px;background:#ff7a2e}
+.dash .sd p{font-size:10px;color:#9aa1ae;margin:12px 0 6px}
+.dash .sd li{list-style:none;padding:5px 0;display:flex;gap:6px;align-items:center}
+.dash .sd li:before{content:"";width:6px;height:6px;border-radius:2px;background:#c9ced8}
+.dash .mn{padding:14px 16px}
+.dash .mn h5{font-size:12px;font-weight:600;color:#14161c}
+.kpis{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:12px}
+.kpis div{border:1px solid #eef0f3;border-radius:8px;padding:8px 10px;color:#8a91a0;font-size:10px}
+.kpis b{display:block;margin-top:4px;color:#14161c;font-size:15px}
+.chart{display:flex;align-items:flex-end;gap:8px;height:120px;margin-top:14px;padding-bottom:4px;border-bottom:1px solid #eef0f3}
+.chart i{flex:1;border-radius:3px 3px 0 0;height:0;transition:height .9s cubic-bezier(.2,.8,.2,1)}
+.in .chart i{height:var(--h)}
+.tb{margin-top:10px}
+.tb div{display:grid;grid-template-columns:1.4fr 1fr 1fr;padding:6px 0;border-bottom:1px solid #f3f4f6;color:#4a5060}
+.tb div:first-child{color:#9aa1ae;font-size:10px}
+.note{margin-top:20px;font-size:12px;color:#8a91a0}
+/* ---------- FOOTER ---------- */
+.cta{padding:96px 0;text-align:center;background:#f6f8fc}
+.cta h2{font-size:40px;font-weight:500;letter-spacing:-.03em;line-height:1.3}
+.cta p{margin-top:12px;color:#5b6272;font-size:16px}
+.cta .btns{margin-top:28px;display:flex;gap:10px;justify-content:center}
+.pill.b{background:#2f6bff;color:#fff}
+.pill.o{background:#fff;color:#14161c;box-shadow:inset 0 0 0 1px #d9dde5}
+footer{background:#0b1f4d;color:rgba(255,255,255,.7);font-size:13px;padding:64px 0 40px}
+.fg{display:grid;grid-template-columns:repeat(4,1fr) 1.3fr;gap:24px}
+.fg h6{font-size:13px;color:#fff;font-weight:600;margin-bottom:14px}
+.fg li{list-style:none;padding:4px 0}
+.fg .tel{text-align:right}
+.fg .tel small{display:block;font-size:12px}
+.fg .tel b{display:block;margin-top:6px;font-size:26px;color:#fff;font-weight:600}
+.fb{margin-top:48px;padding-top:24px;border-top:1px solid rgba(255,255,255,.12);display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;font-size:12px;line-height:1.7}
+.rv{opacity:0;transform:translateY(24px);transition:opacity .8s,transform .8s}
+.rv.in{opacity:1;transform:none}
+/* ---------- RESPONSIVE ---------- */
+@media (max-width:1024px){
+ .nav ul{display:none}
+ .hcopy h1{font-size:56px}
+ .fc{grid-template-columns:1fr}
+ .fc .vis{min-height:400px}
+ .dash{left:40px;top:40px}
+ .fg{grid-template-columns:repeat(3,1fr)}
+ .fg .tel{grid-column:1/-1;text-align:left}
+}
+@media (max-width:768px){
+ .nav .r{display:none}.burger{display:flex}
+ .hcopy{padding:64px 0 44px}
+ .hcopy h1{font-size:44px}
+ .hcopy p{font-size:16px}
+ .code{font-size:12px;padding:18px 18px 56px}
+ .logos{flex-wrap:wrap;justify-content:center;gap:12px 22px;font-size:13px}
+ .sec{padding:80px 0}
+ .shead{flex-direction:column;align-items:flex-start}
+ .shead h2{font-size:32px}
+ .fc .tx{padding:36px 28px}
+ .fc h3{font-size:24px}
+ .fc .bd{margin-top:28px}
+ .fc .vis{padding:28px 20px;min-height:340px}
+ .dash{left:20px;top:28px;width:560px}
+ .cta h2{font-size:30px}
+ .fg{grid-template-columns:1fr 1fr}
+}
+@media (max-width:480px){
+ .wrap{padding:0 16px}
+ .hcopy h1{font-size:36px}
+ .hcopy .btns{flex-direction:column;align-items:center}
+ .code .hide-s{display:none}
+ .shead h2{font-size:28px}
+ .cta .btns{flex-direction:column;align-items:center}
+}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.rv,.step{opacity:1;transform:none}.chart i{height:var(--h)}}
+</style>
+</head>
+<body>
+<section class="hero">
+ <div class="wrap">
+  <nav class="nav">
+   <a class="logo" href="#" aria-label="바로빌 개발자센터">%%LOGO%%</a>
+   <ul><li><a href="#">API 소개</a></li><li><a href="#">API 개발 문서</a></li><li><a href="#">요금 안내</a></li><li><a href="#">고객지원·리소스</a></li></ul>
+   <div class="r"><a class="ln" href="#">로그인</a><a class="pill w" href="#">테스트 시작하기</a><a class="pill g" href="#">연동 상담</a></div>
+   <button class="burger" aria-label="메뉴"><i></i></button>
+  </nav>
+  <div class="hcopy">
+   <span class="chip"><b>NEW</b>llms.txt · OpenAPI 3.0 문서 제공</span>
+   <h1>기술의 연결, 더 큰 비즈니스 가치</h1>
+   <p>세금계산서 발행부터 홈택스·계좌·카드 조회, 문자·팩스 발송까지 기업에 필요한 연동을 바로빌 API 하나로 완성하세요.</p>
+   <div class="btns"><a class="pill w" href="#">테스트 시작하기</a><a class="pill g" href="#">API 개발 문서</a></div>
+  </div>
+  <div class="code" aria-label="코드 예시">
+   <div class="bar"><i></i><i></i><i></i><span>issue-tax-invoice.js</span></div>
+   <div class="ln"><em>1</em><span><span class="k1">import</span> { Barobill } <span class="k1">from</span> <span class="k2">'barobill'</span></span></div>
+   <div class="ln"><em>2</em><span>&nbsp;</span></div>
+   <div class="ln"><em>3</em><span><span class="k1">const</span> client = <span class="k1">new</span> <span class="k3">Barobill</span>({ certKey: <span class="k2">'YOUR_CERT_KEY'</span> }) <span class="k4 hide-s">// 테스트·운영 인증키</span></span></div>
+   <div class="ln"><em>4</em><span>&nbsp;</span></div>
+   <div class="ln"><em>5</em><span><span class="k1">const</span> result = <span class="k1">await</span> client.taxInvoice.<span class="k3">issue</span>({</span></div>
+   <div class="ln"><em>6</em><span>&nbsp;&nbsp;supplier: { corpNum: <span class="k2">'1234567890'</span> },</span></div>
+   <div class="ln"><em>7</em><span>&nbsp;&nbsp;buyer: &nbsp;&nbsp;&nbsp;{ corpNum: <span class="k2">'0987654321'</span> },</span></div>
+   <div class="ln"><em>8</em><span>&nbsp;&nbsp;items: &nbsp;&nbsp;&nbsp;[{ name: <span class="k2">'API 이용료'</span>, amount: <span class="k3">1000000</span> }],</span></div>
+   <div class="ln"><em>9</em><span>})</span></div>
+  </div>
+  <p class="trust">2009년부터 다양한 산업의 기업이 바로빌 API로 연동하고 있습니다</p>
+  <div class="logos"><span>카카오</span><span>다이소</span><span>코카콜라</span><span>W컨셉</span><span>현대벤디스</span><span>국가철도공단</span><span>농협정보시스템</span><span>KB신용정보</span></div>
+ </div>
+</section>
+
+<section class="sec">
+ <div class="wrap">
+  <div class="shead rv">
+   <div>
+    <p class="eyebrow">WHY BAROBILL</p>
+    <h2>기업이 원하는 API, <em>한곳에서</em></h2>
+    <p>오랜 운영 경험, 빠르고 간편한 연동, 합리적인 비용으로 선택받습니다.</p>
+   </div>
+   <a class="lm" href="#"><i>→</i>자세히 보기</a>
+  </div>
+  <div class="feat">
+   <article class="fc rv">
+    <div class="tx">
+     <div class="ic"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="3" y="3" width="14" height="14" rx="4"/><path d="M7 10h6"/></svg><s></s><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="3" y="3" width="14" height="14" rx="4"/><path d="M7 10l2 2 4-4"/></svg></div>
+     <h3>발행부터 국세청 전송까지,<br>단계별로 확인하세요</h3>
+     <p class="bd">전자세금계산서·현금영수증 발행 요청이 어떤 단계에 있는지 API 응답과 콘솔에서 바로 확인합니다. 운영과 같은 테스트 환경에서 흐름을 먼저 검증할 수 있습니다.</p>
+     <a class="bt" href="#">발행 흐름 보기</a>
+    </div>
+    <div class="vis v-green">
+     <div class="panel">
+      <div class="ph"><i></i>발행 처리 현황</div>
+      <div class="step ok"><b>✓</b><span>발행 요청 접수</span><small>200 OK</small></div>
+      <div class="step ok"><b>✓</b><span>공급자·공급받는자 검증</span><small>완료</small></div>
+      <div class="step ok"><b>✓</b><span>전자서명</span><small>완료</small></div>
+      <div class="step"><b>•</b><span>국세청 전송</span><small>대기</small></div>
+      <div class="step"><b>•</b><span>국세청 승인번호 수신</span><small>대기</small></div>
+      <div class="pf"><span>※ 화면 예시</span><b>API 문서 →</b></div>
+     </div>
+    </div>
+   </article>
+   <article class="fc rv">
+    <div class="tx">
+     <div class="ic"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="10" cy="10" r="7"/><path d="M10 6v4l3 2"/></svg><s></s><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="3" y="3" width="14" height="14" rx="4"/><path d="M7 13V9M10 13V7M13 13v-2"/></svg></div>
+     <h3>흩어진 계좌·카드·홈택스 내역을<br>하나의 데이터로</h3>
+     <p class="bd">은행사·카드사·홈택스에 개별 접속하지 않고, 등록한 계좌·카드·사업자의 내역을 우리 시스템으로 자동 수집합니다. ERP·회계·정산 업무에 바로 연결하세요.</p>
+     <a class="bt" href="#">조회 API 보기</a>
+    </div>
+    <div class="vis v-orange">
+     <div class="dash">
+      <div class="sd">
+       <div class="br"><i></i>My ERP</div>
+       <p>데이터 수집</p>
+       <ul><li>계좌 통합 조회</li><li>카드 통합 조회</li><li>홈택스 매입매출</li><li>사업자 상태조회</li></ul>
+       <p>업무</p>
+       <ul><li>정산</li><li>경비</li><li>증빙 대사</li></ul>
+      </div>
+      <div class="mn">
+       <h5>이번 달 수집 현황</h5>
+       <div class="kpis"><div>계좌 내역<b>—</b></div><div>카드 내역<b>—</b></div><div>매입매출<b>—</b></div></div>
+       <div class="chart">
+        <i style="--h:78%;background:#4b7bff"></i><i style="--h:52%;background:#c9d8ff"></i><i style="--h:64%;background:#19c39a"></i><i style="--h:88%;background:#a8ecd7"></i><i style="--h:46%;background:#dff7ef"></i><i style="--h:70%;background:#1aa9c9"></i><i style="--h:58%;background:#bfe9f4"></i>
+       </div>
+       <div class="tb"><div><span>출처</span><span>상태</span><span>주기</span></div><div><span>계좌</span><span>수집 중</span><span>자동</span></div><div><span>카드</span><span>수집 중</span><span>자동</span></div><div><span>홈택스</span><span>수집 중</span><span>자동</span></div></div>
+      </div>
+     </div>
+    </div>
+   </article>
+  </div>
+  <p class="note">※ 화면 예시 · 수치는 실제 데이터 확정 후 반영</p>
+ </div>
+</section>
+
+<section class="cta">
+ <div class="wrap rv">
+  <h2>바로빌 API, 지금 무료로 시작하세요</h2>
+  <p>테스트 포인트로 실제 과금 없이 연동을 검증할 수 있습니다</p>
+  <div class="btns"><a class="pill b" href="#">바로 시작하기</a><a class="pill o" href="#">문의하기</a></div>
+ </div>
+</section>
+%%FOOTER%%
+<script>
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.15});
+document.querySelectorAll('.rv').forEach(el=>io.observe(el));
+</script>
+</body>
+</html>
