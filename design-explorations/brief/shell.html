@@ -195,9 +195,11 @@ body[data-d="m"] .it .th.live img{width:40%;margin:0 auto}
 .it b{display:block;font-size:14px;line-height:1.35}.it small{display:block;margin-top:2px;font-size:12.5px;line-height:1.4;color:var(--tx3)}
 .it .no{display:flex;align-items:center;gap:6px;font-size:11.5px;font-weight:800;color:var(--tx3);letter-spacing:.02em}
 .it .mix{color:var(--hl)}
-.it{position:relative}.grip{display:none}
-body.ed .it{cursor:grab;padding-left:26px}body.ed .it.dg{opacity:.45}
-body.ed .grip{display:flex;position:absolute;left:4px;top:50%;transform:translateY(-50%);color:var(--tx3)}
+.it{position:relative;padding-left:24px}.it.dg{opacity:.45}.it[draggable]{cursor:grab}
+.edq{margin-left:auto;margin-right:0;height:28px;padding:0 10px;border-radius:8px;border:1px solid var(--ln);background:var(--sf);font-size:12.5px;font-weight:700;display:inline-flex;align-items:center;gap:5px;box-shadow:var(--sh)}.edq.on{background:var(--hl);color:#fff;border-color:transparent}
+.drh small{margin-left:6px;margin-right:auto}.drt{padding:0 16px 8px;font-size:12px;line-height:1.5;color:var(--tx3)}
+.it:hover .grip{opacity:1}
+.grip{display:flex;opacity:.35;transition:opacity .15s;position:absolute;left:4px;top:50%;transform:translateY(-50%);color:var(--tx3)}
 .del,.mdel{position:absolute;right:6px;top:6px;width:28px;height:28px;border-radius:8px;display:flex;align-items:center;justify-content:center;background:var(--sf);border:1px solid var(--ln);color:#c2410c;box-shadow:var(--sh);z-index:4}
 .del:hover,.mdel:hover{background:#fff1ea}
 .mc{position:relative}
@@ -694,8 +696,8 @@ function renderPanel(){
   const items=S.filter(x=>x.c===s.c)
   dr.setAttribute('aria-label','시안 목록')
   const hid=S0.filter(x=>x.c===s.c&&E.hide.includes('s:'+x.id))
-  dr.innerHTML=`<div class="drh"><b>시안 목록</b><small>${items.length}개${st.ed?' · 끌어서 순서 변경':' · ← →'}</small></div>
-  <div class="list" role="tablist" aria-label="시안" id="dlist">${items.map(x=>`<button type="button" class="it" role="tab" data-id="${x.id}" aria-selected="${x.id===s.id}"${st.ed?' draggable="true"':''}>${st.ed?`<span class="grip" aria-hidden="true"><svg class="ico i15"><use href="#i-grip"/></svg></span><span class="del" role="button" tabindex="0" data-del="s:${x.id}" aria-label="${esc(x.t)} 삭제"><svg class="ico i15"><use href="#i-trash"/></svg></span>`:''}<span class="th${isImg(x)?'':' live'}"><img alt="" loading="lazy" src="${thumb(x)}"></span><span style="min-width:0"><span class="no">${x.code}${mixN(x.id)?`<span class="mix">· 재료 ${mixN(x.id)}</span>`:''}</span><b>${esc(x.t)}</b><small>${esc(x.d)}</small></span></button>`).join('')}${st.ed&&hid.length?`<div class="hidd"><p>삭제한 시안 ${hid.length}개</p>${hid.map(x=>`<button type="button" class="rs-b" data-res="s:${x.id}"><svg class="ico i15"><use href="#i-undo"/></svg>${esc(x.t0)} 복원</button>`).join('')}</div>`:''}</div>
+  dr.innerHTML=`<div class="drh"><b>시안 목록</b><small>${items.length}개</small><button type="button" class="edq${st.ed?' on':''}" data-edit="1"><svg class="ico i15"><use href="#i-pen"/></svg>${st.ed?'편집 끝내기':'편집'}</button></div><p class="drt">${st.ed?'제목·설명을 눌러 고치고, 휴지통으로 삭제해요. 끌어서 순서를 바꿀 수 있어요.':'카드를 끌어서 우선순위를 바꿀 수 있어요.'}</p>
+  <div class="list" role="tablist" aria-label="시안" id="dlist">${items.map(x=>`<button type="button" class="it" role="tab" data-id="${x.id}" aria-selected="${x.id===s.id}" draggable="true"><span class="grip" aria-hidden="true"><svg class="ico i15"><use href="#i-grip"/></svg></span>${st.ed?`<span class="del" role="button" tabindex="0" data-del="s:${x.id}" aria-label="${esc(x.t)} 삭제"><svg class="ico i15"><use href="#i-trash"/></svg></span>`:''}<span class="th${isImg(x)?'':' live'}"><img alt="" loading="lazy" src="${thumb(x)}"></span><span style="min-width:0"><span class="no">${x.code}${mixN(x.id)?`<span class="mix">· 재료 ${mixN(x.id)}</span>`:''}</span><b>${esc(x.t)}</b><small>${esc(x.d)}</small></span></button>`).join('')}${st.ed&&hid.length?`<div class="hidd"><p>삭제한 시안 ${hid.length}개</p>${hid.map(x=>`<button type="button" class="rs-b" data-res="s:${x.id}"><svg class="ico i15"><use href="#i-undo"/></svg>${esc(x.t0)} 복원</button>`).join('')}</div>`:''}</div>
   <div class="drf"><button type="button" class="pill ink" id="open2"><svg class="ico i16"><use href="#i-full"/></svg>전체화면으로 보기</button></div>`
   const on=dr.querySelector('.it[aria-selected="true"]');if(on)on.scrollIntoView({block:'nearest',inline:'nearest'})
 }
@@ -878,7 +880,7 @@ document.addEventListener('click',e=>{
   const gc=t.closest('[data-cat]');if(gc){st.cats=new Set([gc.dataset.cat]);view('mat');return}
   const g=t.closest('[data-go]');if(g){closePal();goId(g.dataset.go);return}
   const mv=t.closest('[data-mv]');if(mv){closePal();openMatFs(mv.dataset.mv);return}
-    if(t.closest('#edit')){st.ed=!st.ed;document.body.classList.toggle('ed',st.ed);$('#edit').setAttribute('aria-pressed',st.ed);$('#edit span').textContent=st.ed?'편집 끝내기':'편집';$('#cps').innerHTML='';render();toast(st.ed?'편집 모드 — 글자를 눌러 고치고, 휴지통으로 삭제, 목록은 끌어서 순서를 바꿔요':'편집 내용이 저장됐어요');return}
+    if(t.closest('#edit')||t.closest('[data-edit]')){st.ed=!st.ed;document.body.classList.toggle('ed',st.ed);$('#edit').setAttribute('aria-pressed',st.ed);$('#edit span').textContent=st.ed?'편집 끝내기':'편집';$('#cps').innerHTML='';render();toast(st.ed?'편집 모드 — 글자를 눌러 고치고, 휴지통으로 삭제, 목록은 끌어서 순서를 바꿔요':'편집 내용이 저장됐어요');return}
   const dl=t.closest('[data-del]');if(dl){e.preventDefault();e.stopPropagation();const k=dl.dataset.del;if(!E.hide.includes(k))E.hide.push(k);applyE();render();saveE('삭제했어요 · 아래에서 복원할 수 있어요');return}
   const rs=t.closest('[data-res]');if(rs){E.hide=E.hide.filter(h=>h!==rs.dataset.res);applyE();render();saveE('복원했어요');return}
   if(st.ed&&t.closest('[contenteditable]'))return
