@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>메인 시안 브리핑</title>
 <meta name="claude:viewport-fit-sides" content="cover">
-<meta name="claude:search" content="바로빌 개발자센터 리뉴얼 메인 시안 브리핑. 컨셉 A(운영 안정성·딥네이비)와 컨셉 B(연동 편의성·선명한 블루) 각 시안 3개를 PC와 모바일로 나눠 보고, 전체화면에서 좌우 방향키로 넘겨 본다.">
+<meta name="claude:search" content="바로빌 개발자센터 리뉴얼 메인 시안 브리핑. 컨셉 A(운영 안정성·딥네이비)와 컨셉 B(연동 편의성·선명한 블루) 각 시안 3개를 PC와 모바일로 나눠 보고, 피그마 Page 2의 완성 시안·레퍼런스·정리 필요 PC 프레임 31개도 함께 본다. 전체화면에서 좌우 방향키로 넘겨 본다.">
 <style>
 @font-face{font-family:Pretendard;src:url(assets/PretendardVariable.woff2) format("woff2");font-weight:45 920;font-display:swap}
 :root{--bg:#f4f6fa;--sf:#fff;--sf2:#eef1f6;--ln:#e1e6ef;--tx:#0d1730;--tx2:#4b5873;--tx3:#8590a6;--ac:#14306e;--ac-s:#e7ecf7;--stage:#e6eaf2;color-scheme:light}
@@ -104,6 +104,27 @@ body[data-d="m"] .th{aspect-ratio:16/10}body[data-d="m"] .th img{width:42%;left:
 .pcv{height:56vh}.mv{height:auto;padding:16px 8px}
 .fbar{gap:8px;padding:0 10px}.fbar .lb b{display:none}.fbar .seg button span{display:none}.side{width:36px;height:36px}
 }
+
+/* figma groups */
+.ctg{margin-top:12px;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.ctg .gl{font-size:12.5px;font-weight:700;color:var(--tx3);margin-right:4px}
+.ctg button{height:40px;padding:0 14px;border-radius:10px;background:var(--sf);border:1px solid var(--ln);font-size:14px;font-weight:700;color:var(--tx2);display:inline-flex;align-items:center;gap:8px;transition:border-color .2s,color .2s}
+.ctg button em{font-style:normal;font-size:12px;font-weight:700;color:var(--tx3);background:var(--sf2);border-radius:999px;padding:1px 8px}
+.ctg button[aria-selected="true"]{border-color:var(--tx);color:var(--tx)}
+body[data-g="fig"] .info .vals .sw{display:none}
+body[data-g="fig"] .pk{grid-template-columns:repeat(4,minmax(0,1fr))}
+body[data-g="fig"] .pk p{display:none}
+body[data-g="fig"] .pk button[aria-selected="true"]{border-color:var(--tx);box-shadow:0 0 0 1px var(--tx)}
+body[data-g="fig"] .pk .nm em{background:var(--sf2);color:var(--tx2)}
+body[data-g="fig"] .pk .nm b{font-size:14px}
+body[data-g="fig"] .top .seg [data-dev="m"],.fs[data-g="fig"] .seg [data-dev="m"]{opacity:.35;pointer-events:none}
+.iv{height:min(70vh,760px);overflow:auto;background:#fff;cursor:zoom-in;overscroll-behavior:contain}
+.iv img{display:block;width:100%;height:auto}
+.fi{position:absolute;inset:0;overflow:auto;background:#0a0d14;overscroll-behavior:contain}
+.fi img{display:block;width:min(1440px,100%);height:auto;margin:0 auto;background:#fff}
+.note{font-size:12px;color:var(--tx3)}
+@media (max-width:1024px){body[data-g="fig"] .pk{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media (max-width:640px){.ctg button{height:36px;padding:0 10px;font-size:13px}body[data-g="fig"] .pk{grid-template-columns:repeat(2,minmax(0,1fr))}body[data-g="fig"] .pk button{display:block;padding:6px 6px 10px}body[data-g="fig"] .pk .th{aspect-ratio:16/10}body[data-g="fig"] .pk .nm{margin:8px 2px 0}.iv{height:60vh}}
 @media (prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
 </head>
@@ -124,17 +145,23 @@ body[data-d="m"] .th{aspect-ratio:16/10}body[data-d="m"] .th img{width:42%;left:
     <button type="button" role="tab" data-k="a" aria-selected="true"><span class="lt">A</span><span><b>컨셉 A<i> · 운영 안정성</i></b><small>견고함 · 묵직함 · 흔들리지 않는 · 단정함</small></span></button>
     <button type="button" role="tab" data-k="b" aria-selected="false"><span class="lt">B</span><span><b>컨셉 B<i> · 연동 편의성</i></b><small>혁신성 · 앞서나감 · 빠름</small></span></button>
   </div>
+  <div class="ctg" role="tablist" aria-label="피그마 PC 시안">
+    <span class="gl">피그마 PC 시안</span>
+    <button type="button" role="tab" data-k="f1" aria-selected="false">완성 시안<em>8</em></button>
+    <button type="button" role="tab" data-k="f2" aria-selected="false">레퍼런스<em>5</em></button>
+    <button type="button" role="tab" data-k="f3" aria-selected="false">정리 필요<em>18</em></button>
+  </div>
 
   <section class="info" aria-live="polite">
     <div class="card"><p class="eb" id="i-eb">CONCEPT A</p><h2 id="i-h"></h2><div class="kw" id="i-kw"></div></div>
     <div class="card vals">
-      <div><p class="eb">시각적 가치</p><b id="i-v"></b></div>
-      <div><p class="eb">고객 인식</p><b id="i-p"></b></div>
+      <div><p class="eb" id="i-vl">시각적 가치</p><b id="i-v"></b></div>
+      <div><p class="eb" id="i-pl">고객 인식</p><b id="i-p"></b></div>
       <div class="sw" id="i-sw"></div>
     </div>
   </section>
 
-  <div class="ph"><div><h3 id="pk-h">시안 선택</h3><p>시안을 고르면 아래 미리보기가 바뀝니다. 미리보기를 클릭하면 전체화면으로 열립니다.</p></div></div>
+  <div class="ph"><div><h3 id="pk-h">시안 선택</h3><p id="pk-d">시안을 고르면 아래 미리보기가 바뀝니다. 미리보기를 클릭하면 전체화면으로 열립니다.</p></div></div>
   <div class="pk" role="tablist" aria-label="시안" id="pk"></div>
 
   <section class="stage" aria-label="시안 미리보기">
@@ -142,9 +169,10 @@ body[data-d="m"] .th{aspect-ratio:16/10}body[data-d="m"] .th img{width:42%;left:
       <button type="button" class="btn" id="open"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg>전체화면</button></div>
     <div class="view pcv" id="pcv"><iframe id="pcf" title="PC 미리보기" loading="lazy" tabindex="-1"></iframe><button type="button" class="cover" aria-label="전체화면으로 보기"><span>클릭하면 전체화면 · ← → 로 시안 이동</span></button></div>
     <div class="view mv" id="mv" hidden><div class="phone" id="phone"><iframe id="mf" title="모바일 미리보기" loading="lazy" tabindex="-1"></iframe></div><button type="button" class="cover" aria-label="전체화면으로 보기"><span>클릭하면 전체화면 · ← → 로 시안 이동</span></button></div>
+    <div class="view iv" id="iv" hidden title="클릭하면 전체화면"><img id="ivi" alt=""></div>
   </section>
 
-  <p class="foot">브리핑용 시안입니다. 실제 서비스 링크와 데이터는 연결되어 있지 않으며, 수치·문구는 와이어프레임 기준 예시입니다. 전체화면 PC 보기는 창 크기에 맞춰 반응형으로, 모바일 보기는 390px 기기 폭으로 표시됩니다.</p>
+  <p class="foot">브리핑용 시안입니다. 실제 서비스 링크와 데이터는 연결되어 있지 않으며, 수치·문구는 와이어프레임 기준 예시입니다. 컨셉 A·B는 실제로 동작하는 HTML 시안으로, PC 보기는 창 크기에 맞춰 반응형으로, 모바일 보기는 390px 기기 폭으로 표시됩니다. 피그마 PC 시안은 피그마 Page 2의 1440px 프레임을 2026년 12월 10일 상태 그대로 내보낸 이미지입니다.</p>
 </main>
 
 <div class="fs" id="fs" data-d="pc" role="dialog" aria-modal="true" aria-label="시안 전체화면">
@@ -161,6 +189,7 @@ body[data-d="m"] .th{aspect-ratio:16/10}body[data-d="m"] .th img{width:42%;left:
   <div class="fbody">
     <button type="button" class="side l" id="f-p" aria-label="이전 시안"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 6l-6 6 6 6"/></svg></button>
     <iframe id="ff" title="시안 전체화면"></iframe>
+    <div class="fi" id="fi" hidden tabindex="0"><img id="fii" alt=""></div>
     <button type="button" class="side r" id="f-r" aria-label="다음 시안"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg></button>
     <p class="hint" id="hint">← → 시안 이동 · Esc 닫기</p>
   </div>
@@ -168,10 +197,13 @@ body[data-d="m"] .th{aspect-ratio:16/10}body[data-d="m"] .th img{width:42%;left:
 
 <script>
 const C={
-  a:{eb:'CONCEPT A · 운영 안정성',h:'믿고 맡길 수 있는 기술의 견고함',kw:['견고함','묵직함','흔들리지 않는','단정함'],v:'기술의 견고함',p:'믿고 맡길 수 있다',sw:[['#0f1f4d','메인 · 딥네이비'],['#4a6fa5','보조 · 스틸블루'],['#8a97ab','보조 · 그레이']]},
-  b:{eb:'CONCEPT B · 연동 편의성',h:'쉽고 빠르게 연결되는 기술의 활용 가능성',kw:['혁신성','앞서나감','빠름'],v:'기술의 활용 가능성',p:'쉽고 빠르게 연결할 수 있다',sw:[['#2962ff','메인 · 선명한 블루'],['#0ea5a4','보조 · 청록'],['#22d3ee','보조 · 아쿠아']]}
+  a:{eb:'CONCEPT A · 운영 안정성',h:'믿고 맡길 수 있는 기술의 견고함',kw:['견고함','묵직함','흔들리지 않는','단정함'],vl:'시각적 가치',v:'기술의 견고함',pl:'고객 인식',p:'믿고 맡길 수 있다',sw:[['#0f1f4d','메인 · 딥네이비'],['#4a6fa5','보조 · 스틸블루'],['#8a97ab','보조 · 그레이']]},
+  b:{eb:'CONCEPT B · 연동 편의성',h:'쉽고 빠르게 연결되는 기술의 활용 가능성',kw:['혁신성','앞서나감','빠름'],vl:'시각적 가치',v:'기술의 활용 가능성',pl:'고객 인식',p:'쉽고 빠르게 연결할 수 있다',sw:[['#2962ff','메인 · 선명한 블루'],['#0ea5a4','보조 · 청록'],['#22d3ee','보조 · 아쿠아']]},
+  f1:{eb:'FIGMA · 1 완성 시안',h:'완성도가 확보된 시안 — 팀 시안과 확정 v2, v3 Dark·Light',kw:['팀 시안 1·2·3','확정 v2','v3 Dark','v3 Light','사이트 다크모드'],vl:'구성',v:'PC 1440px 프레임 8개',pl:'출처',p:'피그마 Page 2 · 섹션 1'},
+  f2:{eb:'FIGMA · 2 레퍼런스',h:'같은 와이어프레임에 다른 느낌을 입힌 비교안',kw:['v9 Ocean','v9 Dusk','v9 Mist','v9 Steel','v10 Clean Dev'],vl:'구성',v:'PC 1440px 프레임 5개',pl:'출처',p:'피그마 Page 2 · 섹션 2'},
+  f3:{eb:'FIGMA · 3 정리 필요',h:'방향이 바뀌어 대체된 지난 탐색 — 참고 후 보관·삭제 결정',kw:['초기 컨셉','v3 ~ v6','v7 (컨셉 이탈)','v8 (AI 느낌)'],vl:'구성',v:'PC 1440px 프레임 18개',pl:'출처',p:'피그마 Page 2 · 섹션 3'}
 }
-const S=[
+const L=[
   {id:'a1',c:'a',n:'시안 1',t:'스탠다드 네이비',d:'확정 와이어프레임 구조를 그대로 살린 단정한 기본형',u:'v2/index.html#/?concept=a&clean=1&theme=light'},
   {id:'a2',c:'a',n:'시안 2',t:'딥네이비 다크 히어로',d:'묵직한 다크 히어로와 정돈된 카드 그리드',u:'v3/index.html#/?concept=a&clean=1&theme=light'},
   {id:'a3',c:'a',n:'시안 3',t:'오션 텍스처',d:'깊은 바다 질감으로 흔들리지 않는 인상을 강조',u:'v2/index.html#/?concept=a&clean=1&theme=light&skin=ocean'},
@@ -179,52 +211,70 @@ const S=[
   {id:'b2',c:'b',n:'시안 2',t:'클린 데브',d:'개발자 레퍼런스형 레이아웃, 코드 탭·청록 포인트',u:'v10/index.html'},
   {id:'b3',c:'b',n:'시안 3',t:'커넥트',d:'연결 도식 히어로로 "바로 연결된다"를 보여주는 B판 구조',u:'v11/index.html'}
 ]
+const F={
+  f1:[['15-12219','팀 시안 1'],['15-11380','팀 시안 2'],['15-13500','팀 시안 3'],['44-3268','확정 v2 · type1 고도화'],['52-3454','v3 Dark'],['85-5382','v3 Dark · 사이트 다크모드'],['58-3774','v3 Light'],['86-5382','v3 Light · 사이트 다크모드']],
+  f2:[['77-4146','v9 V1 · Ocean (Dark)'],['77-4910','v9 V2 · Dusk (Dark)'],['77-5674','v9 V3 · Mist (Light)'],['77-6438','v9 V4 · Steel (Light)'],['98-5382','v10 · Clean Dev']],
+  f3:[['11-2','초기 컨셉 A · Deep Navy'],['12-2','초기 컨셉 B · Vivid Blue'],['99-5382','v3 A · 견고함'],['17-2','v3 B · 혁신성'],['21-2710','v4 A · 팀 시안 언어'],['22-2710','v4 B · 팀 시안 언어'],['27-2896','v5 A · 실측 스케일'],['28-2896','v5 B · 실측 스케일'],['32-3082','v6 A · 와이어프레임 A판'],['33-3082','v6 B · 와이어프레임 B판'],['60-3774','v7 D1 · Graphite'],['61-3774','v7 D2 · Aurora'],['62-3774','v7 L1 · Paper'],['63-3774','v7 L2 · Bento'],['67-3774','v8 DA · Horizon'],['68-3774','v8 DB · Violet'],['69-3774','v8 LA · Pastel'],['70-3774','v8 LB · Sky']]
+}
+const S=[...L]
+for(const [c,arr] of Object.entries(F))arr.forEach(([k,t],j)=>S.push({id:c+'-'+k,c,n:String(j+1).padStart(2,'0'),t,img:'fig/'+k+'.jpg',th:'fig/t/'+k+'.jpg',node:k.replace('-',':')}))
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)]
 const st={c:'a',i:0,d:'pc'}
-try{const q=new URLSearchParams(location.hash.slice(1));const k=q.get('s');const j=S.findIndex(x=>x.id===k);if(j>=0){st.i=j;st.c=S[j].c}if(q.get('d')==='m')st.d='m'}catch(_){}
+const isFig=c=>c[0]==='f'
 const cur=()=>S[st.i]
+const ring=()=>isFig(cur().c)?S.map((s,i)=>i).filter(i=>S[i].c===cur().c):S.map((s,i)=>i).filter(i=>!isFig(S[i].c))
+const label=s=>isFig(s.c)?`${s.n} · ${s.t}`:`${s.id.toUpperCase()} · ${s.n} ${s.t}`
+try{const q=new URLSearchParams(location.hash.slice(1));const k=q.get('s');const j=S.findIndex(x=>x.id===k);if(j>=0){st.i=j;st.c=S[j].c}if(q.get('d')==='m')st.d='m'}catch(_){}
 function renderConcept(){
-  const c=C[st.c];document.body.dataset.c=st.c
-  $('#i-eb').textContent=c.eb;$('#i-h').textContent=c.h;$('#i-v').textContent=c.v;$('#i-p').textContent=c.p
+  const c=C[st.c],fig=isFig(st.c);document.body.dataset.c=fig?'a':st.c;document.body.dataset.g=fig?'fig':'live';$('#fs').dataset.g=fig?'fig':'live'
+  $('#i-eb').textContent=c.eb;$('#i-h').textContent=c.h;$('#i-v').textContent=c.v;$('#i-p').textContent=c.p;$('#i-vl').textContent=c.vl;$('#i-pl').textContent=c.pl
   $('#i-kw').innerHTML=c.kw.map(k=>`<span>${k}</span>`).join('')
-  $('#i-sw').innerHTML=c.sw.map(([h,l])=>`<div><i style="background:${h}"></i>${l}<span style="color:var(--tx3)">${h}</span></div>`).join('')
-  $$('.ct button').forEach(b=>b.setAttribute('aria-selected',b.dataset.k===st.c))
-  $('#pk-h').textContent=`컨셉 ${st.c.toUpperCase()} 시안 선택`
-  $('#pk').innerHTML=S.filter(s=>s.c===st.c).map(s=>`<button type="button" role="tab" data-id="${s.id}" aria-selected="${s.id===cur().id}"><span class="th"><img alt="" loading="lazy" src="thumbs/${s.id}-${st.d}.jpg"></span><span class="nm"><em>${s.id.toUpperCase()}</em><b>${s.n} · ${s.t}</b></span><p>${s.d}</p></button>`).join('')
+  $('#i-sw').innerHTML=fig?'':c.sw.map(([h,l])=>`<div><i style="background:${h}"></i>${l}<span style="color:var(--tx3)">${h}</span></div>`).join('')
+  $$('.ct button,.ctg button').forEach(b=>b.setAttribute('aria-selected',b.dataset.k===st.c))
+  $('#pk-h').textContent=fig?`${c.eb.replace('FIGMA · ','피그마 ')} · PC ${F[st.c].length}개`:`컨셉 ${st.c.toUpperCase()} 시안 선택`
+  $('#pk-d').textContent=fig?'피그마 프레임을 그대로 내보낸 PC 이미지입니다. 미리보기 안에서 스크롤해 보고, 클릭하면 전체화면으로 열립니다.':'시안을 고르면 아래 미리보기가 바뀝니다. 미리보기를 클릭하면 전체화면으로 열립니다.'
+  $('#pk').innerHTML=S.filter(s=>s.c===st.c).map(s=>`<button type="button" role="tab" data-id="${s.id}" aria-selected="${s.id===cur().id}"><span class="th"><img alt="" loading="lazy" src="${s.th||`thumbs/${s.id}-${st.d}.jpg`}"></span><span class="nm"><em>${fig?s.n:s.id.toUpperCase()}</em><b>${fig?s.t:s.n+' · '+s.t}</b></span>${s.d?`<p>${s.d}</p>`:''}</button>`).join('')
 }
 function renderStage(){
-  const s=cur();$('#url').textContent=`${s.id.toUpperCase()} · ${s.n} ${s.t} — ${st.d==='pc'?'PC 1440px':'모바일 390px'}`
+  const s=cur(),fig=isFig(s.c)
+  $('#url').textContent=fig?`${label(s)} — 피그마 PC 1440px · node ${s.node}`:`${label(s)} — ${st.d==='pc'?'PC 1440px':'모바일 390px'}`
   $$('#pk button').forEach(b=>b.setAttribute('aria-selected',b.dataset.id===s.id))
-  $('#pcv').hidden=st.d!=='pc';$('#mv').hidden=st.d!=='m'
-  const f=st.d==='pc'?$('#pcf'):$('#mf');if(f.dataset.u!==s.u){f.dataset.u=s.u;f.src=s.u}
+  $('#iv').hidden=!fig;$('#pcv').hidden=fig||st.d!=='pc';$('#mv').hidden=fig||st.d!=='m'
+  if(fig){const im=$('#ivi');if(im.dataset.u!==s.img){im.dataset.u=s.img;im.src=s.img;$('#iv').scrollTop=0}}
+  else{const f=st.d==='pc'?$('#pcf'):$('#mf');if(f.dataset.u!==s.u){f.dataset.u=s.u;f.src=s.u}}
   fit();try{history.replaceState(null,'',`#s=${s.id}&d=${st.d}`)}catch(_){}
 }
 function fit(){
+  if(isFig(st.c))return
   if(st.d==='pc'){const v=$('#pcv'),sc=v.clientWidth/1440,f=$('#pcf');f.style.transform=`scale(${sc})`;f.style.height=(v.clientHeight/sc)+'px'}
   else{const v=$('#mv'),ph=$('#phone');const avail=Math.min((v.clientWidth-16)/390,1);const sc=window.innerWidth<=640?avail:Math.min(avail,(v.clientHeight-56)/844);ph.style.transform=`scale(${sc})`;ph.style.marginBottom=(-844*(1-sc))+'px';if(window.innerWidth<=640)v.style.height=(844*sc+32)+'px';else v.style.height=''}
 }
 function setDev(d){st.d=d;document.body.dataset.d=d;$('#fs').dataset.d=d;$$('[data-dev]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.dev===d));renderConcept();renderStage();if(fsOn())loadFs()}
-function go(i){st.i=(i+S.length)%S.length;const c=S[st.i].c;if(c!==st.c){st.c=c}renderConcept();renderStage();if(fsOn())loadFs()}
+function go(i){st.i=(i+S.length)%S.length;st.c=S[st.i].c;renderConcept();renderStage();if(fsOn())loadFs()}
+function step(n){const r=ring(),p=r.indexOf(st.i);go(r[(p+n+r.length)%r.length])}
 /* fullscreen */
 const fsOn=()=>$('#fs').classList.contains('on')
 let ht
-function loadFs(){const s=cur(),f=$('#ff');$('#f-em').textContent=s.id.toUpperCase();$('#f-em').style.background=s.c==='a'?'#1d3a7a':'#2962ff';$('#f-t').textContent=`컨셉 ${s.c.toUpperCase()} · ${s.n} ${s.t}`;$('#f-n').textContent=`${st.i+1} / ${S.length}`;if(f.dataset.u!==s.u){f.dataset.u=s.u;f.src=s.u}}
+function loadFs(){const s=cur(),fig=isFig(s.c),r=ring(),f=$('#ff')
+  $('#f-em').textContent=fig?({f1:'완성',f2:'레퍼런스',f3:'정리 필요'})[s.c]:s.id.toUpperCase();$('#f-em').style.background=fig?'#3a4458':s.c==='a'?'#1d3a7a':'#2962ff'
+  $('#f-t').textContent=fig?s.t:`컨셉 ${s.c.toUpperCase()} · ${s.n} ${s.t}`;$('#f-n').textContent=`${r.indexOf(st.i)+1} / ${r.length}`
+  $('#fs').dataset.d=fig?'pc':st.d;f.hidden=fig;$('#fi').hidden=!fig
+  if(fig){const im=$('#fii');if(im.dataset.u!==s.img){im.dataset.u=s.img;im.src=s.img;$('#fi').scrollTop=0}$('#fi').focus({preventScroll:true})}
+  else if(f.dataset.u!==s.u){f.dataset.u=s.u;f.src=s.u}}
 function openFs(){const fs=$('#fs');fs.classList.add('on');loadFs();document.documentElement.style.overflow='hidden'
   try{if(fs.requestFullscreen&&!document.fullscreenElement)fs.requestFullscreen().catch(()=>{})}catch(_){}
-  const h=$('#hint');h.classList.remove('off');clearTimeout(ht);ht=setTimeout(()=>h.classList.add('off'),2600);$('#f-x').focus({preventScroll:true})}
+  const h=$('#hint');h.textContent=isFig(st.c)?'← → 시안 이동 · 스크롤로 아래까지 보기 · Esc 닫기':'← → 시안 이동 · Esc 닫기';h.classList.remove('off');clearTimeout(ht);ht=setTimeout(()=>h.classList.add('off'),2600);if(!isFig(st.c))$('#f-x').focus({preventScroll:true})}
 function closeFs(){$('#fs').classList.remove('on');document.documentElement.style.overflow='';try{if(document.fullscreenElement)document.exitFullscreen().catch(()=>{})}catch(_){}$('#open').focus({preventScroll:true})}
 document.addEventListener('fullscreenchange',()=>{if(!document.fullscreenElement&&fsOn())closeFs()})
-function key(k){
-  if(k==='ArrowRight')go(st.i+1);else if(k==='ArrowLeft')go(st.i-1);else if(k==='Escape'&&fsOn())closeFs()
-}
+function key(k){if(k==='ArrowRight')step(1);else if(k==='ArrowLeft')step(-1);else if(k==='Escape'&&fsOn())closeFs()}
 document.addEventListener('keydown',e=>{if(e.altKey||e.metaKey||e.ctrlKey)return;if(['ArrowLeft','ArrowRight','Escape'].includes(e.key)){if(e.key!=='Escape')e.preventDefault();key(e.key)}})
 window.addEventListener('message',e=>{const k=e.data&&e.data.bbKey;if(k&&['ArrowLeft','ArrowRight','Escape'].includes(k))key(k)})
 /* events */
-$$('.ct button').forEach(b=>b.addEventListener('click',()=>{if(b.dataset.k===st.c)return;go(S.findIndex(s=>s.c===b.dataset.k))}))
+$$('.ct button,.ctg button').forEach(b=>b.addEventListener('click',()=>{if(b.dataset.k===st.c)return;go(S.findIndex(s=>s.c===b.dataset.k))}))
 $('#pk').addEventListener('click',e=>{const b=e.target.closest('button');if(b)go(S.findIndex(s=>s.id===b.dataset.id))})
 $$('[data-dev]').forEach(b=>b.addEventListener('click',()=>setDev(b.dataset.dev)))
-$$('.cover').forEach(b=>b.addEventListener('click',openFs));$('#open').addEventListener('click',openFs)
-$('#f-x').addEventListener('click',closeFs);$('#f-p').addEventListener('click',()=>go(st.i-1));$('#f-r').addEventListener('click',()=>go(st.i+1))
+$$('.cover').forEach(b=>b.addEventListener('click',openFs));$('#open').addEventListener('click',openFs);$('#iv').addEventListener('click',openFs)
+$('#f-x').addEventListener('click',closeFs);$('#f-p').addEventListener('click',()=>step(-1));$('#f-r').addEventListener('click',()=>step(1))
 new ResizeObserver(fit).observe(document.body);window.addEventListener('resize',fit)
 document.body.dataset.d=st.d;$('#fs').dataset.d=st.d;$$('[data-dev]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.dev===st.d))
 renderConcept();renderStage()
