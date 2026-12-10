@@ -17,10 +17,10 @@
     "figmaVariableId": null,
     "cssVar": "--ui-text-dimmed",
     "tailwind": "text-dimmed",
-    "light": "#98a2b0",
-    "dark": "#5f6a79",
-    "lightAlias": "{primitive.color.ink.400}",
-    "darkAlias": "{primitive.color.ink.500}",
+    "light": "#a1a1a1",
+    "dark": "#737373",
+    "lightAlias": "{primitive.color.neutral.400}",
+    "darkAlias": "{primitive.color.neutral.500}",
     "description": "가장 약한 글자"
   },
   {
@@ -29,10 +29,10 @@
     "figmaVariableId": null,
     "cssVar": "--ui-text-muted",
     "tailwind": "text-muted",
-    "light": "#5f6a79",
-    "dark": "#98a2b0",
-    "lightAlias": "{primitive.color.ink.500}",
-    "darkAlias": "{primitive.color.ink.400}",
+    "light": "#737373",
+    "dark": "#a1a1a1",
+    "lightAlias": "{primitive.color.neutral.500}",
+    "darkAlias": "{primitive.color.neutral.400}",
     "description": "보조 글자·캡션"
   },
   {
@@ -41,10 +41,10 @@
     "figmaVariableId": null,
     "cssVar": "--ui-text-toned",
     "tailwind": "text-toned",
-    "light": "#4d5765",
-    "dark": "#c5ccd5",
-    "lightAlias": "{primitive.color.ink.600}",
-    "darkAlias": "{primitive.color.ink.300}",
+    "light": "#525252",
+    "dark": "#d4d4d4",
+    "lightAlias": "{primitive.color.neutral.600}",
+    "darkAlias": "{primitive.color.neutral.300}",
     "description": "본문 설명"
   },
   {
@@ -53,10 +53,10 @@
     "figmaVariableId": null,
     "cssVar": "--ui-text",
     "tailwind": "text-default",
-    "light": "#374150",
-    "dark": "#dfe3e8",
-    "lightAlias": "{primitive.color.ink.700}",
-    "darkAlias": "{primitive.color.ink.200}",
+    "light": "#404040",
+    "dark": "#e5e5e5",
+    "lightAlias": "{primitive.color.neutral.700}",
+    "darkAlias": "{primitive.color.neutral.200}",
     "description": "기본 글자"
   },
   {
@@ -65,9 +65,9 @@
     "figmaVariableId": null,
     "cssVar": "--ui-text-highlighted",
     "tailwind": "text-highlighted",
-    "light": "#0a0f18",
+    "light": "#171717",
     "dark": "#ffffff",
-    "lightAlias": "{primitive.color.ink.950}",
+    "lightAlias": "{primitive.color.neutral.900}",
     "darkAlias": "{primitive.color.white}",
     "description": "제목·강조 글자"
   },
@@ -78,9 +78,9 @@
     "cssVar": "--ui-text-inverted",
     "tailwind": "text-inverted",
     "light": "#ffffff",
-    "dark": "#0a0f18",
+    "dark": "#171717",
     "lightAlias": "{primitive.color.white}",
-    "darkAlias": "{primitive.color.ink.950}",
+    "darkAlias": "{primitive.color.neutral.900}",
     "description": "반전 면 위 글자"
   },
   {
@@ -102,9 +102,9 @@
     "cssVar": "--ui-bg",
     "tailwind": "bg-default",
     "light": "#ffffff",
-    "dark": "#0a0f18",
+    "dark": "#171717",
     "lightAlias": "{primitive.color.white}",
-    "darkAlias": "{primitive.color.ink.950}",
+    "darkAlias": "{primitive.color.neutral.900}",
     "description": "페이지 배경"
   },
   {
@@ -113,10 +113,10 @@
     "figmaVariableId": null,
     "cssVar": "--ui-bg-muted",
     "tailwind": "bg-muted",
-    "light": "#f6f7f9",
-    "dark": "#141b26",
-    "lightAlias": "{primitive.color.ink.50}",
-    "darkAlias": "{primitive.color.ink.900}",
+    "light": "#fafafa",
+    "dark": "#262626",
+    "lightAlias": "{primitive.color.neutral.50}",
+    "darkAlias": "{primitive.color.neutral.800}",
     "description": "연한 면(섹션 구분)"
   },
   {
@@ -125,10 +125,10 @@
     "figmaVariableId": null,
     "cssVar": "--ui-bg-elevated",
     "tailwind": "bg-elevated",
-    "light": "#eef0f3",
-    "dark": "#222b38",
-    "lightAlias": "{primitive.color.ink.100}",
-    "darkAlias": "{primitive.color.ink.800}",
+    "light": "#f5f5f5",
+    "dark": "#262626",
+    "lightAlias": "{primitive.color.neutral.100}",
+    "darkAlias": "{primitive.color.neutral.800}",
     "description": "떠 있는 면·칩"
   },
   {
@@ -137,10 +137,10 @@
     "figmaVariableId": null,
     "cssVar": "--ui-bg-accented",
     "tailwind": "bg-accented",
-    "light": "#dfe3e8",
-    "dark": "#374150",
-    "lightAlias": "{primitive.color.ink.200}",
-    "darkAlias": "{primitive.color.ink.700}",
+    "light": "#e5e5e5",
+    "dark": "#404040",
+    "lightAlias": "{primitive.color.neutral.200}",
+    "darkAlias": "{primitive.color.neutral.700}",
     "description": "더 진한 면"
   },
   {
@@ -149,9 +149,9 @@
     "figmaVariableId": null,
     "cssVar": "--ui-bg-inverted",
     "tailwind": "bg-inverted",
-    "light": "#141b26",
+    "light": "#171717",
     "dark": "#ffffff",
-    "lightAlias": "{primitive.color.ink.900}",
+    "lightAlias": "{primitive.color.neutral.900}",
     "darkAlias": "{primitive.color.white}",
     "description": "반전 면"
   },
@@ -162,9 +162,9 @@
     "cssVar": "--bb-accent-soft",
     "tailwind": "bg-accent-soft",
     "light": "#f2f6ff",
-    "dark": "#13213f",
+    "dark": "#132045",
     "lightAlias": "{primitive.color.brand.50}",
-    "darkAlias": "#13213f",
+    "darkAlias": "#132045",
     "description": "브랜드 연한 면(아이콘 배경 등)"
   },
   {
@@ -197,10 +197,10 @@
     "figmaVariableId": null,
     "cssVar": "--ui-border",
     "tailwind": "border-default",
-    "light": "#dfe3e8",
-    "dark": "#222b38",
-    "lightAlias": "{primitive.color.ink.200}",
-    "darkAlias": "{primitive.color.ink.800}",
+    "light": "#e5e5e5",
+    "dark": "#262626",
+    "lightAlias": "{primitive.color.neutral.200}",
+    "darkAlias": "{primitive.color.neutral.800}",
     "description": "기본 테두리·구분선"
   },
   {
@@ -209,10 +209,10 @@
     "figmaVariableId": null,
     "cssVar": "--ui-border-muted",
     "tailwind": "border-muted",
-    "light": "#eef0f3",
-    "dark": "#222b38",
-    "lightAlias": "{primitive.color.ink.100}",
-    "darkAlias": "{primitive.color.ink.800}",
+    "light": "#e5e5e5",
+    "dark": "#404040",
+    "lightAlias": "{primitive.color.neutral.200}",
+    "darkAlias": "{primitive.color.neutral.700}",
     "description": "약한 구분선"
   },
   {
@@ -221,10 +221,10 @@
     "figmaVariableId": null,
     "cssVar": "--ui-border-accented",
     "tailwind": "border-accented",
-    "light": "#c5ccd5",
-    "dark": "#374150",
-    "lightAlias": "{primitive.color.ink.300}",
-    "darkAlias": "{primitive.color.ink.700}",
+    "light": "#d4d4d4",
+    "dark": "#404040",
+    "lightAlias": "{primitive.color.neutral.300}",
+    "darkAlias": "{primitive.color.neutral.700}",
     "description": "강한 테두리·hover"
   },
   {
@@ -233,9 +233,9 @@
     "figmaVariableId": null,
     "cssVar": "--ui-border-inverted",
     "tailwind": "border-inverted",
-    "light": "#141b26",
+    "light": "#171717",
     "dark": "#ffffff",
-    "lightAlias": "{primitive.color.ink.900}",
+    "lightAlias": "{primitive.color.neutral.900}",
     "darkAlias": "{primitive.color.white}",
     "description": "반전 테두리"
   },
@@ -265,27 +265,15 @@
   },
   {
     "token": "component.radius.default",
-    "figma": "Radius/Default",
+    "figma": "6 - Radius/rounded/--ui-radius",
     "figmaVariableId": null,
     "cssVar": "--ui-radius",
     "tailwind": null,
-    "light": "6px",
+    "light": "4px",
     "dark": null,
-    "lightAlias": "{primitive.radius.sm}",
+    "lightAlias": "4px",
     "darkAlias": null,
-    "description": "Nuxt UI 기본 라운드(버튼·입력)"
-  },
-  {
-    "token": "component.radius.card",
-    "figma": "Radius/Card",
-    "figmaVariableId": null,
-    "cssVar": "--bb-radius-card",
-    "tailwind": null,
-    "light": "8px",
-    "dark": null,
-    "lightAlias": "{primitive.radius.md}",
-    "darkAlias": null,
-    "description": "카드·패널"
+    "description": "Nuxt UI --ui-radius. rounded-xs(×0.5)·sm(×1)·md(×1.5)·lg(×2)·xl(×3)·2xl(×4)·3xl(×6)이 모두 여기서 파생"
   },
   {
     "token": "component.header.height",
@@ -298,29 +286,5 @@
     "lightAlias": "64px",
     "darkAlias": null,
     "description": ""
-  },
-  {
-    "token": "component.container.content",
-    "figma": "Layout/Content Width",
-    "figmaVariableId": null,
-    "cssVar": "--bb-content",
-    "tailwind": null,
-    "light": "1216px",
-    "dark": null,
-    "lightAlias": "1216px",
-    "darkAlias": null,
-    "description": "1440 기준 콘텐츠 폭(좌우 112)"
-  },
-  {
-    "token": "component.container.wide",
-    "figma": "Layout/Content Width Max",
-    "figmaVariableId": null,
-    "cssVar": "--bb-content-wide",
-    "tailwind": null,
-    "light": "1376px",
-    "dark": null,
-    "lightAlias": "1376px",
-    "darkAlias": null,
-    "description": "1440 초과 시 최대 콘텐츠 폭"
   }
 ]

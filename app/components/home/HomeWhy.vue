@@ -36,20 +36,20 @@ const items = [
               <template v-else-if="i === 1">
                 <div class="absolute inset-x-6 bottom-6 top-16 lg:inset-x-7" aria-hidden="true">
                   <svg class="absolute inset-0 h-full w-full" viewBox="0 0 300 160" preserveAspectRatio="none"><path d="M128 52 C 158 52, 158 34, 180 34 M128 52 C 158 52, 158 110, 180 110" stroke="rgba(255,255,255,.55)" stroke-width="1.2" fill="none" vector-effect="non-scaling-stroke" /></svg>
-                  <div class="absolute left-0 top-[18%] w-[44%] rounded-xl bg-white p-3 text-ink-900 shadow-lg"><span class="flex items-center gap-1.5 text-[10px] font-bold"><i class="size-2 rounded-full bg-primary" />파트너 등록</span><span class="mt-1 block text-[9px] text-ink-500">테스트·운영 인증키 동시 발급</span><span class="mt-3 flex items-center gap-1 rounded-md bg-brand-50 px-2 py-1.5 text-[10px] font-bold text-brand-700"><UIcon name="i-tabler-key" class="size-3" />인증키 발급</span></div>
-                  <div class="absolute right-0 top-[4%] w-[40%] rounded-xl bg-white/95 p-3 text-ink-900 shadow-lg"><span class="flex items-center gap-1.5"><i class="size-2 rounded-full bg-emerald-500" /><b class="text-[10px]">테스트</b></span><span class="mt-1 block text-[9px] text-ink-500">포인트 1만 점 지급</span></div>
-                  <div class="absolute bottom-[6%] right-0 w-[40%] rounded-xl bg-white/95 p-3 text-ink-900 shadow-lg"><span class="flex items-center gap-1.5"><i class="size-2 rounded-full bg-emerald-500" /><b class="text-[10px]">운영 전환</b></span><span class="mt-1 block text-[9px] text-ink-500">인증키만 교체</span></div>
+                  <div class="absolute left-0 top-[18%] w-[44%] rounded-xl bg-white p-3 text-neutral-900 shadow-lg"><span class="flex items-center gap-1.5 text-[10px] font-bold"><i class="size-2 rounded-full bg-primary" />파트너 등록</span><span class="mt-1 block text-[9px] text-neutral-500">테스트·운영 인증키 동시 발급</span><span class="mt-3 flex items-center gap-1 rounded-md bg-brand-50 px-2 py-1.5 text-[10px] font-bold text-brand-700"><UIcon name="i-tabler-key" class="size-3" />인증키 발급</span></div>
+                  <div class="absolute right-0 top-[4%] w-[40%] rounded-xl bg-white/95 p-3 text-neutral-900 shadow-lg"><span class="flex items-center gap-1.5"><i class="size-2 rounded-full bg-emerald-500" /><b class="text-[10px]">테스트</b></span><span class="mt-1 block text-[9px] text-neutral-500">포인트 1만 점 지급</span></div>
+                  <div class="absolute bottom-[6%] right-0 w-[40%] rounded-xl bg-white/95 p-3 text-neutral-900 shadow-lg"><span class="flex items-center gap-1.5"><i class="size-2 rounded-full bg-emerald-500" /><b class="text-[10px]">운영 전환</b></span><span class="mt-1 block text-[9px] text-neutral-500">인증키만 교체</span></div>
                 </div>
               </template>
 
               <!-- 3 비용 경쟁력 -->
               <template v-else>
-                <div class="absolute -right-4 bottom-6 left-10 top-20 rounded-l-2xl bg-white p-5 text-ink-900 shadow-xl lg:left-12" aria-hidden="true">
-                  <p class="text-[11px] font-semibold text-ink-500">월 이용 비용 비교</p>
+                <div class="absolute -right-4 bottom-6 left-10 top-20 rounded-l-2xl bg-white p-5 text-neutral-900 shadow-xl lg:left-12" aria-hidden="true">
+                  <p class="text-[11px] font-semibold text-neutral-500">월 이용 비용 비교</p>
                   <div class="mt-4 grid grid-cols-[44px_1fr] items-center gap-y-3 text-[11px]">
                     <b class="text-brand-700">바로빌</b><span class="flex items-center gap-2"><i class="h-4 w-[28%] rounded bg-gradient-to-r from-brand-500 to-brand-400" /><em class="not-italic text-[10px] font-bold text-brand-600">0원</em></span>
-                    <span class="text-ink-500">A사</span><i class="h-4 w-[57%] rounded bg-ink-200" />
-                    <span class="text-ink-500">B사</span><i class="h-4 w-full rounded bg-ink-200" />
+                    <span class="text-neutral-500">A사</span><i class="h-4 w-[57%] rounded bg-neutral-200" />
+                    <span class="text-neutral-500">B사</span><i class="h-4 w-full rounded bg-neutral-200" />
                   </div>
                   <p class="mt-3 text-[10px] font-semibold text-brand-700">도입비 · 기본료 · 유지보수비 0원</p>
                 </div>

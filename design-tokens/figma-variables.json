@@ -117,116 +117,6 @@
           }
         },
         {
-          "name": "Color/ink/50",
-          "type": "COLOR",
-          "values": {
-            "Value": "#f6f7f9"
-          },
-          "codeSyntax": {
-            "WEB": "var(--color-ink-50)"
-          }
-        },
-        {
-          "name": "Color/ink/100",
-          "type": "COLOR",
-          "values": {
-            "Value": "#eef0f3"
-          },
-          "codeSyntax": {
-            "WEB": "var(--color-ink-100)"
-          }
-        },
-        {
-          "name": "Color/ink/200",
-          "type": "COLOR",
-          "values": {
-            "Value": "#dfe3e8"
-          },
-          "codeSyntax": {
-            "WEB": "var(--color-ink-200)"
-          }
-        },
-        {
-          "name": "Color/ink/300",
-          "type": "COLOR",
-          "values": {
-            "Value": "#c5ccd5"
-          },
-          "codeSyntax": {
-            "WEB": "var(--color-ink-300)"
-          }
-        },
-        {
-          "name": "Color/ink/400",
-          "type": "COLOR",
-          "values": {
-            "Value": "#98a2b0"
-          },
-          "codeSyntax": {
-            "WEB": "var(--color-ink-400)"
-          }
-        },
-        {
-          "name": "Color/ink/500",
-          "type": "COLOR",
-          "values": {
-            "Value": "#5f6a79"
-          },
-          "codeSyntax": {
-            "WEB": "var(--color-ink-500)"
-          }
-        },
-        {
-          "name": "Color/ink/600",
-          "type": "COLOR",
-          "values": {
-            "Value": "#4d5765"
-          },
-          "codeSyntax": {
-            "WEB": "var(--color-ink-600)"
-          }
-        },
-        {
-          "name": "Color/ink/700",
-          "type": "COLOR",
-          "values": {
-            "Value": "#374150"
-          },
-          "codeSyntax": {
-            "WEB": "var(--color-ink-700)"
-          }
-        },
-        {
-          "name": "Color/ink/800",
-          "type": "COLOR",
-          "values": {
-            "Value": "#222b38"
-          },
-          "codeSyntax": {
-            "WEB": "var(--color-ink-800)"
-          }
-        },
-        {
-          "name": "Color/ink/900",
-          "type": "COLOR",
-          "values": {
-            "Value": "#141b26"
-          },
-          "codeSyntax": {
-            "WEB": "var(--color-ink-900)"
-          }
-        },
-        {
-          "name": "Color/ink/950",
-          "type": "COLOR",
-          "values": {
-            "Value": "#0a0f18"
-          },
-          "codeSyntax": {
-            "WEB": "var(--color-ink-950)"
-          }
-        },
-        {
           "name": "Color/white",
           "type": "COLOR",
           "values": {
@@ -277,53 +167,113 @@
           }
         },
         {
-          "name": "Radius/xs",
-          "type": "FLOAT",
+          "name": "Color/neutral/50",
+          "type": "COLOR",
           "values": {
-            "Value": 4
+            "Value": "#fafafa"
           },
           "codeSyntax": {
-            "WEB": "4px"
+            "WEB": "var(--color-neutral-50)"
           }
         },
         {
-          "name": "Radius/sm",
-          "type": "FLOAT",
+          "name": "Color/neutral/100",
+          "type": "COLOR",
           "values": {
-            "Value": 6
+            "Value": "#f5f5f5"
           },
           "codeSyntax": {
-            "WEB": "6px"
+            "WEB": "var(--color-neutral-100)"
           }
         },
         {
-          "name": "Radius/md",
-          "type": "FLOAT",
+          "name": "Color/neutral/200",
+          "type": "COLOR",
           "values": {
-            "Value": 8
+            "Value": "#e5e5e5"
           },
           "codeSyntax": {
-            "WEB": "8px"
+            "WEB": "var(--color-neutral-200)"
           }
         },
         {
-          "name": "Radius/lg",
-          "type": "FLOAT",
+          "name": "Color/neutral/300",
+          "type": "COLOR",
           "values": {
-            "Value": 12
+            "Value": "#d4d4d4"
           },
           "codeSyntax": {
-            "WEB": "12px"
+            "WEB": "var(--color-neutral-300)"
           }
         },
         {
-          "name": "Radius/xl",
-          "type": "FLOAT",
+          "name": "Color/neutral/400",
+          "type": "COLOR",
           "values": {
-            "Value": 16
+            "Value": "#a1a1a1"
           },
           "codeSyntax": {
-            "WEB": "16px"
+            "WEB": "var(--color-neutral-400)"
+          }
+        },
+        {
+          "name": "Color/neutral/500",
+          "type": "COLOR",
+          "values": {
+            "Value": "#737373"
+          },
+          "codeSyntax": {
+            "WEB": "var(--color-neutral-500)"
+          }
+        },
+        {
+          "name": "Color/neutral/600",
+          "type": "COLOR",
+          "values": {
+            "Value": "#525252"
+          },
+          "codeSyntax": {
+            "WEB": "var(--color-neutral-600)"
+          }
+        },
+        {
+          "name": "Color/neutral/700",
+          "type": "COLOR",
+          "values": {
+            "Value": "#404040"
+          },
+          "codeSyntax": {
+            "WEB": "var(--color-neutral-700)"
+          }
+        },
+        {
+          "name": "Color/neutral/800",
+          "type": "COLOR",
+          "values": {
+            "Value": "#262626"
+          },
+          "codeSyntax": {
+            "WEB": "var(--color-neutral-800)"
+          }
+        },
+        {
+          "name": "Color/neutral/900",
+          "type": "COLOR",
+          "values": {
+            "Value": "#171717"
+          },
+          "codeSyntax": {
+            "WEB": "var(--color-neutral-900)"
+          }
+        },
+        {
+          "name": "Color/neutral/950",
+          "type": "COLOR",
+          "values": {
+            "Value": "#0a0a0a"
+          },
+          "codeSyntax": {
+            "WEB": "var(--color-neutral-950)"
           }
         },
         {
@@ -368,10 +318,10 @@
           "type": "COLOR",
           "values": {
             "Light": {
-              "alias": "Color/ink/400"
+              "alias": "Color/neutral/400"
             },
             "Dark": {
-              "alias": "Color/ink/500"
+              "alias": "Color/neutral/500"
             }
           },
           "codeSyntax": {
@@ -385,10 +335,10 @@
           "type": "COLOR",
           "values": {
             "Light": {
-              "alias": "Color/ink/500"
+              "alias": "Color/neutral/500"
             },
             "Dark": {
-              "alias": "Color/ink/400"
+              "alias": "Color/neutral/400"
             }
           },
           "codeSyntax": {
@@ -402,10 +352,10 @@
           "type": "COLOR",
           "values": {
             "Light": {
-              "alias": "Color/ink/600"
+              "alias": "Color/neutral/600"
             },
             "Dark": {
-              "alias": "Color/ink/300"
+              "alias": "Color/neutral/300"
             }
           },
           "codeSyntax": {
@@ -419,10 +369,10 @@
           "type": "COLOR",
           "values": {
             "Light": {
-              "alias": "Color/ink/700"
+              "alias": "Color/neutral/700"
             },
             "Dark": {
-              "alias": "Color/ink/200"
+              "alias": "Color/neutral/200"
             }
           },
           "codeSyntax": {
@@ -436,7 +386,7 @@
           "type": "COLOR",
           "values": {
             "Light": {
-              "alias": "Color/ink/950"
+              "alias": "Color/neutral/900"
             },
             "Dark": {
               "alias": "Color/white"
@@ -456,7 +406,7 @@
               "alias": "Color/white"
             },
             "Dark": {
-              "alias": "Color/ink/950"
+              "alias": "Color/neutral/900"
             }
           },
           "codeSyntax": {
@@ -490,7 +440,7 @@
               "alias": "Color/white"
             },
             "Dark": {
-              "alias": "Color/ink/950"
+              "alias": "Color/neutral/900"
             }
           },
           "codeSyntax": {
@@ -504,10 +454,10 @@
           "type": "COLOR",
           "values": {
             "Light": {
-              "alias": "Color/ink/50"
+              "alias": "Color/neutral/50"
             },
             "Dark": {
-              "alias": "Color/ink/900"
+              "alias": "Color/neutral/800"
             }
           },
           "codeSyntax": {
@@ -521,10 +471,10 @@
           "type": "COLOR",
           "values": {
             "Light": {
-              "alias": "Color/ink/100"
+              "alias": "Color/neutral/100"
             },
             "Dark": {
-              "alias": "Color/ink/800"
+              "alias": "Color/neutral/800"
             }
           },
           "codeSyntax": {
@@ -538,10 +488,10 @@
           "type": "COLOR",
           "values": {
             "Light": {
-              "alias": "Color/ink/200"
+              "alias": "Color/neutral/200"
             },
             "Dark": {
-              "alias": "Color/ink/700"
+              "alias": "Color/neutral/700"
             }
           },
           "codeSyntax": {
@@ -555,7 +505,7 @@
           "type": "COLOR",
           "values": {
             "Light": {
-              "alias": "Color/ink/900"
+              "alias": "Color/neutral/900"
             },
             "Dark": {
               "alias": "Color/white"
@@ -575,7 +525,7 @@
               "alias": "Color/brand/50"
             },
             "Dark": {
-              "value": "#13213f"
+              "value": "#132045"
             }
           },
           "codeSyntax": {
@@ -623,10 +573,10 @@
           "type": "COLOR",
           "values": {
             "Light": {
-              "alias": "Color/ink/200"
+              "alias": "Color/neutral/200"
             },
             "Dark": {
-              "alias": "Color/ink/800"
+              "alias": "Color/neutral/800"
             }
           },
           "codeSyntax": {
@@ -640,10 +590,10 @@
           "type": "COLOR",
           "values": {
             "Light": {
-              "alias": "Color/ink/100"
+              "alias": "Color/neutral/200"
             },
             "Dark": {
-              "alias": "Color/ink/800"
+              "alias": "Color/neutral/700"
             }
           },
           "codeSyntax": {
@@ -657,10 +607,10 @@
           "type": "COLOR",
           "values": {
             "Light": {
-              "alias": "Color/ink/300"
+              "alias": "Color/neutral/300"
             },
             "Dark": {
-              "alias": "Color/ink/700"
+              "alias": "Color/neutral/700"
             }
           },
           "codeSyntax": {
@@ -674,7 +624,7 @@
           "type": "COLOR",
           "values": {
             "Light": {
-              "alias": "Color/ink/900"
+              "alias": "Color/neutral/900"
             },
             "Dark": {
               "alias": "Color/white"
