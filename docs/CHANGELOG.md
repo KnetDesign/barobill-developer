@@ -1,5 +1,12 @@
 # CHANGELOG
 
+## v0.3.1 — 2026-12-10
+- 보고용 브리핑 사이트(Artifact): https://claude.ai/artifact/4Fours1UzFW5Fj2ZoxWAYb
+  - 컨셉 A(v2 · v3 딥네이비 · v2 오션 스킨) / 컨셉 B(v3 브라이트 · v10 클린 데브 · v11 커넥트) 각 시안 3개
+  - PC/모바일 보기 분리, 클릭 시 전체화면, ← → 로 6개 시안 순환, Esc 닫기
+- `design-explorations/build-v11.mjs`(컨셉 B 와이어프레임 B판 구조), `brief-lib.mjs`(공통 인터랙션), `brief/index.html`(브리핑 셸)
+- v10: 청록·아쿠아 보조색, 아코디언·코드 탭·햄버거 메뉴·반응형
+
 ## v0.3 — 2026-12-09
 - 메인을 Figma type1 고도화 디자인으로 실구현 (SplitFeature·MeshPanel·GlassCard 공통 컴포넌트 추가)
 - 토큰 v0.3.0: brand = Figma 기준 보드 color/primary(#2962FF), navy 군청 #1A2E7A
