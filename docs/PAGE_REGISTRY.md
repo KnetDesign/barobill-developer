@@ -30,7 +30,7 @@
 | `sol-saas` | SaaS·플랫폼에 탑재 | `/solutions/platform` | [#p-sol-saas](https://claude.ai/artifact/Pmisymx82VPD4n1Xt8pcBW#p-sol-saas) | — | 기획 검토 | 디자인 검토 | 개발 구현 | — | 2026-12-10 |  · 12-10 시안 제작(1-1 기준 디자인 시스템) |
 | `resell` | 재판매 | `/solutions/resell` | [#p-resell](https://claude.ai/artifact/Pmisymx82VPD4n1Xt8pcBW#p-resell) | — | 기획 검토 | 디자인 검토 | 개발 구현 | — | 2026-12-10 |  · 12-10 시안 제작(1-1 기준 디자인 시스템) |
 | `sol-si` | SI·외주 구축 | `/solutions/si` | — | — | 기획 대기 | 기획 대기 | 미착수 | — | 2026-11-27 | 화면설계 없음 · 템플릿 재사용 예정 |
-| `docs` | API 개발 문서 | `/docs/guides/structure` | [#p-docs](https://claude.ai/artifact/Pmisymx82VPD4n1Xt8pcBW#p-docs) | — | 기획 검토 | 디자인 검토 | 개발 구현 | — | 2026-12-10 |  · 12-10 시안 제작(1-1 기준 디자인 시스템) |
+| `docs` | API 개발 문서 | `/docs` | [#p-docs](https://claude.ai/artifact/Pmisymx82VPD4n1Xt8pcBW#p-docs) | — | 기획 검토 | 디자인 검토 | 개발 구현 | — | 2026-12-10 |  · 12-10 시안 제작(1-1 기준 디자인 시스템) · 12-10 문서 영역 확장: 문서 홈·가이드 34·REST 325·SOAP 252 목차(dev2 기준, 토스 개발자센터 구성 참고), 상세 명세는 대표 2건만 이관 |
 | `mcp` | AI 에이전트 연결 | `/docs/guides/ai-tools` | [#p-mcp](https://claude.ai/artifact/Pmisymx82VPD4n1Xt8pcBW#p-mcp) | — | 기획 검토 | 디자인 검토 | 개발 구현 | — | 2026-12-10 |  · 12-10 시안 제작(1-1 기준 디자인 시스템) |
 | `pricing` | 요금 안내 | `/pricing` | [#p-pricing](https://claude.ai/artifact/Pmisymx82VPD4n1Xt8pcBW#p-pricing) | — | 기획 검토 | 디자인 검토 | 개발 구현 | — | 2026-12-10 |  · 12-10 시안 제작(1-1 기준 디자인 시스템) |
 | `support` | FAQ · 고객사례 | `/support/faq` | [#p-support](https://claude.ai/artifact/Pmisymx82VPD4n1Xt8pcBW#p-support) | — | 기획 검토 | 디자인 검토 | 개발 구현 | — | 2026-12-10 |  · 12-10 시안 제작(1-1 기준 디자인 시스템) |

@@ -542,7 +542,7 @@
     {
       "id": "docs",
       "name": "API 개발 문서",
-      "route": "/docs/guides/structure",
+      "route": "/docs",
       "group": "문서 · 요금",
       "wireframe": {
         "anchor": "p-docs",
@@ -559,9 +559,14 @@
       },
       "approvedVersion": null,
       "concepts": [],
-      "components": [],
+      "components": [
+        "DocsShell",
+        "DocsSearch",
+        "ApiParamList",
+        "ApiCodePanel"
+      ],
       "updated": "2026-12-10",
-      "notes": " · 12-10 시안 제작(1-1 기준 디자인 시스템)"
+      "notes": " · 12-10 시안 제작(1-1 기준 디자인 시스템) · 12-10 문서 영역 확장: 문서 홈·가이드 34·REST 325·SOAP 252 목차(dev2 기준, 토스 개발자센터 구성 참고), 상세 명세는 대표 2건만 이관"
     },
     {
       "id": "mcp",
