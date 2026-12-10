@@ -1,45 +1,6 @@
 /* ⚠ 자동 생성 파일 — 직접 수정하지 마세요. 원본: design-tokens/tokens.json (componentDefaults · typography · layout) · 생성: npm run tokens
  * Nuxt UI 컴포넌트의 기본 Variant/Size/Color와, 토큰 CSS 변수를 참조하는 슬롯 클래스. app.config.ts에서 병합합니다. */
 export const uiTheme = {
-  "button": {
-    "defaultVariants": {
-      "size": "lg",
-      "color": "primary",
-      "variant": "solid"
-    }
-  },
-  "badge": {
-    "defaultVariants": {
-      "size": "md",
-      "color": "primary",
-      "variant": "soft"
-    }
-  },
-  "input": {
-    "defaultVariants": {
-      "size": "lg",
-      "color": "primary",
-      "variant": "outline"
-    }
-  },
-  "tabs": {
-    "defaultVariants": {
-      "size": "md",
-      "color": "primary",
-      "variant": "link"
-    }
-  },
-  "card": {
-    "defaultVariants": {
-      "variant": "outline"
-    }
-  },
-  "pageCard": {
-    "slots": {
-      "title": "text-(length:--bb-type-title-size) leading-(--bb-type-title-lh) font-(--bb-type-title-weight) tracking-(--bb-type-title-tracking) text-highlighted",
-      "description": "text-(length:--bb-type-body-size) leading-(--bb-type-body-lh) font-(--bb-type-body-weight) tracking-(--bb-type-body-tracking) text-toned"
-    }
-  },
   "container": {
     "base": "bb-container"
   },
@@ -72,6 +33,15 @@ export const uiTheme = {
       "description": "text-(length:--bb-type-lead-size) leading-(--bb-type-lead-lh) font-(--bb-type-lead-weight) tracking-(--bb-type-lead-tracking) text-toned"
     }
   },
+  "pageCard": {
+    "slots": {
+      "title": "text-(length:--bb-type-title-size) leading-(--bb-type-title-lh) font-(--bb-type-title-weight) tracking-(--bb-type-title-tracking) text-highlighted",
+      "description": "text-(length:--bb-type-body-size) leading-(--bb-type-body-lh) font-(--bb-type-body-weight) tracking-(--bb-type-body-tracking) text-toned"
+    },
+    "defaultVariants": {
+      "variant": "soft"
+    }
+  },
   "pageFeature": {
     "slots": {
       "title": "text-(length:--bb-type-title-size) leading-(--bb-type-title-lh) font-(--bb-type-title-weight) tracking-(--bb-type-title-tracking) text-highlighted",
@@ -83,5 +53,52 @@ export const uiTheme = {
       "label": "text-(length:--bb-type-title-size) leading-(--bb-type-title-lh) font-(--bb-type-title-weight) tracking-(--bb-type-title-tracking) text-highlighted",
       "body": "text-(length:--bb-type-body-size) leading-(--bb-type-body-lh) font-(--bb-type-body-weight) tracking-(--bb-type-body-tracking) text-toned"
     }
+  },
+  "button": {
+    "defaultVariants": {
+      "size": "lg",
+      "color": "primary",
+      "variant": "solid"
+    }
+  },
+  "badge": {
+    "defaultVariants": {
+      "size": "md",
+      "color": "primary",
+      "variant": "soft"
+    }
+  },
+  "input": {
+    "defaultVariants": {
+      "size": "lg",
+      "color": "primary",
+      "variant": "outline"
+    }
+  },
+  "tabs": {
+    "defaultVariants": {
+      "size": "md",
+      "color": "primary",
+      "variant": "link"
+    }
+  },
+  "card": {
+    "defaultVariants": {
+      "variant": "soft"
+    }
   }
+} as const
+
+/** Nuxt UI `ui` prop에 넣는 타이포 클래스(tailwind-merge가 기본 text-sm 등을 올바르게 대체). 예: :ui="{ title: type.title }" */
+export const type = {
+  "display": "text-(length:--bb-type-display-size) leading-(--bb-type-display-lh) font-(--bb-type-display-weight) tracking-(--bb-type-display-tracking)",
+  "h1": "text-(length:--bb-type-h1-size) leading-(--bb-type-h1-lh) font-(--bb-type-h1-weight) tracking-(--bb-type-h1-tracking)",
+  "h2": "text-(length:--bb-type-h2-size) leading-(--bb-type-h2-lh) font-(--bb-type-h2-weight) tracking-(--bb-type-h2-tracking)",
+  "h3": "text-(length:--bb-type-h3-size) leading-(--bb-type-h3-lh) font-(--bb-type-h3-weight) tracking-(--bb-type-h3-tracking)",
+  "title": "text-(length:--bb-type-title-size) leading-(--bb-type-title-lh) font-(--bb-type-title-weight) tracking-(--bb-type-title-tracking)",
+  "lead": "text-(length:--bb-type-lead-size) leading-(--bb-type-lead-lh) font-(--bb-type-lead-weight) tracking-(--bb-type-lead-tracking)",
+  "body": "text-(length:--bb-type-body-size) leading-(--bb-type-body-lh) font-(--bb-type-body-weight) tracking-(--bb-type-body-tracking)",
+  "small": "text-(length:--bb-type-small-size) leading-(--bb-type-small-lh) font-(--bb-type-small-weight) tracking-(--bb-type-small-tracking)",
+  "caption": "text-(length:--bb-type-caption-size) leading-(--bb-type-caption-lh) font-(--bb-type-caption-weight) tracking-(--bb-type-caption-tracking)",
+  "eyebrow": "text-(length:--bb-type-eyebrow-size) leading-(--bb-type-eyebrow-lh) font-(--bb-type-eyebrow-weight) tracking-(--bb-type-eyebrow-tracking)"
 } as const

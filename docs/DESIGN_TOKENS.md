@@ -1,7 +1,7 @@
 # DESIGN TOKENS
 
 > ⚠ 자동 생성 문서 — `npm run tokens`로 갱신. 원본은 `design-tokens/tokens.json`.
-> 버전 0.4.0 · 출처: Figma 「Nuxt UI x Barobill」 라이브러리(YL3VrIHkmk8NhhXthd7PIH) 변수 + 화면설계서(와이어프레임) 고정 기준
+> 버전 0.5.0 · 출처: Figma 「Nuxt UI x Barobill」 라이브러리(YL3VrIHkmk8NhhXthd7PIH) 변수 + 화면설계서(와이어프레임) 고정 기준
 > status: fixed=와이어프레임·라이브러리로 확정(변경 시 기획 승인) · library=라이브러리 값 채택, 디자인팀 확정 필요 · decide=디자인 후 확정. 디자인 확정 뒤에는 이 파일만 고치고 `npm run tokens`.
 
 ## 구조
@@ -14,28 +14,28 @@
 | 토큰 | Figma 변수 | CSS 변수 | Tailwind | Light | Dark | 용도 |
 |---|---|---|---|---|---|---|
 | `semantic.color.primary` | Color/Primary | `--ui-primary` | `bg-primary / text-primary` | {primitive.color.brand.500}<br>#2962ff | {primitive.color.brand.400}<br>#6d94ff | 주 행동(CTA)·강조 채움 |
-| `semantic.color.text.dimmed` | Color/Text/Dimmed | `--ui-text-dimmed` | `text-dimmed` | {primitive.color.neutral.400}<br>#a1a1a1 | {primitive.color.neutral.500}<br>#737373 | 가장 약한 글자 |
-| `semantic.color.text.muted` | Color/Text/Muted | `--ui-text-muted` | `text-muted` | {primitive.color.neutral.500}<br>#737373 | {primitive.color.neutral.400}<br>#a1a1a1 | 보조 글자·캡션 |
-| `semantic.color.text.toned` | Color/Text/Toned | `--ui-text-toned` | `text-toned` | {primitive.color.neutral.600}<br>#525252 | {primitive.color.neutral.300}<br>#d4d4d4 | 본문 설명 |
-| `semantic.color.text.default` | Color/Text/Default | `--ui-text` | `text-default` | {primitive.color.neutral.700}<br>#404040 | {primitive.color.neutral.200}<br>#e5e5e5 | 기본 글자 |
-| `semantic.color.text.highlighted` | Color/Text/Highlighted | `--ui-text-highlighted` | `text-highlighted` | {primitive.color.neutral.900}<br>#171717 | {primitive.color.white}<br>#ffffff | 제목·강조 글자 |
-| `semantic.color.text.inverted` | Color/Text/Inverted | `--ui-text-inverted` | `text-inverted` | {primitive.color.white}<br>#ffffff | {primitive.color.neutral.900}<br>#171717 | 반전 면 위 글자 |
-| `semantic.color.text.accent` | Color/Text/Accent | `--bb-accent` | `text-accent` | {primitive.color.brand.700}<br>#1d45b2 | {primitive.color.brand.300}<br>#a5bdff | 브랜드 글자·링크·눈썹·아이콘 |
-| `semantic.color.bg.default` | Color/Background/Default | `--ui-bg` | `bg-default` | {primitive.color.white}<br>#ffffff | {primitive.color.neutral.900}<br>#171717 | 페이지 배경 |
-| `semantic.color.bg.muted` | Color/Background/Muted | `--ui-bg-muted` | `bg-muted` | {primitive.color.neutral.50}<br>#fafafa | {primitive.color.neutral.800}<br>#262626 | 연한 면(섹션 구분) |
-| `semantic.color.bg.elevated` | Color/Background/Elevated | `--ui-bg-elevated` | `bg-elevated` | {primitive.color.neutral.100}<br>#f5f5f5 | {primitive.color.neutral.800}<br>#262626 | 떠 있는 면·칩 |
-| `semantic.color.bg.accented` | Color/Background/Accented | `--ui-bg-accented` | `bg-accented` | {primitive.color.neutral.200}<br>#e5e5e5 | {primitive.color.neutral.700}<br>#404040 | 더 진한 면 |
-| `semantic.color.bg.inverted` | Color/Background/Inverted | `--ui-bg-inverted` | `bg-inverted` | {primitive.color.neutral.900}<br>#171717 | {primitive.color.white}<br>#ffffff | 반전 면 |
+| `semantic.color.text.dimmed` | Color/Text/Dimmed | `--ui-text-dimmed` | `text-dimmed` | {primitive.color.neutral.400}<br>#99a1af | {primitive.color.neutral.500}<br>#6a7282 | 가장 약한 글자 |
+| `semantic.color.text.muted` | Color/Text/Muted | `--ui-text-muted` | `text-muted` | {primitive.color.neutral.500}<br>#6a7282 | {primitive.color.neutral.400}<br>#99a1af | 보조 글자·캡션 |
+| `semantic.color.text.toned` | Color/Text/Toned | `--ui-text-toned` | `text-toned` | {primitive.color.neutral.600}<br>#4a5565 | {primitive.color.neutral.300}<br>#d1d5dc | 본문 설명 |
+| `semantic.color.text.default` | Color/Text/Default | `--ui-text` | `text-default` | {primitive.color.neutral.700}<br>#364153 | {primitive.color.neutral.200}<br>#e5e7eb | 기본 글자 |
+| `semantic.color.text.highlighted` | Color/Text/Highlighted | `--ui-text-highlighted` | `text-highlighted` | {primitive.color.neutral.900}<br>#101828 | {primitive.color.white}<br>#ffffff | 제목·강조 글자 |
+| `semantic.color.text.inverted` | Color/Text/Inverted | `--ui-text-inverted` | `text-inverted` | {primitive.color.white}<br>#ffffff | {primitive.color.neutral.900}<br>#101828 | 반전 면 위 글자 |
+| `semantic.color.text.accent` | Color/Text/Accent | `--bb-accent` | `text-accent` | {primitive.color.brand.600}<br>#2354db | {primitive.color.brand.300}<br>#a5bdff | 브랜드 글자·링크·눈썹·아이콘 |
+| `semantic.color.bg.default` | Color/Background/Default | `--ui-bg` | `bg-default` | {primitive.color.white}<br>#ffffff | {primitive.color.neutral.900}<br>#101828 | 페이지 배경 |
+| `semantic.color.bg.muted` | Color/Background/Muted | `--ui-bg-muted` | `bg-muted` | {primitive.color.neutral.50}<br>#f9fafb | {primitive.color.neutral.800}<br>#1e2939 | 연한 면(섹션 구분) |
+| `semantic.color.bg.elevated` | Color/Background/Elevated | `--ui-bg-elevated` | `bg-elevated` | {primitive.color.neutral.100}<br>#f3f4f6 | {primitive.color.neutral.800}<br>#1e2939 | 떠 있는 면·칩 |
+| `semantic.color.bg.accented` | Color/Background/Accented | `--ui-bg-accented` | `bg-accented` | {primitive.color.neutral.200}<br>#e5e7eb | {primitive.color.neutral.700}<br>#364153 | 더 진한 면 |
+| `semantic.color.bg.inverted` | Color/Background/Inverted | `--ui-bg-inverted` | `bg-inverted` | {primitive.color.neutral.900}<br>#101828 | {primitive.color.white}<br>#ffffff | 반전 면 |
 | `semantic.color.bg.accentSoft` | Color/Background/Accent Soft | `--bb-accent-soft` | `bg-accent-soft` | {primitive.color.brand.50}<br>#f2f6ff | #132045<br>#132045 | 브랜드 연한 면(아이콘 배경 등) |
-| `semantic.color.bg.brandSurface` | Color/Surface/Brand Dark | `--bb-surface-brand` | `bg-brand-surface` | {primitive.color.navy.900}<br>#0a1236 | {primitive.color.navy.800}<br>#111c4a | 브랜드 다크 섹션 면(히어로·02-1·하단 CTA). 사이트 다크모드와 별개로 라이트에서도 어두움 |
-| `semantic.color.bg.brandSurfaceRaised` | Color/Surface/Brand Dark Raised | `--bb-surface-brand-raised` | `bg-brand-surface-raised` | {primitive.color.navy.800}<br>#111c4a | {primitive.color.navy.700}<br>#1a2e7a | 브랜드 다크 섹션 안의 패널 |
-| `semantic.color.border.default` | Color/Border/Default | `--ui-border` | `border-default` | {primitive.color.neutral.200}<br>#e5e5e5 | {primitive.color.neutral.800}<br>#262626 | 기본 테두리·구분선 |
-| `semantic.color.border.muted` | Color/Border/Muted | `--ui-border-muted` | `border-muted` | {primitive.color.neutral.200}<br>#e5e5e5 | {primitive.color.neutral.700}<br>#404040 | 약한 구분선 |
-| `semantic.color.border.accented` | Color/Border/Accented | `--ui-border-accented` | `border-accented` | {primitive.color.neutral.300}<br>#d4d4d4 | {primitive.color.neutral.700}<br>#404040 | 강한 테두리·hover |
-| `semantic.color.border.inverted` | Color/Border/Inverted | `--ui-border-inverted` | `border-inverted` | {primitive.color.neutral.900}<br>#171717 | {primitive.color.white}<br>#ffffff | 반전 테두리 |
+| `semantic.color.bg.brandSurface` | Color/Surface/Brand Dark | `--bb-surface-brand` | `bg-brand-surface` | {primitive.color.neutral.900}<br>#101828 | {primitive.color.neutral.950}<br>#030712 | 브랜드 다크 섹션 면(히어로·02-1·하단 CTA). 사이트 다크모드와 별개로 라이트에서도 어두움 |
+| `semantic.color.bg.brandSurfaceRaised` | Color/Surface/Brand Dark Raised | `--bb-surface-brand-raised` | `bg-brand-surface-raised` | {primitive.color.neutral.800}<br>#1e2939 | {primitive.color.neutral.900}<br>#101828 | 브랜드 다크 섹션 안의 패널 |
+| `semantic.color.border.default` | Color/Border/Default | `--ui-border` | `border-default` | {primitive.color.neutral.200}<br>#e5e7eb | {primitive.color.neutral.800}<br>#1e2939 | 기본 테두리·구분선 |
+| `semantic.color.border.muted` | Color/Border/Muted | `--ui-border-muted` | `border-muted` | {primitive.color.neutral.200}<br>#e5e7eb | {primitive.color.neutral.700}<br>#364153 | 약한 구분선 |
+| `semantic.color.border.accented` | Color/Border/Accented | `--ui-border-accented` | `border-accented` | {primitive.color.neutral.300}<br>#d1d5dc | {primitive.color.neutral.700}<br>#364153 | 강한 테두리·hover |
+| `semantic.color.border.inverted` | Color/Border/Inverted | `--ui-border-inverted` | `border-inverted` | {primitive.color.neutral.900}<br>#101828 | {primitive.color.white}<br>#ffffff | 반전 테두리 |
 | `semantic.color.border.accent` | Color/Border/Accent | `--bb-accent-line` | `border-accent-line` | {primitive.color.brand.300}<br>#a5bdff | {primitive.color.brand.700}<br>#1d45b2 | 브랜드 테두리(hover·선택) |
 | `component.focusRing` | Component/Focus Ring | `--bb-focus-ring` | — | {primitive.color.brand.500}<br>#2962ff | {primitive.color.brand.400}<br>#6d94ff | 키보드 포커스 링 |
-| `component.radius.default` | 6 - Radius/rounded/--ui-radius | `--ui-radius` | — | 4px<br>4px | —<br> | Nuxt UI --ui-radius. rounded-xs(×0.5)·sm(×1)·md(×1.5)·lg(×2)·xl(×3)·2xl(×4)·3xl(×6)이 모두 여기서 파생 |
+| `component.radius.default` | 6 - Radius/rounded/--ui-radius | `--ui-radius` | — | 6px<br>6px | —<br> | Nuxt UI --ui-radius. rounded-xs(×0.5)·sm(×1)·md(×1.5)·lg(×2)·xl(×3)·2xl(×4)·3xl(×6)이 모두 여기서 파생 |
 | `component.header.height` | Layout/Header Height | `--ui-header-height` | — | 64px<br>64px | —<br> |  |
 
 ## Primitive
@@ -57,17 +57,17 @@
 | `primitive.color.navy.800` | #111c4a |
 | `primitive.color.navy.900` | #0a1236 |
 | `primitive.color.sky.500` | #00aeff |
-| `primitive.color.neutral.50` | #fafafa |
-| `primitive.color.neutral.100` | #f5f5f5 |
-| `primitive.color.neutral.200` | #e5e5e5 |
-| `primitive.color.neutral.300` | #d4d4d4 |
-| `primitive.color.neutral.400` | #a1a1a1 |
-| `primitive.color.neutral.500` | #737373 |
-| `primitive.color.neutral.600` | #525252 |
-| `primitive.color.neutral.700` | #404040 |
-| `primitive.color.neutral.800` | #262626 |
-| `primitive.color.neutral.900` | #171717 |
-| `primitive.color.neutral.950` | #0a0a0a |
+| `primitive.color.neutral.50` | #f9fafb |
+| `primitive.color.neutral.100` | #f3f4f6 |
+| `primitive.color.neutral.200` | #e5e7eb |
+| `primitive.color.neutral.300` | #d1d5dc |
+| `primitive.color.neutral.400` | #99a1af |
+| `primitive.color.neutral.500` | #6a7282 |
+| `primitive.color.neutral.600` | #4a5565 |
+| `primitive.color.neutral.700` | #364153 |
+| `primitive.color.neutral.800` | #1e2939 |
+| `primitive.color.neutral.900` | #101828 |
+| `primitive.color.neutral.950` | #030712 |
 | `primitive.font.family.sans` | "Pretendard Variable", Pretendard, -apple-system, BlinkMacSystemFont, system-ui, "Apple SD Gothic Neo", "Malgun Gothic", sans-serif |
 | `primitive.font.family.mono` | "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace |
 | `primitive.space.unit` | 8px |
@@ -75,18 +75,18 @@
 ## 대비 검사 (WCAG 2.1 AA, 본문 4.5:1)
 | 모드 | 글자 | 배경 | 대비 | 결과 |
 |---|---|---|---|---|
-| light | semantic.color.text.default | semantic.color.bg.default | 10.37 | 통과 |
-| light | semantic.color.text.toned | semantic.color.bg.default | 7.81 | 통과 |
-| light | semantic.color.text.muted | semantic.color.bg.default | 4.74 | 통과 |
-| light | semantic.color.text.accent | semantic.color.bg.default | 8.25 | 통과 |
-| light | semantic.color.text.accent | semantic.color.bg.muted | 7.9 | 통과 |
-| light | semantic.color.text.muted | semantic.color.bg.muted | 4.54 | 통과 |
+| light | semantic.color.text.default | semantic.color.bg.default | 10.3 | 통과 |
+| light | semantic.color.text.toned | semantic.color.bg.default | 7.56 | 통과 |
+| light | semantic.color.text.muted | semantic.color.bg.default | 4.84 | 통과 |
+| light | semantic.color.text.accent | semantic.color.bg.default | 6.25 | 통과 |
+| light | semantic.color.text.accent | semantic.color.bg.muted | 5.98 | 통과 |
+| light | semantic.color.text.muted | semantic.color.bg.muted | 4.63 | 통과 |
 | light | button label | semantic.color.primary | 4.9 | 통과 |
-| dark | semantic.color.text.default | semantic.color.bg.default | 14.23 | 통과 |
-| dark | semantic.color.text.toned | semantic.color.bg.default | 12.09 | 통과 |
-| dark | semantic.color.text.muted | semantic.color.bg.default | 6.94 | 통과 |
-| dark | semantic.color.text.accent | semantic.color.bg.default | 9.67 | 통과 |
-| dark | semantic.color.text.accent | semantic.color.bg.muted | 8.16 | 통과 |
-| dark | semantic.color.text.muted | semantic.color.bg.muted | 5.86 | 통과 |
-| dark | button label | semantic.color.primary | 6.26 | 통과 |
-| any | #ffffff | brandSurface | 18.22 | 통과 |
+| dark | semantic.color.text.default | semantic.color.bg.default | 14.33 | 통과 |
+| dark | semantic.color.text.toned | semantic.color.bg.default | 12.05 | 통과 |
+| dark | semantic.color.text.muted | semantic.color.bg.default | 6.82 | 통과 |
+| dark | semantic.color.text.accent | semantic.color.bg.default | 9.57 | 통과 |
+| dark | semantic.color.text.accent | semantic.color.bg.muted | 7.91 | 통과 |
+| dark | semantic.color.text.muted | semantic.color.bg.muted | 5.64 | 통과 |
+| dark | button label | semantic.color.primary | 6.19 | 통과 |
+| any | #ffffff | brandSurface | 17.75 | 통과 |

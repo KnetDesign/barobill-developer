@@ -10,7 +10,7 @@ useHead({ title: '바로빌 개발자센터 · 기업 업무·데이터 연동 A
     <HomeStability />
     <HomeIntegration />
     <HomeCost />
-    <HomeStart />
+    <BbStartSection />
     <HomeSolutions />
     <HomeCases />
     <HomeFaq />

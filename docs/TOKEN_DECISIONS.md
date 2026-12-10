@@ -1,7 +1,7 @@
 # TOKEN DECISIONS — Nuxt UI 토큰 확정 목록
 
 > ⚠ 자동 생성 문서 — `npm run tokens`로 갱신. 원본은 `design-tokens/tokens.json`.
-> 버전 0.4.0 · Figma 「Nuxt UI x Barobill」 라이브러리(YL3VrIHkmk8NhhXthd7PIH) 변수 + 화면설계서(와이어프레임) 고정 기준
+> 버전 0.5.0 · Figma 「Nuxt UI x Barobill」 라이브러리(YL3VrIHkmk8NhhXthd7PIH) 변수 + 화면설계서(와이어프레임) 고정 기준
 
 ## 작업 원칙
 - 디자인이 확정되면 **`design-tokens/tokens.json`의 값만** 바꾸고 `npm run tokens`를 실행합니다. 페이지·컴포넌트 코드는 고치지 않습니다.
@@ -53,61 +53,61 @@
 | 그룹 | 토큰 | 현재 값 | CSS 변수 | Figma 변수 | 근거 |
 |---|---|---|---|---|---|
 | 컬러 팔레트 | `primitive.color.brand` | 50 #f2f6ff · 100 #e5ecff · 200 #ccd9ff · 300 #a5bdff · 400 #6d94ff · 500 #2962ff · 600 #2354db · 700 #1d45b2 · 800 #17378f · 900 #122b70 · 950 #0b1b47 | `--color-brand-*` | 1 - Primary/primary-* | 1 - Primary · Barobill 모드 primary-50~950 (#2962FF 기준) |
-| 컬러 팔레트 | `primitive.color.neutral` | 50 #fafafa · 100 #f5f5f5 · 200 #e5e5e5 · 300 #d4d4d4 · 400 #a1a1a1 · 500 #737373 · 600 #525252 · 700 #404040 · 800 #262626 · 900 #171717 · 950 #0a0a0a | `--color-neutral-*` | 2 - Neutral/neutral-* | 2 - Neutral · Neutral 모드(Tailwind neutral). 대안 모드: Gray · Zinc |
+| 컬러 팔레트 | `primitive.color.neutral` | 50 #f9fafb · 100 #f3f4f6 · 200 #e5e7eb · 300 #d1d5dc · 400 #99a1af · 500 #6a7282 · 600 #4a5565 · 700 #364153 · 800 #1e2939 · 900 #101828 · 950 #030712 | `--color-neutral-*` | 2 - Neutral/neutral-* | 2 - Neutral · Gray 모드(Tailwind gray). 레퍼런스(토스페이먼츠)의 쿨 그레이에 맞춰 Neutral → Gray 선택 |
 | 시맨틱 컬러 | `semantic.color.primary` | L #2962ff / D #6d94ff | `--ui-primary` | Color/Primary | 3 - Tokens --ui-primary = primary-500 / dark primary-400 |
-| 시맨틱 컬러 | `semantic.color.text.dimmed` | L #a1a1a1 / D #737373 | `--ui-text-dimmed` | Color/Text/Dimmed | 3 - Tokens (Light/Dark) = Nuxt UI 기본 매핑 |
-| 시맨틱 컬러 | `semantic.color.text.muted` | L #737373 / D #a1a1a1 | `--ui-text-muted` | Color/Text/Muted | 3 - Tokens (Light/Dark) = Nuxt UI 기본 매핑 |
-| 시맨틱 컬러 | `semantic.color.text.toned` | L #525252 / D #d4d4d4 | `--ui-text-toned` | Color/Text/Toned | 3 - Tokens (Light/Dark) = Nuxt UI 기본 매핑 |
-| 시맨틱 컬러 | `semantic.color.text.default` | L #404040 / D #e5e5e5 | `--ui-text` | Color/Text/Default | 3 - Tokens (Light/Dark) = Nuxt UI 기본 매핑 |
-| 시맨틱 컬러 | `semantic.color.text.highlighted` | L #171717 / D #ffffff | `--ui-text-highlighted` | Color/Text/Highlighted | 3 - Tokens (Light/Dark) = Nuxt UI 기본 매핑 |
-| 시맨틱 컬러 | `semantic.color.text.inverted` | L #ffffff / D #171717 | `--ui-text-inverted` | Color/Text/Inverted | 3 - Tokens (Light/Dark) = Nuxt UI 기본 매핑 |
-| 시맨틱 컬러 | `semantic.color.bg.default` | L #ffffff / D #171717 | `--ui-bg` | Color/Background/Default | 3 - Tokens (Light/Dark) = Nuxt UI 기본 매핑 |
-| 시맨틱 컬러 | `semantic.color.bg.muted` | L #fafafa / D #262626 | `--ui-bg-muted` | Color/Background/Muted | 3 - Tokens (Light/Dark) = Nuxt UI 기본 매핑 |
-| 시맨틱 컬러 | `semantic.color.bg.elevated` | L #f5f5f5 / D #262626 | `--ui-bg-elevated` | Color/Background/Elevated | 3 - Tokens (Light/Dark) = Nuxt UI 기본 매핑 |
-| 시맨틱 컬러 | `semantic.color.bg.accented` | L #e5e5e5 / D #404040 | `--ui-bg-accented` | Color/Background/Accented | 3 - Tokens (Light/Dark) = Nuxt UI 기본 매핑 |
-| 시맨틱 컬러 | `semantic.color.bg.inverted` | L #171717 / D #ffffff | `--ui-bg-inverted` | Color/Background/Inverted | 3 - Tokens (Light/Dark) = Nuxt UI 기본 매핑 |
-| 시맨틱 컬러 | `semantic.color.border.default` | L #e5e5e5 / D #262626 | `--ui-border` | Color/Border/Default | 3 - Tokens (Light/Dark) = Nuxt UI 기본 매핑 |
-| 시맨틱 컬러 | `semantic.color.border.muted` | L #e5e5e5 / D #404040 | `--ui-border-muted` | Color/Border/Muted | 3 - Tokens (Light/Dark) = Nuxt UI 기본 매핑 |
-| 시맨틱 컬러 | `semantic.color.border.accented` | L #d4d4d4 / D #404040 | `--ui-border-accented` | Color/Border/Accented | 3 - Tokens (Light/Dark) = Nuxt UI 기본 매핑 |
-| 시맨틱 컬러 | `semantic.color.border.inverted` | L #171717 / D #ffffff | `--ui-border-inverted` | Color/Border/Inverted | 3 - Tokens (Light/Dark) = Nuxt UI 기본 매핑 |
+| 시맨틱 컬러 | `semantic.color.text.dimmed` | L #99a1af / D #6a7282 | `--ui-text-dimmed` | Color/Text/Dimmed | 3 - Tokens (Light/Dark) = Nuxt UI 기본 매핑 |
+| 시맨틱 컬러 | `semantic.color.text.muted` | L #6a7282 / D #99a1af | `--ui-text-muted` | Color/Text/Muted | 3 - Tokens (Light/Dark) = Nuxt UI 기본 매핑 |
+| 시맨틱 컬러 | `semantic.color.text.toned` | L #4a5565 / D #d1d5dc | `--ui-text-toned` | Color/Text/Toned | 3 - Tokens (Light/Dark) = Nuxt UI 기본 매핑 |
+| 시맨틱 컬러 | `semantic.color.text.default` | L #364153 / D #e5e7eb | `--ui-text` | Color/Text/Default | 3 - Tokens (Light/Dark) = Nuxt UI 기본 매핑 |
+| 시맨틱 컬러 | `semantic.color.text.highlighted` | L #101828 / D #ffffff | `--ui-text-highlighted` | Color/Text/Highlighted | 3 - Tokens (Light/Dark) = Nuxt UI 기본 매핑 |
+| 시맨틱 컬러 | `semantic.color.text.inverted` | L #ffffff / D #101828 | `--ui-text-inverted` | Color/Text/Inverted | 3 - Tokens (Light/Dark) = Nuxt UI 기본 매핑 |
+| 시맨틱 컬러 | `semantic.color.bg.default` | L #ffffff / D #101828 | `--ui-bg` | Color/Background/Default | 3 - Tokens (Light/Dark) = Nuxt UI 기본 매핑 |
+| 시맨틱 컬러 | `semantic.color.bg.muted` | L #f9fafb / D #1e2939 | `--ui-bg-muted` | Color/Background/Muted | 3 - Tokens (Light/Dark) = Nuxt UI 기본 매핑 |
+| 시맨틱 컬러 | `semantic.color.bg.elevated` | L #f3f4f6 / D #1e2939 | `--ui-bg-elevated` | Color/Background/Elevated | 3 - Tokens (Light/Dark) = Nuxt UI 기본 매핑 |
+| 시맨틱 컬러 | `semantic.color.bg.accented` | L #e5e7eb / D #364153 | `--ui-bg-accented` | Color/Background/Accented | 3 - Tokens (Light/Dark) = Nuxt UI 기본 매핑 |
+| 시맨틱 컬러 | `semantic.color.bg.inverted` | L #101828 / D #ffffff | `--ui-bg-inverted` | Color/Background/Inverted | 3 - Tokens (Light/Dark) = Nuxt UI 기본 매핑 |
+| 시맨틱 컬러 | `semantic.color.border.default` | L #e5e7eb / D #1e2939 | `--ui-border` | Color/Border/Default | 3 - Tokens (Light/Dark) = Nuxt UI 기본 매핑 |
+| 시맨틱 컬러 | `semantic.color.border.muted` | L #e5e7eb / D #364153 | `--ui-border-muted` | Color/Border/Muted | 3 - Tokens (Light/Dark) = Nuxt UI 기본 매핑 |
+| 시맨틱 컬러 | `semantic.color.border.accented` | L #d1d5dc / D #364153 | `--ui-border-accented` | Color/Border/Accented | 3 - Tokens (Light/Dark) = Nuxt UI 기본 매핑 |
+| 시맨틱 컬러 | `semantic.color.border.inverted` | L #101828 / D #ffffff | `--ui-border-inverted` | Color/Border/Inverted | 3 - Tokens (Light/Dark) = Nuxt UI 기본 매핑 |
 | 컴포넌트 | `component.focusRing` | L #2962ff / D #6d94ff | `--bb-focus-ring` | Component/Focus Ring | 라이브러리 focus/primary 효과 스타일 |
-| 컴포넌트 | `component.radius.default` | 4px | `--ui-radius` | 6 - Radius/rounded/--ui-radius | 6 - Radius 기본 모드 0.25rem(4px). 대안 2/6/8 |
+| 컴포넌트 | `component.radius.default` | 6px | `--ui-radius` | 6 - Radius/rounded/--ui-radius | 6 - Radius 0.375rem(6px) 모드. 레퍼런스 버튼 8~10·카드 20에 맞춤 → 버튼 rounded-md 9 · 카드 rounded-xl 18 · 큰 패널 rounded-2xl 24 |
 
 ## 디자인 후 확정
 | 그룹 | 토큰 | 현재 값 | CSS 변수 | Figma 변수 | 근거 |
 |---|---|---|---|---|---|
 | 컬러 팔레트 | `primitive.color.navy` | 700 #1a2e7a · 800 #111c4a · 900 #0a1236 | `--color-navy-*` | — | 브랜드 다크 섹션 면(히어로·CTA). 라이브러리에 없음 — 디자인 후 확정 |
 | 컬러 팔레트 | `primitive.color.sky` | 500 #00aeff | `--color-sky-*` | — | 로고 심볼 스카이. 그래픽 포인트 전용 |
-| 시맨틱 컬러 | `semantic.color.text.accent` | L #1d45b2 / D #a5bdff | `--bb-accent` | Color/Text/Accent | 바로빌 확장(--bb-*) · 라이브러리에 없음 |
+| 시맨틱 컬러 | `semantic.color.text.accent` | L #2354db / D #a5bdff | `--bb-accent` | Color/Text/Accent | 바로빌 확장(--bb-*) · 라이브러리에 없음 |
 | 시맨틱 컬러 | `semantic.color.bg.accentSoft` | L #f2f6ff / D #132045 | `--bb-accent-soft` | Color/Background/Accent Soft | 바로빌 확장(--bb-*) · 라이브러리에 없음 |
-| 시맨틱 컬러 | `semantic.color.bg.brandSurface` | L #0a1236 / D #111c4a | `--bb-surface-brand` | Color/Surface/Brand Dark | 바로빌 확장(--bb-*) · 라이브러리에 없음 |
-| 시맨틱 컬러 | `semantic.color.bg.brandSurfaceRaised` | L #111c4a / D #1a2e7a | `--bb-surface-brand-raised` | Color/Surface/Brand Dark Raised | 바로빌 확장(--bb-*) · 라이브러리에 없음 |
+| 시맨틱 컬러 | `semantic.color.bg.brandSurface` | L #101828 / D #030712 | `--bb-surface-brand` | Color/Surface/Brand Dark | DARK 섹션 면(히어로·02-1·CTA). 레퍼런스 다크 면(#191F28)에 맞춰 gray-900 단색 — 그라데이션 없음 |
+| 시맨틱 컬러 | `semantic.color.bg.brandSurfaceRaised` | L #1e2939 / D #101828 | `--bb-surface-brand-raised` | Color/Surface/Brand Dark Raised | DARK 섹션 안 패널 면 |
 | 시맨틱 컬러 | `semantic.color.border.accent` | L #a5bdff / D #1d45b2 | `--bb-accent-line` | Color/Border/Accent | 바로빌 확장(--bb-*) · 라이브러리에 없음 |
 | 글꼴 | `font.mono` | "JetBrains Mono" | `--font-mono` | 4 - Font/font-family | 코드 블록 글꼴 — 라이브러리에 없음 |
-| 타이포 | `typography.display.weight` | 800 | `--bb-type-display-weight` | — | 원문 일부만 표기(700/800) — 디자인 후 확정 |
-| 타이포 | `typography.display.tracking` | -0.025em | `--bb-type-display-tracking` | — | 원문 없음 |
-| 타이포 | `typography.h1.weight` | 800 | `--bb-type-h1-weight` | — | 원문 일부만 표기(700/800) — 디자인 후 확정 |
-| 타이포 | `typography.h1.tracking` | -0.02em | `--bb-type-h1-tracking` | — | 원문 없음 |
-| 타이포 | `typography.h2.weight` | 800 | `--bb-type-h2-weight` | — | 원문 일부만 표기(700/800) — 디자인 후 확정 |
-| 타이포 | `typography.h2.tracking` | -0.02em | `--bb-type-h2-tracking` | — | 원문 없음 |
-| 타이포 | `typography.h3.weight` | 700 | `--bb-type-h3-weight` | — | 원문 일부만 표기(700/800) — 디자인 후 확정 |
-| 타이포 | `typography.h3.tracking` | -0.01em | `--bb-type-h3-tracking` | — | 원문 없음 |
-| 타이포 | `typography.title.weight` | 700 | `--bb-type-title-weight` | — | 원문 일부만 표기(700/800) — 디자인 후 확정 |
-| 타이포 | `typography.title.tracking` | -0.01em | `--bb-type-title-tracking` | — | 원문 없음 |
-| 타이포 | `typography.lead.weight` | 400 | `--bb-type-lead-weight` | — | 원문 일부만 표기(700/800) — 디자인 후 확정 |
-| 타이포 | `typography.lead.tracking` | 0em | `--bb-type-lead-tracking` | — | 원문 없음 |
-| 타이포 | `typography.body.weight` | 400 | `--bb-type-body-weight` | — | 원문 일부만 표기(700/800) — 디자인 후 확정 |
-| 타이포 | `typography.body.tracking` | 0em | `--bb-type-body-tracking` | — | 원문 없음 |
-| 타이포 | `typography.small.weight` | 400 | `--bb-type-small-weight` | — | 원문 일부만 표기(700/800) — 디자인 후 확정 |
-| 타이포 | `typography.small.tracking` | 0em | `--bb-type-small-tracking` | — | 원문 없음 |
-| 타이포 | `typography.caption.weight` | 400 | `--bb-type-caption-weight` | — | 원문 일부만 표기(700/800) — 디자인 후 확정 |
-| 타이포 | `typography.caption.tracking` | 0em | `--bb-type-caption-tracking` | — | 원문 없음 |
-| 타이포 | `typography.eyebrow.weight` | 700 | `--bb-type-eyebrow-weight` | — | 원문 일부만 표기(700/800) — 디자인 후 확정 |
-| 타이포 | `typography.eyebrow.tracking` | 0.02em | `--bb-type-eyebrow-tracking` | — | 원문 없음 |
+| 타이포 | `typography.display.weight` | 700 | `--bb-type-display-weight` | — | 레퍼런스(토스페이먼츠) 실측: 제목 700 · 리드 500 · 자간 거의 없음 |
+| 타이포 | `typography.display.tracking` | -0.02em | `--bb-type-display-tracking` | — | 레퍼런스(토스페이먼츠) 실측: 제목 700 · 리드 500 · 자간 거의 없음 |
+| 타이포 | `typography.h1.weight` | 700 | `--bb-type-h1-weight` | — | 레퍼런스(토스페이먼츠) 실측: 제목 700 · 리드 500 · 자간 거의 없음 |
+| 타이포 | `typography.h1.tracking` | -0.015em | `--bb-type-h1-tracking` | — | 레퍼런스(토스페이먼츠) 실측: 제목 700 · 리드 500 · 자간 거의 없음 |
+| 타이포 | `typography.h2.weight` | 700 | `--bb-type-h2-weight` | — | 레퍼런스(토스페이먼츠) 실측: 제목 700 · 리드 500 · 자간 거의 없음 |
+| 타이포 | `typography.h2.tracking` | -0.015em | `--bb-type-h2-tracking` | — | 레퍼런스(토스페이먼츠) 실측: 제목 700 · 리드 500 · 자간 거의 없음 |
+| 타이포 | `typography.h3.weight` | 700 | `--bb-type-h3-weight` | — | 레퍼런스(토스페이먼츠) 실측: 제목 700 · 리드 500 · 자간 거의 없음 |
+| 타이포 | `typography.h3.tracking` | -0.01em | `--bb-type-h3-tracking` | — | 레퍼런스(토스페이먼츠) 실측: 제목 700 · 리드 500 · 자간 거의 없음 |
+| 타이포 | `typography.title.weight` | 700 | `--bb-type-title-weight` | — | 레퍼런스(토스페이먼츠) 실측: 제목 700 · 리드 500 · 자간 거의 없음 |
+| 타이포 | `typography.title.tracking` | -0.01em | `--bb-type-title-tracking` | — | 레퍼런스(토스페이먼츠) 실측: 제목 700 · 리드 500 · 자간 거의 없음 |
+| 타이포 | `typography.lead.weight` | 500 | `--bb-type-lead-weight` | — | 레퍼런스(토스페이먼츠) 실측: 제목 700 · 리드 500 · 자간 거의 없음 |
+| 타이포 | `typography.lead.tracking` | 0em | `--bb-type-lead-tracking` | — | 레퍼런스(토스페이먼츠) 실측: 제목 700 · 리드 500 · 자간 거의 없음 |
+| 타이포 | `typography.body.weight` | 400 | `--bb-type-body-weight` | — | 레퍼런스(토스페이먼츠) 실측: 제목 700 · 리드 500 · 자간 거의 없음 |
+| 타이포 | `typography.body.tracking` | 0em | `--bb-type-body-tracking` | — | 레퍼런스(토스페이먼츠) 실측: 제목 700 · 리드 500 · 자간 거의 없음 |
+| 타이포 | `typography.small.weight` | 400 | `--bb-type-small-weight` | — | 레퍼런스(토스페이먼츠) 실측: 제목 700 · 리드 500 · 자간 거의 없음 |
+| 타이포 | `typography.small.tracking` | 0em | `--bb-type-small-tracking` | — | 레퍼런스(토스페이먼츠) 실측: 제목 700 · 리드 500 · 자간 거의 없음 |
+| 타이포 | `typography.caption.weight` | 400 | `--bb-type-caption-weight` | — | 레퍼런스(토스페이먼츠) 실측: 제목 700 · 리드 500 · 자간 거의 없음 |
+| 타이포 | `typography.caption.tracking` | 0em | `--bb-type-caption-tracking` | — | 레퍼런스(토스페이먼츠) 실측: 제목 700 · 리드 500 · 자간 거의 없음 |
+| 타이포 | `typography.eyebrow.weight` | 600 | `--bb-type-eyebrow-weight` | — | 레퍼런스(토스페이먼츠) 실측: 제목 700 · 리드 500 · 자간 거의 없음 |
+| 타이포 | `typography.eyebrow.tracking` | 0em | `--bb-type-eyebrow-tracking` | — | 레퍼런스(토스페이먼츠) 실측: 제목 700 · 리드 500 · 자간 거의 없음 |
 | 컴포넌트 기본값 | `componentDefaults.button` | size: lg · color: primary · variant: solid | `app/ui.generated.ts` | — | 디자인 후 확정 |
 | 컴포넌트 기본값 | `componentDefaults.badge` | size: md · color: primary · variant: soft | `app/ui.generated.ts` | — | 디자인 후 확정 |
 | 컴포넌트 기본값 | `componentDefaults.input` | size: lg · color: primary · variant: outline | `app/ui.generated.ts` | — | 디자인 후 확정 |
 | 컴포넌트 기본값 | `componentDefaults.tabs` | size: md · color: primary · variant: link | `app/ui.generated.ts` | — | 디자인 후 확정 |
 | 컴포넌트 기본값 | `componentDefaults.accordion` | (Nuxt UI 기본) | `app/ui.generated.ts` | — | 디자인 후 확정 |
-| 컴포넌트 기본값 | `componentDefaults.card` | variant: outline | `app/ui.generated.ts` | — | 디자인 후 확정 |
-| 컴포넌트 기본값 | `componentDefaults.pageCard` | variant: outline | `app/ui.generated.ts` | — | 디자인 후 확정 |
+| 컴포넌트 기본값 | `componentDefaults.card` | variant: soft | `app/ui.generated.ts` | — | 디자인 후 확정 |
+| 컴포넌트 기본값 | `componentDefaults.pageCard` | variant: soft | `app/ui.generated.ts` | — | 디자인 후 확정 |

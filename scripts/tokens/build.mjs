@@ -251,7 +251,6 @@ const cd = tokens.componentDefaults || {}
 const dv = Object.fromEntries(Object.entries(cd).filter(([k, v]) => !k.startsWith('$') && v && Object.keys(v).length).map(([k, v]) => [k, { defaultVariants: v }]))
 const T = n => typeClass(n)
 const uiTheme = {
-  ...dv,
   container: { base: 'bb-container' },
   pageSection: { slots: { container: 'py-(--bb-section-y) gap-8 sm:gap-12', title: `${T('h2')} text-highlighted`, description: `${T('lead')} text-toned`, headline: `${T('eyebrow')} text-accent` } },
   pageHero: { slots: { container: 'py-(--bb-section-y)', title: `${T('display')} text-highlighted`, description: `${T('lead')} text-toned`, headline: `${T('eyebrow')} text-accent` } },
@@ -261,9 +260,15 @@ const uiTheme = {
   pageFeature: { slots: { title: `${T('title')} text-highlighted`, description: `${T('body')} text-toned` } },
   accordion: { slots: { label: `${T('title')} text-highlighted`, body: `${T('body')} text-toned` } }
 }
+// 기본 Variant(componentDefaults)를 슬롯 설정과 깊은 병합(같은 키 덮어쓰기 방지)
+for (const [k, v] of Object.entries(dv)) uiTheme[k] = { ...(uiTheme[k] || {}), ...v }
+const typeMap = Object.fromEntries(typeNames.map(n => [n, typeClass(n)]))
 const uiTs = `/* ⚠ 자동 생성 파일 — 직접 수정하지 마세요. 원본: design-tokens/tokens.json (componentDefaults · typography · layout) · 생성: npm run tokens
  * Nuxt UI 컴포넌트의 기본 Variant/Size/Color와, 토큰 CSS 변수를 참조하는 슬롯 클래스. app.config.ts에서 병합합니다. */
 export const uiTheme = ${JSON.stringify(uiTheme, null, 2)} as const
+
+/** Nuxt UI \`ui\` prop에 넣는 타이포 클래스(tailwind-merge가 기본 text-sm 등을 올바르게 대체). 예: :ui="{ title: type.title }" */
+export const type = ${JSON.stringify(typeMap, null, 2)} as const
 `
 
 /* ---------- 7) 확정 필요 토큰 목록 (docs/TOKEN_DECISIONS.md) ---------- */
