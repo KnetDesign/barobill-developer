@@ -11,13 +11,14 @@
 ## 요약
 | 상태 | 개수 |
 |---|---|
-| 확정(와이어프레임·라이브러리) | 30 |
-| 라이브러리 값 채택 · 확정 필요 | 20 |
+| 확정(와이어프레임·라이브러리) | 31 |
+| 라이브러리 값 채택 · 확정 필요 | 19 |
 | 디자인 후 확정 | 35 |
 
 ## 확정(와이어프레임·라이브러리)
 | 그룹 | 토큰 | 현재 값 | CSS 변수 | Figma 변수 | 근거 |
 |---|---|---|---|---|---|
+| 컬러 팔레트 | `primitive.color.brand` | 50 #f2f6ff · 100 #e5ecff · 200 #ccd9ff · 300 #a5bdff · 400 #6d94ff · 500 #2962ff · 600 #2354db · 700 #1d45b2 · 800 #17378f · 900 #122b70 · 950 #0b1b47 | `--color-brand-*` | 1 - Primary/primary-* | 1 - Primary · Barobill 모드 primary-50~950 |
 | 컴포넌트 | `component.header.height` | 64px | `--ui-header-height` | Layout/Header Height | 와이어프레임 GNB 높이 64 |
 | 글꼴 | `font.sans` | "Pretendard Variable" | `--font-sans` | 4 - Font/font-family | Pretendard (라이브러리 4 - Font · Pretendard 모드) |
 | 레이아웃 | `layout.content` | 1216px | `--bb-content` | — | 와이어프레임 0. 공통 규칙 |
@@ -52,7 +53,6 @@
 ## 라이브러리 값 채택 · 확정 필요
 | 그룹 | 토큰 | 현재 값 | CSS 변수 | Figma 변수 | 근거 |
 |---|---|---|---|---|---|
-| 컬러 팔레트 | `primitive.color.brand` | 50 #f2f6ff · 100 #e5ecff · 200 #ccd9ff · 300 #a5bdff · 400 #6d94ff · 500 #2962ff · 600 #2354db · 700 #1d45b2 · 800 #17378f · 900 #122b70 · 950 #0b1b47 | `--color-brand-*` | 1 - Primary/primary-* | 1 - Primary · Barobill 모드 primary-50~950 (#2962FF 기준) |
 | 컬러 팔레트 | `primitive.color.neutral` | 50 #f9fafb · 100 #f3f4f6 · 200 #e5e7eb · 300 #d1d5dc · 400 #99a1af · 500 #6a7282 · 600 #4a5565 · 700 #364153 · 800 #1e2939 · 900 #101828 · 950 #030712 | `--color-neutral-*` | 2 - Neutral/neutral-* | 2 - Neutral · Gray 모드(Tailwind gray). 레퍼런스(토스페이먼츠)의 쿨 그레이에 맞춰 Neutral → Gray 선택 |
 | 시맨틱 컬러 | `semantic.color.primary` | L #2962ff / D #6d94ff | `--ui-primary` | Color/Primary | 3 - Tokens --ui-primary = primary-500 / dark primary-400 |
 | 시맨틱 컬러 | `semantic.color.text.dimmed` | L #99a1af / D #6a7282 | `--ui-text-dimmed` | Color/Text/Dimmed | 3 - Tokens (Light/Dark) = Nuxt UI 기본 매핑 |
