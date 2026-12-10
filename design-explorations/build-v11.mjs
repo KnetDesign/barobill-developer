@@ -39,7 +39,7 @@ const hero = `<section class="hero"><i class="grid"></i><i class="gl1"></i><i cl
   <div class="dg" data-rv aria-label="우리 서비스와 국세청·은행·카드사·통신사를 바로빌 API 하나로 연결하는 도식">
     <svg class="ln" viewBox="0 0 600 450" preserveAspectRatio="none" aria-hidden="true"><defs><linearGradient id="lg" x1="0" x2="1"><stop offset="0" stop-color="${B}"/><stop offset="1" stop-color="${AQ}"/></linearGradient></defs>
       <path class="fl" d="M140 225 H245" stroke="${B}"/>
-      ${[45, 135, 225, 315, 405].map(y => `<path class="fl" d="M355 225 C 400 225, 410 ${y}, 455 ${y}" stroke="url(#lg)"/>`).join('')}
+      ${[45, 135, 225, 315, 405].map(y => `<path class="fl" d="M355 225 C 385 225, 390 ${y}, 420 ${y}" stroke="url(#lg)"/>`).join('')}
     </svg>
     <div class="nd me"><span class="ico">${di('apps', 20, B)}</span><b>우리 서비스</b><small>ERP · SaaS · 플랫폼</small></div>
     <div class="hub"><span class="ring"></span>${symbol(34)}<b>BAROBILL API</b><small>REST · SOAP</small></div>
@@ -136,7 +136,7 @@ body{font-family:Pretendard,sans-serif;background:#fff;color:#0b1b47;-webkit-fon
 .nd{position:absolute;display:flex;align-items:center;gap:10px;background:#fff;border:1px solid #e3eaf7;border-radius:12px;padding:10px 12px;box-shadow:0 12px 28px -16px rgba(23,55,143,.35);transform:translateY(-50%);white-space:nowrap}
 .nd b{display:block;font-size:13.5px;line-height:18px}.nd small{display:block;font-size:11.5px;color:#6b7896;line-height:16px}.nd .ico{width:32px;height:32px;border-radius:9px;background:#eef3ff;display:flex;align-items:center;justify-content:center}
 .nd.me{left:0;top:50%;flex-direction:column;align-items:flex-start;width:23%;white-space:normal;padding:14px}.nd.me .ico{margin-bottom:4px}
-.nd.rt{left:76%;width:auto;min-width:24%}.r0{top:10%}.r1{top:30%}.r2{top:50%}.r3{top:70%}.r4{top:90%}
+.nd.rt{left:70%;right:0;width:auto;min-width:0}.nd.rt b{white-space:nowrap}.r0{top:10%}.r1{top:30%}.r2{top:50%}.r3{top:70%}.r4{top:90%}
 .hub{position:absolute;left:41%;top:50%;width:18.5%;aspect-ratio:1;transform:translateY(-50%);border-radius:24px;background:linear-gradient(150deg,#0b2a8c 0%,${B} 60%,#1b9cf0 100%);color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;box-shadow:0 24px 48px -18px rgba(41,98,255,.75);text-align:center}
 .hub svg path{fill:#fff}.hub b{font-size:12px;letter-spacing:.02em}.hub small{font-size:10.5px;opacity:.8}.ring{position:absolute;inset:-10px;border-radius:30px;border:1.5px dashed rgba(41,98,255,.35);animation:spin 18s linear infinite}@keyframes spin{to{transform:rotate(360deg)}}
 .toast{position:absolute;left:8%;bottom:-2%;display:flex;align-items:center;gap:10px;background:#0b1b47;color:#fff;border-radius:12px;padding:10px 14px;box-shadow:0 18px 36px -16px rgba(11,27,71,.6);animation:pop 4s ease-in-out infinite}.toast b{display:block;font-size:13px}.toast small{font-size:11.5px;color:#9fb3e6}.toast .ok{width:24px;height:24px;border-radius:50%;background:${TE};display:flex;align-items:center;justify-content:center}
