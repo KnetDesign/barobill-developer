@@ -14,6 +14,7 @@ defineProps<{ data: ProductPage['hero'] }>()
           </template>
           {{ data.badge.label }}
         </UBadge>
+        <p v-else-if="data.eyebrow" class="type-eyebrow text-accent">{{ data.eyebrow }}</p>
         <h1 id="p-hero-title" class="type-display mt-5 text-highlighted">{{ data.title }}</h1>
         <p class="type-lead mt-5 max-w-[540px] text-toned">{{ data.description }}</p>
         <div class="mt-8 flex flex-wrap gap-3">

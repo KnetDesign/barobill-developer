@@ -11,7 +11,7 @@ defineProps<{ data: NonNullable<ProductPage['useCases']> }>()
   <section class="bb-section bg-muted" aria-labelledby="p02-title" data-section="product-use-cases">
     <div class="bb-container">
       <BbSectionHeader id="p02-title" :eyebrow="data.eyebrow" :title="data.title" layout="center" />
-      <ul class="mt-12 grid gap-4 lg:mt-16 lg:grid-cols-3 lg:gap-6">
+      <ul class="mt-12 grid gap-4 lg:mt-16 lg:gap-6" :class="data.scenes.length === 2 ? 'lg:grid-cols-2' : data.scenes.length >= 4 ? 'lg:grid-cols-2 xl:grid-cols-4' : 'lg:grid-cols-3'">
         <li v-for="(c, i) in data.scenes" :key="c.title" class="grid gap-5 rounded-2xl bg-default p-5 sm:grid-cols-2 sm:items-center sm:p-6 lg:grid-cols-1 lg:items-start" data-component="ProductSceneCard">
           <BbImageBox :caption="c.image.caption" :ref-id="c.image.ref" :icon="c.image.icon" />
           <div class="lg:px-1 lg:pb-2">
@@ -21,7 +21,7 @@ defineProps<{ data: NonNullable<ProductPage['useCases']> }>()
           </div>
         </li>
       </ul>
-      <ul class="mt-4 grid gap-4 lg:mt-6 lg:grid-cols-2 lg:gap-6">
+      <ul v-if="data.structures.length" class="mt-4 grid gap-4 lg:mt-6 lg:grid-cols-2 lg:gap-6">
         <li v-for="c in data.structures" :key="c.title">
           <NuxtLink
             :to="c.to"

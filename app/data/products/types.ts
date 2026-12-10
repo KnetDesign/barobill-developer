@@ -12,6 +12,7 @@ export interface ProductPage {
   seo: { title: string, description: string }
   hero: {
     badge?: { label: string, logo?: 'nts' }
+    eyebrow?: string
     title: string
     description: string
     primary: Link
@@ -28,10 +29,12 @@ export interface ProductPage {
     review?: string
   }
   features?: {
+    eyebrow?: string
     title: string
     items: { title: string, desc: string, icon: string }[]
     spec: { label: string, lines: (string | Link)[] }[]
-    link: Link
+    note?: string
+    link?: Link
   }
   security?: {
     eyebrow: string
@@ -45,5 +48,5 @@ export interface ProductPage {
     stages: { label: string, items: { title: string, desc: string, icon: string, to?: string, current?: boolean }[] }[]
   }
   faq?: { title: string, items: { label: string, content: string }[] }
-  cta: { title: string[], primary: Link, secondary: Link, docs: Link, checks: string[] }
+  cta: { title: string[], lead?: string, primary: Link, secondary?: Link, docs?: Link, checks?: string[] }
 }
