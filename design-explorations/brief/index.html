@@ -645,7 +645,7 @@ function render(){
 }
 function renderConcept(){
   if($('#cps').childElementCount)return
-  $('#cps').innerHTML=['a','b'].map(c=>{const x=CON[c],ds=LIVE.filter(s=>s.c===c);return `<article class="cp ${c}">
+  $('#cps').innerHTML=['a','b'].map(c=>{const x=CON[c],ds=LIVE.filter(s=>s.c===c).slice(0,3);return `<article class="cp ${c}">
     <div class="cp-top"><span class="k">${x.k}</span><h3 data-et="t" data-k="c:${c}"${st.ed?' contenteditable="plaintext-only"':''}>${esc((E.txt['c:'+c]||{}).t??x.t)}</h3><p data-et="p" data-k="c:${c}"${st.ed?' contenteditable="plaintext-only"':''}>${esc((E.txt['c:'+c]||{}).p??x.p)}</p></div>
     <dl><div><dt>키워드</dt><dd>${x.kw.map(k=>`<span class="kw">${k}</span>`).join('')}</dd></div>
     <div><dt>메인 컬러</dt><dd>${x.main.map(([h,l])=>`<span class="sw"><i style="background:${h}"></i>${l}</span>`).join('')}</dd></div>
