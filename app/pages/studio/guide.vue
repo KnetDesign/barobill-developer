@@ -40,7 +40,7 @@ const acc = [{ label: '아코디언 항목', content: '한 번에 하나만 펼�
     <h2 class="mt-16 text-h3">Color · Semantic<ClientOnly> ({{ colorMode.value }})</ClientOnly></h2>
     <div v-for="(items, g) in groups" :key="g" class="mt-6">
       <p class="text-small font-bold text-muted">{{ g }}</p>
-      <div class="mt-3 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
+      <div class="mt-3 grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-4">
         <div v-for="m in items" :key="m.token" class="flex items-center gap-3 rounded-lg border border-default p-3">
           <span class="size-10 shrink-0 rounded-md ring-1 ring-default" :style="{ background: `var(${m.cssVar})` }" />
           <span class="min-w-0 text-caption">
@@ -54,7 +54,7 @@ const acc = [{ label: '아코디언 항목', content: '한 번에 하나만 펼�
 
     <h2 class="mt-16 text-h3">Typography · Pretendard</h2>
     <div class="mt-6 divide-y divide-default border-y border-default">
-      <div v-for="t in type" :key="t[0]" class="grid gap-2 py-4 md:grid-cols-[200px_1fr] md:items-baseline">
+      <div v-for="t in type" :key="t[0]" class="grid grid-cols-1 gap-2 py-4 md:grid-cols-[200px_1fr] md:items-baseline">
         <span class="text-caption text-muted"><b class="text-small text-highlighted">{{ t[1] }}</b><br><code class="font-mono">{{ t[0] }}</code></span>
         <span :class="t[0]" class="text-highlighted">{{ t[2] }}</span>
       </div>
