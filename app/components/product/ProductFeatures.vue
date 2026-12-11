@@ -16,13 +16,13 @@ withDefaults(defineProps<{ data: NonNullable<ProductPage['features']>, sectionId
       <p v-if="data.note" class="type-small mt-4 text-muted">{{ data.note }}</p>
 
       <div v-if="data.spec.length" class="mt-12 lg:mt-16">
-        <table class="w-full border-t-2 border-inverted text-left" data-component="ProductSpecTable">
+        <table class="w-full table-fixed border-t-2 border-inverted text-left" data-component="ProductSpecTable">
           <caption class="sr-only">{{ data.title }} 사양</caption>
           <thead class="sr-only"><tr><th scope="col">항목</th><th scope="col">내용</th></tr></thead>
           <tbody>
             <tr v-for="row in data.spec" :key="row.label" class="border-b border-default align-top">
               <th scope="row" class="w-24 py-4 pr-4 font-semibold text-highlighted max-sm:text-[13px] max-sm:leading-5 sm:w-[140px] sm:type-body md:w-[240px] md:py-5">{{ row.label }}</th>
-              <td class="py-4 text-toned max-sm:text-[13px] max-sm:leading-5 sm:type-body md:py-5">
+              <td class="py-4 text-toned [overflow-wrap:anywhere] max-sm:text-[13px] max-sm:leading-5 sm:type-body md:py-5">
                 <ul class="space-y-1">
                   <li v-for="(line, i) in row.lines" :key="i">
                     <template v-if="typeof line === 'string'">{{ line }}</template>

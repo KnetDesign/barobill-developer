@@ -2,6 +2,8 @@
 import { studioPages } from '~/utils/site'
 const route = useRoute()
 const item = computed(() => studioPages.flatMap(g => g.items).find(i => i.to === route.path))
+// 설계 목록에 없는 주소는 404 화면(error.vue)으로
+if (!item.value) throw createError({ statusCode: 404, statusMessage: 'Page Not Found' })
 useHead({ title: () => `${item.value?.label ?? '페이지'} · 바로빌 개발자센터` })
 </script>
 

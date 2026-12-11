@@ -72,8 +72,8 @@ useSeoMeta({ title: () => `${op.value?.title} · ${cat.value?.title} ${label.val
       </div>
       <p class="type-small mt-2 text-muted">주소는 개발자센터(dev2) 표기 그대로입니다. 테스트서버 · 운영서버 주소는 <NuxtLink :to="isRest ? '/docs/guides/rest-basics' : '/docs/guides/soap-basics'">{{ label }} 기본</NuxtLink>을 따릅니다.</p>
 
-      <div class="mt-4 grid gap-10 xl:grid-cols-[minmax(0,1fr)_minmax(0,400px)]">
-        <div>
+      <div class="mt-4 grid grid-cols-[minmax(0,1fr)] gap-10 xl:grid-cols-[minmax(0,1fr)_minmax(0,400px)]">
+        <div class="min-w-0">
           <section v-for="s in spec.sections" :key="s.id">
             <h2 :id="s.id" class="mt-12!">{{ s.title }}</h2>
             <div class="mt-4"><ApiParamList :params="s.params" /></div>

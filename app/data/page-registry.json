@@ -757,8 +757,64 @@
       "approvedVersion": null,
       "concepts": [],
       "components": [],
-      "updated": "2026-12-10",
-      "notes": " · 12-10 시안 제작(1-1 기준 디자인 시스템)"
+      "updated": "2026-12-11",
+      "notes": " · 12-10 시안 제작(1-1 기준 디자인 시스템) · 12-11 동의 체크·확인창·탈퇴 후 로그아웃 동작"
+    },
+    {
+      "id": "account",
+      "name": "정보수정",
+      "route": "/account",
+      "group": "고객지원 · 계정",
+      "wireframe": {
+        "anchor": null,
+        "url": null
+      },
+      "figma": {
+        "fileKey": null,
+        "nodeId": null
+      },
+      "status": {
+        "plan": "기획 검토",
+        "design": "디자인 검토",
+        "dev": "개발 구현"
+      },
+      "approvedVersion": null,
+      "concepts": [],
+      "components": [
+        "UForm",
+        "UButton",
+        "UAlert"
+      ],
+      "updated": "2026-12-11",
+      "notes": "12-11 화면설계서에 없음 — 프로필 메뉴 '정보수정' 대상(시안 Mock). 항목 확인 필요"
+    },
+    {
+      "id": "login",
+      "name": "로그인",
+      "route": "/login",
+      "group": "고객지원 · 계정",
+      "wireframe": {
+        "anchor": null,
+        "url": null
+      },
+      "figma": {
+        "fileKey": null,
+        "nodeId": null
+      },
+      "status": {
+        "plan": "기획 검토",
+        "design": "디자인 검토",
+        "dev": "개발 구현"
+      },
+      "approvedVersion": null,
+      "concepts": [],
+      "components": [
+        "UForm",
+        "UButton",
+        "UAlert"
+      ],
+      "updated": "2026-12-11",
+      "notes": "12-11 화면설계서에 없음 — SSO 중간 화면(시안 Mock). SSO 연결 방식 확인 필요"
     }
   ]
 }

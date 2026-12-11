@@ -12,7 +12,7 @@ withDefaults(defineProps<{ partner?: string, members?: string[], memberNote?: st
   <figure class="rounded-2xl bg-muted p-6 sm:p-8" data-component="SubPartnerDiagram" aria-label="파트너·회원사 구조 도식">
     <div class="flex items-center justify-between gap-3 rounded-xl bg-inverted px-5 py-4">
       <span class="type-title text-inverted">{{ partner }}</span>
-      <span class="rounded-md bg-white/15 px-2 py-1 type-caption font-semibold text-inverted">바로빌 연결</span>
+      <span class="rounded-md bg-white/15 px-2 py-1 type-caption font-semibold text-inverted dark:bg-black/10">바로빌 연결</span>
     </div>
     <div class="ml-6 border-l-2 border-accented pt-3">
       <div v-for="m in members" :key="m" class="relative mt-3 ml-6 rounded-xl bg-default px-5 py-3 ring ring-default before:absolute before:top-1/2 before:-left-6 before:h-0.5 before:w-6 before:bg-accented">

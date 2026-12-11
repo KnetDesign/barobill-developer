@@ -7,6 +7,17 @@ const items = [
   { t: '연결된 회원사는 자동으로 정리되지 않습니다. 회원사 탈회는 바로빌에 신청합니다.' },
   { t: '바로빌 계정(SSO)까지 함께 탈퇴되는지', review: 'SSO 정책 확정 전' }
 ]
+const reason = ref<string>()
+const agree = ref(false)
+const confirmOpen = ref(false)
+const { logout } = useMockSession()
+const toast = useToast()
+async function doLeave() {
+  confirmOpen.value = false
+  toast.add({ title: '탈퇴 처리했습니다', description: '시안이라 실제로 탈퇴되지는 않습니다.', icon: 'i-tabler-circle-check' })
+  await logout()
+  await navigateTo('/')
+}
 </script>
 
 <template>
@@ -23,13 +34,21 @@ const items = [
             </ul>
           </template>
         </UAlert>
-        <UFormField label="탈퇴하는 이유 (선택)" class="mt-6"><USelect placeholder="선택하세요" :items="[]" class="w-full" /></UFormField>
-        <UCheckbox label="위 내용을 확인했고, 탈퇴에 동의합니다" class="mt-6" />
+        <UFormField label="탈퇴하는 이유 (선택)" class="mt-6"><USelect v-model="reason" placeholder="선택하세요" :items="['더 이상 API를 쓰지 않음', '다른 서비스로 이동', '테스트만 해 보려고 가입', '기타']" class="w-full" /></UFormField>
+        <UCheckbox v-model="agree" label="위 내용을 확인했고, 탈퇴에 동의합니다" class="mt-6" />
         <div class="mt-8 flex justify-end gap-3">
-          <UButton label="취소" color="neutral" variant="outline" size="lg" />
-          <UButton label="탈퇴하기" color="error" size="lg" />
+          <UButton to="/account" label="취소" color="neutral" variant="outline" size="lg" />
+          <UButton label="탈퇴하기" color="error" size="lg" :disabled="!agree" @click="confirmOpen = true" />
         </div>
       </div>
     </div>
+    <UModal v-model:open="confirmOpen" title="정말 탈퇴할까요?" description="인증키를 더 쓸 수 없고, 되돌릴 수 없습니다.">
+      <template #footer>
+        <div class="flex w-full justify-end gap-3">
+          <UButton label="취소" color="neutral" variant="outline" @click="confirmOpen = false" />
+          <UButton label="탈퇴하기" color="error" @click="doLeave" />
+        </div>
+      </template>
+    </UModal>
   </div>
 </template>

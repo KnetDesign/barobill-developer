@@ -10,7 +10,7 @@ import { cases as s } from '~/data/home'
       <p class="mt-2 text-center"><ConfirmTag :label="s.review" /></p>
       <div class="mt-12 grid gap-6 lg:mt-16 lg:grid-cols-12 lg:gap-8">
         <article class="flex flex-col overflow-hidden rounded-2xl bg-muted lg:col-span-7" data-component="BbCaseFeature">
-          <div class="grid aspect-[16/9] place-items-center bg-neutral-900 sm:aspect-[14/6]" data-slot="image" role="img" :aria-label="`${s.feature.company} 이미지 자리`">
+          <div class="grid aspect-[16/9] place-items-center bg-brand-surface sm:aspect-[14/6]" data-slot="image" role="img" :aria-label="`${s.feature.company} 이미지 자리`">
             <span class="text-[28px] font-extrabold tracking-[.2em] text-white/90 sm:text-[36px]">{{ s.feature.mark }}</span>
           </div>
           <div class="flex flex-1 flex-col p-6 sm:p-10">

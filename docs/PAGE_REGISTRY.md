@@ -3,9 +3,9 @@
 > ⚠ 자동 생성 — 원본 `app/data/page-registry.json` · 갱신 `npm run registry`. Design Studio 메뉴·상태 배지도 같은 원본을 씁니다.
 > 화면설계서: https://claude.ai/artifact/Pmisymx82VPD4n1Xt8pcBW (로컬 사본 `docs/wireframe/source.html`, 페이지 식별자 27개, 확인 2026-11-27)
 
-- 기획: 기획 확정 1 · 기획 검토 26 · 기획 대기 3
-- 디자인: 디자인 검토 26 · 기획 대기 4
-- 개발: 개발 구현 26 · 미착수 4
+- 기획: 기획 확정 1 · 기획 검토 28 · 기획 대기 3
+- 디자인: 디자인 검토 28 · 기획 대기 4
+- 개발: 개발 구현 28 · 미착수 4
 
 | ID | 페이지 | Route | 화면설계서 | Figma (file / node) | 기획 | 디자인 | 개발 | 승인 버전 | 갱신 | 메모 |
 |---|---|---|---|---|---|---|---|---|---|---|
@@ -38,6 +38,8 @@
 | `proposal` | 제안서 다운로드 | `/support/proposal` | [#p-proposal](https://claude.ai/artifact/Pmisymx82VPD4n1Xt8pcBW#p-proposal) | — | 기획 검토 | 디자인 검토 | 개발 구현 | — | 2026-12-10 |  · 12-10 시안 제작(1-1 기준 디자인 시스템) |
 | `notice` | 공지사항 | `/support/notices` | [#p-notice](https://claude.ai/artifact/Pmisymx82VPD4n1Xt8pcBW#p-notice) | — | 기획 검토 | 디자인 검토 | 개발 구현 | — | 2026-12-10 |  · 12-10 시안 제작(1-1 기준 디자인 시스템) |
 | `signup` | 회원가입 | `/signup` | [#p-signup](https://claude.ai/artifact/Pmisymx82VPD4n1Xt8pcBW#p-signup) | — | 기획 검토 | 디자인 검토 | 개발 구현 | — | 2026-12-10 |  · 12-10 시안 제작(1-1 기준 디자인 시스템) |
-| `leave` | 탈퇴 | `/account/leave` | [#p-leave](https://claude.ai/artifact/Pmisymx82VPD4n1Xt8pcBW#p-leave) | — | 기획 검토 | 디자인 검토 | 개발 구현 | — | 2026-12-10 |  · 12-10 시안 제작(1-1 기준 디자인 시스템) |
+| `leave` | 탈퇴 | `/account/leave` | [#p-leave](https://claude.ai/artifact/Pmisymx82VPD4n1Xt8pcBW#p-leave) | — | 기획 검토 | 디자인 검토 | 개발 구현 | — | 2026-12-11 |  · 12-10 시안 제작(1-1 기준 디자인 시스템) · 12-11 동의 체크·확인창·탈퇴 후 로그아웃 동작 |
+| `account` | 정보수정 | `/account` | — | — | 기획 검토 | 디자인 검토 | 개발 구현 | — | 2026-12-11 | 12-11 화면설계서에 없음 — 프로필 메뉴 '정보수정' 대상(시안 Mock). 항목 확인 필요 |
+| `login` | 로그인 | `/login` | — | — | 기획 검토 | 디자인 검토 | 개발 구현 | — | 2026-12-11 | 12-11 화면설계서에 없음 — SSO 중간 화면(시안 Mock). SSO 연결 방식 확인 필요 |
 
 상태 정의: 상태 값: plan=기획 대기|기획 검토|기획 확정 · design=기획 대기|디자인 진행|디자인 검토|디자인 확정|업데이트 필요 · dev=미착수|개발 구현|QA 완료|업데이트 필요

@@ -13,5 +13,6 @@ const transparent = computed(() => route.meta.headerTransparent === true)
       <slot />
     </main>
     <AppFooter v-if="$route.meta.footer !== false" />
+    <ClientOnly><ScrollTopButton /></ClientOnly>
   </div>
 </template>

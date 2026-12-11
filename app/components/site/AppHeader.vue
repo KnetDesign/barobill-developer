@@ -3,7 +3,7 @@ import { onKeyStroke, useWindowScroll } from '@vueuse/core'
 import { productGroups, solutionGroups, supportItems, contact } from '~/utils/site'
 
 const props = defineProps<{ transparent?: boolean }>()
-const isAuthed = useMockAuth()
+const { authed: isAuthed, user: mockUser, partners, logout, openConsole } = useMockSession()
 const route = useRoute()
 
 /* ---------- 메가메뉴 (≥1024) ---------- */
@@ -39,20 +39,27 @@ const isProductRoute = computed(() => route.path.startsWith('/api/') || route.pa
 const supportMenu = computed(() => [supportItems.map(i => ({ label: i.label, to: i.to }))])
 
 /* ---------- 로그인 후 (Mock) ---------- */
-const mockUser = { email: 'user@company.com', company: '(주)회사명' }
-const partners = [
-  { name: '(주)파트너A', id: 'PARTNER_A01' },
-  { name: '(주)파트너B', id: 'PARTNER_B02' }
-]
-const consoleMenu = computed(() => [
-  [{ label: '파트너 콘솔 선택', type: 'label' as const }],
-  partners.map(p => ({ label: p.name, description: p.id, icon: 'i-tabler-building', to: '#' })),
-  [{ label: '전체 파트너 목록 →', to: '#' }]
-])
+/* 화면설계: 콘솔 바로가기 ▾ = 파트너 콘솔 선택(없으면 '연동된 파트너가 없습니다' + 파트너 등록하기) */
+const consoleMenu = computed(() => partners.value.length
+  ? [
+      [{ label: '파트너 콘솔 선택', type: 'label' as const }],
+      partners.value.map(p => ({ label: p.name, description: p.id, icon: 'i-tabler-building', onSelect: () => openConsole(p.name) })),
+      [{ label: '전체 파트너 목록 →', onSelect: () => openConsole() }]
+    ]
+  : [
+      [{ label: '연동된 파트너가 없습니다', type: 'label' as const }],
+      [{ label: '파트너 등록하기 →', to: '/signup' }]
+    ])
+/* 1280 미만은 아바타만 보이므로 메뉴 맨 위에 이메일·회사명 */
 const profileMenu = computed(() => [
   [{ label: mockUser.email, description: mockUser.company, type: 'label' as const }],
-  [{ label: '정보수정', icon: 'i-tabler-user-edit', to: '#' }, { label: '로그아웃', icon: 'i-tabler-logout', to: '?auth=0' }]
+  [{ label: '정보수정', icon: 'i-tabler-user-edit', to: '/account' }, { label: '로그아웃', icon: 'i-tabler-logout', onSelect: () => logout() }]
 ])
+function goConsoleMobile() {
+  drawerOpen.value = false
+  if (partners.value.length) openConsole()
+  else navigateTo('/signup')
+}
 
 /* ---------- 모바일 패널 (<1024) ---------- */
 const drawerOpen = ref(false)
@@ -104,17 +111,21 @@ const solid = computed(() => !props.transparent || y.value > 8 || megaOpen.value
       </nav>
 
       <div class="ml-auto flex items-center gap-2">
+        <ClientOnly>
+          <UColorModeButton size="lg" color="neutral" variant="ghost" class="hidden lg:inline-flex" :class="!solid && 'text-white hover:bg-white/10'" />
+          <template #fallback><span class="hidden size-10 lg:block" /></template>
+        </ClientOnly>
         <template v-if="!isAuthed">
           <UButton to="/login" variant="ghost" :color="solid ? 'neutral' : 'neutral'" size="lg" class="hidden lg:inline-flex" :class="!solid && 'text-white hover:bg-white/10'">로그인</UButton>
           <UButton to="/signup" size="lg" class="max-sm:hidden">테스트 시작하기</UButton>
         </template>
         <template v-else>
           <UDropdownMenu :items="profileMenu" :content="{ align: 'end' }" class="hidden lg:flex">
-            <button type="button" class="hidden lg:flex items-center gap-2 rounded-md px-2 py-1.5 hover:bg-elevated" :class="!solid && 'text-white hover:bg-white/10'">
-              <UAvatar size="sm" text="회" class="bg-accent-soft text-accent" />
+            <button type="button" class="hidden lg:flex items-center gap-2 rounded-md px-2 py-1.5 hover:bg-elevated" :class="!solid && 'text-white hover:bg-white/10'" aria-label="내 계정 메뉴">
+              <UAvatar size="sm" :text="mockUser.initial" class="bg-accent-soft text-accent" />
               <span class="hidden xl:flex flex-col text-left leading-tight">
                 <span class="text-small font-semibold">{{ mockUser.email }}</span>
-                <span class="text-caption text-muted">{{ mockUser.company }}</span>
+                <span class="text-caption" :class="solid ? 'text-muted' : 'text-white/70'">{{ mockUser.company }}</span>
               </span>
               <UIcon name="i-tabler-chevron-down" class="size-4" />
             </button>
@@ -220,7 +231,10 @@ const solid = computed(() => !props.transparent || y.value > 8 || megaOpen.value
     <template #body>
       <div class="flex h-16 items-center justify-between px-4 sm:px-6">
         <AppLogo />
-        <UButton color="neutral" variant="ghost" icon="i-tabler-x" aria-label="메뉴 닫기" size="lg" :ui="{ leadingIcon: 'size-6' }" @click="drawerOpen = false" />
+        <div class="flex items-center gap-1">
+          <UColorModeButton size="lg" color="neutral" variant="ghost" />
+          <UButton color="neutral" variant="ghost" icon="i-tabler-x" aria-label="메뉴 닫기" size="lg" :ui="{ leadingIcon: 'size-6' }" @click="drawerOpen = false" />
+        </div>
       </div>
       <div class="px-4 pb-4 sm:px-6">
         <div v-if="!isAuthed" class="grid max-w-[352px] grid-cols-2 gap-2">
@@ -229,14 +243,14 @@ const solid = computed(() => !props.transparent || y.value > 8 || megaOpen.value
         </div>
         <template v-else>
           <div class="flex items-center gap-3 py-2">
-            <UAvatar text="회" class="bg-accent-soft text-accent" />
+            <UAvatar :text="mockUser.initial" class="bg-accent-soft text-accent" />
             <div class="min-w-0 flex-1 leading-tight">
               <p class="truncate text-small font-semibold">{{ mockUser.email }}</p>
               <p class="text-caption text-muted">{{ mockUser.company }}</p>
             </div>
-            <NuxtLink to="#" class="text-small text-muted underline-offset-2 hover:underline">정보수정</NuxtLink>
+            <NuxtLink to="/account" class="text-small text-muted underline-offset-2 hover:underline">정보수정</NuxtLink>
           </div>
-          <UButton to="#" size="lg" class="mt-2 max-w-[352px]" block>콘솔 바로가기</UButton>
+          <UButton size="lg" class="mt-2 max-w-[352px]" block @click="goConsoleMobile">{{ partners.length ? '콘솔 바로가기' : '파트너 등록하기' }}</UButton>
         </template>
       </div>
 
@@ -268,7 +282,7 @@ const solid = computed(() => !props.transparent || y.value > 8 || megaOpen.value
         <NuxtLink to="/docs" class="flex h-14 items-center border-t border-muted px-4 text-body font-semibold sm:px-6">API 개발 문서</NuxtLink>
         <NuxtLink to="/pricing" class="flex h-14 items-center border-t border-muted px-4 text-body font-semibold sm:px-6">요금 안내</NuxtLink>
         <NuxtLink to="/support/faq" class="flex h-14 items-center border-t border-muted px-4 text-body font-semibold sm:px-6">고객지원·리소스</NuxtLink>
-        <NuxtLink v-if="isAuthed" to="?auth=0" class="flex h-12 items-center px-4 text-small text-muted sm:px-6">로그아웃</NuxtLink>
+        <button v-if="isAuthed" type="button" class="flex h-12 w-full items-center px-4 text-small text-muted sm:px-6" @click="drawerOpen = false; logout()">로그아웃</button>
       </nav>
     </template>
     <template #footer>
