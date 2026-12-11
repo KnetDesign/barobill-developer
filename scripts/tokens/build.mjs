@@ -274,6 +274,12 @@ const uiTheme = {
   button: {
     variants: { size: { xl: { base: 'px-8 py-3.5 text-base/6 gap-2', leadingIcon: 'size-6', trailingIcon: 'size-6' } } },
     compoundVariants: [
+      // 상태 점검(2026-12-11): 기본 hover/active가 primary/75로 '옅어져' disabled와 구분이 안 됨 → 한 단계 진하게(라이트) · 밝게(다크), active는 한 단계 더
+      { color: 'primary', variant: 'solid', class: 'hover:bg-brand-700 active:bg-brand-800 aria-[expanded=true]:bg-brand-700 dark:hover:bg-brand-300 dark:active:bg-brand-200 dark:aria-[expanded=true]:bg-brand-300' },
+      { color: 'error', variant: 'solid', class: 'hover:bg-red-700 active:bg-red-800 dark:hover:bg-red-300 dark:active:bg-red-200' },
+      { color: 'primary', variant: 'link', class: 'hover:text-brand-700 active:text-brand-800 dark:hover:text-brand-300 dark:active:text-brand-200 in-[.bb-surface-dark]:text-brand-300 in-[.bb-surface-dark]:hover:text-brand-200' },
+      { color: 'primary', variant: 'soft', class: 'text-brand-700 dark:text-brand-300' },
+      { color: 'primary', variant: ['outline', 'soft', 'subtle', 'ghost'], class: 'in-[.bb-surface-dark]:text-brand-300' },
       { color: 'secondary', variant: 'solid', class: 'text-secondary-foreground bg-secondary ring ring-inset ring-secondary-line hover:bg-secondary-hover active:bg-secondary-hover disabled:bg-secondary aria-disabled:bg-secondary focus-visible:outline-primary' }
     ]
   },

@@ -60,6 +60,36 @@ export const uiTheme = {
     },
     "compoundVariants": [
       {
+        "color": "primary",
+        "variant": "solid",
+        "class": "hover:bg-brand-700 active:bg-brand-800 aria-[expanded=true]:bg-brand-700 dark:hover:bg-brand-300 dark:active:bg-brand-200 dark:aria-[expanded=true]:bg-brand-300"
+      },
+      {
+        "color": "error",
+        "variant": "solid",
+        "class": "hover:bg-red-700 active:bg-red-800 dark:hover:bg-red-300 dark:active:bg-red-200"
+      },
+      {
+        "color": "primary",
+        "variant": "link",
+        "class": "hover:text-brand-700 active:text-brand-800 dark:hover:text-brand-300 dark:active:text-brand-200 in-[.bb-surface-dark]:text-brand-300 in-[.bb-surface-dark]:hover:text-brand-200"
+      },
+      {
+        "color": "primary",
+        "variant": "soft",
+        "class": "text-brand-700 dark:text-brand-300"
+      },
+      {
+        "color": "primary",
+        "variant": [
+          "outline",
+          "soft",
+          "subtle",
+          "ghost"
+        ],
+        "class": "in-[.bb-surface-dark]:text-brand-300"
+      },
+      {
         "color": "secondary",
         "variant": "solid",
         "class": "text-secondary-foreground bg-secondary ring ring-inset ring-secondary-line hover:bg-secondary-hover active:bg-secondary-hover disabled:bg-secondary aria-disabled:bg-secondary focus-visible:outline-primary"
