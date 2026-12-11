@@ -1,5 +1,11 @@
 # CHANGELOG
 
+## v0.4.8 — 2026-12-11 · 헤더·로고 라이브러리 컴포넌트화
+- 라이브러리(Nuxt UI x Barobill · 🔵 Barobill)에 바로빌 전용 컴포넌트 추가: **Bb/Logo**(Tone=Default·Inverse, AppLogo.vue SVG) · **Bb/NavItem**(Surface × State=Default·Hover·Active, Label·Dropdown 속성, 폭 hug) · **Bb/ThemeToggle**(Surface × Theme × State, Nuxt UI Ghost lg Square 래퍼, 36×36) · **Bb/Header**(Device=Desktop·Mobile × Surface=Default·Inverse)
+- Bb/Header 안의 로그인 · 테스트 시작하기 · 모바일 메뉴는 Nuxt UI Button(Neutral Ghost lg / Primary Solid lg) 그대로 사용 — 새 버튼 만들지 않음
+- Default = bg-default 85% + 배경 블러 16 + 하단 border(코드 AppHeader solid), Inverse = 투명(브랜드 다크 히어로 위)
+- 다음: 사용자 라이브러리 게시 → 시안 헤더 28개 + 모바일 헤더를 Bb/Header 인스턴스로 교체, 화면별 활성 메뉴 지정, GNB 호버 메뉴 재연결, 시안 로컬 Bb/ThemeToggle 폐기
+
 ## v0.4.7 — 2026-12-11 · 라이브러리 게시 후 전체 반영 점검
 - 라이브러리 게시 확인: 호버(alpha/--ui-primary-75)가 #2962FF로 바뀜, 7 - Barobill · Barobill/* · ButtonSecondary 사용 가능
 - 다크 전환 점검: 모드에 반응하지 않던 색을 시맨틱 토큰으로 — accent(7 - Barobill) 846 · accent-soft 70 · --ui-bg 45(헤더 반투명 흰 배경 포함, 투명도 유지) · elevated/accented/highlighted 5

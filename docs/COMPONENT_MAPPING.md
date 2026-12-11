@@ -95,6 +95,7 @@
 | `BbFaqSection` | Bb/FaqSection — icon=chevron·plus | UAccordion | eyebrow, title, items, link, icon, tone | 6 (메인·상품·솔루션·지원) |
 | `BbIconCard` | Bb/IconCard — surface=muted·default · iconTone=soft·plain | UIcon | icon, title, desc, label, surface | 4 |
 | `BbLinkCard` | Bb/LinkCard — state=default·hover·current | UBadge | to, icon, title, desc, current | 상품 관련 API |
+| `AppHeader` · `AppLogo` · `UColorModeButton` | Bb/Header — Device=Desktop·Mobile × Surface=Default·Inverse · Bb/Logo · Bb/NavItem · Bb/ThemeToggle | UButton(Neutral Ghost · Primary Solid) | label, dropdown, state(active) | 전 화면 헤더 |
 | `BbStartSection` | Bb/StartSection | UStepper · UButton | — | 메인·상품 |
 | `BbFeatureSplit` | Bb/FeatureSplit | UAccordion · UButton | — | 메인 |
 | `SubHero` · `SubSteps` · `SubCta` · `SubPartnerDiagram` | Sub/* | UBreadcrumb · UButton | — | 서브 페이지 |
