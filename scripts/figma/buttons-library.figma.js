@@ -6,13 +6,13 @@
 //   면 없음 + 파란 글자            → ButtonPrimary · Link
 //   면 없음 + muted/toned/강조 글자 → ButtonNeutral · Link   (코드 variant="link" color="neutral")
 //   면 없음 + 기본 글자            → ButtonNeutral · Ghost
-//   흰 보조버튼(secondary)은 라이브러리 --ui-secondary(White) 게시 후 따로(SECONDARY=true) — 게시 전엔 파랗게 보임
+//   흰 면 + neutral-900 글자          → ButtonSecondary · Solid (SECONDARY=true, 라이브러리 게시 후)
 //   브랜드 다크 위 흰 글자 · 앞쪽 아이콘 버튼은 건너뜀(아이콘 종류를 알 수 없음) → EXCEPTIONS.md
 // 크기: 글자 16 → xl(40) · 14 → lg(36)/md(32) · 12 → sm(28)/xs(24). 높이 50 히어로 버튼도 xl(코드 size="xl"과 같음)
 // 뒤쪽 아이콘 → IconTrailing 켜고 arrow-right(코드 trailing-icon="i-lucide-arrow-right"). 좌우 여백 0이던 링크는 padding 0(코드 px-0)
 // 폭: 원래 FIXED/FILL이면 유지(FILL은 layoutGrow 비율도 복사, 글자 가운데 = 코드 justify-center), HUG면 라이브러리 크기 그대로. 클릭 링크는 옮기고, 호버 시 State=Hover 변형으로.
 const ROOTS = __ROOTS__, PAGE = '시안 · 전체', SECONDARY = __SECONDARY__
-const KEY = { primary: 'a4b641a8f7a253e86b7fdd0e1ebf860eb779242d', neutral: '6a6b3ea15ffbaf1af3809d1106e08152d033e3f5', secondary: '__SECONDARY_KEY__' }
+const KEY = { primary: 'a4b641a8f7a253e86b7fdd0e1ebf860eb779242d', neutral: '6a6b3ea15ffbaf1af3809d1106e08152d033e3f5', secondary: '22a6466974893719b65e876b663b9edbd2f15698' }
 const ARROW = '09d11080b85678c9954cc9e5bc0e2a97ba4c2249'
 const page = figma.root.children.find(p => p.name === PAGE); await figma.setCurrentPageAsync(page)
 const sets = {}; for (const k of Object.keys(KEY)) if (k !== 'secondary' || SECONDARY) sets[k] = await figma.importComponentSetByKeyAsync(KEY[k])

@@ -1,5 +1,14 @@
 # CHANGELOG
 
+## v0.4.7 — 2026-12-11 · 라이브러리 게시 후 전체 반영 점검
+- 라이브러리 게시 확인: 호버(alpha/--ui-primary-75)가 #2962FF로 바뀜, 7 - Barobill · Barobill/* · ButtonSecondary 사용 가능
+- 다크 전환 점검: 모드에 반응하지 않던 색을 시맨틱 토큰으로 — accent(7 - Barobill) 846 · accent-soft 70 · --ui-bg 45(헤더 반투명 흰 배경 포함, 투명도 유지) · elevated/accented/highlighted 5
+- 브랜드 다크 섹션 62곳에 7 - Barobill도 Dark 지정, 라이트/다크 전환 버튼이 3 - Tokens와 7 - Barobill을 함께 전환
+- 흰 보조버튼 40개 → ButtonSecondary · Solid · xl (+호버)
+- 텍스트: Barobill/* 스타일 788개 연결(값이 같은 것), 푸터 14/22 글자 56개는 Barobill/Small(14/20)로 맞춤
+- 남은 예외: 단계 번호(12/20)·고객 로고 자리(13/19.5)·그래픽 목업 글자는 맞는 스타일이 없어 유지. 앞쪽 아이콘 버튼 4개 · 빨간 탈퇴 버튼 · 브랜드 다크 헤더 흰 로그인 유지
+- 스크립트: `scripts/figma/text-styles-barobill.figma.js`, `buttons-library.figma.js`(SECONDARY 키 추가)
+
 ## v0.4.6 — 2026-12-11 · 라이브러리 설정 우선 · primary #2962FF
 - 시안 버튼 176개(헤더 55개 포함 총 231개) → 라이브러리 Button 인스턴스(크기·간격·상태는 라이브러리 값): ButtonPrimary Solid xl/lg · Link, ButtonNeutral Outline · Link · Ghost. 뒤쪽 화살표는 IconTrailing(arrow-right), 호버 시 State=Hover. 높이 50 히어로 버튼도 코드와 같은 xl(40)
 - 브랜드 다크 섹션: primary를 #2962FF로 고정(코드 bb-surface-dark와 같음). 사이트 다크모드는 그대로 brand-400
