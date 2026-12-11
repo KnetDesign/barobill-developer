@@ -1,5 +1,13 @@
 # CHANGELOG
 
+## v0.5.1 — 2026-12-11 · tosspayments 에셋 삭제 · Nuxt UI 키트로 일원화
+- 시안 파일의 레퍼런스 캡처 잔재 삭제: 변수 컬렉션 `www.tosspayments.com`(2,222개) · 텍스트 스타일 `www.tosspayments.com/Noto Sans KR/*` 108개 · 컬러 스타일 50개. 이제 시안 파일의 로컬 변수·스타일은 0개이고, 모두 라이브러리(Nuxt UI x Barobill)에서 가져온다
+- 삭제 전 시안 화면의 tosspayments 바인딩 509건을 라이브러리 변수로 교체: 섹션 상하 120 → 7 - Barobill layout/section-y-desktop, 흰색 → 0 - Nuxt UI Colors/White, 굵기·선 두께는 값으로. 🔍 Reference 페이지 캡처는 연결만 끊고 보이는 값은 그대로
+- 칩 135개 → Nuxt UI **Badge** md: 라이트 화면 Neutral Subtle 45 · 브랜드 다크 섹션 Neutral Outline 78(배경 없던 글자형 칩) · Primary Soft 9 · Warning Soft 3
+- '○○ 보기 →' 같은 프레임 링크 31개 → **ButtonPrimary Link**(text-sm → md, text-base → xl) + arrow-right, 좌우 패딩 0(코드 `variant="link" class="px-0"`)
+- 라이브러리 **Bb/FaqItem** 확장(게시 필요): 질문 글자 Barobill/Title, Leading icon(boolean + 아이콘 교체)·Badge(boolean) 옵션, surface=flush(구분선형) 추가, open↔closed 클릭 토글. 게시 후 시안 로컬 아코디언 31세트(인스턴스 166개)를 이것으로 교체하고 로컬 세트 삭제 예정
+- 점검: 시안 글자 폰트는 Pretendard·JetBrains Mono(코드 목업)만 사용. 스크립트 `scripts/figma/kit-cleanup.figma.js`
+
 ## v0.5.0 — 2026-12-11 · 헤더·로고·카드 컴포넌트화 · 메인 화면설계서 대조
 - 시안 헤더 30개 → Bb/Header(현재 메뉴 표시, 클릭 이동·GNB 호버 유지), 푸터 로고 28개 → Bb/Logo, 로컬 ThemeToggle 삭제
 - 함께 쓰는 API 카드 45개 → Bb/LinkCard, '현재 보고 있는 API' 배지 → Nuxt UI Badge

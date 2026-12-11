@@ -13,6 +13,10 @@
 | 라이브러리 Logo | Nuxt UI 기본 `Logo`(Header · DashboardSidebar 등이 사용) → 바로빌 로고(Full = Bb/Logo, Icon = 심볼) | 13곳 자동 |
 | 라이브러리 신규 | **Bb/Footer**(Desktop·Mobile), Bb/Header·Logo·NavItem·ThemeToggle, Barobill 텍스트 스타일 7개 | — |
 | 라이브러리 수정 | Bb/LinkCard 위 줄 폭 채움 + ↗ 오른쪽 고정(카드 폭을 늘려도 화살표가 오른쪽 끝) | — |
+| tosspayments 에셋 | 시안 파일 로컬 변수 컬렉션·텍스트 스타일 108·컬러 스타일 50 삭제(바인딩 509건은 라이브러리 변수로) | — |
+| 칩 | 프레임 칩 → Nuxt UI Badge md(Neutral Subtle · 다크 섹션 Neutral Outline · Primary/Warning Soft) | 135 |
+| 링크 버튼 | 글자+화살표 프레임 → ButtonPrimary Link + arrow-right(좌우 패딩 0) | 31 |
+| 라이브러리 Bb/FaqItem | Leading icon·Badge 옵션, surface=flush, 클릭 토글 추가 | — |
 
 ## 게시 후 이어서 할 것 (라이브러리 게시 필요)
 | 항목 | 대상 | 수(대략) |
@@ -21,8 +25,12 @@
 | 아이콘 카드 | 기능 카드 `List Item`(아이콘·제목·설명) → Bb/IconCard | 약 95 |
 | 섹션 머리말 | 눈썹·제목·리드 묶음 → Bb/SectionHeader | 화면마다 2~6 |
 | 텍스트 스타일 | Barobill/Hero · Statement · Logo Label · Compact · Micro 연결 | 약 140 |
-| 칩 | 솔루션 카드 상품 칩(계좌·카드·홈택스 등) → Nuxt UI Badge, 히어로 눈썹 칩 → Bb/Chip | 약 117 |
-| 링크 버튼 | 'API 개발 문서 보기 →' 같은 프레임 링크 → ButtonPrimary Link + arrow-right | 본문 약 80 |
+| 아코디언 | 시안 로컬 Bb/Accordion/* 31세트 → 라이브러리 Bb/FaqItem(flush·Leading icon·Badge), 로컬 세트 삭제. 메인 FAQ의 +/× 아이콘은 다른 화면과 같은 chevron으로 통일 | 166 |
+
+## 남겨 둔 것 (이유)
+- 단계 번호 원(1·2·3, 47개) · 다크 그래픽 속 '바로빌 연결' 라벨(4) · ⌘K 키 표시(2): 그래픽·장식 요소라 프레임 유지
+- Bb/GNB/Mega · Support(시안 로컬, 각 28곳): 헤더 호버 메뉴. 라이브러리로 옮기려면 다시 그려야 해서 Bb/Header 게시·교체가 끝난 뒤 진행 제안
+- 🔍 Reference 페이지: tosspayments 캡처(참고용). Noto Sans KR 글자는 원본 그대로 두고 스타일 연결만 끊음
 
 ## 확인이 필요한 것 (결정)
 - 메인 히어로 제목: 시안 58/75 vs 코드 type-display 48/60.
