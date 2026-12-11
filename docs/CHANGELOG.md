@@ -1,9 +1,18 @@
 # CHANGELOG
 
+## v0.4.3 — 2026-12-11 · 시안 프레임 반응형
+- Figma 시안 `00 메인` PC·Mobile: 섹션 배경은 프레임 폭 전체, 콘텐츠는 1440에서 1216 · 넓으면 최대 1376 가운데(코드 bb-container와 같음). 그리드 열은 같은 비율로 늘고 줄고, 헤더는 전폭, 프레임 높이는 내용에 맞춤
+- 1440 배치는 그대로(전환 전후 화면 비교), 1920·1280 복제본으로 동작 확인 후 삭제
+- 텍스트: 미설치 스타일 이름(Pretendard "Semi Bold"/"Extra Bold" → SemiBold/ExtraBold) 교정, 한 줄 라벨은 HUG, 여러 줄은 단어 단위 줄바꿈
+- 넘치던 컨테이너 높이 HUG(모바일 시작 단계 겹침 등), 고객사 로고 줄 양끝 정렬
+- 시안 보조버튼(히어로 견적 문의 · CTA 2개, PC·Mobile)을 흰 면 + neutral-900 글자로
+- 스크립트: `scripts/figma/responsive-frame.figma.js`, `text-fit.figma.js`, `bind-library.figma.js`
+
 ## v0.4.2 — 2026-12-11 · 보조버튼 = secondary(흰색)
 - `secondary`를 흰색 보조버튼 색으로 확정: 블루 주버튼 옆 버튼은 `UButton color="secondary"`(Solid). 흰 면 · neutral-900 글자 · 라이트 면에서만 neutral-300 테두리 · hover neutral-100
 - 코드: tokens.json `semantic.color.secondary*` 4종 → `--ui-secondary`·`--bb-secondary-*`, `uiTheme.button` compoundVariant. 적용 6곳(메인 히어로 · SubHero · ProductHero · SubCta · ProductCta · 404)
 - 라이브러리: `3 - Tokens/--ui-secondary` Light/Dark → White, `7 - Barobill/color/secondary-foreground·hover·line` 추가, `ButtonSecondary` Solid 80개 변형 글자·아이콘·테두리·hover 연결 (게시는 사용자)
+- 메인 하단 CTA(문의하기 · 소개자료 요청하기)도 secondary로 — 적용 7곳
 - secondary는 Solid 전용(Outline·Soft 등은 흰 글자가 되어 쓰지 않음)
 
 ## v0.4.1 — 2026-12-11 · 프로토타입 동작 · 반응형 · 다크

@@ -14,10 +14,8 @@ import { cta } from '~/data/home'
           :to="b.to"
           :label="b.label"
           size="xl"
-          :color="b.primary ? 'primary' : 'neutral'"
-          :variant="b.primary ? 'solid' : 'outline'"
+          :color="b.primary ? 'primary' : 'secondary'"
           class="flex-1 justify-center"
-          :class="!b.primary && ''"
         />
       </div>
       <p class="type-small mt-8 text-muted">
