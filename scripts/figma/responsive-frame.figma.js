@@ -49,11 +49,19 @@ const walk = n => {
     }
   }
   // (2) 바로빌 컨테이너
-  if (n.name === 'Container' && n.maxWidth === 1440 && n.paddingLeft === 112 && n.paddingRight === 112 && n.layoutSizingHorizontal === 'FILL') {
+  if (n.type === 'FRAME' && !(n.fills.length && n.fills.some(f => f.visible !== false && (f.opacity ?? 1) > 0)) && (n.maxWidth === 1440 || n.maxWidth == null) && n.paddingLeft === 112 && n.paddingRight === 112 && n.layoutSizingHorizontal === 'FILL') {
     n.maxWidth = 1600; st.container++
     const p = n.parent; if (p && p.layoutMode === 'VERTICAL') p.counterAxisAlignItems = 'CENTER'
   } else if (n.maxWidth === 1440 && n.layoutSizingHorizontal === 'FILL') { n.maxWidth = null; st.container++ }
   n.children.forEach(walk)
 }
 walk(root)
+// (2-2) 면 색이 뒤 배경과 같은 112 패딩 섹션(흰 면 위 흰 섹션 등)도 최대폭 적용 — 다른 색 면(전폭 배경)은 그대로
+const resolvedFill = async n => { if (!('fills' in n) || n.fills === figma.mixed) return null; const f = [...n.fills].reverse().find(f => f.type === 'SOLID' && f.visible !== false && (f.opacity ?? 1) > 0.95); if (!f) return null; if (f.boundVariables?.color) { const v = await figma.variables.getVariableByIdAsync(f.boundVariables.color.id); return v ? v.resolveForConsumer(n).value : f.color } return f.color }
+const sameColor = (a, b) => a && b && Math.abs(a.r - b.r) < 0.01 && Math.abs(a.g - b.g) < 0.01 && Math.abs(a.b - b.b) < 0.01
+for (const n of root.findAll(n => n.type === 'FRAME' && (n.maxWidth == null || n.maxWidth === 1440) && n.paddingLeft === 112 && n.paddingRight === 112 && n.layoutSizingHorizontal === 'FILL')) {
+  const own = await resolvedFill(n); let bg = null, a = n.parent
+  while (a && a.type !== 'PAGE' && !bg) { bg = await resolvedFill(a); a = a.parent }
+  if (!own || sameColor(own, bg)) { n.maxWidth = 1600; st.container++; if (n.parent.layoutMode === 'VERTICAL') n.parent.counterAxisAlignItems = 'CENTER' }
+}
 return st

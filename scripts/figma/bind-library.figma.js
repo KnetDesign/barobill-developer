@@ -2,6 +2,7 @@
 // 원칙: 값이 '정확히 같은' 것만 연결(화면이 바뀌지 않음). 다른 값은 그대로 두고 목록으로 돌려준다.
 // 사용: 아래 PAGE_ID를 바꿔 페이지마다 한 번씩 실행. DRY=true면 바꾸지 않고 집계만.
 const PAGE_ID = '__PAGE_ID__'
+const ROOTS = __ROOTS__ // null이면 페이지 전체, 배열이면 해당 화면 프레임만(시간 초과 방지)
 const DRY = __DRY__
 const LIB = 'Barobill'
 const hex = c => '#' + [c.r, c.g, c.b].map(x => Math.round(x * 255).toString(16).padStart(2, '0')).join('')
@@ -65,7 +66,8 @@ const stats = { bound: 0, skipped: {}, darkRoots: 0, frames: 0 }
 const miss = (k) => { stats.skipped[k] = (stats.skipped[k] || 0) + 1 }
 
 // 최상위 화면 프레임: 모드 지정
-for (const f of page.children.filter(n => n.type === 'FRAME')) {
+const roots = ROOTS ? await Promise.all(ROOTS.map(id => figma.getNodeByIdAsync(id))) : page.children.filter(n => n.type === 'FRAME')
+for (const f of roots) {
   stats.frames++
   if (DRY) continue
   if (neutralCol) f.setExplicitVariableModeForCollection(neutralCol, modeId(neutralCol, 'Gray'))
@@ -73,7 +75,7 @@ for (const f of page.children.filter(n => n.type === 'FRAME')) {
   if (tokensCol) f.setExplicitVariableModeForCollection(tokensCol, modeId(tokensCol, 'Light'))
 }
 
-const nodes = page.findAll(n => 'fills' in n || 'strokes' in n)
+const nodes = ROOTS ? roots.flatMap(r => [r, ...r.findAll(n => 'fills' in n || 'strokes' in n)]) : page.findAll(n => 'fills' in n || 'strokes' in n)
 for (const n of nodes) {
   const ctx = ctxOf(n)
   // 다크 면의 시작 프레임(부모는 라이트, 자신은 다크): Tokens Dark 모드 지정
@@ -99,7 +101,7 @@ for (const n of nodes) {
       if (fills[i].boundVariables?.color?.id === v.id) continue
       fills[i] = figma.variables.setBoundVariableForPaint({ ...fills[i], boundVariables: {} }, 'color', v); changed = true; stats.bound++
     }
-    if (changed && !DRY) n.fills = fills
+    if (changed && !DRY) { try { n.fills = fills } catch (e) { miss("err " + e.message.slice(0, 40)) } }
   }
   if ('strokes' in n && n.strokes !== M && n.strokes.length) {
     const strokes = [...n.strokes]; let changed = false
@@ -110,7 +112,7 @@ for (const n of nodes) {
       if (strokes[i].boundVariables?.color?.id === v.id) continue
       strokes[i] = figma.variables.setBoundVariableForPaint({ ...strokes[i], boundVariables: {} }, 'color', v); changed = true; stats.bound++
     }
-    if (changed && !DRY) n.strokes = strokes
+    if (changed && !DRY) { try { n.strokes = strokes } catch (e) { miss("err " + e.message.slice(0, 40)) } }
   }
 }
 stats.skipped = Object.fromEntries(Object.entries(stats.skipped).sort((a, b) => b[1] - a[1]).slice(0, 25))
