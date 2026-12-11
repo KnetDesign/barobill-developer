@@ -1,6 +1,6 @@
 /* ⚠ 자동 생성 파일 — 직접 수정하지 마세요.
  * 원본: design-tokens/tokens.json · 생성: npm run tokens
- * version 0.3.0 */
+ * version 0.5.0 */
 
 /* Primitive (모드 없음) */
 @theme static {
@@ -15,29 +15,24 @@
   --color-brand-800: #17378f;
   --color-brand-900: #122b70;
   --color-brand-950: #0b1b47;
-  --color-ink-50: #f6f7f9;
-  --color-ink-100: #eef0f3;
-  --color-ink-200: #dfe3e8;
-  --color-ink-300: #c5ccd5;
-  --color-ink-400: #98a2b0;
-  --color-ink-500: #5f6a79;
-  --color-ink-600: #4d5765;
-  --color-ink-700: #374150;
-  --color-ink-800: #222b38;
-  --color-ink-900: #141b26;
-  --color-ink-950: #0a0f18;
   --color-white: #ffffff;
   --color-navy-700: #1a2e7a;
   --color-navy-800: #111c4a;
   --color-navy-900: #0a1236;
   --color-sky-500: #00aeff;
+  --color-neutral-50: #f9fafb;
+  --color-neutral-100: #f3f4f6;
+  --color-neutral-200: #e5e7eb;
+  --color-neutral-300: #d1d5dc;
+  --color-neutral-400: #99a1af;
+  --color-neutral-500: #6a7282;
+  --color-neutral-600: #4a5565;
+  --color-neutral-700: #364153;
+  --color-neutral-800: #1e2939;
+  --color-neutral-900: #101828;
+  --color-neutral-950: #030712;
   --font-sans: "Pretendard Variable", Pretendard, -apple-system, BlinkMacSystemFont, system-ui, "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
   --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
-  --radius-xs: 4px;
-  --radius-sm: 6px;
-  --radius-md: 8px;
-  --radius-lg: 12px;
-  --radius-xl: 16px;
 }
 
 /* 브랜드 확장 시맨틱 → Tailwind 유틸리티 */
@@ -48,61 +43,266 @@
   --color-brand-surface: var(--bb-surface-brand);
   --color-brand-surface-raised: var(--bb-surface-brand-raised);
   --color-focus: var(--bb-focus-ring);
+  --color-secondary-foreground: var(--bb-secondary-foreground);
+  --color-secondary-hover: var(--bb-secondary-hover);
+  --color-secondary-line: var(--bb-secondary-line);
 }
 
 /* Semantic · Component — Light */
 :root, .light {
   --ui-primary: var(--color-brand-500);
-  --ui-text-dimmed: var(--color-ink-400);
-  --ui-text-muted: var(--color-ink-500);
-  --ui-text-toned: var(--color-ink-600);
-  --ui-text: var(--color-ink-700);
-  --ui-text-highlighted: var(--color-ink-950);
+  --ui-secondary: var(--color-white);
+  --bb-secondary-foreground: var(--color-neutral-900);
+  --bb-secondary-hover: var(--color-neutral-100);
+  --bb-secondary-line: var(--color-neutral-300);
+  --ui-text-dimmed: var(--color-neutral-400);
+  --ui-text-muted: var(--color-neutral-500);
+  --ui-text-toned: var(--color-neutral-600);
+  --ui-text: var(--color-neutral-700);
+  --ui-text-highlighted: var(--color-neutral-900);
   --ui-text-inverted: var(--color-white);
-  --bb-accent: var(--color-brand-700);
+  --bb-accent: var(--color-brand-600);
   --ui-bg: var(--color-white);
-  --ui-bg-muted: var(--color-ink-50);
-  --ui-bg-elevated: var(--color-ink-100);
-  --ui-bg-accented: var(--color-ink-200);
-  --ui-bg-inverted: var(--color-ink-900);
+  --ui-bg-muted: var(--color-neutral-50);
+  --ui-bg-elevated: var(--color-neutral-100);
+  --ui-bg-accented: var(--color-neutral-200);
+  --ui-bg-inverted: var(--color-neutral-900);
   --bb-accent-soft: var(--color-brand-50);
-  --bb-surface-brand: var(--color-navy-900);
-  --bb-surface-brand-raised: var(--color-navy-800);
-  --ui-border: var(--color-ink-200);
-  --ui-border-muted: var(--color-ink-100);
-  --ui-border-accented: var(--color-ink-300);
-  --ui-border-inverted: var(--color-ink-900);
+  --bb-surface-brand: var(--color-neutral-900);
+  --bb-surface-brand-raised: var(--color-neutral-800);
+  --ui-border: var(--color-neutral-200);
+  --ui-border-muted: var(--color-neutral-200);
+  --ui-border-accented: var(--color-neutral-300);
+  --ui-border-inverted: var(--color-neutral-900);
   --bb-accent-line: var(--color-brand-300);
   --bb-focus-ring: var(--color-brand-500);
-  --ui-radius: var(--radius-sm);
-  --bb-radius-card: var(--radius-md);
+  --ui-radius: 6px;
   --ui-header-height: 64px;
-  --bb-content: 1216px;
-  --bb-content-wide: 1376px;
 }
 
 /* Semantic · Component — Dark (사이트 다크모드, 브랜드 다크 섹션과 별개) */
 .dark {
   --ui-primary: var(--color-brand-400);
-  --ui-text-dimmed: var(--color-ink-500);
-  --ui-text-muted: var(--color-ink-400);
-  --ui-text-toned: var(--color-ink-300);
-  --ui-text: var(--color-ink-200);
+  --ui-secondary: var(--color-white);
+  --bb-secondary-foreground: var(--color-neutral-900);
+  --bb-secondary-hover: var(--color-neutral-100);
+  --bb-secondary-line: var(--color-white);
+  --ui-text-dimmed: var(--color-neutral-500);
+  --ui-text-muted: var(--color-neutral-400);
+  --ui-text-toned: var(--color-neutral-300);
+  --ui-text: var(--color-neutral-200);
   --ui-text-highlighted: var(--color-white);
-  --ui-text-inverted: var(--color-ink-950);
+  --ui-text-inverted: var(--color-neutral-900);
   --bb-accent: var(--color-brand-300);
-  --ui-bg: var(--color-ink-950);
-  --ui-bg-muted: var(--color-ink-900);
-  --ui-bg-elevated: var(--color-ink-800);
-  --ui-bg-accented: var(--color-ink-700);
+  --ui-bg: var(--color-neutral-900);
+  --ui-bg-muted: var(--color-neutral-800);
+  --ui-bg-elevated: var(--color-neutral-800);
+  --ui-bg-accented: var(--color-neutral-700);
   --ui-bg-inverted: var(--color-white);
-  --bb-accent-soft: #13213f;
-  --bb-surface-brand: var(--color-navy-800);
-  --bb-surface-brand-raised: var(--color-navy-700);
-  --ui-border: var(--color-ink-800);
-  --ui-border-muted: var(--color-ink-800);
-  --ui-border-accented: var(--color-ink-700);
+  --bb-accent-soft: #132045;
+  --bb-surface-brand: var(--color-neutral-950);
+  --bb-surface-brand-raised: var(--color-neutral-900);
+  --ui-border: var(--color-neutral-800);
+  --ui-border-muted: var(--color-neutral-700);
+  --ui-border-accented: var(--color-neutral-700);
   --ui-border-inverted: var(--color-white);
   --bb-accent-line: var(--color-brand-700);
   --bb-focus-ring: var(--color-brand-400);
 }
+
+/* 브랜드 다크 면 스코프 — bg-brand-surface 섹션에 함께 붙인다. 안쪽의 Nuxt UI 컴포넌트·시맨틱 클래스가
+   다크 값으로 바뀐다. 브랜드 블루(primary)와 그 위 글자색(inverted)은 라이트 값 유지(Figma: 해당 프레임에 '3 - Tokens' Dark 모드 지정). 면 색(--bb-surface-*)은 바꾸지 않는다. */
+.bb-surface-dark {
+  color-scheme: dark;
+  --ui-secondary: var(--color-white);
+  --bb-secondary-foreground: var(--color-neutral-900);
+  --bb-secondary-hover: var(--color-neutral-100);
+  --bb-secondary-line: var(--color-white);
+  --ui-text-dimmed: var(--color-neutral-500);
+  --ui-text-muted: var(--color-neutral-400);
+  --ui-text-toned: var(--color-neutral-300);
+  --ui-text: var(--color-neutral-200);
+  --ui-text-highlighted: var(--color-white);
+  --bb-accent: var(--color-brand-300);
+  --ui-bg: var(--color-neutral-900);
+  --ui-bg-muted: var(--color-neutral-800);
+  --ui-bg-elevated: var(--color-neutral-800);
+  --ui-bg-accented: var(--color-neutral-700);
+  --ui-bg-inverted: var(--color-white);
+  --bb-accent-soft: #132045;
+  --ui-border: var(--color-neutral-800);
+  --ui-border-muted: var(--color-neutral-700);
+  --ui-border-accented: var(--color-neutral-700);
+  --ui-border-inverted: var(--color-white);
+  --bb-accent-line: var(--color-brand-700);
+  --bb-focus-ring: var(--color-brand-400);
+  color: var(--ui-text);
+}
+
+/* Layout · Typography — 반응형 토큰 (와이어프레임 고정 기준) */
+:root {
+  --bb-content: 1216px;
+  --bb-content-wide: 1376px;
+  --bb-gutter: 20px;
+  --bb-grid-columns: 12;
+  --bb-grid-gap: 32px;
+  --bb-section-y: 64px;
+  --bb-section-y-compact: 64px;
+  --bb-header-pad-x: 32px;
+  --bb-type-display-size: 28px;
+  --bb-type-display-lh: 36px;
+  --bb-type-display-weight: 700;
+  --bb-type-display-tracking: -0.02em;
+  --bb-type-h1-size: 28px;
+  --bb-type-h1-lh: 36px;
+  --bb-type-h1-weight: 700;
+  --bb-type-h1-tracking: -0.015em;
+  --bb-type-h2-size: 28px;
+  --bb-type-h2-lh: 36px;
+  --bb-type-h2-weight: 700;
+  --bb-type-h2-tracking: -0.015em;
+  --bb-type-h3-size: 18px;
+  --bb-type-h3-lh: 26px;
+  --bb-type-h3-weight: 700;
+  --bb-type-h3-tracking: -0.01em;
+  --bb-type-title-size: 18px;
+  --bb-type-title-lh: 28px;
+  --bb-type-title-weight: 700;
+  --bb-type-title-tracking: -0.01em;
+  --bb-type-lead-size: 16px;
+  --bb-type-lead-lh: 24px;
+  --bb-type-lead-weight: 500;
+  --bb-type-lead-tracking: 0em;
+  --bb-type-body-size: 16px;
+  --bb-type-body-lh: 24px;
+  --bb-type-body-weight: 400;
+  --bb-type-body-tracking: 0em;
+  --bb-type-small-size: 14px;
+  --bb-type-small-lh: 20px;
+  --bb-type-small-weight: 400;
+  --bb-type-small-tracking: 0em;
+  --bb-type-caption-size: 12px;
+  --bb-type-caption-lh: 16px;
+  --bb-type-caption-weight: 400;
+  --bb-type-caption-tracking: 0em;
+  --bb-type-eyebrow-size: 14px;
+  --bb-type-eyebrow-lh: 24px;
+  --bb-type-eyebrow-weight: 600;
+  --bb-type-eyebrow-tracking: 0em;
+  --bb-type-hero-size: 28px;
+  --bb-type-hero-lh: 36px;
+  --bb-type-hero-weight: 700;
+  --bb-type-hero-tracking: -0.0165em;
+  --bb-type-statement-size: 45px;
+  --bb-type-statement-lh: 62px;
+  --bb-type-statement-weight: 700;
+  --bb-type-statement-tracking: -0.013em;
+  --bb-type-logoLabel-size: 15px;
+  --bb-type-logoLabel-lh: 22px;
+  --bb-type-logoLabel-weight: 700;
+  --bb-type-logoLabel-tracking: -0.01em;
+  --bb-type-compact-size: 13px;
+  --bb-type-compact-lh: 20px;
+  --bb-type-compact-weight: 400;
+  --bb-type-compact-tracking: 0em;
+  --bb-type-compactLabel-size: 13px;
+  --bb-type-compactLabel-lh: 20px;
+  --bb-type-compactLabel-weight: 600;
+  --bb-type-compactLabel-tracking: 0em;
+  --bb-type-micro-size: 11px;
+  --bb-type-micro-lh: 16px;
+  --bb-type-micro-weight: 400;
+  --bb-type-micro-tracking: 0em;
+  --bb-type-microLabel-size: 11px;
+  --bb-type-microLabel-lh: 16px;
+  --bb-type-microLabel-weight: 600;
+  --bb-type-microLabel-tracking: 0em;
+}
+@media (min-width: 640px) {
+  :root {
+    --bb-type-display-size: 32px;
+    --bb-type-display-lh: 40px;
+    --bb-type-h1-size: 30px;
+    --bb-type-h1-lh: 40px;
+    --bb-type-hero-size: 32px;
+    --bb-type-hero-lh: 40px;
+  }
+}
+@media (min-width: 768px) {
+  :root {
+    --bb-gutter: 32px;
+    --bb-section-y: 96px;
+    --bb-type-display-size: 48px;
+    --bb-type-display-lh: 60px;
+    --bb-type-h1-size: 40px;
+    --bb-type-h1-lh: 52px;
+    --bb-type-h2-size: 32px;
+    --bb-type-h2-lh: 40px;
+    --bb-type-lead-size: 18px;
+    --bb-type-lead-lh: 28px;
+    --bb-type-hero-size: 48px;
+    --bb-type-hero-lh: 60px;
+  }
+}
+@media (min-width: 1024px) {
+  :root {
+    --bb-section-y: 120px;
+    --bb-section-y-compact: 96px;
+    --bb-type-h3-size: 22px;
+    --bb-type-h3-lh: 32px;
+    --bb-type-hero-size: 58px;
+    --bb-type-hero-lh: 75px;
+  }
+}
+@media (min-width: 1440px) {
+  :root {
+    --bb-gutter: 112px;
+  }
+}
+
+/* 타이포 유틸리티 — 값은 위 변수에서. 디자인 변경은 tokens.json typography만 수정 */
+@utility type-display { font-size: var(--bb-type-display-size); line-height: var(--bb-type-display-lh); font-weight: var(--bb-type-display-weight); letter-spacing: var(--bb-type-display-tracking); }
+@utility text-display { font-size: var(--bb-type-display-size); line-height: var(--bb-type-display-lh); font-weight: var(--bb-type-display-weight); letter-spacing: var(--bb-type-display-tracking); }
+@utility type-h1 { font-size: var(--bb-type-h1-size); line-height: var(--bb-type-h1-lh); font-weight: var(--bb-type-h1-weight); letter-spacing: var(--bb-type-h1-tracking); }
+@utility text-h1 { font-size: var(--bb-type-h1-size); line-height: var(--bb-type-h1-lh); font-weight: var(--bb-type-h1-weight); letter-spacing: var(--bb-type-h1-tracking); }
+@utility type-h2 { font-size: var(--bb-type-h2-size); line-height: var(--bb-type-h2-lh); font-weight: var(--bb-type-h2-weight); letter-spacing: var(--bb-type-h2-tracking); }
+@utility text-h2 { font-size: var(--bb-type-h2-size); line-height: var(--bb-type-h2-lh); font-weight: var(--bb-type-h2-weight); letter-spacing: var(--bb-type-h2-tracking); }
+@utility type-h3 { font-size: var(--bb-type-h3-size); line-height: var(--bb-type-h3-lh); font-weight: var(--bb-type-h3-weight); letter-spacing: var(--bb-type-h3-tracking); }
+@utility text-h3 { font-size: var(--bb-type-h3-size); line-height: var(--bb-type-h3-lh); font-weight: var(--bb-type-h3-weight); letter-spacing: var(--bb-type-h3-tracking); }
+@utility type-title { font-size: var(--bb-type-title-size); line-height: var(--bb-type-title-lh); font-weight: var(--bb-type-title-weight); letter-spacing: var(--bb-type-title-tracking); }
+@utility text-title { font-size: var(--bb-type-title-size); line-height: var(--bb-type-title-lh); font-weight: var(--bb-type-title-weight); letter-spacing: var(--bb-type-title-tracking); }
+@utility type-lead { font-size: var(--bb-type-lead-size); line-height: var(--bb-type-lead-lh); font-weight: var(--bb-type-lead-weight); letter-spacing: var(--bb-type-lead-tracking); }
+@utility text-lead { font-size: var(--bb-type-lead-size); line-height: var(--bb-type-lead-lh); font-weight: var(--bb-type-lead-weight); letter-spacing: var(--bb-type-lead-tracking); }
+@utility type-body { font-size: var(--bb-type-body-size); line-height: var(--bb-type-body-lh); font-weight: var(--bb-type-body-weight); letter-spacing: var(--bb-type-body-tracking); }
+@utility text-body { font-size: var(--bb-type-body-size); line-height: var(--bb-type-body-lh); font-weight: var(--bb-type-body-weight); letter-spacing: var(--bb-type-body-tracking); }
+@utility type-small { font-size: var(--bb-type-small-size); line-height: var(--bb-type-small-lh); font-weight: var(--bb-type-small-weight); letter-spacing: var(--bb-type-small-tracking); }
+@utility text-small { font-size: var(--bb-type-small-size); line-height: var(--bb-type-small-lh); font-weight: var(--bb-type-small-weight); letter-spacing: var(--bb-type-small-tracking); }
+@utility type-caption { font-size: var(--bb-type-caption-size); line-height: var(--bb-type-caption-lh); font-weight: var(--bb-type-caption-weight); letter-spacing: var(--bb-type-caption-tracking); }
+@utility text-caption { font-size: var(--bb-type-caption-size); line-height: var(--bb-type-caption-lh); font-weight: var(--bb-type-caption-weight); letter-spacing: var(--bb-type-caption-tracking); }
+@utility type-eyebrow { font-size: var(--bb-type-eyebrow-size); line-height: var(--bb-type-eyebrow-lh); font-weight: var(--bb-type-eyebrow-weight); letter-spacing: var(--bb-type-eyebrow-tracking); }
+@utility text-eyebrow { font-size: var(--bb-type-eyebrow-size); line-height: var(--bb-type-eyebrow-lh); font-weight: var(--bb-type-eyebrow-weight); letter-spacing: var(--bb-type-eyebrow-tracking); }
+@utility type-hero { font-size: var(--bb-type-hero-size); line-height: var(--bb-type-hero-lh); font-weight: var(--bb-type-hero-weight); letter-spacing: var(--bb-type-hero-tracking); }
+@utility text-hero { font-size: var(--bb-type-hero-size); line-height: var(--bb-type-hero-lh); font-weight: var(--bb-type-hero-weight); letter-spacing: var(--bb-type-hero-tracking); }
+@utility type-statement { font-size: var(--bb-type-statement-size); line-height: var(--bb-type-statement-lh); font-weight: var(--bb-type-statement-weight); letter-spacing: var(--bb-type-statement-tracking); }
+@utility text-statement { font-size: var(--bb-type-statement-size); line-height: var(--bb-type-statement-lh); font-weight: var(--bb-type-statement-weight); letter-spacing: var(--bb-type-statement-tracking); }
+@utility type-logoLabel { font-size: var(--bb-type-logoLabel-size); line-height: var(--bb-type-logoLabel-lh); font-weight: var(--bb-type-logoLabel-weight); letter-spacing: var(--bb-type-logoLabel-tracking); }
+@utility text-logoLabel { font-size: var(--bb-type-logoLabel-size); line-height: var(--bb-type-logoLabel-lh); font-weight: var(--bb-type-logoLabel-weight); letter-spacing: var(--bb-type-logoLabel-tracking); }
+@utility type-compact { font-size: var(--bb-type-compact-size); line-height: var(--bb-type-compact-lh); font-weight: var(--bb-type-compact-weight); letter-spacing: var(--bb-type-compact-tracking); }
+@utility text-compact { font-size: var(--bb-type-compact-size); line-height: var(--bb-type-compact-lh); font-weight: var(--bb-type-compact-weight); letter-spacing: var(--bb-type-compact-tracking); }
+@utility type-compactLabel { font-size: var(--bb-type-compactLabel-size); line-height: var(--bb-type-compactLabel-lh); font-weight: var(--bb-type-compactLabel-weight); letter-spacing: var(--bb-type-compactLabel-tracking); }
+@utility text-compactLabel { font-size: var(--bb-type-compactLabel-size); line-height: var(--bb-type-compactLabel-lh); font-weight: var(--bb-type-compactLabel-weight); letter-spacing: var(--bb-type-compactLabel-tracking); }
+@utility type-micro { font-size: var(--bb-type-micro-size); line-height: var(--bb-type-micro-lh); font-weight: var(--bb-type-micro-weight); letter-spacing: var(--bb-type-micro-tracking); }
+@utility text-micro { font-size: var(--bb-type-micro-size); line-height: var(--bb-type-micro-lh); font-weight: var(--bb-type-micro-weight); letter-spacing: var(--bb-type-micro-tracking); }
+@utility type-microLabel { font-size: var(--bb-type-microLabel-size); line-height: var(--bb-type-microLabel-lh); font-weight: var(--bb-type-microLabel-weight); letter-spacing: var(--bb-type-microLabel-tracking); }
+@utility text-microLabel { font-size: var(--bb-type-microLabel-size); line-height: var(--bb-type-microLabel-lh); font-weight: var(--bb-type-microLabel-weight); letter-spacing: var(--bb-type-microLabel-tracking); }
+
+/* 레이아웃 유틸리티 */
+@utility bb-container {
+  width: 100%;
+  margin-inline: auto;
+  padding-inline: var(--bb-gutter);
+  max-width: calc(var(--bb-content) + 2 * var(--bb-gutter));
+  @media (min-width: 1440px) { max-width: calc(var(--bb-content-wide) + 2 * var(--bb-gutter)); }
+}
+@utility bb-section { padding-block: var(--bb-section-y); }
+@utility bb-section-compact { padding-block: var(--bb-section-y-compact); }

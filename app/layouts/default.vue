@@ -12,6 +12,7 @@ const transparent = computed(() => route.meta.headerTransparent === true)
     <main id="main" class="flex-1" :class="transparent && '-mt-16'">
       <slot />
     </main>
-    <AppFooter />
+    <AppFooter v-if="$route.meta.footer !== false" />
+    <ClientOnly><ScrollTopButton /></ClientOnly>
   </div>
 </template>

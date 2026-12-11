@@ -117,116 +117,6 @@
           }
         },
         {
-          "name": "Color/ink/50",
-          "type": "COLOR",
-          "values": {
-            "Value": "#f6f7f9"
-          },
-          "codeSyntax": {
-            "WEB": "var(--color-ink-50)"
-          }
-        },
-        {
-          "name": "Color/ink/100",
-          "type": "COLOR",
-          "values": {
-            "Value": "#eef0f3"
-          },
-          "codeSyntax": {
-            "WEB": "var(--color-ink-100)"
-          }
-        },
-        {
-          "name": "Color/ink/200",
-          "type": "COLOR",
-          "values": {
-            "Value": "#dfe3e8"
-          },
-          "codeSyntax": {
-            "WEB": "var(--color-ink-200)"
-          }
-        },
-        {
-          "name": "Color/ink/300",
-          "type": "COLOR",
-          "values": {
-            "Value": "#c5ccd5"
-          },
-          "codeSyntax": {
-            "WEB": "var(--color-ink-300)"
-          }
-        },
-        {
-          "name": "Color/ink/400",
-          "type": "COLOR",
-          "values": {
-            "Value": "#98a2b0"
-          },
-          "codeSyntax": {
-            "WEB": "var(--color-ink-400)"
-          }
-        },
-        {
-          "name": "Color/ink/500",
-          "type": "COLOR",
-          "values": {
-            "Value": "#5f6a79"
-          },
-          "codeSyntax": {
-            "WEB": "var(--color-ink-500)"
-          }
-        },
-        {
-          "name": "Color/ink/600",
-          "type": "COLOR",
-          "values": {
-            "Value": "#4d5765"
-          },
-          "codeSyntax": {
-            "WEB": "var(--color-ink-600)"
-          }
-        },
-        {
-          "name": "Color/ink/700",
-          "type": "COLOR",
-          "values": {
-            "Value": "#374150"
-          },
-          "codeSyntax": {
-            "WEB": "var(--color-ink-700)"
-          }
-        },
-        {
-          "name": "Color/ink/800",
-          "type": "COLOR",
-          "values": {
-            "Value": "#222b38"
-          },
-          "codeSyntax": {
-            "WEB": "var(--color-ink-800)"
-          }
-        },
-        {
-          "name": "Color/ink/900",
-          "type": "COLOR",
-          "values": {
-            "Value": "#141b26"
-          },
-          "codeSyntax": {
-            "WEB": "var(--color-ink-900)"
-          }
-        },
-        {
-          "name": "Color/ink/950",
-          "type": "COLOR",
-          "values": {
-            "Value": "#0a0f18"
-          },
-          "codeSyntax": {
-            "WEB": "var(--color-ink-950)"
-          }
-        },
-        {
           "name": "Color/white",
           "type": "COLOR",
           "values": {
@@ -277,53 +167,113 @@
           }
         },
         {
-          "name": "Radius/xs",
-          "type": "FLOAT",
+          "name": "Color/neutral/50",
+          "type": "COLOR",
           "values": {
-            "Value": 4
+            "Value": "#f9fafb"
           },
           "codeSyntax": {
-            "WEB": "4px"
+            "WEB": "var(--color-neutral-50)"
           }
         },
         {
-          "name": "Radius/sm",
-          "type": "FLOAT",
+          "name": "Color/neutral/100",
+          "type": "COLOR",
           "values": {
-            "Value": 6
+            "Value": "#f3f4f6"
           },
           "codeSyntax": {
-            "WEB": "6px"
+            "WEB": "var(--color-neutral-100)"
           }
         },
         {
-          "name": "Radius/md",
-          "type": "FLOAT",
+          "name": "Color/neutral/200",
+          "type": "COLOR",
           "values": {
-            "Value": 8
+            "Value": "#e5e7eb"
           },
           "codeSyntax": {
-            "WEB": "8px"
+            "WEB": "var(--color-neutral-200)"
           }
         },
         {
-          "name": "Radius/lg",
-          "type": "FLOAT",
+          "name": "Color/neutral/300",
+          "type": "COLOR",
           "values": {
-            "Value": 12
+            "Value": "#d1d5dc"
           },
           "codeSyntax": {
-            "WEB": "12px"
+            "WEB": "var(--color-neutral-300)"
           }
         },
         {
-          "name": "Radius/xl",
-          "type": "FLOAT",
+          "name": "Color/neutral/400",
+          "type": "COLOR",
           "values": {
-            "Value": 16
+            "Value": "#99a1af"
           },
           "codeSyntax": {
-            "WEB": "16px"
+            "WEB": "var(--color-neutral-400)"
+          }
+        },
+        {
+          "name": "Color/neutral/500",
+          "type": "COLOR",
+          "values": {
+            "Value": "#6a7282"
+          },
+          "codeSyntax": {
+            "WEB": "var(--color-neutral-500)"
+          }
+        },
+        {
+          "name": "Color/neutral/600",
+          "type": "COLOR",
+          "values": {
+            "Value": "#4a5565"
+          },
+          "codeSyntax": {
+            "WEB": "var(--color-neutral-600)"
+          }
+        },
+        {
+          "name": "Color/neutral/700",
+          "type": "COLOR",
+          "values": {
+            "Value": "#364153"
+          },
+          "codeSyntax": {
+            "WEB": "var(--color-neutral-700)"
+          }
+        },
+        {
+          "name": "Color/neutral/800",
+          "type": "COLOR",
+          "values": {
+            "Value": "#1e2939"
+          },
+          "codeSyntax": {
+            "WEB": "var(--color-neutral-800)"
+          }
+        },
+        {
+          "name": "Color/neutral/900",
+          "type": "COLOR",
+          "values": {
+            "Value": "#101828"
+          },
+          "codeSyntax": {
+            "WEB": "var(--color-neutral-900)"
+          }
+        },
+        {
+          "name": "Color/neutral/950",
+          "type": "COLOR",
+          "values": {
+            "Value": "#030712"
+          },
+          "codeSyntax": {
+            "WEB": "var(--color-neutral-950)"
           }
         },
         {
@@ -346,7 +296,7 @@
       ],
       "variables": [
         {
-          "name": "Color/Primary",
+          "name": "3 - Tokens/--ui-primary",
           "token": "semantic.color.primary",
           "type": "COLOR",
           "values": {
@@ -363,15 +313,83 @@
           "description": "주 행동(CTA)·강조 채움"
         },
         {
-          "name": "Color/Text/Dimmed",
+          "name": "3 - Tokens/--ui-secondary",
+          "token": "semantic.color.secondary",
+          "type": "COLOR",
+          "values": {
+            "Light": {
+              "alias": "Color/white"
+            },
+            "Dark": {
+              "alias": "Color/white"
+            }
+          },
+          "codeSyntax": {
+            "WEB": "var(--ui-secondary)"
+          },
+          "description": "보조버튼 면(블루 주버튼 옆) — 흰색. Solid 전용"
+        },
+        {
+          "name": "7 - Barobill/color/secondary-foreground",
+          "token": "semantic.color.secondaryForeground",
+          "type": "COLOR",
+          "values": {
+            "Light": {
+              "alias": "Color/neutral/900"
+            },
+            "Dark": {
+              "alias": "Color/neutral/900"
+            }
+          },
+          "codeSyntax": {
+            "WEB": "var(--bb-secondary-foreground)"
+          },
+          "description": "보조버튼 글자·아이콘(흰 면 위라 모드 무관)"
+        },
+        {
+          "name": "7 - Barobill/color/secondary-hover",
+          "token": "semantic.color.secondaryHover",
+          "type": "COLOR",
+          "values": {
+            "Light": {
+              "alias": "Color/neutral/100"
+            },
+            "Dark": {
+              "alias": "Color/neutral/100"
+            }
+          },
+          "codeSyntax": {
+            "WEB": "var(--bb-secondary-hover)"
+          },
+          "description": "보조버튼 hover 면"
+        },
+        {
+          "name": "7 - Barobill/color/secondary-line",
+          "token": "semantic.color.secondaryLine",
+          "type": "COLOR",
+          "values": {
+            "Light": {
+              "alias": "Color/neutral/300"
+            },
+            "Dark": {
+              "alias": "Color/white"
+            }
+          },
+          "codeSyntax": {
+            "WEB": "var(--bb-secondary-line)"
+          },
+          "description": "보조버튼 테두리 — 라이트 면에서만 보이고 다크 면에선 면과 같은 흰색"
+        },
+        {
+          "name": "3 - Tokens/--ui-text-dimmed",
           "token": "semantic.color.text.dimmed",
           "type": "COLOR",
           "values": {
             "Light": {
-              "alias": "Color/ink/400"
+              "alias": "Color/neutral/400"
             },
             "Dark": {
-              "alias": "Color/ink/500"
+              "alias": "Color/neutral/500"
             }
           },
           "codeSyntax": {
@@ -380,15 +398,15 @@
           "description": "가장 약한 글자"
         },
         {
-          "name": "Color/Text/Muted",
+          "name": "3 - Tokens/--ui-text-muted",
           "token": "semantic.color.text.muted",
           "type": "COLOR",
           "values": {
             "Light": {
-              "alias": "Color/ink/500"
+              "alias": "Color/neutral/500"
             },
             "Dark": {
-              "alias": "Color/ink/400"
+              "alias": "Color/neutral/400"
             }
           },
           "codeSyntax": {
@@ -397,15 +415,15 @@
           "description": "보조 글자·캡션"
         },
         {
-          "name": "Color/Text/Toned",
+          "name": "3 - Tokens/--ui-text-toned",
           "token": "semantic.color.text.toned",
           "type": "COLOR",
           "values": {
             "Light": {
-              "alias": "Color/ink/600"
+              "alias": "Color/neutral/600"
             },
             "Dark": {
-              "alias": "Color/ink/300"
+              "alias": "Color/neutral/300"
             }
           },
           "codeSyntax": {
@@ -414,15 +432,15 @@
           "description": "본문 설명"
         },
         {
-          "name": "Color/Text/Default",
+          "name": "3 - Tokens/--ui-text",
           "token": "semantic.color.text.default",
           "type": "COLOR",
           "values": {
             "Light": {
-              "alias": "Color/ink/700"
+              "alias": "Color/neutral/700"
             },
             "Dark": {
-              "alias": "Color/ink/200"
+              "alias": "Color/neutral/200"
             }
           },
           "codeSyntax": {
@@ -431,12 +449,12 @@
           "description": "기본 글자"
         },
         {
-          "name": "Color/Text/Highlighted",
+          "name": "3 - Tokens/--ui-text-highlighted",
           "token": "semantic.color.text.highlighted",
           "type": "COLOR",
           "values": {
             "Light": {
-              "alias": "Color/ink/950"
+              "alias": "Color/neutral/900"
             },
             "Dark": {
               "alias": "Color/white"
@@ -448,7 +466,7 @@
           "description": "제목·강조 글자"
         },
         {
-          "name": "Color/Text/Inverted",
+          "name": "3 - Tokens/--ui-text-inverted",
           "token": "semantic.color.text.inverted",
           "type": "COLOR",
           "values": {
@@ -456,7 +474,7 @@
               "alias": "Color/white"
             },
             "Dark": {
-              "alias": "Color/ink/950"
+              "alias": "Color/neutral/900"
             }
           },
           "codeSyntax": {
@@ -465,12 +483,12 @@
           "description": "반전 면 위 글자"
         },
         {
-          "name": "Color/Text/Accent",
+          "name": "7 - Barobill/color/accent",
           "token": "semantic.color.text.accent",
           "type": "COLOR",
           "values": {
             "Light": {
-              "alias": "Color/brand/700"
+              "alias": "Color/brand/600"
             },
             "Dark": {
               "alias": "Color/brand/300"
@@ -482,7 +500,7 @@
           "description": "브랜드 글자·링크·눈썹·아이콘"
         },
         {
-          "name": "Color/Background/Default",
+          "name": "3 - Tokens/--ui-bg",
           "token": "semantic.color.bg.default",
           "type": "COLOR",
           "values": {
@@ -490,7 +508,7 @@
               "alias": "Color/white"
             },
             "Dark": {
-              "alias": "Color/ink/950"
+              "alias": "Color/neutral/900"
             }
           },
           "codeSyntax": {
@@ -499,15 +517,15 @@
           "description": "페이지 배경"
         },
         {
-          "name": "Color/Background/Muted",
+          "name": "3 - Tokens/--ui-bg-muted",
           "token": "semantic.color.bg.muted",
           "type": "COLOR",
           "values": {
             "Light": {
-              "alias": "Color/ink/50"
+              "alias": "Color/neutral/50"
             },
             "Dark": {
-              "alias": "Color/ink/900"
+              "alias": "Color/neutral/800"
             }
           },
           "codeSyntax": {
@@ -516,15 +534,15 @@
           "description": "연한 면(섹션 구분)"
         },
         {
-          "name": "Color/Background/Elevated",
+          "name": "3 - Tokens/--ui-bg-elevated",
           "token": "semantic.color.bg.elevated",
           "type": "COLOR",
           "values": {
             "Light": {
-              "alias": "Color/ink/100"
+              "alias": "Color/neutral/100"
             },
             "Dark": {
-              "alias": "Color/ink/800"
+              "alias": "Color/neutral/800"
             }
           },
           "codeSyntax": {
@@ -533,15 +551,15 @@
           "description": "떠 있는 면·칩"
         },
         {
-          "name": "Color/Background/Accented",
+          "name": "3 - Tokens/--ui-bg-accented",
           "token": "semantic.color.bg.accented",
           "type": "COLOR",
           "values": {
             "Light": {
-              "alias": "Color/ink/200"
+              "alias": "Color/neutral/200"
             },
             "Dark": {
-              "alias": "Color/ink/700"
+              "alias": "Color/neutral/700"
             }
           },
           "codeSyntax": {
@@ -550,12 +568,12 @@
           "description": "더 진한 면"
         },
         {
-          "name": "Color/Background/Inverted",
+          "name": "3 - Tokens/--ui-bg-inverted",
           "token": "semantic.color.bg.inverted",
           "type": "COLOR",
           "values": {
             "Light": {
-              "alias": "Color/ink/900"
+              "alias": "Color/neutral/900"
             },
             "Dark": {
               "alias": "Color/white"
@@ -567,7 +585,7 @@
           "description": "반전 면"
         },
         {
-          "name": "Color/Background/Accent Soft",
+          "name": "7 - Barobill/color/accent-soft",
           "token": "semantic.color.bg.accentSoft",
           "type": "COLOR",
           "values": {
@@ -575,7 +593,7 @@
               "alias": "Color/brand/50"
             },
             "Dark": {
-              "value": "#13213f"
+              "value": "#132045"
             }
           },
           "codeSyntax": {
@@ -584,15 +602,15 @@
           "description": "브랜드 연한 면(아이콘 배경 등)"
         },
         {
-          "name": "Color/Surface/Brand Dark",
+          "name": "7 - Barobill/color/surface-brand",
           "token": "semantic.color.bg.brandSurface",
           "type": "COLOR",
           "values": {
             "Light": {
-              "alias": "Color/navy/900"
+              "alias": "Color/neutral/900"
             },
             "Dark": {
-              "alias": "Color/navy/800"
+              "alias": "Color/neutral/950"
             }
           },
           "codeSyntax": {
@@ -601,15 +619,15 @@
           "description": "브랜드 다크 섹션 면(히어로·02-1·하단 CTA). 사이트 다크모드와 별개로 라이트에서도 어두움"
         },
         {
-          "name": "Color/Surface/Brand Dark Raised",
+          "name": "7 - Barobill/color/surface-brand-raised",
           "token": "semantic.color.bg.brandSurfaceRaised",
           "type": "COLOR",
           "values": {
             "Light": {
-              "alias": "Color/navy/800"
+              "alias": "Color/neutral/800"
             },
             "Dark": {
-              "alias": "Color/navy/700"
+              "alias": "Color/neutral/900"
             }
           },
           "codeSyntax": {
@@ -618,15 +636,15 @@
           "description": "브랜드 다크 섹션 안의 패널"
         },
         {
-          "name": "Color/Border/Default",
+          "name": "3 - Tokens/--ui-border",
           "token": "semantic.color.border.default",
           "type": "COLOR",
           "values": {
             "Light": {
-              "alias": "Color/ink/200"
+              "alias": "Color/neutral/200"
             },
             "Dark": {
-              "alias": "Color/ink/800"
+              "alias": "Color/neutral/800"
             }
           },
           "codeSyntax": {
@@ -635,15 +653,15 @@
           "description": "기본 테두리·구분선"
         },
         {
-          "name": "Color/Border/Muted",
+          "name": "3 - Tokens/--ui-border-muted",
           "token": "semantic.color.border.muted",
           "type": "COLOR",
           "values": {
             "Light": {
-              "alias": "Color/ink/100"
+              "alias": "Color/neutral/200"
             },
             "Dark": {
-              "alias": "Color/ink/800"
+              "alias": "Color/neutral/700"
             }
           },
           "codeSyntax": {
@@ -652,15 +670,15 @@
           "description": "약한 구분선"
         },
         {
-          "name": "Color/Border/Accented",
+          "name": "3 - Tokens/--ui-border-accented",
           "token": "semantic.color.border.accented",
           "type": "COLOR",
           "values": {
             "Light": {
-              "alias": "Color/ink/300"
+              "alias": "Color/neutral/300"
             },
             "Dark": {
-              "alias": "Color/ink/700"
+              "alias": "Color/neutral/700"
             }
           },
           "codeSyntax": {
@@ -669,12 +687,12 @@
           "description": "강한 테두리·hover"
         },
         {
-          "name": "Color/Border/Inverted",
+          "name": "3 - Tokens/--ui-border-inverted",
           "token": "semantic.color.border.inverted",
           "type": "COLOR",
           "values": {
             "Light": {
-              "alias": "Color/ink/900"
+              "alias": "Color/neutral/900"
             },
             "Dark": {
               "alias": "Color/white"
@@ -686,7 +704,7 @@
           "description": "반전 테두리"
         },
         {
-          "name": "Color/Border/Accent",
+          "name": "7 - Barobill/color/accent-line",
           "token": "semantic.color.border.accent",
           "type": "COLOR",
           "values": {
@@ -703,7 +721,7 @@
           "description": "브랜드 테두리(hover·선택)"
         },
         {
-          "name": "Component/Focus Ring",
+          "name": "7 - Barobill/color/focus-ring",
           "token": "component.focusRing",
           "type": "COLOR",
           "values": {

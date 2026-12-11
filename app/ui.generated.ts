@@ -1,0 +1,184 @@
+/* ⚠ 자동 생성 파일 — 직접 수정하지 마세요. 원본: design-tokens/tokens.json (componentDefaults · typography · layout) · 생성: npm run tokens
+ * Nuxt UI 컴포넌트의 기본 Variant/Size/Color와, 토큰 CSS 변수를 참조하는 슬롯 클래스. app.config.ts에서 병합합니다. */
+export const uiTheme = {
+  "container": {
+    "base": "bb-container"
+  },
+  "pageSection": {
+    "slots": {
+      "container": "py-(--bb-section-y) gap-8 sm:gap-12",
+      "title": "text-(length:--bb-type-h2-size) leading-(--bb-type-h2-lh) font-(--bb-type-h2-weight) tracking-(--bb-type-h2-tracking) text-highlighted",
+      "description": "text-(length:--bb-type-lead-size) leading-(--bb-type-lead-lh) font-(--bb-type-lead-weight) tracking-(--bb-type-lead-tracking) text-toned",
+      "headline": "text-(length:--bb-type-eyebrow-size) leading-(--bb-type-eyebrow-lh) font-(--bb-type-eyebrow-weight) tracking-(--bb-type-eyebrow-tracking) text-accent"
+    }
+  },
+  "pageHero": {
+    "slots": {
+      "container": "py-(--bb-section-y)",
+      "title": "text-(length:--bb-type-display-size) leading-(--bb-type-display-lh) font-(--bb-type-display-weight) tracking-(--bb-type-display-tracking) text-highlighted",
+      "description": "text-(length:--bb-type-lead-size) leading-(--bb-type-lead-lh) font-(--bb-type-lead-weight) tracking-(--bb-type-lead-tracking) text-toned",
+      "headline": "text-(length:--bb-type-eyebrow-size) leading-(--bb-type-eyebrow-lh) font-(--bb-type-eyebrow-weight) tracking-(--bb-type-eyebrow-tracking) text-accent"
+    }
+  },
+  "pageHeader": {
+    "slots": {
+      "title": "text-(length:--bb-type-h1-size) leading-(--bb-type-h1-lh) font-(--bb-type-h1-weight) tracking-(--bb-type-h1-tracking) text-highlighted",
+      "description": "text-(length:--bb-type-lead-size) leading-(--bb-type-lead-lh) font-(--bb-type-lead-weight) tracking-(--bb-type-lead-tracking) text-toned",
+      "headline": "text-(length:--bb-type-eyebrow-size) leading-(--bb-type-eyebrow-lh) font-(--bb-type-eyebrow-weight) tracking-(--bb-type-eyebrow-tracking) text-accent"
+    }
+  },
+  "pageCTA": {
+    "slots": {
+      "title": "text-(length:--bb-type-h2-size) leading-(--bb-type-h2-lh) font-(--bb-type-h2-weight) tracking-(--bb-type-h2-tracking) text-highlighted",
+      "description": "text-(length:--bb-type-lead-size) leading-(--bb-type-lead-lh) font-(--bb-type-lead-weight) tracking-(--bb-type-lead-tracking) text-toned"
+    }
+  },
+  "pageCard": {
+    "slots": {
+      "title": "text-(length:--bb-type-title-size) leading-(--bb-type-title-lh) font-(--bb-type-title-weight) tracking-(--bb-type-title-tracking) text-highlighted",
+      "description": "text-(length:--bb-type-body-size) leading-(--bb-type-body-lh) font-(--bb-type-body-weight) tracking-(--bb-type-body-tracking) text-toned"
+    },
+    "defaultVariants": {
+      "variant": "soft"
+    }
+  },
+  "pageFeature": {
+    "slots": {
+      "title": "text-(length:--bb-type-title-size) leading-(--bb-type-title-lh) font-(--bb-type-title-weight) tracking-(--bb-type-title-tracking) text-highlighted",
+      "description": "text-(length:--bb-type-body-size) leading-(--bb-type-body-lh) font-(--bb-type-body-weight) tracking-(--bb-type-body-tracking) text-toned"
+    }
+  },
+  "button": {
+    "variants": {
+      "size": {
+        "xl": {
+          "base": "px-8 py-3.5 text-base/6 gap-2",
+          "leadingIcon": "size-6",
+          "trailingIcon": "size-6"
+        }
+      }
+    },
+    "compoundVariants": [
+      {
+        "color": "primary",
+        "variant": "solid",
+        "class": "hover:bg-brand-700 active:bg-brand-800 aria-[expanded=true]:bg-brand-700 dark:hover:bg-brand-300 dark:active:bg-brand-200 dark:aria-[expanded=true]:bg-brand-300"
+      },
+      {
+        "color": "error",
+        "variant": "solid",
+        "class": "hover:bg-red-700 active:bg-red-800 dark:hover:bg-red-300 dark:active:bg-red-200"
+      },
+      {
+        "color": "primary",
+        "variant": "link",
+        "class": "hover:text-brand-700 active:text-brand-800 dark:hover:text-brand-300 dark:active:text-brand-200 in-[.bb-surface-dark]:text-brand-300 in-[.bb-surface-dark]:hover:text-brand-200"
+      },
+      {
+        "color": "primary",
+        "variant": "soft",
+        "class": "text-brand-700 dark:text-brand-300"
+      },
+      {
+        "color": "primary",
+        "variant": [
+          "outline",
+          "soft",
+          "subtle",
+          "ghost"
+        ],
+        "class": "in-[.bb-surface-dark]:text-brand-300"
+      },
+      {
+        "color": "secondary",
+        "variant": "solid",
+        "class": "text-secondary-foreground bg-secondary ring ring-inset ring-secondary-line hover:bg-secondary-hover active:bg-secondary-hover disabled:bg-secondary aria-disabled:bg-secondary focus-visible:outline-primary"
+      }
+    ],
+    "defaultVariants": {
+      "size": "lg",
+      "color": "primary",
+      "variant": "solid"
+    }
+  },
+  "accordion": {
+    "slots": {
+      "label": "text-(length:--bb-type-title-size) leading-(--bb-type-title-lh) font-(--bb-type-title-weight) tracking-(--bb-type-title-tracking) text-highlighted",
+      "body": "text-(length:--bb-type-body-size) leading-(--bb-type-body-lh) font-(--bb-type-body-weight) tracking-(--bb-type-body-tracking) text-toned"
+    }
+  },
+  "stepper": {
+    "slots": {
+      "trigger": "bg-accent-soft text-accent ring-0",
+      "separator": "bg-accented"
+    },
+    "variants": {
+      "size": {
+        "md": {
+          "title": "text-(length:--bb-type-title-size) leading-(--bb-type-title-lh) font-(--bb-type-title-weight) tracking-(--bb-type-title-tracking) text-highlighted",
+          "description": "text-(length:--bb-type-body-size) leading-(--bb-type-body-lh) font-(--bb-type-body-weight) tracking-(--bb-type-body-tracking) text-toned"
+        },
+        "lg": {
+          "title": "text-(length:--bb-type-title-size) leading-(--bb-type-title-lh) font-(--bb-type-title-weight) tracking-(--bb-type-title-tracking) text-highlighted",
+          "description": "text-(length:--bb-type-body-size) leading-(--bb-type-body-lh) font-(--bb-type-body-weight) tracking-(--bb-type-body-tracking) text-toned",
+          "wrapper": "mt-4"
+        }
+      },
+      "orientation": {
+        "horizontal": {
+          "description": "max-w-[320px] mx-auto"
+        }
+      }
+    },
+    "defaultVariants": {
+      "size": "lg"
+    }
+  },
+  "badge": {
+    "defaultVariants": {
+      "size": "md",
+      "color": "primary",
+      "variant": "soft"
+    }
+  },
+  "input": {
+    "defaultVariants": {
+      "size": "lg",
+      "color": "primary",
+      "variant": "outline"
+    }
+  },
+  "tabs": {
+    "defaultVariants": {
+      "size": "md",
+      "color": "primary",
+      "variant": "link"
+    }
+  },
+  "card": {
+    "defaultVariants": {
+      "variant": "soft"
+    }
+  }
+}
+
+/** Nuxt UI `ui` prop에 넣는 타이포 클래스(tailwind-merge가 기본 text-sm 등을 올바르게 대체). 예: :ui="{ title: type.title }" */
+export const type = {
+  "display": "text-(length:--bb-type-display-size) leading-(--bb-type-display-lh) font-(--bb-type-display-weight) tracking-(--bb-type-display-tracking)",
+  "h1": "text-(length:--bb-type-h1-size) leading-(--bb-type-h1-lh) font-(--bb-type-h1-weight) tracking-(--bb-type-h1-tracking)",
+  "h2": "text-(length:--bb-type-h2-size) leading-(--bb-type-h2-lh) font-(--bb-type-h2-weight) tracking-(--bb-type-h2-tracking)",
+  "h3": "text-(length:--bb-type-h3-size) leading-(--bb-type-h3-lh) font-(--bb-type-h3-weight) tracking-(--bb-type-h3-tracking)",
+  "title": "text-(length:--bb-type-title-size) leading-(--bb-type-title-lh) font-(--bb-type-title-weight) tracking-(--bb-type-title-tracking)",
+  "lead": "text-(length:--bb-type-lead-size) leading-(--bb-type-lead-lh) font-(--bb-type-lead-weight) tracking-(--bb-type-lead-tracking)",
+  "body": "text-(length:--bb-type-body-size) leading-(--bb-type-body-lh) font-(--bb-type-body-weight) tracking-(--bb-type-body-tracking)",
+  "small": "text-(length:--bb-type-small-size) leading-(--bb-type-small-lh) font-(--bb-type-small-weight) tracking-(--bb-type-small-tracking)",
+  "caption": "text-(length:--bb-type-caption-size) leading-(--bb-type-caption-lh) font-(--bb-type-caption-weight) tracking-(--bb-type-caption-tracking)",
+  "eyebrow": "text-(length:--bb-type-eyebrow-size) leading-(--bb-type-eyebrow-lh) font-(--bb-type-eyebrow-weight) tracking-(--bb-type-eyebrow-tracking)",
+  "hero": "text-(length:--bb-type-hero-size) leading-(--bb-type-hero-lh) font-(--bb-type-hero-weight) tracking-(--bb-type-hero-tracking)",
+  "statement": "text-(length:--bb-type-statement-size) leading-(--bb-type-statement-lh) font-(--bb-type-statement-weight) tracking-(--bb-type-statement-tracking)",
+  "logoLabel": "text-(length:--bb-type-logoLabel-size) leading-(--bb-type-logoLabel-lh) font-(--bb-type-logoLabel-weight) tracking-(--bb-type-logoLabel-tracking)",
+  "compact": "text-(length:--bb-type-compact-size) leading-(--bb-type-compact-lh) font-(--bb-type-compact-weight) tracking-(--bb-type-compact-tracking)",
+  "compactLabel": "text-(length:--bb-type-compactLabel-size) leading-(--bb-type-compactLabel-lh) font-(--bb-type-compactLabel-weight) tracking-(--bb-type-compactLabel-tracking)",
+  "micro": "text-(length:--bb-type-micro-size) leading-(--bb-type-micro-lh) font-(--bb-type-micro-weight) tracking-(--bb-type-micro-tracking)",
+  "microLabel": "text-(length:--bb-type-microLabel-size) leading-(--bb-type-microLabel-lh) font-(--bb-type-microLabel-weight) tracking-(--bb-type-microLabel-tracking)"
+} as const
