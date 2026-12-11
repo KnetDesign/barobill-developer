@@ -1,5 +1,10 @@
 # CHANGELOG
 
+## v0.4.0 — 2026-12-11 · 공통 라이브러리 정리
+- Figma Nuxt UI x Barobill: 변수 컬렉션 `7 - Barobill`(20개, Light/Dark) 추가, Primary Barobill 알파 계열 색 오류 수정, 텍스트 스타일 `Barobill/*` 17개, `🔵 Barobill` 페이지에 Bb 컴포넌트 8종 등록
+- `tokens.json` Figma 매핑을 실제 라이브러리 변수 ID·텍스트 스타일 이름으로 교체, 스냅샷 `design-tokens/figma-library.json` 추가
+- 작업 규칙: `sync-library` 스킬(매 작업 최신 라이브러리 확인 · 공통/예외 구분), `docs/EXCEPTIONS.md`
+
 ## v0.3.3 — 2026-12-10
 - 시안 뷰어 v7: 시안이 페이지 스크롤로 끝까지 이어짐(라이브 시안도 전체 높이), 왼쪽 메뉴·오른쪽 목록 고정
 - 편집 모드: 시안·재료 삭제/복원, 제목·설명·재료명·컨셉 문구 수정, 시안 목록 드래그 순서 변경(공유 저장 + 브라우저 저장)

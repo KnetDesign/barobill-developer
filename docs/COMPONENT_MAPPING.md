@@ -25,12 +25,12 @@
 | `text-inverted` | `--ui-text-inverted` | white | gray 900 | `--ui-text-inverted` | 〃 |
 | `bg-default` / `bg-muted` / `bg-elevated` / `bg-accented` / `bg-inverted` | `--ui-bg*` | white / gray 50 / gray 100 / gray 200 / gray 900 | gray 900 / 800 / 800 / 700 / white | `--ui-bg*` | 〃 |
 | `border-default` / `border-muted` / `border-accented` | `--ui-border*` | gray 200 / 200 / 300 | gray 800 / 700 / 700 | `--ui-border*` | 〃 |
-| `text-accent` | `--bb-accent` | brand 600 #2354DB | brand 300 | **없음 → 추가 필요** `Barobill/accent` | 확정(접근성: 흰 배경 위 링크·눈썹 글자 대비 4.5:1 확보용) |
-| `bg-accent-soft` | `--bb-accent-soft` | brand 50 | #132045 | **추가 필요** `Barobill/accent-soft` | 확정 |
-| `border-accent-line` | `--bb-accent-line` | brand 300 | brand 700 | **추가 필요** `Barobill/accent-line` | 확정 |
-| `bg-brand-surface` | `--bb-surface-brand` | gray 900 #101828 | gray 950 | **추가 필요** `Barobill/surface-brand` | 확정 |
-| `bg-brand-surface-raised` | `--bb-surface-brand-raised` | gray 800 | gray 900 | **추가 필요** `Barobill/surface-brand-raised` | 확정 |
-| (focus ring) | `--bb-focus-ring` | brand 500 | brand 400 | **추가 필요** | 확정 |
+| `text-accent` | `--bb-accent` | brand 600 #2354DB | brand 300 | `7 - Barobill/color/accent` ✓ | 확정(접근성: 흰 배경 위 링크·눈썹 글자 대비 4.5:1 확보용) |
+| `bg-accent-soft` | `--bb-accent-soft` | brand 50 | #132045 | `7 - Barobill/color/accent-soft` ✓ | 확정 |
+| `border-accent-line` | `--bb-accent-line` | brand 300 | brand 700 | `7 - Barobill/color/accent-line` ✓ | 확정 |
+| `bg-brand-surface` | `--bb-surface-brand` | gray 900 #101828 | gray 950 | `7 - Barobill/color/surface-brand` ✓ | 확정 |
+| `bg-brand-surface-raised` | `--bb-surface-brand-raised` | gray 800 | gray 900 | `7 - Barobill/color/surface-brand-raised` ✓ | 확정 |
+| (focus ring) | `--bb-focus-ring` | brand 500 | brand 400 | `7 - Barobill/color/focus-ring` ✓ | 확정 |
 
 - Primary 팔레트 50~950은 라이브러리 `1-Primary / Barobill` 모드와 같은 값이어야 한다(500 = #2962FF). **검증된 사실:** 라이브러리 Barobill 모드의 `alpha/400-*`, `alpha/500-*` 계열이 아직 Nuxt 기본 초록색으로 남아 있다 → 라이브러리 수정 필요.
 - Neutral은 Tailwind **gray** = 라이브러리 `2-Neutral / Gray` 모드.
@@ -42,23 +42,23 @@
 | 기본 라운드 `--ui-radius` | 6px | `6-Radius` 컬렉션 **6px 모드** | 확정(v0.5) |
 | 카드 라운드 | rounded-2xl(16px) | `Rounded/rounded-2xl` | 제안 — 토스페이먼츠 레퍼런스 기준, 화면설계 지정 없음 |
 | 간격 | Tailwind 4px 단위 | `Spacing` 그대로 | 라이브러리 그대로 |
-| 콘텐츠 폭 `bb-container` | 1440에서 1216 · 넓을 때 최대 1376 · 좌우 여백 20 / 32(md) / 112(1440) | **추가 필요** `Layout/*` | 확정(화면설계 기준) |
-| 섹션 상하 `bb-section` | 64 / 96(md) / 120(lg) · 촘촘한 섹션 64 / 96 | **추가 필요** | 확정 |
-| 그리드 | 12단 · gap 32 | 추가 필요 | 확정 |
+| 콘텐츠 폭 `bb-container` | 1440에서 1216 · 넓을 때 최대 1376 · 좌우 여백 20 / 32(md) / 112(1440) | `7 - Barobill/layout/*` ✓ | 확정(화면설계 기준) |
+| 섹션 상하 `bb-section` | 64 / 96(md) / 120(lg) · 촘촘한 섹션 64 / 96 | `layout/section-y-*` ✓ | 확정 |
+| 그리드 | 12단 · gap 32 | `layout/grid-gap` ✓ | 확정 |
 | 헤더 높이 | 64 | `--ui-header-height` | 확정 |
 
 ### 2-3. 타이포 (Pretendard)
 | 코드 클래스 | 모바일 | md | lg | 굵기 | 라이브러리 |
 |---|---|---|---|---|---|
-| `text-display` | 28/36 | 32/40 | 48/60 | 700 | `4-Font` 사이즈 조합 → **텍스트 스타일 `Bb/Display` 추가 필요** |
-| `text-h1` | 28/36 | 30/40 | 40/52 | 700 | `Bb/H1` |
-| `text-h2` | 28/36 | — | 32/40 | 700 | `Bb/H2` |
-| `text-h3` | 18/26 | — | 22/32 | 700 | `Bb/H3` |
-| `text-title` | 18/28 | | | 700 | `Bb/Title` |
-| `text-body` | 16/24 | | | 400 | `Bb/Body` |
-| `text-small` | 14/20 | | | 400 | `Bb/Small` |
-| `text-caption` | 12/16 | | | 400 | `Bb/Caption` |
-| `text-eyebrow` | 14/24 | | | 600 | `Bb/Eyebrow` |
+| `text-display` | 28/36 | 32/40 | 48/60 | 700 | `4-Font` 사이즈 조합 → `Barobill/Display/Mobile·Tablet·Desktop` ✓ |
+| `text-h1` | 28/36 | 30/40 | 40/52 | 700 | `Barobill/H1` ✓ |
+| `text-h2` | 28/36 | — | 32/40 | 700 | `Barobill/H2` ✓ |
+| `text-h3` | 18/26 | — | 22/32 | 700 | `Barobill/H3` ✓ |
+| `text-title` | 18/28 | | | 700 | `Barobill/Title` ✓ |
+| `text-body` | 16/24 | | | 400 | `Barobill/Body` ✓ |
+| `text-small` | 14/20 | | | 400 | `Barobill/Small` ✓ |
+| `text-caption` | 12/16 | | | 400 | `Barobill/Caption` ✓ |
+| `text-eyebrow` | 14/24 | | | 600 | `Barobill/Eyebrow` ✓ |
 
 - Nuxt UI `ui` prop 안에서는 커스텀 유틸 대신 `~/ui.generated`의 `type.*`(임의값 클래스)을 쓴다. tailwind-merge가 `text-h1`을 색상 클래스로 오인해 지우기 때문(검증된 사실).
 
@@ -102,13 +102,14 @@
 | `DocsShell` | Docs/Shell | UPage · UNavigationMenu · UTabs | — | 문서 2종 |
 | `ConfirmTag` | (검토 전용, 운영 제외) | UTooltip | — | `?clean=1`이면 숨김 |
 
-## 6. 라이브러리에 필요한 작업 (디자인팀)
+## 6. 라이브러리 작업 현황 (2026-12-11 반영)
 
-1. **Barobill 확장 변수 추가**: accent · accent-soft · accent-line · surface-brand · surface-brand-raised · focus (Light/Dark 2모드, Code syntax WEB = 위 CSS 변수명).
-2. `1-Primary / Barobill` 알파 계열 초록색 버그 수정.
-3. 텍스트 스타일 `Bb/Display ~ Bb/Eyebrow` 9종(반응형 3단계) 추가.
-4. 기본 variant 맞추기: Button lg · Badge md soft · Input lg · Tabs link · Stepper lg.
-5. `🔵 Barobill` 페이지에 Bb/* 컴포넌트 등록(현재 비어 있음).
+1. ✓ Barobill 확장 변수 `7 - Barobill` 20개(color 6 · graphic 2 · layout 10 · radius 2), Light/Dark, 스코프·Code syntax 지정.
+2. ✓ `1-Primary / Barobill` 알파 계열 초록색 → 브랜드 블루(400 #6D94FF · 500 #2962FF)로 수정.
+3. ✓ 텍스트 스타일 `Barobill/*` 17개(10종, 반응형 단계별) — Pretendard, `font-family` 변수 바인딩.
+4. ✓ `🔵 Barobill` 페이지에 Bb 컴포넌트 8종: SectionHeader · IconCard · LinkCard · ImageBox · FaqItem · MethodBadge(Badge 인스턴스) · Chip(Badge 인스턴스) · CodePanel(3-Tokens Dark 모드 예시). 노드·키는 `design-tokens/figma-library.json`.
+5. 남은 것: 라이브러리 **게시(Publish)** — 사용자. 기본 variant 맞추기(Button lg · Badge md soft · Input lg)는 라이브러리 원본을 바꾸는 공통 변경이라 디자인팀 확인 후. `2 - Neutral` 기본 모드(Neutral)·`6 - Radius` 기본 모드(4px)는 코드(Gray·6px)와 달라 시안 파일에서 모드 지정으로 맞춘다.
+6. 다음 후보: Bb/StartSection · Bb/FeatureSplit · Sub/Hero · GNB(로그인/비로그인 상태).
 
 ## 7. Code Connect
 Figma 계정은 Code Connect 사용 조건 충족(2026-11-27 확인). Vue/Nuxt 공식 지원 범위는 **미확인** → 그 전까지 이 문서 + Figma 변수 Code syntax로 대체.

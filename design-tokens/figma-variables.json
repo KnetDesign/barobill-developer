@@ -296,7 +296,7 @@
       ],
       "variables": [
         {
-          "name": "Color/Primary",
+          "name": "3 - Tokens/--ui-primary",
           "token": "semantic.color.primary",
           "type": "COLOR",
           "values": {
@@ -313,7 +313,7 @@
           "description": "주 행동(CTA)·강조 채움"
         },
         {
-          "name": "Color/Text/Dimmed",
+          "name": "3 - Tokens/--ui-text-dimmed",
           "token": "semantic.color.text.dimmed",
           "type": "COLOR",
           "values": {
@@ -330,7 +330,7 @@
           "description": "가장 약한 글자"
         },
         {
-          "name": "Color/Text/Muted",
+          "name": "3 - Tokens/--ui-text-muted",
           "token": "semantic.color.text.muted",
           "type": "COLOR",
           "values": {
@@ -347,7 +347,7 @@
           "description": "보조 글자·캡션"
         },
         {
-          "name": "Color/Text/Toned",
+          "name": "3 - Tokens/--ui-text-toned",
           "token": "semantic.color.text.toned",
           "type": "COLOR",
           "values": {
@@ -364,7 +364,7 @@
           "description": "본문 설명"
         },
         {
-          "name": "Color/Text/Default",
+          "name": "3 - Tokens/--ui-text",
           "token": "semantic.color.text.default",
           "type": "COLOR",
           "values": {
@@ -381,7 +381,7 @@
           "description": "기본 글자"
         },
         {
-          "name": "Color/Text/Highlighted",
+          "name": "3 - Tokens/--ui-text-highlighted",
           "token": "semantic.color.text.highlighted",
           "type": "COLOR",
           "values": {
@@ -398,7 +398,7 @@
           "description": "제목·강조 글자"
         },
         {
-          "name": "Color/Text/Inverted",
+          "name": "3 - Tokens/--ui-text-inverted",
           "token": "semantic.color.text.inverted",
           "type": "COLOR",
           "values": {
@@ -415,7 +415,7 @@
           "description": "반전 면 위 글자"
         },
         {
-          "name": "Color/Text/Accent",
+          "name": "7 - Barobill/color/accent",
           "token": "semantic.color.text.accent",
           "type": "COLOR",
           "values": {
@@ -432,7 +432,7 @@
           "description": "브랜드 글자·링크·눈썹·아이콘"
         },
         {
-          "name": "Color/Background/Default",
+          "name": "3 - Tokens/--ui-bg",
           "token": "semantic.color.bg.default",
           "type": "COLOR",
           "values": {
@@ -449,7 +449,7 @@
           "description": "페이지 배경"
         },
         {
-          "name": "Color/Background/Muted",
+          "name": "3 - Tokens/--ui-bg-muted",
           "token": "semantic.color.bg.muted",
           "type": "COLOR",
           "values": {
@@ -466,7 +466,7 @@
           "description": "연한 면(섹션 구분)"
         },
         {
-          "name": "Color/Background/Elevated",
+          "name": "3 - Tokens/--ui-bg-elevated",
           "token": "semantic.color.bg.elevated",
           "type": "COLOR",
           "values": {
@@ -483,7 +483,7 @@
           "description": "떠 있는 면·칩"
         },
         {
-          "name": "Color/Background/Accented",
+          "name": "3 - Tokens/--ui-bg-accented",
           "token": "semantic.color.bg.accented",
           "type": "COLOR",
           "values": {
@@ -500,7 +500,7 @@
           "description": "더 진한 면"
         },
         {
-          "name": "Color/Background/Inverted",
+          "name": "3 - Tokens/--ui-bg-inverted",
           "token": "semantic.color.bg.inverted",
           "type": "COLOR",
           "values": {
@@ -517,7 +517,7 @@
           "description": "반전 면"
         },
         {
-          "name": "Color/Background/Accent Soft",
+          "name": "7 - Barobill/color/accent-soft",
           "token": "semantic.color.bg.accentSoft",
           "type": "COLOR",
           "values": {
@@ -534,7 +534,7 @@
           "description": "브랜드 연한 면(아이콘 배경 등)"
         },
         {
-          "name": "Color/Surface/Brand Dark",
+          "name": "7 - Barobill/color/surface-brand",
           "token": "semantic.color.bg.brandSurface",
           "type": "COLOR",
           "values": {
@@ -551,7 +551,7 @@
           "description": "브랜드 다크 섹션 면(히어로·02-1·하단 CTA). 사이트 다크모드와 별개로 라이트에서도 어두움"
         },
         {
-          "name": "Color/Surface/Brand Dark Raised",
+          "name": "7 - Barobill/color/surface-brand-raised",
           "token": "semantic.color.bg.brandSurfaceRaised",
           "type": "COLOR",
           "values": {
@@ -568,7 +568,7 @@
           "description": "브랜드 다크 섹션 안의 패널"
         },
         {
-          "name": "Color/Border/Default",
+          "name": "3 - Tokens/--ui-border",
           "token": "semantic.color.border.default",
           "type": "COLOR",
           "values": {
@@ -585,7 +585,7 @@
           "description": "기본 테두리·구분선"
         },
         {
-          "name": "Color/Border/Muted",
+          "name": "3 - Tokens/--ui-border-muted",
           "token": "semantic.color.border.muted",
           "type": "COLOR",
           "values": {
@@ -602,7 +602,7 @@
           "description": "약한 구분선"
         },
         {
-          "name": "Color/Border/Accented",
+          "name": "3 - Tokens/--ui-border-accented",
           "token": "semantic.color.border.accented",
           "type": "COLOR",
           "values": {
@@ -619,7 +619,7 @@
           "description": "강한 테두리·hover"
         },
         {
-          "name": "Color/Border/Inverted",
+          "name": "3 - Tokens/--ui-border-inverted",
           "token": "semantic.color.border.inverted",
           "type": "COLOR",
           "values": {
@@ -636,7 +636,7 @@
           "description": "반전 테두리"
         },
         {
-          "name": "Color/Border/Accent",
+          "name": "7 - Barobill/color/accent-line",
           "token": "semantic.color.border.accent",
           "type": "COLOR",
           "values": {
@@ -653,7 +653,7 @@
           "description": "브랜드 테두리(hover·선택)"
         },
         {
-          "name": "Component/Focus Ring",
+          "name": "7 - Barobill/color/focus-ring",
           "token": "component.focusRing",
           "type": "COLOR",
           "values": {
