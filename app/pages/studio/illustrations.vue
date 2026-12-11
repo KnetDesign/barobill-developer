@@ -25,10 +25,10 @@ const items: { id: string, name: string, where: string, ref?: string, comp: Comp
   <div class="bb-container py-12">
     <p class="type-eyebrow text-accent">IMAGE BOX ILLUSTRATIONS</p>
     <h1 class="type-h1 mt-3 text-highlighted">상품/이미지 박스 일러스트</h1>
-    <p class="type-body mt-3 max-w-[720px] text-toned">화면설계서 예시 B(백엔드 패널 뒤 + 문서 앞)와 메인 02 카드의 시각 언어를 하나로 맞춘 세트입니다. 회색조 + Primary 1색, 예시 데이터로 실제 화면처럼 채움. 다크모드·브랜드 다크 면에서도 그림은 늘 밝은 톤으로 보입니다.</p>
+    <p class="type-body mt-3 max-w-[720px] text-toned">화면설계서 예시 B(백엔드 패널 뒤 + 문서 앞)와 메인 02 카드의 시각 언어를 하나로 맞춘 세트입니다. 메인 02 카드처럼 평면 · 1px 선 · 여백 위주로 정리했고, 회색조 + Primary 1색에 가상 예시 데이터로 화면을 채웠습니다. 그림 자체 바탕은 없고 박스 바탕을 그대로 씁니다.</p>
     <ul class="mt-10 grid gap-8 md:grid-cols-2">
       <li v-for="it in items" :id="it.id" :key="it.id" :data-illust="it.id">
-        <div class="overflow-hidden rounded-2xl" :class="it.surface === 'brand' ? 'bb-surface-dark bg-brand-surface-raised' : 'bg-elevated'">
+        <div class="overflow-hidden rounded-2xl" :class="it.surface === 'brand' ? 'bb-surface-dark bg-brand-surface-raised' : 'bg-muted'">
           <div class="aspect-[16/10]"><component :is="it.comp" /></div>
         </div>
         <p class="type-small mt-3 font-semibold text-highlighted">{{ it.where }}</p>
