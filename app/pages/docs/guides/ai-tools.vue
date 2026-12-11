@@ -4,10 +4,11 @@ definePageMeta({ footer: false })
 useSeoMeta({ title: 'AI 에이전트 연결 (문서 MCP) · API 개발 문서', description: '문서 MCP를 연결하면 AI 에이전트가 바로빌 API 개발 문서를 직접 읽고, 연동 코드를 쓰는 일을 돕습니다.' })
 const toc = [{ id: 'scope', label: '하는 일과 하지 않는 일' }, { id: 'connect', label: '연결하기' }, { id: 'verify', label: '연결됐는지 확인하기' }, { id: 'other', label: '다른 방법' }]
 const tools = ['도구 1', '도구 2', '도구 3'].map(label => ({ label, slot: 'tool' as const }))
+import { guideLink } from '~/data/docs'
 </script>
 
 <template>
-  <DocsShell :crumb="['가이드', '연동하기', 'AI 에이전트 연결']" :toc="toc" :prev="{ label: '테스트 환경', to: '/docs/guides/test' }" :next="{ label: '오류코드 원인과 조치', to: '/docs/guides/errors' }">
+  <DocsShell :crumb="['가이드', 'AI 에이전트 연결']" :toc="toc" :prev="guideLink('ai-tools', -1)" :next="guideLink('ai-tools', 1)">
     <h1>AI 에이전트 연결 (문서 MCP)</h1>
     <p class="lead">문서 MCP를 연결하면 AI 에이전트가 바로빌 API 개발 문서를 직접 읽고, 연동 코드를 쓰는 일을 돕습니다. 문서 MCP는 API를 호출하지 않습니다.<ConfirmTag label="문구 (제안)" /></p>
 
@@ -20,7 +21,7 @@ const tools = ['도구 1', '도구 2', '도구 3'].map(label => ({ label, slot: 
     <h2 id="connect">연결하기</h2>
     <UTabs :items="tools" class="mt-5" variant="link">
       <template #tool>
-        <div class="rounded-xl bg-inverted p-5 font-mono text-[13px] leading-6 text-inverted">
+        <div class="rounded-xl bg-neutral-900 p-5 font-mono text-[13px] leading-6 text-neutral-300 dark:ring-1 dark:ring-white/10">
           <p class="opacity-60">// 연결 설정 예시 자리 — 지원 도구별 설정 파일 위치와 형식</p>
           <p class="opacity-60">// MCP 서버 주소: 확인 필요</p>
         </div>

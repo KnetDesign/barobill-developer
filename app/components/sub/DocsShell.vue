@@ -100,7 +100,8 @@ function onArticleClick(e: MouseEvent) {
           <UBreadcrumb :items="crumb.map(label => ({ label }))" />
           <article class="docs-prose mt-6" @click="onArticleClick"><slot /></article>
           <div v-if="prev || next" class="mt-14 grid gap-3 border-t border-default pt-8 sm:grid-cols-2">
-            <component :is="prev ? 'NuxtLink' : 'div'" :to="prev?.to" class="rounded-xl p-5 ring ring-default" :class="prev ? 'hover:ring-accented' : 'opacity-50'"><p class="type-caption text-muted">← 이전</p><p class="type-body mt-1 font-semibold text-highlighted">{{ prev?.label ?? '없음' }}</p></component>
+            <NuxtLink v-if="prev" :to="prev.to" class="rounded-xl p-5 ring ring-default hover:ring-accented"><p class="type-caption text-muted">← 이전</p><p class="type-body mt-1 font-semibold text-highlighted">{{ prev.label }}</p></NuxtLink>
+            <div v-else class="max-sm:hidden" aria-hidden="true" />
             <NuxtLink v-if="next" :to="next.to" class="rounded-xl p-5 text-right ring ring-default hover:ring-accented"><p class="type-caption text-muted">다음 →</p><p class="type-body mt-1 font-semibold text-highlighted">{{ next.label }}</p></NuxtLink>
           </div>
           <div v-if="cta" class="mt-8 flex flex-col gap-4 rounded-2xl bg-muted p-6 sm:flex-row sm:items-center sm:justify-between">
