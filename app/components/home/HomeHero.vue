@@ -5,11 +5,11 @@ import { hero } from '~/data/home'
 
 <template>
   <section aria-labelledby="hero-title" data-section="hero">
-    <div class="bg-brand-surface bb-surface-dark">
+    <div class="bg-brand-surface bb-surface-dark pt-16" data-header-solid-after>
       <div class="bb-container grid items-center gap-12 py-16 lg:min-h-[576px] lg:grid-cols-2 lg:gap-8 lg:py-20">
         <div>
           <UBadge :label="hero.eyebrow" color="neutral" variant="outline" size="lg" class="rounded-full" />
-          <h1 id="hero-title" class="type-display mt-6 text-highlighted">
+          <h1 id="hero-title" class="type-hero mt-6 text-highlighted">
             {{ hero.title[0] }}<br>{{ hero.title[1] }}
           </h1>
           <p class="type-lead mt-6 max-w-[560px] text-toned">

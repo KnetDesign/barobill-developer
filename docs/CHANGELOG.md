@@ -1,5 +1,10 @@
 # CHANGELOG
 
+## v0.5.4 — 2026-12-11
+- 사용자 결정 반영: 메인 히어로 제목 58/75(type-hero: 모바일 28/36 · sm 32/40 · md 48/60 · lg 58/75), FAQ 아이콘 chevron 통일(BbFaqSection icon prop 삭제), 비용 비교 막대 가로형(Figma 시안 PC·모바일 변경, 코드는 기존 가로형 유지).
+- 메인 헤더: 히어로(다크 면) 위에서는 투명, 히어로가 헤더 아래로 지나가면 흰 헤더로 0.3초 전환(`data-header-solid-after` 기준). Light/Dark · 1440/390 확인.
+- Figma 시안: 로컬 카드형 아코디언 85개 → 라이브러리 Bb/FaqItem 교체.
+
 ## v0.5.3 — 2026-12-11
 - BbFaqSection: FAQ 답의 정의 목록(defs, 항목별 하위 목록)·글머리 목록(list)·덧붙임(note) 렌더링. 계좌·문자·카카오 FAQ 4건 전체 답 노출. Light/Dark 확인.
 - Figma 시안: 메인 모바일 390(「00 메인 · Mobile 390 · Light」) 신규 — 메인 기준 26:2. Light-2(183:22099)는 컨셉 탐색용으로 기준에서 제외.

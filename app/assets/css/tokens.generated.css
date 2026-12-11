@@ -189,8 +189,8 @@
   --bb-type-eyebrow-lh: 24px;
   --bb-type-eyebrow-weight: 600;
   --bb-type-eyebrow-tracking: 0em;
-  --bb-type-hero-size: 58px;
-  --bb-type-hero-lh: 75px;
+  --bb-type-hero-size: 28px;
+  --bb-type-hero-lh: 36px;
   --bb-type-hero-weight: 700;
   --bb-type-hero-tracking: -0.0165em;
   --bb-type-statement-size: 45px;
@@ -224,6 +224,8 @@
     --bb-type-display-lh: 40px;
     --bb-type-h1-size: 30px;
     --bb-type-h1-lh: 40px;
+    --bb-type-hero-size: 32px;
+    --bb-type-hero-lh: 40px;
   }
 }
 @media (min-width: 768px) {
@@ -238,6 +240,8 @@
     --bb-type-h2-lh: 40px;
     --bb-type-lead-size: 18px;
     --bb-type-lead-lh: 28px;
+    --bb-type-hero-size: 48px;
+    --bb-type-hero-lh: 60px;
   }
 }
 @media (min-width: 1024px) {
@@ -246,6 +250,8 @@
     --bb-section-y-compact: 96px;
     --bb-type-h3-size: 22px;
     --bb-type-h3-lh: 32px;
+    --bb-type-hero-size: 58px;
+    --bb-type-hero-lh: 75px;
   }
 }
 @media (min-width: 1440px) {

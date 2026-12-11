@@ -2,11 +2,12 @@
 /**
  * FAQ 섹션(공통) — 메인 05 · 상품 06 · 서브 페이지가 같이 쓴다. 왼쪽 4열 머리말 / 오른쪽 8열 UAccordion(카드형).
  * 답 = content(첫 문장) + 선택 defs(정의 목록·항목별 하위 목록) · list(글머리 목록) · note(덧붙임). 화면설계서 .a 구조.
+ * 아이콘은 chevron 하나로 통일(사용자 결정 2026-12-11).
  * 첫 질문만 펼침 · 한 번에 하나 · 접혀도 답은 DOM 유지(GEO). 답이 없는 질문은 '답변 확정 전' + 확인 태그.
  */
 import type { FaqItem } from '~/data/products/types'
 
-withDefaults(defineProps<{ id?: string, eyebrow?: string, title?: string | string[], items: (Omit<FaqItem, 'content'> & { content?: string })[], link?: { label: string, to: string }, icon?: string, tone?: 'default' | 'muted' }>(), { id: 'faq-title', title: '자주 묻는 질문', tone: 'muted' })
+withDefaults(defineProps<{ id?: string, eyebrow?: string, title?: string | string[], items: (Omit<FaqItem, 'content'> & { content?: string })[], link?: { label: string, to: string }, tone?: 'default' | 'muted' }>(), { id: 'faq-title', title: '자주 묻는 질문', tone: 'muted' })
 </script>
 
 <template>
@@ -19,10 +20,9 @@ withDefaults(defineProps<{ id?: string, eyebrow?: string, title?: string | strin
       <UAccordion
         :items="items.map(i => ({ ...i, content: i.content ?? '' }))"
         default-value="0"
-        :trailing-icon="icon"
         :unmount-on-hide="false"
         class="lg:col-span-8"
-        :ui="{ root: 'flex flex-col gap-3', item: `rounded-xl px-6 border-0 ${tone === 'muted' ? 'bg-default' : 'bg-muted'}`, trigger: 'py-5', body: 'pb-6', trailingIcon: icon === 'i-lucide-plus' ? 'group-data-[state=open]:rotate-45 text-muted' : 'text-muted' }"
+        :ui="{ root: 'flex flex-col gap-3', item: `rounded-xl px-6 border-0 ${tone === 'muted' ? 'bg-default' : 'bg-muted'}`, trigger: 'py-5', body: 'pb-6', trailingIcon: 'text-muted' }"
       >
         <template #body="{ item }">
           <div v-if="item.content" class="space-y-3 type-body text-toned">

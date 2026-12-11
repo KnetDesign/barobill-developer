@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { onKeyStroke, useWindowScroll } from '@vueuse/core'
+import { onKeyStroke, useWindowScroll, useWindowSize } from '@vueuse/core'
 import { productGroups, solutionGroups, supportItems, contact } from '~/utils/site'
 
 const props = defineProps<{ transparent?: boolean }>()
@@ -67,14 +67,22 @@ const accOpen = ref(false)
 const openGroups = ref<Record<string, boolean>>({})
 function toggleGroup(k: string) { openGroups.value[k] = !openGroups.value[k] }
 
-/* 스크롤 시 헤더 경계선 */
+/* 투명 헤더: 페이지의 [data-header-solid-after] 영역(메인 히어로 다크 면)이 헤더 아래로 지나가면 흰 헤더로 전환.
+   표시 영역이 없으면 조금만 내려도 전환(기존 동작). 사용자 결정 2026-12-11 */
 const { y } = useWindowScroll()
-const solid = computed(() => !props.transparent || y.value > 8 || megaOpen.value)
+const { height: winH } = useWindowSize()
+const solidAfter = ref(8)
+function measure() {
+  const el = import.meta.client ? document.querySelector<HTMLElement>('[data-header-solid-after]') : null
+  solidAfter.value = el ? Math.max(8, el.getBoundingClientRect().bottom + window.scrollY - 64) : 8
+}
+onMounted(() => { measure(); watch([winH, () => route.fullPath], () => nextTick(measure)) })
+const solid = computed(() => !props.transparent || y.value >= solidAfter.value || megaOpen.value)
 </script>
 
 <template>
   <header
-    class="sticky top-0 z-50 transition-colors duration-200"
+    class="sticky top-0 z-50 transition-[background-color,border-color,backdrop-filter] duration-300 ease-out"
     :class="solid ? 'bg-default/95 backdrop-blur supports-[backdrop-filter]:bg-default/85 border-b border-default' : 'bg-transparent border-b border-transparent'"
   >
     <div class="mx-auto flex h-16 max-w-[1440px] items-center gap-[22px] px-4 sm:px-6 lg:px-8 min-[1440px]:max-w-[calc(1376px+64px)]">
