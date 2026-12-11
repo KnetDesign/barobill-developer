@@ -71,7 +71,7 @@
 | **테마 기본값으로 흡수** | UStepper(size lg, 아이콘 원 accent-soft, 선 accented, 설명 최대폭 320) · UButton(lg/primary/solid) · UBadge(md/primary/soft) · UInput(lg) · UTabs(md/link) · Card/PageCard(soft) | tokens.json `componentDefaults` · `uiTheme`. 라이브러리 컴포넌트의 **기본 variant를 같은 값으로 맞춰야 함** |
 | **덮어쓰기 남음(20곳)** | 아래 4장 | |
 
-자주 쓰는 Button 조합(집계 상위): `size=xl`(히어로·CTA 주버튼) ×12 · `link/neutral`(텍스트 링크 →) ×10 · `outline/neutral`(보조 버튼) ×7 · `size=lg` ×5.
+자주 쓰는 Button 조합(집계 상위): `size=xl`(히어로·CTA 주버튼) ×12 · `link/neutral`(텍스트 링크 →) ×10 · `secondary`(보조 버튼, 흰 면 Solid → **ButtonSecondary · Variant=Solid**) ×6 · `outline/neutral` ×1 · `size=lg` ×5.
 
 ## 4. 남은 덮어쓰기와 처리안
 

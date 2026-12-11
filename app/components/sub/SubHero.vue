@@ -26,7 +26,7 @@ defineProps<{
           <p v-if="description" class="type-lead mt-5 max-w-[580px] text-toned">{{ description }}</p>
           <div v-if="primary || secondary" class="mt-8 flex flex-wrap gap-3">
             <UButton v-if="primary" :to="primary.to" :label="primary.label" size="xl" />
-            <UButton v-if="secondary" :to="secondary.to" :label="secondary.label" size="xl" color="neutral" variant="soft" />
+            <UButton v-if="secondary" :to="secondary.to" :label="secondary.label" size="xl" color="secondary" />
           </div>
           <slot />
         </div>

@@ -43,11 +43,18 @@
   --color-brand-surface: var(--bb-surface-brand);
   --color-brand-surface-raised: var(--bb-surface-brand-raised);
   --color-focus: var(--bb-focus-ring);
+  --color-secondary-foreground: var(--bb-secondary-foreground);
+  --color-secondary-hover: var(--bb-secondary-hover);
+  --color-secondary-line: var(--bb-secondary-line);
 }
 
 /* Semantic · Component — Light */
 :root, .light {
   --ui-primary: var(--color-brand-500);
+  --ui-secondary: var(--color-white);
+  --bb-secondary-foreground: var(--color-neutral-900);
+  --bb-secondary-hover: var(--color-neutral-100);
+  --bb-secondary-line: var(--color-neutral-300);
   --ui-text-dimmed: var(--color-neutral-400);
   --ui-text-muted: var(--color-neutral-500);
   --ui-text-toned: var(--color-neutral-600);
@@ -76,6 +83,10 @@
 /* Semantic · Component — Dark (사이트 다크모드, 브랜드 다크 섹션과 별개) */
 .dark {
   --ui-primary: var(--color-brand-400);
+  --ui-secondary: var(--color-white);
+  --bb-secondary-foreground: var(--color-neutral-900);
+  --bb-secondary-hover: var(--color-neutral-100);
+  --bb-secondary-line: var(--color-white);
   --ui-text-dimmed: var(--color-neutral-500);
   --ui-text-muted: var(--color-neutral-400);
   --ui-text-toned: var(--color-neutral-300);
@@ -103,6 +114,10 @@
    다크 값으로 바뀐다. 브랜드 블루(primary)와 그 위 글자색(inverted)은 라이트 값 유지(Figma: 해당 프레임에 '3 - Tokens' Dark 모드 지정). 면 색(--bb-surface-*)은 바꾸지 않는다. */
 .bb-surface-dark {
   color-scheme: dark;
+  --ui-secondary: var(--color-white);
+  --bb-secondary-foreground: var(--color-neutral-900);
+  --bb-secondary-hover: var(--color-neutral-100);
+  --bb-secondary-line: var(--color-white);
   --ui-text-dimmed: var(--color-neutral-500);
   --ui-text-muted: var(--color-neutral-400);
   --ui-text-toned: var(--color-neutral-300);

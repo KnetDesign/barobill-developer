@@ -17,7 +17,7 @@ import { hero } from '~/data/home'
           </p>
           <div class="mt-10 flex flex-col gap-3 sm:flex-row">
             <UButton :to="hero.primary.to" :label="hero.primary.label" size="xl" class="justify-center sm:w-44" />
-            <UButton :to="hero.secondary.to" :label="hero.secondary.label" size="xl" color="neutral" variant="outline" class="justify-center  sm:w-32" />
+            <UButton :to="hero.secondary.to" :label="hero.secondary.label" size="xl" color="secondary" class="justify-center  sm:w-32" />
           </div>
         </div>
         <GraphicHeroConnect :left="hero.diagram.left" :right="hero.diagram.right" :caption="hero.diagram.caption" />

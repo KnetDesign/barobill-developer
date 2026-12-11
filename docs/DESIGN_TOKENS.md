@@ -14,6 +14,10 @@
 | 토큰 | Figma 변수 | CSS 변수 | Tailwind | Light | Dark | 용도 |
 |---|---|---|---|---|---|---|
 | `semantic.color.primary` | 3 - Tokens/--ui-primary | `--ui-primary` | `bg-primary / text-primary` | {primitive.color.brand.500}<br>#2962ff | {primitive.color.brand.400}<br>#6d94ff | 주 행동(CTA)·강조 채움 |
+| `semantic.color.secondary` | 3 - Tokens/--ui-secondary | `--ui-secondary` | `bg-secondary` | {primitive.color.white}<br>#ffffff | {primitive.color.white}<br>#ffffff | 보조버튼 면(블루 주버튼 옆) — 흰색. Solid 전용 |
+| `semantic.color.secondaryForeground` | 7 - Barobill/color/secondary-foreground | `--bb-secondary-foreground` | `text-secondary-foreground` | {primitive.color.neutral.900}<br>#101828 | {primitive.color.neutral.900}<br>#101828 | 보조버튼 글자·아이콘(흰 면 위라 모드 무관) |
+| `semantic.color.secondaryHover` | 7 - Barobill/color/secondary-hover | `--bb-secondary-hover` | `bg-secondary-hover` | {primitive.color.neutral.100}<br>#f3f4f6 | {primitive.color.neutral.100}<br>#f3f4f6 | 보조버튼 hover 면 |
+| `semantic.color.secondaryLine` | 7 - Barobill/color/secondary-line | `--bb-secondary-line` | `ring-secondary-line` | {primitive.color.neutral.300}<br>#d1d5dc | {primitive.color.white}<br>#ffffff | 보조버튼 테두리 — 라이트 면에서만 보이고 다크 면에선 면과 같은 흰색 |
 | `semantic.color.text.dimmed` | 3 - Tokens/--ui-text-dimmed | `--ui-text-dimmed` | `text-dimmed` | {primitive.color.neutral.400}<br>#99a1af | {primitive.color.neutral.500}<br>#6a7282 | 가장 약한 글자 |
 | `semantic.color.text.muted` | 3 - Tokens/--ui-text-muted | `--ui-text-muted` | `text-muted` | {primitive.color.neutral.500}<br>#6a7282 | {primitive.color.neutral.400}<br>#99a1af | 보조 글자·캡션 |
 | `semantic.color.text.toned` | 3 - Tokens/--ui-text-toned | `--ui-text-toned` | `text-toned` | {primitive.color.neutral.600}<br>#4a5565 | {primitive.color.neutral.300}<br>#d1d5dc | 본문 설명 |

@@ -11,7 +11,7 @@ defineProps<{ data: ProductPage['cta'] }>()
       <p v-if="data.lead" class="type-lead mx-auto mt-4 max-w-2xl text-toned">{{ data.lead }}</p>
       <div class="mt-10 flex flex-col justify-center gap-3 sm:flex-row">
         <UButton :to="data.primary.to" :label="data.primary.label" trailing-icon="i-lucide-arrow-right" size="xl" class="justify-center" />
-        <UButton v-if="data.secondary" :to="data.secondary.to" :label="data.secondary.label" size="xl" color="neutral" variant="outline" class="justify-center" />
+        <UButton v-if="data.secondary" :to="data.secondary.to" :label="data.secondary.label" size="xl" color="secondary" class="justify-center" />
       </div>
       <UButton v-if="data.docs" :to="data.docs.to" :target="data.docs.external ? '_blank' : undefined" :label="data.docs.label" trailing-icon="i-lucide-arrow-right" variant="link" color="neutral" class="mt-6 text-toned hover:text-highlighted" />
       <ul v-if="data.checks?.length" class="mt-8 flex flex-wrap justify-center gap-x-6 gap-y-2">

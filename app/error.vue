@@ -20,7 +20,7 @@ const links = [
         <p class="type-body mt-4 text-toned">{{ is404 ? '주소가 바뀌었거나 없는 페이지입니다.' : '일시적인 문제로 페이지를 불러오지 못했습니다.' }}</p>
         <div class="mt-8 flex justify-center gap-3">
           <UButton label="메인으로" size="lg" @click="clearError({ redirect: '/' })" />
-          <UButton to="/support/contact" label="문의하기" color="neutral" variant="outline" size="lg" />
+          <UButton to="/support/contact" label="문의하기" color="secondary" size="lg" />
         </div>
         <ul class="mx-auto mt-12 grid max-w-2xl gap-3 sm:grid-cols-3">
           <li v-for="l in links" :key="l.to">

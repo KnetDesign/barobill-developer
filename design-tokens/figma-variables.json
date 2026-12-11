@@ -313,6 +313,74 @@
           "description": "주 행동(CTA)·강조 채움"
         },
         {
+          "name": "3 - Tokens/--ui-secondary",
+          "token": "semantic.color.secondary",
+          "type": "COLOR",
+          "values": {
+            "Light": {
+              "alias": "Color/white"
+            },
+            "Dark": {
+              "alias": "Color/white"
+            }
+          },
+          "codeSyntax": {
+            "WEB": "var(--ui-secondary)"
+          },
+          "description": "보조버튼 면(블루 주버튼 옆) — 흰색. Solid 전용"
+        },
+        {
+          "name": "7 - Barobill/color/secondary-foreground",
+          "token": "semantic.color.secondaryForeground",
+          "type": "COLOR",
+          "values": {
+            "Light": {
+              "alias": "Color/neutral/900"
+            },
+            "Dark": {
+              "alias": "Color/neutral/900"
+            }
+          },
+          "codeSyntax": {
+            "WEB": "var(--bb-secondary-foreground)"
+          },
+          "description": "보조버튼 글자·아이콘(흰 면 위라 모드 무관)"
+        },
+        {
+          "name": "7 - Barobill/color/secondary-hover",
+          "token": "semantic.color.secondaryHover",
+          "type": "COLOR",
+          "values": {
+            "Light": {
+              "alias": "Color/neutral/100"
+            },
+            "Dark": {
+              "alias": "Color/neutral/100"
+            }
+          },
+          "codeSyntax": {
+            "WEB": "var(--bb-secondary-hover)"
+          },
+          "description": "보조버튼 hover 면"
+        },
+        {
+          "name": "7 - Barobill/color/secondary-line",
+          "token": "semantic.color.secondaryLine",
+          "type": "COLOR",
+          "values": {
+            "Light": {
+              "alias": "Color/neutral/300"
+            },
+            "Dark": {
+              "alias": "Color/white"
+            }
+          },
+          "codeSyntax": {
+            "WEB": "var(--bb-secondary-line)"
+          },
+          "description": "보조버튼 테두리 — 라이트 면에서만 보이고 다크 면에선 면과 같은 흰색"
+        },
+        {
           "name": "3 - Tokens/--ui-text-dimmed",
           "token": "semantic.color.text.dimmed",
           "type": "COLOR",

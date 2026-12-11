@@ -111,7 +111,10 @@ const utilMap = [
   ['--color-accent-line', '--bb-accent-line'],
   ['--color-brand-surface', '--bb-surface-brand'],
   ['--color-brand-surface-raised', '--bb-surface-brand-raised'],
-  ['--color-focus', '--bb-focus-ring']
+  ['--color-focus', '--bb-focus-ring'],
+  ['--color-secondary-foreground', '--bb-secondary-foreground'],
+  ['--color-secondary-hover', '--bb-secondary-hover'],
+  ['--color-secondary-line', '--bb-secondary-line']
 ]
 const css = `/* ⚠ 자동 생성 파일 — 직접 수정하지 마세요.
  * 원본: design-tokens/tokens.json · 생성: npm run tokens
@@ -266,6 +269,12 @@ const uiTheme = {
   pageCTA: { slots: { title: `${T('h2')} text-highlighted`, description: `${T('lead')} text-toned` } },
   pageCard: { slots: { title: `${T('title')} text-highlighted`, description: `${T('body')} text-toned` } },
   pageFeature: { slots: { title: `${T('title')} text-highlighted`, description: `${T('body')} text-toned` } },
+  // 보조버튼(블루 주버튼 옆) = color="secondary" variant="solid" — 흰 면 · neutral-900 글자 · 라이트 면에서만 테두리 (2026-12-11 확정)
+  button: {
+    compoundVariants: [
+      { color: 'secondary', variant: 'solid', class: 'text-secondary-foreground bg-secondary ring ring-inset ring-secondary-line hover:bg-secondary-hover active:bg-secondary-hover disabled:bg-secondary aria-disabled:bg-secondary focus-visible:outline-primary' }
+    ]
+  },
   accordion: { slots: { label: `${T('title')} text-highlighted`, body: `${T('body')} text-toned` } },
   // 시작 절차(정적 3단계) — 진행 상태 없이 세 단계를 같은 모양으로. 가로 lg · 세로 md
   stepper: {
@@ -284,7 +293,7 @@ for (const [k, v] of Object.entries(dv)) uiTheme[k] = { ...(uiTheme[k] || {}), .
 const typeMap = Object.fromEntries(typeNames.map(n => [n, typeClass(n)]))
 const uiTs = `/* ⚠ 자동 생성 파일 — 직접 수정하지 마세요. 원본: design-tokens/tokens.json (componentDefaults · typography · layout) · 생성: npm run tokens
  * Nuxt UI 컴포넌트의 기본 Variant/Size/Color와, 토큰 CSS 변수를 참조하는 슬롯 클래스. app.config.ts에서 병합합니다. */
-export const uiTheme = ${JSON.stringify(uiTheme, null, 2)} as const
+export const uiTheme = ${JSON.stringify(uiTheme, null, 2)}
 
 /** Nuxt UI \`ui\` prop에 넣는 타이포 클래스(tailwind-merge가 기본 text-sm 등을 올바르게 대체). 예: :ui="{ title: type.title }" */
 export const type = ${JSON.stringify(typeMap, null, 2)} as const

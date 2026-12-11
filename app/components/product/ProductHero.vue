@@ -19,7 +19,7 @@ defineProps<{ data: ProductPage['hero'] }>()
         <p class="type-lead mt-5 max-w-[540px] text-toned">{{ data.description }}</p>
         <div class="mt-8 flex flex-wrap gap-3">
           <UButton :to="data.primary.to" :label="data.primary.label" size="xl" />
-          <UButton :to="data.secondary.to" :target="data.secondary.external ? '_blank' : undefined" :label="data.secondary.label" trailing-icon="i-lucide-arrow-right" size="xl" color="neutral" variant="soft" />
+          <UButton :to="data.secondary.to" :target="data.secondary.external ? '_blank' : undefined" :label="data.secondary.label" trailing-icon="i-lucide-arrow-right" size="xl" color="secondary" />
         </div>
       </div>
       <BbImageBox :caption="data.image.caption" :ref-id="data.image.ref" :icon="data.image.icon" class="rounded-2xl" />

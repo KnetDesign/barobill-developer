@@ -48,6 +48,20 @@ export const uiTheme = {
       "description": "text-(length:--bb-type-body-size) leading-(--bb-type-body-lh) font-(--bb-type-body-weight) tracking-(--bb-type-body-tracking) text-toned"
     }
   },
+  "button": {
+    "compoundVariants": [
+      {
+        "color": "secondary",
+        "variant": "solid",
+        "class": "text-secondary-foreground bg-secondary ring ring-inset ring-secondary-line hover:bg-secondary-hover active:bg-secondary-hover disabled:bg-secondary aria-disabled:bg-secondary focus-visible:outline-primary"
+      }
+    ],
+    "defaultVariants": {
+      "size": "lg",
+      "color": "primary",
+      "variant": "solid"
+    }
+  },
   "accordion": {
     "slots": {
       "label": "text-(length:--bb-type-title-size) leading-(--bb-type-title-lh) font-(--bb-type-title-weight) tracking-(--bb-type-title-tracking) text-highlighted",
@@ -81,13 +95,6 @@ export const uiTheme = {
       "size": "lg"
     }
   },
-  "button": {
-    "defaultVariants": {
-      "size": "lg",
-      "color": "primary",
-      "variant": "solid"
-    }
-  },
   "badge": {
     "defaultVariants": {
       "size": "md",
@@ -114,7 +121,7 @@ export const uiTheme = {
       "variant": "soft"
     }
   }
-} as const
+}
 
 /** Nuxt UI `ui` prop에 넣는 타이포 클래스(tailwind-merge가 기본 text-sm 등을 올바르게 대체). 예: :ui="{ title: type.title }" */
 export const type = {

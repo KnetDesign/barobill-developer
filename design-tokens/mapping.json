@@ -12,6 +12,54 @@
     "description": "주 행동(CTA)·강조 채움"
   },
   {
+    "token": "semantic.color.secondary",
+    "figma": "3 - Tokens/--ui-secondary",
+    "figmaVariableId": "VariableID:1858:377",
+    "cssVar": "--ui-secondary",
+    "tailwind": "bg-secondary",
+    "light": "#ffffff",
+    "dark": "#ffffff",
+    "lightAlias": "{primitive.color.white}",
+    "darkAlias": "{primitive.color.white}",
+    "description": "보조버튼 면(블루 주버튼 옆) — 흰색. Solid 전용"
+  },
+  {
+    "token": "semantic.color.secondaryForeground",
+    "figma": "7 - Barobill/color/secondary-foreground",
+    "figmaVariableId": "VariableID:7605:5205",
+    "cssVar": "--bb-secondary-foreground",
+    "tailwind": "text-secondary-foreground",
+    "light": "#101828",
+    "dark": "#101828",
+    "lightAlias": "{primitive.color.neutral.900}",
+    "darkAlias": "{primitive.color.neutral.900}",
+    "description": "보조버튼 글자·아이콘(흰 면 위라 모드 무관)"
+  },
+  {
+    "token": "semantic.color.secondaryHover",
+    "figma": "7 - Barobill/color/secondary-hover",
+    "figmaVariableId": "VariableID:7605:5206",
+    "cssVar": "--bb-secondary-hover",
+    "tailwind": "bg-secondary-hover",
+    "light": "#f3f4f6",
+    "dark": "#f3f4f6",
+    "lightAlias": "{primitive.color.neutral.100}",
+    "darkAlias": "{primitive.color.neutral.100}",
+    "description": "보조버튼 hover 면"
+  },
+  {
+    "token": "semantic.color.secondaryLine",
+    "figma": "7 - Barobill/color/secondary-line",
+    "figmaVariableId": "VariableID:7605:5207",
+    "cssVar": "--bb-secondary-line",
+    "tailwind": "ring-secondary-line",
+    "light": "#d1d5dc",
+    "dark": "#ffffff",
+    "lightAlias": "{primitive.color.neutral.300}",
+    "darkAlias": "{primitive.color.white}",
+    "description": "보조버튼 테두리 — 라이트 면에서만 보이고 다크 면에선 면과 같은 흰색"
+  },
+  {
     "token": "semantic.color.text.dimmed",
     "figma": "3 - Tokens/--ui-text-dimmed",
     "figmaVariableId": "VariableID:1858:68611",

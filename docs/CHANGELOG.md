@@ -1,5 +1,11 @@
 # CHANGELOG
 
+## v0.4.2 — 2026-12-11 · 보조버튼 = secondary(흰색)
+- `secondary`를 흰색 보조버튼 색으로 확정: 블루 주버튼 옆 버튼은 `UButton color="secondary"`(Solid). 흰 면 · neutral-900 글자 · 라이트 면에서만 neutral-300 테두리 · hover neutral-100
+- 코드: tokens.json `semantic.color.secondary*` 4종 → `--ui-secondary`·`--bb-secondary-*`, `uiTheme.button` compoundVariant. 적용 6곳(메인 히어로 · SubHero · ProductHero · SubCta · ProductCta · 404)
+- 라이브러리: `3 - Tokens/--ui-secondary` Light/Dark → White, `7 - Barobill/color/secondary-foreground·hover·line` 추가, `ButtonSecondary` Solid 80개 변형 글자·아이콘·테두리·hover 연결 (게시는 사용자)
+- secondary는 Solid 전용(Outline·Soft 등은 흰 글자가 되어 쓰지 않음)
+
 ## v0.4.1 — 2026-12-11 · 프로토타입 동작 · 반응형 · 다크
 - GNB 라이트/다크 전환 아이콘(데스크톱·모바일 메뉴), 로그인 Mock 흐름: /login(SSO 중간 화면) → 프로필(정보수정 /account · 로그아웃) · 콘솔 바로가기(파트너 목록 / 없으면 등록 안내, `?partners=0`)
 - 폼 검증·완료 상태: 문의 · 제안서 · 가입 2단계(사업자번호 자동 하이픈) · 정보수정, 탈퇴는 동의 체크 + 확인창
