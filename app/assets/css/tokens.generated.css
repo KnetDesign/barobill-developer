@@ -189,6 +189,34 @@
   --bb-type-eyebrow-lh: 24px;
   --bb-type-eyebrow-weight: 600;
   --bb-type-eyebrow-tracking: 0em;
+  --bb-type-hero-size: 58px;
+  --bb-type-hero-lh: 75px;
+  --bb-type-hero-weight: 700;
+  --bb-type-hero-tracking: -0.0165em;
+  --bb-type-statement-size: 45px;
+  --bb-type-statement-lh: 62px;
+  --bb-type-statement-weight: 700;
+  --bb-type-statement-tracking: -0.013em;
+  --bb-type-logoLabel-size: 15px;
+  --bb-type-logoLabel-lh: 22px;
+  --bb-type-logoLabel-weight: 700;
+  --bb-type-logoLabel-tracking: -0.01em;
+  --bb-type-compact-size: 13px;
+  --bb-type-compact-lh: 20px;
+  --bb-type-compact-weight: 400;
+  --bb-type-compact-tracking: 0em;
+  --bb-type-compactLabel-size: 13px;
+  --bb-type-compactLabel-lh: 20px;
+  --bb-type-compactLabel-weight: 600;
+  --bb-type-compactLabel-tracking: 0em;
+  --bb-type-micro-size: 11px;
+  --bb-type-micro-lh: 16px;
+  --bb-type-micro-weight: 400;
+  --bb-type-micro-tracking: 0em;
+  --bb-type-microLabel-size: 11px;
+  --bb-type-microLabel-lh: 16px;
+  --bb-type-microLabel-weight: 600;
+  --bb-type-microLabel-tracking: 0em;
 }
 @media (min-width: 640px) {
   :root {
@@ -247,6 +275,20 @@
 @utility text-caption { font-size: var(--bb-type-caption-size); line-height: var(--bb-type-caption-lh); font-weight: var(--bb-type-caption-weight); letter-spacing: var(--bb-type-caption-tracking); }
 @utility type-eyebrow { font-size: var(--bb-type-eyebrow-size); line-height: var(--bb-type-eyebrow-lh); font-weight: var(--bb-type-eyebrow-weight); letter-spacing: var(--bb-type-eyebrow-tracking); }
 @utility text-eyebrow { font-size: var(--bb-type-eyebrow-size); line-height: var(--bb-type-eyebrow-lh); font-weight: var(--bb-type-eyebrow-weight); letter-spacing: var(--bb-type-eyebrow-tracking); }
+@utility type-hero { font-size: var(--bb-type-hero-size); line-height: var(--bb-type-hero-lh); font-weight: var(--bb-type-hero-weight); letter-spacing: var(--bb-type-hero-tracking); }
+@utility text-hero { font-size: var(--bb-type-hero-size); line-height: var(--bb-type-hero-lh); font-weight: var(--bb-type-hero-weight); letter-spacing: var(--bb-type-hero-tracking); }
+@utility type-statement { font-size: var(--bb-type-statement-size); line-height: var(--bb-type-statement-lh); font-weight: var(--bb-type-statement-weight); letter-spacing: var(--bb-type-statement-tracking); }
+@utility text-statement { font-size: var(--bb-type-statement-size); line-height: var(--bb-type-statement-lh); font-weight: var(--bb-type-statement-weight); letter-spacing: var(--bb-type-statement-tracking); }
+@utility type-logoLabel { font-size: var(--bb-type-logoLabel-size); line-height: var(--bb-type-logoLabel-lh); font-weight: var(--bb-type-logoLabel-weight); letter-spacing: var(--bb-type-logoLabel-tracking); }
+@utility text-logoLabel { font-size: var(--bb-type-logoLabel-size); line-height: var(--bb-type-logoLabel-lh); font-weight: var(--bb-type-logoLabel-weight); letter-spacing: var(--bb-type-logoLabel-tracking); }
+@utility type-compact { font-size: var(--bb-type-compact-size); line-height: var(--bb-type-compact-lh); font-weight: var(--bb-type-compact-weight); letter-spacing: var(--bb-type-compact-tracking); }
+@utility text-compact { font-size: var(--bb-type-compact-size); line-height: var(--bb-type-compact-lh); font-weight: var(--bb-type-compact-weight); letter-spacing: var(--bb-type-compact-tracking); }
+@utility type-compactLabel { font-size: var(--bb-type-compactLabel-size); line-height: var(--bb-type-compactLabel-lh); font-weight: var(--bb-type-compactLabel-weight); letter-spacing: var(--bb-type-compactLabel-tracking); }
+@utility text-compactLabel { font-size: var(--bb-type-compactLabel-size); line-height: var(--bb-type-compactLabel-lh); font-weight: var(--bb-type-compactLabel-weight); letter-spacing: var(--bb-type-compactLabel-tracking); }
+@utility type-micro { font-size: var(--bb-type-micro-size); line-height: var(--bb-type-micro-lh); font-weight: var(--bb-type-micro-weight); letter-spacing: var(--bb-type-micro-tracking); }
+@utility text-micro { font-size: var(--bb-type-micro-size); line-height: var(--bb-type-micro-lh); font-weight: var(--bb-type-micro-weight); letter-spacing: var(--bb-type-micro-tracking); }
+@utility type-microLabel { font-size: var(--bb-type-microLabel-size); line-height: var(--bb-type-microLabel-lh); font-weight: var(--bb-type-microLabel-weight); letter-spacing: var(--bb-type-microLabel-tracking); }
+@utility text-microLabel { font-size: var(--bb-type-microLabel-size); line-height: var(--bb-type-microLabel-lh); font-weight: var(--bb-type-microLabel-weight); letter-spacing: var(--bb-type-microLabel-tracking); }
 
 /* 레이아웃 유틸리티 */
 @utility bb-container {

@@ -1,5 +1,15 @@
 # CHANGELOG
 
+## v0.4.9 — 2026-12-11 · 폰트 스타일 전체 연결
+- 시안 전체 글자 4,425개 중 스타일 없는 303개 점검
+- Nuxt UI·기존 Barobill 스타일로 되는 것 151개 연결: text-xs/semibold 56(단계 번호·칩) · Barobill/Title 60 · H1/Desktop 5(40/54→40/52) · H3/Desktop 6(22.5→22) · text-lg/regular 6(18.8/32→18/28) · 입력칸 text-sm/base 9 · 기타 9. 수치가 조금 다른 것은 라이브러리 값으로 맞춤
+- '현재 보고 있는 API' 배지 13개 → Nuxt UI Badge(Neutral · Subtle · sm) 인스턴스
+- 메인 전용 Barobill 텍스트 스타일 7개 라이브러리 추가(게시 필요): Hero 58/75 · Statement 45/62 · Logo Label 15/22 · Compact 13/20 · Compact Label 13/20 · Micro 11/16 · Micro Label 11/16. tokens.json typography에도 같은 이름으로 추가(status decide, 코드 화면은 아직 미적용)
+- 게시 후 연결 예정 약 140개(히어로·문장 제목·고객 로고 글자·표 13px·칩 11px). 스크립트 `scripts/figma/text-styles-remaining.figma.js`(PHASE=B)
+- 예외로 둔 글자: 그래픽 목업 속 축소 글자(소수점 크기) · 코드 목업(JetBrains Mono) · 로고 이미지 글자(W CONCEPT 등) · 93.3% 수치 · 굵기가 섞인 문단 · 정의 목록의 * 표시 · FAQ 카테고리 태그(10/12)
+- 발견: 시안 메인 히어로는 58/75인데 코드 HomeHero는 type-display(48/60) — 메인 확정 시 코드 반영 여부 결정 필요
+- 수정: 메인 '개발 문서 자원' 칩 OpenAPI 글자 줄바꿈 → 칩 좌우 여백 8→4
+
 ## v0.4.8 — 2026-12-11 · 헤더·로고 라이브러리 컴포넌트화
 - 라이브러리(Nuxt UI x Barobill · 🔵 Barobill)에 바로빌 전용 컴포넌트 추가: **Bb/Logo**(Tone=Default·Inverse, AppLogo.vue SVG) · **Bb/NavItem**(Surface × State=Default·Hover·Active, Label·Dropdown 속성, 폭 hug) · **Bb/ThemeToggle**(Surface × Theme × State, Nuxt UI Ghost lg Square 래퍼, 36×36) · **Bb/Header**(Device=Desktop·Mobile × Surface=Default·Inverse)
 - Bb/Header 안의 로그인 · 테스트 시작하기 · 모바일 메뉴는 Nuxt UI Button(Neutral Ghost lg / Primary Solid lg) 그대로 사용 — 새 버튼 만들지 않음

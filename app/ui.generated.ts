@@ -134,5 +134,12 @@ export const type = {
   "body": "text-(length:--bb-type-body-size) leading-(--bb-type-body-lh) font-(--bb-type-body-weight) tracking-(--bb-type-body-tracking)",
   "small": "text-(length:--bb-type-small-size) leading-(--bb-type-small-lh) font-(--bb-type-small-weight) tracking-(--bb-type-small-tracking)",
   "caption": "text-(length:--bb-type-caption-size) leading-(--bb-type-caption-lh) font-(--bb-type-caption-weight) tracking-(--bb-type-caption-tracking)",
-  "eyebrow": "text-(length:--bb-type-eyebrow-size) leading-(--bb-type-eyebrow-lh) font-(--bb-type-eyebrow-weight) tracking-(--bb-type-eyebrow-tracking)"
+  "eyebrow": "text-(length:--bb-type-eyebrow-size) leading-(--bb-type-eyebrow-lh) font-(--bb-type-eyebrow-weight) tracking-(--bb-type-eyebrow-tracking)",
+  "hero": "text-(length:--bb-type-hero-size) leading-(--bb-type-hero-lh) font-(--bb-type-hero-weight) tracking-(--bb-type-hero-tracking)",
+  "statement": "text-(length:--bb-type-statement-size) leading-(--bb-type-statement-lh) font-(--bb-type-statement-weight) tracking-(--bb-type-statement-tracking)",
+  "logoLabel": "text-(length:--bb-type-logoLabel-size) leading-(--bb-type-logoLabel-lh) font-(--bb-type-logoLabel-weight) tracking-(--bb-type-logoLabel-tracking)",
+  "compact": "text-(length:--bb-type-compact-size) leading-(--bb-type-compact-lh) font-(--bb-type-compact-weight) tracking-(--bb-type-compact-tracking)",
+  "compactLabel": "text-(length:--bb-type-compactLabel-size) leading-(--bb-type-compactLabel-lh) font-(--bb-type-compactLabel-weight) tracking-(--bb-type-compactLabel-tracking)",
+  "micro": "text-(length:--bb-type-micro-size) leading-(--bb-type-micro-lh) font-(--bb-type-micro-weight) tracking-(--bb-type-micro-tracking)",
+  "microLabel": "text-(length:--bb-type-microLabel-size) leading-(--bb-type-microLabel-lh) font-(--bb-type-microLabel-weight) tracking-(--bb-type-microLabel-tracking)"
 } as const

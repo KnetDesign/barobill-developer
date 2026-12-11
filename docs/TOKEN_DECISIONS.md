@@ -13,7 +13,7 @@
 |---|---|
 | 확정(와이어프레임·라이브러리) | 31 |
 | 라이브러리 값 채택 · 확정 필요 | 19 |
-| 디자인 후 확정 | 36 |
+| 디자인 후 확정 | 64 |
 
 ## 확정(와이어프레임·라이브러리)
 | 그룹 | 토큰 | 현재 값 | CSS 변수 | Figma 변수 | 근거 |
@@ -104,6 +104,34 @@
 | 타이포 | `typography.caption.tracking` | 0em | `--bb-type-caption-tracking` | — | 레퍼런스(토스페이먼츠) 실측: 제목 700 · 리드 500 · 자간 거의 없음 |
 | 타이포 | `typography.eyebrow.weight` | 600 | `--bb-type-eyebrow-weight` | — | 레퍼런스(토스페이먼츠) 실측: 제목 700 · 리드 500 · 자간 거의 없음 |
 | 타이포 | `typography.eyebrow.tracking` | 0em | `--bb-type-eyebrow-tracking` | — | 레퍼런스(토스페이먼츠) 실측: 제목 700 · 리드 500 · 자간 거의 없음 |
+| 타이포 | `typography.hero.size` | base: 58px | `--bb-type-hero-size` | — | Figma 시안 메인(v0.4.9) · 라이브러리 Barobill/* 텍스트 스타일 |
+| 타이포 | `typography.hero.lineHeight` | base: 75px | `--bb-type-hero-lh` | — | Figma 시안 메인(v0.4.9) · 라이브러리 Barobill/* 텍스트 스타일 |
+| 타이포 | `typography.hero.weight` | 700 | `--bb-type-hero-weight` | — | Figma 시안 메인(v0.4.9) · 라이브러리 Barobill/* 텍스트 스타일 |
+| 타이포 | `typography.hero.tracking` | -0.0165em | `--bb-type-hero-tracking` | — | Figma 시안 메인(v0.4.9) · 라이브러리 Barobill/* 텍스트 스타일 |
+| 타이포 | `typography.statement.size` | base: 45px | `--bb-type-statement-size` | — | Figma 시안 메인(v0.4.9) · 라이브러리 Barobill/* 텍스트 스타일 |
+| 타이포 | `typography.statement.lineHeight` | base: 62px | `--bb-type-statement-lh` | — | Figma 시안 메인(v0.4.9) · 라이브러리 Barobill/* 텍스트 스타일 |
+| 타이포 | `typography.statement.weight` | 700 | `--bb-type-statement-weight` | — | Figma 시안 메인(v0.4.9) · 라이브러리 Barobill/* 텍스트 스타일 |
+| 타이포 | `typography.statement.tracking` | -0.013em | `--bb-type-statement-tracking` | — | Figma 시안 메인(v0.4.9) · 라이브러리 Barobill/* 텍스트 스타일 |
+| 타이포 | `typography.logoLabel.size` | base: 15px | `--bb-type-logoLabel-size` | — | Figma 시안 메인(v0.4.9) · 라이브러리 Barobill/* 텍스트 스타일 |
+| 타이포 | `typography.logoLabel.lineHeight` | base: 22px | `--bb-type-logoLabel-lh` | — | Figma 시안 메인(v0.4.9) · 라이브러리 Barobill/* 텍스트 스타일 |
+| 타이포 | `typography.logoLabel.weight` | 700 | `--bb-type-logoLabel-weight` | — | Figma 시안 메인(v0.4.9) · 라이브러리 Barobill/* 텍스트 스타일 |
+| 타이포 | `typography.logoLabel.tracking` | -0.01em | `--bb-type-logoLabel-tracking` | — | Figma 시안 메인(v0.4.9) · 라이브러리 Barobill/* 텍스트 스타일 |
+| 타이포 | `typography.compact.size` | base: 13px | `--bb-type-compact-size` | — | Figma 시안 메인(v0.4.9) · 라이브러리 Barobill/* 텍스트 스타일 |
+| 타이포 | `typography.compact.lineHeight` | base: 20px | `--bb-type-compact-lh` | — | Figma 시안 메인(v0.4.9) · 라이브러리 Barobill/* 텍스트 스타일 |
+| 타이포 | `typography.compact.weight` | 400 | `--bb-type-compact-weight` | — | Figma 시안 메인(v0.4.9) · 라이브러리 Barobill/* 텍스트 스타일 |
+| 타이포 | `typography.compact.tracking` | 0em | `--bb-type-compact-tracking` | — | Figma 시안 메인(v0.4.9) · 라이브러리 Barobill/* 텍스트 스타일 |
+| 타이포 | `typography.compactLabel.size` | base: 13px | `--bb-type-compactLabel-size` | — | Figma 시안 메인(v0.4.9) · 라이브러리 Barobill/* 텍스트 스타일 |
+| 타이포 | `typography.compactLabel.lineHeight` | base: 20px | `--bb-type-compactLabel-lh` | — | Figma 시안 메인(v0.4.9) · 라이브러리 Barobill/* 텍스트 스타일 |
+| 타이포 | `typography.compactLabel.weight` | 600 | `--bb-type-compactLabel-weight` | — | Figma 시안 메인(v0.4.9) · 라이브러리 Barobill/* 텍스트 스타일 |
+| 타이포 | `typography.compactLabel.tracking` | 0em | `--bb-type-compactLabel-tracking` | — | Figma 시안 메인(v0.4.9) · 라이브러리 Barobill/* 텍스트 스타일 |
+| 타이포 | `typography.micro.size` | base: 11px | `--bb-type-micro-size` | — | Figma 시안 메인(v0.4.9) · 라이브러리 Barobill/* 텍스트 스타일 |
+| 타이포 | `typography.micro.lineHeight` | base: 16px | `--bb-type-micro-lh` | — | Figma 시안 메인(v0.4.9) · 라이브러리 Barobill/* 텍스트 스타일 |
+| 타이포 | `typography.micro.weight` | 400 | `--bb-type-micro-weight` | — | Figma 시안 메인(v0.4.9) · 라이브러리 Barobill/* 텍스트 스타일 |
+| 타이포 | `typography.micro.tracking` | 0em | `--bb-type-micro-tracking` | — | Figma 시안 메인(v0.4.9) · 라이브러리 Barobill/* 텍스트 스타일 |
+| 타이포 | `typography.microLabel.size` | base: 11px | `--bb-type-microLabel-size` | — | Figma 시안 메인(v0.4.9) · 라이브러리 Barobill/* 텍스트 스타일 |
+| 타이포 | `typography.microLabel.lineHeight` | base: 16px | `--bb-type-microLabel-lh` | — | Figma 시안 메인(v0.4.9) · 라이브러리 Barobill/* 텍스트 스타일 |
+| 타이포 | `typography.microLabel.weight` | 600 | `--bb-type-microLabel-weight` | — | Figma 시안 메인(v0.4.9) · 라이브러리 Barobill/* 텍스트 스타일 |
+| 타이포 | `typography.microLabel.tracking` | 0em | `--bb-type-microLabel-tracking` | — | Figma 시안 메인(v0.4.9) · 라이브러리 Barobill/* 텍스트 스타일 |
 | 컴포넌트 기본값 | `componentDefaults.button` | size: lg · color: primary · variant: solid | `app/ui.generated.ts` | — | 디자인 후 확정 |
 | 컴포넌트 기본값 | `componentDefaults.badge` | size: md · color: primary · variant: soft | `app/ui.generated.ts` | — | 디자인 후 확정 |
 | 컴포넌트 기본값 | `componentDefaults.input` | size: lg · color: primary · variant: outline | `app/ui.generated.ts` | — | 디자인 후 확정 |
