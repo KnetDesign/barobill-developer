@@ -25,7 +25,7 @@ const items: { id: string, name: string, where: string, ref?: string, comp: Comp
   <div class="bb-container py-12">
     <p class="type-eyebrow text-accent">IMAGE BOX ILLUSTRATIONS</p>
     <h1 class="type-h1 mt-3 text-highlighted">상품/이미지 박스 일러스트</h1>
-    <p class="type-body mt-3 max-w-[720px] text-toned">화면설계서 예시 B(백엔드 패널 뒤 + 문서 앞)와 메인 02 카드의 시각 언어를 하나로 맞춘 세트입니다. 회색조 + Primary 1색, 백엔드 패널만 짙은 남색. 모두 시맨틱 토큰이라 Light/Dark가 자동으로 바뀝니다.</p>
+    <p class="type-body mt-3 max-w-[720px] text-toned">화면설계서 예시 B(백엔드 패널 뒤 + 문서 앞)와 메인 02 카드의 시각 언어를 하나로 맞춘 세트입니다. 회색조 + Primary 1색, 예시 데이터로 실제 화면처럼 채움. 다크모드·브랜드 다크 면에서도 그림은 늘 밝은 톤으로 보입니다.</p>
     <ul class="mt-10 grid gap-8 md:grid-cols-2">
       <li v-for="it in items" :id="it.id" :key="it.id" :data-illust="it.id">
         <div class="overflow-hidden rounded-2xl" :class="it.surface === 'brand' ? 'bb-surface-dark bg-brand-surface-raised' : 'bg-elevated'">
