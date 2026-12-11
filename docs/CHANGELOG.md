@@ -6,6 +6,7 @@
 - raw 색 994곳을 라이브러리 팔레트에 연결(값이 정확히 같은 것만: primary-600·300·50, Gray 300·900, Red 500)
 - 호버 초록: 라이브러리 `1 - Primary/alpha/500-75`(Barobill 모드)가 게시본에선 초록 #00C16A. 라이브러리 원본은 이미 #2962FF@75로 고쳐져 있어 **게시하면 해결**
 - 흰 보조버튼(secondary) 35곳은 라이브러리 --ui-secondary(White) 게시 후 ButtonSecondary로 교체 예정(게시 전엔 파랗게 보여 보류)
+- 라이트/다크 전환: 화면 프레임 30개에 고정돼 있던 3 - Tokens=Light 지정을 해제(기본값이 Light라 모양은 같음) → 헤더 전환 버튼의 모드 변경이 화면 전체에 적용. 브랜드 다크 섹션은 Dark 지정 유지
 - 스크립트: `scripts/figma/buttons-library.figma.js`, `brand-dark-primary.figma.js`
 
 ## v0.4.5 — 2026-12-11 · 시안 프로토타입 · 라이브러리 연결
