@@ -14,9 +14,9 @@ useSeoMeta({
 
 <template>
   <div v-if="page" :data-product="page.slug">
-    <ProductHero :data="page.hero" />
+    <ProductHero :data="page.hero" :slug="page.slug" />
     <ProductProof :logos="page.logos" :stats="page.stats" />
-    <ProductUseCases v-if="page.useCases" :data="page.useCases" />
+    <ProductUseCases v-if="page.useCases" :data="page.useCases" :slug="page.slug" />
     <ProductFeatures v-if="page.features" :data="page.features" />
     <ProductSecurity v-if="page.security" :data="page.security" />
     <BbStartSection />

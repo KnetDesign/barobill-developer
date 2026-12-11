@@ -23,7 +23,9 @@ const steps = d.steps.items.map((s, i) => ({ ...s, value: i }))
           </ul>
           <UButton :to="d.hero.primary.to" :label="d.hero.primary.label" size="xl" class="mt-8" />
         </div>
-        <BbImageBox :caption="d.hero.image.caption" :icon="d.hero.image.icon" class="rounded-2xl" />
+        <BbImageBox :caption="d.hero.image.caption" :icon="d.hero.image.icon" class="rounded-2xl">
+          <component :is="pageIllusts.onprem.comp" />
+        </BbImageBox>
       </div>
     </section>
 

@@ -270,7 +270,9 @@ const uiTheme = {
   pageCard: { slots: { title: `${T('title')} text-highlighted`, description: `${T('body')} text-toned` } },
   pageFeature: { slots: { title: `${T('title')} text-highlighted`, description: `${T('body')} text-toned` } },
   // 보조버튼(블루 주버튼 옆) = color="secondary" variant="solid" — 흰 면 · neutral-900 글자 · 라이트 면에서만 테두리 (2026-12-11 확정)
+  // xl = 히어로·CTA 크기 52px(라이브러리 Frame 39746/39747 실측: 상하 14 · 좌우 32 · 16/24 Medium · 아이콘 24 · 간격 8, 2026-12-11 사용자 지정)
   button: {
+    variants: { size: { xl: { base: 'px-8 py-3.5 text-base/6 gap-2', leadingIcon: 'size-6', trailingIcon: 'size-6' } } },
     compoundVariants: [
       { color: 'secondary', variant: 'solid', class: 'text-secondary-foreground bg-secondary ring ring-inset ring-secondary-line hover:bg-secondary-hover active:bg-secondary-hover disabled:bg-secondary aria-disabled:bg-secondary focus-visible:outline-primary' }
     ]

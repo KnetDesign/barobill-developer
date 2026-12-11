@@ -49,6 +49,15 @@ export const uiTheme = {
     }
   },
   "button": {
+    "variants": {
+      "size": {
+        "xl": {
+          "base": "px-8 py-3.5 text-base/6 gap-2",
+          "leadingIcon": "size-6",
+          "trailingIcon": "size-6"
+        }
+      }
+    },
     "compoundVariants": [
       {
         "color": "secondary",

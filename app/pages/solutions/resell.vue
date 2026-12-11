@@ -40,9 +40,13 @@ const faq = [
       description="판매가를 직접 정해 차액을 받거나, 정해진 요율로 정산받을 수 있습니다. 정산은 매월 합니다."
       :primary="{ label: '테스트 시작하기', to: '/signup' }"
       :secondary="{ label: '견적 문의', to: '/support/contact?type=quote' }"
-      :image="{ caption: '재판매 수익 구조 이미지', icon: 'i-tabler-chart-arrows-vertical' }"
     >
       <p class="mt-3"><ConfirmTag label="설명 문구 (제안)" /></p>
+      <template #aside>
+        <BbImageBox caption="재판매 수익 구조 이미지" icon="i-tabler-chart-arrows-vertical" class="rounded-2xl">
+          <component :is="pageIllusts.resell.comp" />
+        </BbImageBox>
+      </template>
     </SubHero>
 
     <section class="bb-section bg-muted" aria-labelledby="rs-fit" data-section="sol-fit">
