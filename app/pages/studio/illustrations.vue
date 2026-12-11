@@ -1,39 +1,80 @@
 <script setup lang="ts">
-/** 상품/이미지 박스 일러스트 모음 — 검토 전용(운영 제외). 실제 박스와 같은 바탕·비율로 Light/Dark 확인 */
+/** 상품/이미지 박스 일러스트 모음 — 검토 전용(운영 제외). 실제 박스와 같은 바탕·비율로 확인. ?p=1-2 처럼 상품 지정 가능 */
 import type { Component } from 'vue'
 import { IllustTaxHero, IllustOrderIssue, IllustMonthlyBatch, IllustPartnerApprove, IllustEmbed, IllustResell, IllustAiDocs, IllustSecurity, IllustOnprem, IllustResellFlow, IllustAccountingData } from '#components'
+import { productIllusts } from '~/data/illustrations'
 
 definePageMeta({ layout: 'default' })
 useHead({ title: '이미지 박스 일러스트 · BAROBILL Design Studio' })
+const route = useRoute()
+const only = computed(() => route.query.p as string | undefined)
 
-const items: { id: string, name: string, where: string, ref?: string, comp: Component, surface?: 'brand' }[] = [
-  { id: 'tax-hero', name: 'IllustTaxHero', where: '1-1 전자세금계산서 · Hero (예시 B)', ref: 'REF-094', comp: IllustTaxHero },
-  { id: 'order', name: 'IllustOrderIssue', where: '1-1 · 02 카드1 주문·청구 시 바로 발행', ref: 'REF-088', comp: IllustOrderIssue },
-  { id: 'monthly', name: 'IllustMonthlyBatch', where: '1-1 · 02 카드2 월말 일괄 발행', ref: 'REF-089', comp: IllustMonthlyBatch },
-  { id: 'partner', name: 'IllustPartnerApprove', where: '1-1 · 02 카드3 제휴 정산(역발행)', ref: 'REF-090', comp: IllustPartnerApprove },
-  { id: 'embed', name: 'IllustEmbed', where: '1-1 · 02 카드4 자사 서비스에 넣기', ref: 'REF-091', comp: IllustEmbed },
-  { id: 'resell', name: 'IllustResell', where: '1-1 · 02 카드5 재판매·리셀', ref: 'REF-092', comp: IllustResell },
-  { id: 'ai-docs', name: 'IllustAiDocs', where: '1-1 · 03 보안 섹션 카드2 (브랜드 다크 면)', ref: 'REF-087', comp: IllustAiDocs, surface: 'brand' },
-  { id: 'security', name: 'IllustSecurity', where: '1-1 · 03 보안 섹션 카드3 (브랜드 다크 면)', ref: 'REF-086', comp: IllustSecurity, surface: 'brand' },
-  { id: 'onprem', name: 'IllustOnprem', where: '1-13 구축형 · Hero 구성도 축소판', comp: IllustOnprem },
-  { id: 'resell-flow', name: 'IllustResellFlow', where: '솔루션 · 재판매 Hero 수익 구조', comp: IllustResellFlow },
+const taxItems: { id: string, name: string, where: string, comp: Component, surface?: 'brand' }[] = [
+  { id: 'tax-hero', name: 'IllustTaxHero', where: 'Hero', comp: IllustTaxHero },
+  { id: 'order', name: 'IllustOrderIssue', where: '02 · 주문·청구 시 바로 발행', comp: IllustOrderIssue },
+  { id: 'monthly', name: 'IllustMonthlyBatch', where: '02 · 월말 세금계산서 일괄 발행', comp: IllustMonthlyBatch },
+  { id: 'partner', name: 'IllustPartnerApprove', where: '02 · 공급자·공급받는자 정산', comp: IllustPartnerApprove },
+  { id: 'embed', name: 'IllustEmbed', where: '02 · 자사 서비스에 넣기 (전 상품 공통 · 상품명만 교체)', comp: IllustEmbed },
+  { id: 'resell', name: 'IllustResell', where: '02 · 재판매·리셀 (전 상품 공통 · 상품명만 교체)', comp: IllustResell },
+  { id: 'ai-docs', name: 'IllustAiDocs', where: '보안 섹션 카드2 (전 상품 공통)', comp: IllustAiDocs, surface: 'brand' },
+  { id: 'security', name: 'IllustSecurity', where: '보안 섹션 카드3 (전 상품 공통)', comp: IllustSecurity, surface: 'brand' }
+]
+const etcItems = [
+  { id: 'onprem', name: 'IllustOnprem', where: '1-13 구축형 · Hero', comp: IllustOnprem },
+  { id: 'resell-flow', name: 'IllustResellFlow', where: '솔루션 · 재판매 Hero', comp: IllustResellFlow },
   { id: 'accounting', name: 'IllustAccountingData', where: '솔루션 · 회계 데이터 Hero', comp: IllustAccountingData }
 ]
+const show = (code: string) => !only.value || only.value === code
 </script>
 
 <template>
   <div class="bb-container py-12">
     <p class="type-eyebrow text-accent">IMAGE BOX ILLUSTRATIONS</p>
     <h1 class="type-h1 mt-3 text-highlighted">상품/이미지 박스 일러스트</h1>
-    <p class="type-body mt-3 max-w-[720px] text-toned">화면설계서 예시 B(백엔드 패널 뒤 + 문서 앞)와 메인 02 카드의 시각 언어를 하나로 맞춘 세트입니다. 메인 02 카드처럼 평면 · 1px 선 · 여백 위주로 정리했고, 회색조 + Primary 1색에 가상 예시 데이터로 화면을 채웠습니다. 그림 자체 바탕은 없고 박스 바탕을 그대로 씁니다.</p>
-    <ul class="mt-10 grid gap-8 md:grid-cols-2">
-      <li v-for="it in items" :id="it.id" :key="it.id" :data-illust="it.id">
-        <div class="overflow-hidden rounded-2xl" :class="it.surface === 'brand' ? 'bb-surface-dark bg-brand-surface-raised' : 'bg-muted'">
-          <div class="aspect-[16/10]"><component :is="it.comp" /></div>
-        </div>
-        <p class="type-small mt-3 font-semibold text-highlighted">{{ it.where }}</p>
-        <p class="type-caption text-muted"><code class="font-mono">{{ it.name }}</code><template v-if="it.ref"> · 구성 참고 {{ it.ref }}</template></p>
-      </li>
-    </ul>
+    <p class="type-body mt-3 max-w-[760px] text-toned">모든 상품이 같은 구도입니다. 왼쪽 위에 맥락(업무 화면 · API 콘솔 · 달력), 오른쪽 아래에 결과물을 둡니다. 메인 02 카드처럼 평면 · 1px 선 · 여백 위주, 회색조 + Primary 1색. 회사명 · 금액 · 번호는 모두 가상 예시입니다.</p>
+
+    <section v-if="show('1-1')" class="mt-14">
+      <h2 class="type-h3 text-highlighted">1-1 전자세금계산서 <span class="type-small text-muted">· 공통 그림 포함</span></h2>
+      <ul class="mt-6 grid gap-8 md:grid-cols-2 xl:grid-cols-3">
+        <li v-for="it in taxItems" :id="it.id" :key="it.id">
+          <div class="overflow-hidden rounded-2xl" :class="it.surface === 'brand' ? 'bb-surface-dark bg-brand-surface-raised' : 'bg-muted'"><div class="aspect-[16/10]"><component :is="it.comp" /></div></div>
+          <p class="type-small mt-3 font-semibold text-highlighted">{{ it.where }}</p>
+          <p class="type-caption text-muted"><code class="font-mono">{{ it.name }}</code></p>
+        </li>
+      </ul>
+    </section>
+
+    <section v-for="p in productIllusts" v-show="show(p.code)" :key="p.code" :data-product="p.code" class="mt-16">
+      <h2 class="type-h3 text-highlighted">{{ p.code }} {{ p.name }} <span class="type-small text-muted">· /api/{{ p.slug }}</span></h2>
+      <ul class="mt-6 grid gap-8 md:grid-cols-2 xl:grid-cols-3">
+        <li>
+          <div class="overflow-hidden rounded-2xl bg-muted"><div class="aspect-[16/10]"><IllustScene :scene="p.hero" /></div></div>
+          <p class="type-small mt-3 font-semibold text-highlighted">Hero</p>
+        </li>
+        <li v-for="c in p.cards" :key="c.title">
+          <div class="overflow-hidden rounded-2xl bg-muted"><div class="aspect-[16/10]"><IllustScene :scene="c.scene" /></div></div>
+          <p class="type-small mt-3 font-semibold text-highlighted">02 · {{ c.title }}</p>
+        </li>
+        <li v-if="p.embed">
+          <div class="overflow-hidden rounded-2xl bg-muted"><div class="aspect-[16/10]"><IllustEmbed v-bind="p.embed" /></div></div>
+          <p class="type-small mt-3 font-semibold text-highlighted">02 · 자사 서비스에 넣기</p>
+        </li>
+        <li v-if="p.resell">
+          <div class="overflow-hidden rounded-2xl bg-muted"><div class="aspect-[16/10]"><IllustResell :product="p.resell" /></div></div>
+          <p class="type-small mt-3 font-semibold text-highlighted">02 · 재판매·리셀</p>
+        </li>
+      </ul>
+    </section>
+
+    <section v-if="show('etc')" class="mt-16">
+      <h2 class="type-h3 text-highlighted">구축형 · 솔루션</h2>
+      <ul class="mt-6 grid gap-8 md:grid-cols-2 xl:grid-cols-3">
+        <li v-for="it in etcItems" :id="it.id" :key="it.id">
+          <div class="overflow-hidden rounded-2xl bg-muted"><div class="aspect-[16/10]"><component :is="it.comp" /></div></div>
+          <p class="type-small mt-3 font-semibold text-highlighted">{{ it.where }}</p>
+          <p class="type-caption text-muted"><code class="font-mono">{{ it.name }}</code></p>
+        </li>
+      </ul>
+    </section>
   </div>
 </template>
