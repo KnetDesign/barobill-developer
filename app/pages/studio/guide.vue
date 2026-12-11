@@ -37,7 +37,7 @@ const acc = [{ label: '아코디언 항목', content: '한 번에 하나만 펼�
       <UColorModeSelect class="w-40" />
     </div>
 
-    <h2 class="mt-16 text-h3">Color · Semantic ({{ colorMode.value }})</h2>
+    <h2 class="mt-16 text-h3">Color · Semantic<ClientOnly> ({{ colorMode.value }})</ClientOnly></h2>
     <div v-for="(items, g) in groups" :key="g" class="mt-6">
       <p class="text-small font-bold text-muted">{{ g }}</p>
       <div class="mt-3 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
