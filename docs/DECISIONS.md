@@ -11,6 +11,7 @@
 | 2026-11-27 | 기술 | Nuxt 4 / Nuxt UI v4 / Tailwind v4 / Pretendard | 지침 |
 | 2026-11-27 | 토큰 | 원본 `design-tokens/tokens.json`, Figma↔코드 단방향 승인 흐름(무조건 덮어쓰기 금지) | 지침 |
 
+| 2026-12-11 | **카드 라운드 16px** | 카드·패널 rounded-2xl(16px) 확정 — 라이브러리 `7 - Barobill/radius/card` | 사용자 확정(전달서 코멘트) |
 | 2026-12-10 | **브랜드 블루** | #2962FF(primary 500) 기준 확정 — 팔레트 50~950은 라이브러리 Barobill 모드 값. 토큰 `primitive.color.brand` status=fixed | 사용자 확정 |
 | 2026-12-09 | **메인 디자인 확정** | Figma type1 고도화 v2 (yGYhaCA4xRfoqc9znPgsff · 44:3268) = 코드 `app/pages/index.vue`. 이후 페이지 기준 디자인 | 사용자 승인 |
 

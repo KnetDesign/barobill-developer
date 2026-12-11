@@ -40,7 +40,7 @@
 | 항목 | 값 | 라이브러리 | 상태 |
 |---|---|---|---|
 | 기본 라운드 `--ui-radius` | 6px | `6-Radius` 컬렉션 **6px 모드** | 확정(v0.5) |
-| 카드 라운드 | rounded-2xl(16px) | `Rounded/rounded-2xl` | 제안 — 토스페이먼츠 레퍼런스 기준, 화면설계 지정 없음 |
+| 카드 라운드 | rounded-2xl(16px) | `7 - Barobill/radius/card` | 확정(2026-12-11 사용자) |
 | 간격 | Tailwind 4px 단위 | `Spacing` 그대로 | 라이브러리 그대로 |
 | 콘텐츠 폭 `bb-container` | 1440에서 1216 · 넓을 때 최대 1376 · 좌우 여백 20 / 32(md) / 112(1440) | `7 - Barobill/layout/*` ✓ | 확정(화면설계 기준) |
 | 섹션 상하 `bb-section` | 64 / 96(md) / 120(lg) · 촘촘한 섹션 64 / 96 | `layout/section-y-*` ✓ | 확정 |
