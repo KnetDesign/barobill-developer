@@ -1,5 +1,13 @@
 # CHANGELOG
 
+## v0.4.6 — 2026-12-11 · 라이브러리 설정 우선 · primary #2962FF
+- 시안 버튼 176개(헤더 55개 포함 총 231개) → 라이브러리 Button 인스턴스(크기·간격·상태는 라이브러리 값): ButtonPrimary Solid xl/lg · Link, ButtonNeutral Outline · Link · Ghost. 뒤쪽 화살표는 IconTrailing(arrow-right), 호버 시 State=Hover. 높이 50 히어로 버튼도 코드와 같은 xl(40)
+- 브랜드 다크 섹션: primary를 #2962FF로 고정(코드 bb-surface-dark와 같음). 사이트 다크모드는 그대로 brand-400
+- raw 색 994곳을 라이브러리 팔레트에 연결(값이 정확히 같은 것만: primary-600·300·50, Gray 300·900, Red 500)
+- 호버 초록: 라이브러리 `1 - Primary/alpha/500-75`(Barobill 모드)가 게시본에선 초록 #00C16A. 라이브러리 원본은 이미 #2962FF@75로 고쳐져 있어 **게시하면 해결**
+- 흰 보조버튼(secondary) 35곳은 라이브러리 --ui-secondary(White) 게시 후 ButtonSecondary로 교체 예정(게시 전엔 파랗게 보여 보류)
+- 스크립트: `scripts/figma/buttons-library.figma.js`, `brand-dark-primary.figma.js`
+
 ## v0.4.5 — 2026-12-11 · 시안 프로토타입 · 라이브러리 연결
 - Figma 시안 화면을 페이지 「시안 · 전체」 한 곳에 섹션별로 모음(페이지 사이 이동 프로토타입이 같은 페이지에서만 동작하기 때문). 시작점 = 메인 PC
 - 프로토타입: 메뉴·카드·버튼 글자 → 해당 화면 이동 862곳 + 로고 27곳, GNB 호버 메뉴(Bb/GNB/Mega · Bb/GNB/Support), 라이트/다크 전환 버튼(Bb/ThemeToggle, 3 - Tokens 모드 전환), 아코디언 19개 목록(Bb/Accordion/<화면>, 클릭하면 열림/닫힘)
