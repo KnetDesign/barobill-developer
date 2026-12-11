@@ -30,7 +30,7 @@ function resetForm() { Object.assign(form.value, { company: '', name: '', email:
         <p class="type-lead mt-5 text-toned">가입하지 않아도 보낼 수 있습니다. 지금 필요한 것과 나중에 검토할 것을 나눠 적어 주시면 한 번에 답하기 쉽습니다.<ConfirmTag label="문구 (제안)" /></p>
         <div class="mt-8 rounded-2xl bg-default p-6">
           <p class="type-h3 text-highlighted">업무시간 연동 문의 답변 중앙값 17분¹<ConfirmTag label="'17분' 근거 확인 필요" /></p>
-          <p class="type-small mt-2 text-toned">평일 09:00~18:00 · 업무시간 외 접수는 다음 업무일에 답합니다</p>
+          <p class="type-small mt-2 text-toned">평일 09:00~18:00 · 업무시간 외 접수는 다음 업무일에 답합니다<ConfirmTag label="운영 정책 확인 (제안)" /></p>
           <p class="type-caption mt-3 text-muted">¹ 평일 09:00~18:00 접수 연동 문의 602건 기준, 2026년 11월 10일 집계</p>
         </div>
         <div class="mt-6 flex flex-col items-start gap-1">
@@ -42,6 +42,7 @@ function resetForm() { Object.assign(form.value, { company: '', name: '', email:
         <span class="mx-auto grid size-14 place-items-center rounded-full bg-accent-soft text-accent"><UIcon name="i-tabler-mail-check" class="size-7" /></span>
         <h2 class="type-h3 mt-5 text-highlighted">문의를 받았습니다</h2>
         <p class="type-body mt-2 text-toned">{{ form.email }}로 답변을 보내 드립니다.</p>
+        <p class="mt-2"><ConfirmTag label="제출 후 화면 · 예상 답변 시간 · 자동 회신 메일 확인 필요" /></p>
         <div class="mt-8 flex justify-center gap-3">
           <UButton label="다른 문의 보내기" color="neutral" variant="outline" size="lg" @click="resetForm" />
           <UButton to="/docs" label="API 문서 보기" size="lg" />
@@ -56,7 +57,7 @@ function resetForm() { Object.assign(form.value, { company: '', name: '', email:
         </div>
         <UFormField label="관심 있는 API (여러 개 선택)" class="mt-6">
           <div class="mt-1 flex flex-wrap gap-2">
-            <UButton v-for="a in apis" :key="a" :label="a" size="sm" :color="picked.includes(a) ? 'primary' : 'neutral'" :variant="picked.includes(a) ? 'soft' : 'outline'" @click="picked = picked.includes(a) ? picked.filter(p => p !== a) : [...picked, a]" />
+            <UButton v-for="a in apis" :key="a" :label="a" size="sm" :color="picked.includes(a) ? 'primary' : 'neutral'" :variant="picked.includes(a) ? 'soft' : 'outline'" :aria-pressed="picked.includes(a)" @click="picked = picked.includes(a) ? picked.filter(p => p !== a) : [...picked, a]" />
           </div>
         </UFormField>
         <UFormField label="지금 필요한 것" name="now" required class="mt-6"><UTextarea v-model="form.now" :rows="4" placeholder="예: 주문 시스템에서 세금계산서를 자동 발행하려고 합니다. 월 발행량은 약 ○○건입니다." class="w-full" /></UFormField>

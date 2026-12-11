@@ -301,7 +301,7 @@
     },
     {
       "id": "holder",
-      "name": "1-10 예금주 성명·실명 조회",
+      "name": "1-10 예금주 성명 조회",
       "route": "/api/account-holder",
       "group": "API 상품",
       "wireframe": {

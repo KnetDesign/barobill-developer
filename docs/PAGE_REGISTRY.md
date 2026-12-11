@@ -20,7 +20,7 @@
 | `sms` | 1-7 문자 전송 | `/api/sms` | [#p-sms](https://claude.ai/artifact/Pmisymx82VPD4n1Xt8pcBW#p-sms) | — | 기획 검토 | 디자인 검토 | 개발 구현 | — | 2026-12-10 | 화면설계: 내용 채우기 전 게시 불가 · 12-10 시안 제작(1-1 기준 디자인 시스템) |
 | `kakao` | 1-8 카카오 메시지 전송 | `/api/kakao` | [#p-kakao](https://claude.ai/artifact/Pmisymx82VPD4n1Xt8pcBW#p-kakao) | — | 기획 검토 | 디자인 검토 | 개발 구현 | — | 2026-12-10 |  · 12-10 시안 제작(1-1 기준 디자인 시스템) |
 | `fax` | 1-9 팩스 전송 | `/api/fax` | [#p-fax](https://claude.ai/artifact/Pmisymx82VPD4n1Xt8pcBW#p-fax) | — | 기획 검토 | 디자인 검토 | 개발 구현 | — | 2026-12-10 |  · 12-10 시안 제작(1-1 기준 디자인 시스템) |
-| `holder` | 1-10 예금주 성명·실명 조회 | `/api/account-holder` | [#p-holder](https://claude.ai/artifact/Pmisymx82VPD4n1Xt8pcBW#p-holder) | — | 기획 검토 | 디자인 검토 | 개발 구현 | — | 2026-12-10 |  · 12-10 시안 제작(1-1 기준 디자인 시스템) |
+| `holder` | 1-10 예금주 성명 조회 | `/api/account-holder` | [#p-holder](https://claude.ai/artifact/Pmisymx82VPD4n1Xt8pcBW#p-holder) | — | 기획 검토 | 디자인 검토 | 개발 구현 | — | 2026-12-10 |  · 12-10 시안 제작(1-1 기준 디자인 시스템) |
 | `third` | 1-11 제3자세금계산서발급사실조회 | `/api/third-party-issuance` | [#p-third](https://claude.ai/artifact/Pmisymx82VPD4n1Xt8pcBW#p-third) | — | 기획 검토 | 디자인 검토 | 개발 구현 | — | 2026-12-10 |  · 12-10 시안 제작(1-1 기준 디자인 시스템) |
 | `edoc` | 1-12 전자문서 | `/api/e-document` | [#p-edoc](https://claude.ai/artifact/Pmisymx82VPD4n1Xt8pcBW#p-edoc) | — | 기획 검토 | 디자인 검토 | 개발 구현 | — | 2026-12-10 | 화면설계: 내용 채우기 전 게시 불가 · 12-10 시안 제작(1-1 기준 디자인 시스템) |
 | `onprem` | 1-13 전자세금계산서 구축형 | `/api/tax-invoice-onpremise` | [#p-onprem](https://claude.ai/artifact/Pmisymx82VPD4n1Xt8pcBW#p-onprem) | — | 기획 검토 | 디자인 검토 | 개발 구현 | — | 2026-12-10 |  · 12-10 시안 제작(1-1 기준 디자인 시스템) |

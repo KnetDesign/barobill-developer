@@ -34,7 +34,31 @@ def lines(el):
     el = BeautifulSoup(str(el), 'lxml')
     for lv in el.select('.lv'): lv.decompose()
     for br in el.find_all('br'): br.replace_with('\n')
+    for tag in el.select('.ptag'): tag.replace_with(f'({tag.get_text().strip()}) ')
     return [re.sub(r'\s+', ' ', x).strip() for x in el.get_text('').split('\n') if x.strip()]
+
+def answer(q):
+    """FAQ 한 문항. 답(.a)은 <p> 또는 <div>(정의 목록 dl · 목록 ul · 덧붙임 p 포함)."""
+    a = q.find_next_sibling(class_='a')
+    if a is None or a.find_previous_sibling(class_='q') is not q: return {'label': T(q), 'content': ''}
+    a = BeautifulSoup(str(a), 'lxml').select_one('.a')
+    for tag in a.select('.ptag'): tag.replace_with(f'({tag.get_text().strip()}) ')
+    it = {'label': T(q)}
+    defs = []
+    for dt in a.select('dl dt'):
+        dd = dt.find_next_sibling('dd'); sub = [T(li) for li in dd.select('li')]
+        for u in dd.select('ul'): u.decompose()
+        d = {'term': T(dt), 'desc': T(dd)}
+        if sub: d['list'] = sub
+        defs.append(d)
+    lst = [T(li) for u in a.find_all('ul', recursive=False) for li in u.select('li')]
+    notes = [T(p) for p in a.find_all('p', recursive=False)]
+    for el in a.find_all(['dl', 'ul', 'p'], recursive=False): el.decompose()
+    it['content'] = T(a)
+    if defs: it['defs'] = defs
+    if lst: it['list'] = lst
+    if notes: it['note'] = ' '.join(notes)
+    return it
 
 def arrow(s): return s.replace('→', '').replace('↗', '').strip()
 
@@ -103,7 +127,7 @@ for pid, slug in PAGES.items():
         stages.append({'label': T(col.select_one('.cw-h')), 'items': its})
     related = {'title': lines(sec[7].select_one('.h2')), 'stages': stages}
     # 06
-    qs = sec[8].select('.faq2 .q'); faq = {'title': T(sec[8].select_one('.h2')), 'items': [{'label': T(q), 'content': T(q.find_next_sibling('p', class_='a'))} for q in qs]}
+    qs = sec[8].select('.faq2 .q'); faq = {'title': T(sec[8].select_one('.h2')), 'items': [answer(q) for q in qs]}
     pc = sec[8].select_one('.pcta'); cb = [arrow(T(b)) for b in pc.select('.btns .btn')]
     cta = {'title': lines(pc.select_one('.pcta-h')), 'primary': {'label': cb[0], 'to': LINKS['signup']}, 'secondary': {'label': cb[1], 'to': LINKS['contact']},
            'docs': {'label': arrow(T(pc.select_one('.link'))), 'to': DOCS, 'external': True}, 'checks': [T(li) for li in pc.select('.pcta-chk li')]}

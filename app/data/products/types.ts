@@ -47,6 +47,15 @@ export interface ProductPage {
     title: string[]
     stages: { label: string, items: { title: string, desc: string, icon: string, to?: string, current?: boolean }[] }[]
   }
-  faq?: { title: string, items: { label: string, content: string }[] }
+  /** FAQ 답: content(첫 문장) + 선택 defs(정의 목록, 항목별 하위 목록) · list(글머리 목록) · note(덧붙임). 화면설계서 .a 구조 그대로 */
+  faq?: { title: string, items: FaqItem[] }
   cta: { title: string[], lead?: string, primary: Link, secondary?: Link, docs?: Link, checks?: string[] }
+}
+
+export interface FaqItem {
+  label: string
+  content: string
+  defs?: { term: string, desc: string, list?: string[] }[]
+  list?: string[]
+  note?: string
 }

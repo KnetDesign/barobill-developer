@@ -24,7 +24,7 @@ function onSubmit() {
         <h1 class="type-display mt-8 text-highlighted">내부 검토에 쓸<br>바로빌 API 제안서</h1>
         <p class="type-lead mt-5 text-toned">도입을 결재받을 때 필요한 내용을 한 문서로 정리했습니다.<ConfirmTag label="문구 (제안)" /></p>
         <div class="mt-10 grid gap-6 sm:grid-cols-[192px_1fr]">
-          <BbImageBox caption="제안서 표지 (파일 확정 후)" icon="i-tabler-file-text" ratio="aspect-[3/4]" class="bg-default" />
+          <BbImageBox caption="제안서 표지 (파일 확정 후)" icon="i-tabler-file-text" ratio="aspect-[3/4]" class="bg-default max-sm:hidden" />
           <div>
             <p class="type-title text-highlighted">담긴 내용</p>
             <p class="type-small mt-2 text-muted">실제 제안서 목차를 확정 후 그대로 옮깁니다.<ConfirmTag label="제안서 파일 확정 전" /></p>
@@ -35,6 +35,7 @@ function onSubmit() {
         <span class="mx-auto grid size-14 place-items-center rounded-full bg-accent-soft text-accent"><UIcon name="i-tabler-mail-check" class="size-7" /></span>
         <h2 class="type-h3 mt-5 text-highlighted">제안서를 보냈습니다</h2>
         <p class="type-body mt-2 text-toned">{{ form.email }} 메일함을 확인해 주세요.</p>
+        <p class="mt-2"><ConfirmTag label="발송 방식(바로 다운로드 / 이메일) 확인 필요" /></p>
         <UButton label="다시 받기" color="neutral" variant="outline" size="lg" class="mt-8" @click="sent = false" />
       </div>
       <UForm v-else :state="form" :validate="validate" class="self-start rounded-2xl bg-default p-6 sm:p-8 lg:col-span-5 lg:col-start-8" data-component="ProposalForm" @submit="onSubmit">

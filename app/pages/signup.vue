@@ -44,12 +44,12 @@ function onSubmit() {
         <UStepper v-model="step" :items="[{ title: '바로빌 계정', description: '1 / 2' }, { title: '파트너 등록', description: '2 / 2' }]" :ui="{ title: 'type-small font-semibold', description: 'type-caption' }" />
         <div v-if="step === 0" class="mt-10 text-center">
           <UButton label="바로빌 계정으로 계속하기" size="xl" block icon="i-tabler-login-2" @click="continueSso" />
-          <p class="type-small mt-4 text-muted">바로빌 계정이 없으면 같은 화면에서 만듭니다</p>
+          <p class="type-small mt-4 text-muted">바로빌 계정이 없으면 같은 화면에서 만듭니다<ConfirmTag label="SSO 화면 · 항목 확인 필요" /></p>
         </div>
         <div v-else-if="done" class="mt-10 text-center" role="status">
           <span class="mx-auto grid size-14 place-items-center rounded-full bg-accent-soft text-accent"><UIcon name="i-tabler-key" class="size-7" /></span>
           <p class="type-h3 mt-5 text-highlighted">{{ form.company }} 파트너 등록 완료</p>
-          <p class="type-body mt-2 text-toned">테스트 인증키가 발급되었습니다. 콘솔에서 확인하세요.</p>
+          <p class="type-body mt-2 text-toned">테스트 · 운영 인증키가 발급되었습니다. 콘솔에서 확인하세요.</p>
           <div class="mt-8 flex flex-col gap-3 sm:flex-row sm:justify-center">
             <UButton to="/docs/guides/quickstart" label="빠른 시작 가이드" color="neutral" variant="outline" size="lg" />
             <UButton label="메인으로" size="lg" @click="login('/')" />
@@ -60,7 +60,8 @@ function onSubmit() {
           <div class="mt-5 grid gap-5">
             <UFormField label="회사명" name="company" required><UInput v-model="form.company" placeholder="회사 이름" autocomplete="organization" class="w-full" /></UFormField>
             <UFormField label="사업자번호" name="bizNo" required><UInput :model-value="form.bizNo" placeholder="000-00-00000" inputmode="numeric" class="w-full" @update:model-value="v => form.bizNo = formatBizNo(String(v))" /></UFormField>
-            <UFormField label="어떻게 쓰실 건가요?" help="나중에 바꿀 수 있습니다">
+            <UFormField label="어떻게 쓰실 건가요?">
+              <template #help>나중에 바꿀 수 있습니다<ConfirmTag label="변경 가능 여부 확인 필요" /></template>
               <URadioGroup v-model="usage" variant="card" orientation="horizontal" :items="[{ label: '기업 내부 업무 효율화', value: 'internal' }, { label: '고객 서비스 확대·사업 확장', value: 'service' }]" class="mt-1" />
             </UFormField>
           </div>
