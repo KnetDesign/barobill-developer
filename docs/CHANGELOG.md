@@ -1,5 +1,16 @@
 # CHANGELOG
 
+## v0.4.5 — 2026-12-11 · 시안 프로토타입 · 라이브러리 연결
+- Figma 시안 화면을 페이지 「시안 · 전체」 한 곳에 섹션별로 모음(페이지 사이 이동 프로토타입이 같은 페이지에서만 동작하기 때문). 시작점 = 메인 PC
+- 프로토타입: 메뉴·카드·버튼 글자 → 해당 화면 이동 862곳 + 로고 27곳, GNB 호버 메뉴(Bb/GNB/Mega · Bb/GNB/Support), 라이트/다크 전환 버튼(Bb/ThemeToggle, 3 - Tokens 모드 전환), 아코디언 19개 목록(Bb/Accordion/<화면>, 클릭하면 열림/닫힘)
+- 아코디언 답: 시안에 없던 답은 화면설계서(source.md)와 맞는 것만 채움(27개), 나머지는 '답변 문구 확정 전'(코드 faq.vue와 같음)
+- 헤더 버튼 55개(로그인 · 테스트 시작하기) → 라이브러리 ButtonNeutral·Ghost·lg / ButtonPrimary·Solid·lg 인스턴스 + 호버 시 Hover 변형. 화면 루트에 `6 - Radius` = 0.375rem(6px) 모드 지정 → 버튼 라운드 9(코드 --ui-radius 6px와 같음)
+- 텍스트 3,605개를 Nuxt UI 텍스트 스타일에 연결(값이 정확히 같은 것만). 자간 있는 글자 약 1,300개는 Barobill/* 스타일 게시 후 연결
+- 헤더 전폭 늘어남, 🎨 Foundations · 토큰 페이지(시맨틱 Light/Dark · 팔레트 · 타이포 · 간격 · 라운드)
+- 스크립트: `scripts/figma/merge-pages · proto-links · proto-gnb · proto-accordion · header-buttons · header-stretch · text-styles · foundations-page .figma.js`
+- 남은 일(사용자 게시 필요): 라이브러리의 Barobill/* 텍스트 스타일 · 7 - Barobill 변수 · --ui-secondary White 게시. 48px CTA 버튼은 라이브러리에 맞는 크기가 없어 유지(EXCEPTIONS.md)
+- 발견: `app/data/products/generated.json` FAQ 답 3개가 화면설계서와 다름(계좌를 등록하려면… · 알림톡과 브랜드톡… · 카카오톡으로 받지 못하면…) — 코드 수정 필요
+
 ## v0.4.4 — 2026-12-11 · 서브 시안 반응형 · 보조버튼
 - Figma 시안 01~05 페이지 28개 프레임(PC·Mobile)에 메인과 같은 처리: 라이브러리 색 연결(값이 같은 색만), 반응형(FILL · 그리드 FLEX · 최대폭 1600 가운데 · 높이 HUG), 텍스트 보정, 넘치는 컨테이너 HUG
 - 파란 버튼 옆 보조버튼 35개를 secondary 규칙으로: 흰 면 + neutral-900 글자, 밝은 면에서만 neutral-300 테두리(히어로 'API 개발가이드 보기' · '견적 문의' 등, 다크 CTA '도입 상담받기' 등)
