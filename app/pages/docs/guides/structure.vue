@@ -18,10 +18,11 @@ const stuck = [
   { q: '사업자가 여러 개예요', a: '같은 파트너 아래 회원사로 추가합니다' },
   { q: '사업자번호가 바뀌었어요', a: '새로 가입하고 아이디도 새로 만들어야 합니다' }
 ]
+import { guideLink } from '~/data/docs'
 </script>
 
 <template>
-  <DocsShell :crumb="['가이드', '시작하기', '기본구조']" :toc="toc" :next="{ label: '시작 3단계', to: '/docs/guides/quickstart' }">
+  <DocsShell :crumb="['가이드', '시작하기', '연동 기본구조']" :toc="toc" :prev="guideLink('structure', -1)" :next="guideLink('structure', 1)">
     <h1>바로빌 연동 기본구조</h1>
     <p class="lead">파트너, 회원사, 인증키가 무엇이고 어떻게 이어지는지 한 장으로 설명합니다.</p>
     <div class="mt-6 flex flex-wrap gap-2">
