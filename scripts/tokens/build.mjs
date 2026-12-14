@@ -269,7 +269,7 @@ const uiTheme = {
   pageCTA: { slots: { title: `${T('h2')} text-highlighted`, description: `${T('lead')} text-toned` } },
   pageCard: { slots: { title: `${T('title')} text-highlighted`, description: `${T('body')} text-toned` } },
   pageFeature: { slots: { title: `${T('title')} text-highlighted`, description: `${T('body')} text-toned` } },
-  // 보조버튼(블루 주버튼 옆) = color="secondary" variant="solid" — 흰 면 · neutral-900 글자 · 라이트 면에서만 테두리 (2026-12-11 확정)
+  // 보조버튼(블루 주버튼 옆) = color="secondary" variant="solid" — 흰 면 · neutral-900 글자 · 라이트 면에서만 테두리 (2026-12-11 확정). 다른 variant는 그레이 계열(2026-12-14)
   // xl = 히어로·CTA 크기 52px(라이브러리 Frame 39746/39747 실측: 상하 14 · 좌우 32 · 16/24 Medium · 아이콘 24 · 간격 8, 2026-12-11 사용자 지정)
   button: {
     variants: { size: { xl: { base: 'px-8 py-3.5 text-base/6 gap-2', leadingIcon: 'size-6', trailingIcon: 'size-6' } } },
@@ -280,7 +280,14 @@ const uiTheme = {
       { color: 'primary', variant: 'link', class: 'hover:text-brand-700 active:text-brand-800 dark:hover:text-brand-300 dark:active:text-brand-200 in-[.bb-surface-dark]:text-brand-300 in-[.bb-surface-dark]:hover:text-brand-200' },
       { color: 'primary', variant: 'soft', class: 'text-brand-700 dark:text-brand-300' },
       { color: 'primary', variant: ['outline', 'soft', 'subtle', 'ghost'], class: 'in-[.bb-surface-dark]:text-brand-300' },
-      { color: 'secondary', variant: 'solid', class: 'text-secondary-foreground bg-secondary ring ring-inset ring-secondary-line hover:bg-secondary-hover active:bg-secondary-hover disabled:bg-secondary aria-disabled:bg-secondary focus-visible:outline-primary' }
+      // secondary 상태 점검(2026-12-14 사용자 요청): 블루 톤 없이 그레이 계열. Solid는 흰 면 보조버튼 유지, 포커스 링도 그레이(전역 :focus-visible 파란 링을 secondary만 ! 로 덮음).
+      // Outline·Soft·Subtle·Ghost·Link는 기본값이 흰 글자(--ui-secondary)라 밝은 면에서 안 보였음 → neutral 계열 시맨틱 색으로 고정.
+      { color: 'secondary', variant: 'solid', class: 'text-secondary-foreground bg-secondary ring ring-inset ring-secondary-line hover:bg-secondary-hover active:bg-secondary-hover disabled:bg-secondary aria-disabled:bg-secondary focus-visible:outline-neutral-500! dark:focus-visible:outline-neutral-400! in-[.bb-surface-dark]:focus-visible:outline-white/70!' },
+      { color: 'secondary', variant: 'outline', class: 'ring ring-inset ring-accented text-default bg-transparent hover:bg-elevated active:bg-elevated disabled:bg-transparent aria-disabled:bg-transparent focus-visible:outline-neutral-500! dark:focus-visible:outline-neutral-400! in-[.bb-surface-dark]:focus-visible:outline-white/70! focus-visible:ring-inverted' },
+      { color: 'secondary', variant: 'soft', class: 'text-default bg-elevated hover:bg-accented/75 active:bg-accented/75 focus-visible:bg-accented/75 disabled:bg-elevated aria-disabled:bg-elevated focus-visible:outline-neutral-500! dark:focus-visible:outline-neutral-400! in-[.bb-surface-dark]:focus-visible:outline-white/70!' },
+      { color: 'secondary', variant: 'subtle', class: 'ring ring-inset ring-accented text-default bg-elevated hover:bg-accented/75 active:bg-accented/75 disabled:bg-elevated aria-disabled:bg-elevated focus-visible:outline-neutral-500! dark:focus-visible:outline-neutral-400! in-[.bb-surface-dark]:focus-visible:outline-white/70! focus-visible:ring-inverted' },
+      { color: 'secondary', variant: 'ghost', class: 'text-default hover:bg-elevated active:bg-elevated focus-visible:bg-elevated disabled:bg-transparent aria-disabled:bg-transparent focus-visible:outline-neutral-500! dark:focus-visible:outline-neutral-400! in-[.bb-surface-dark]:focus-visible:outline-white/70!' },
+      { color: 'secondary', variant: 'link', class: 'text-muted hover:text-default active:text-default disabled:text-muted aria-disabled:text-muted focus-visible:outline-neutral-500! dark:focus-visible:outline-neutral-400! in-[.bb-surface-dark]:focus-visible:outline-white/70!' }
     ]
   },
   accordion: { slots: { label: `${T('title')} text-highlighted`, body: `${T('body')} text-toned` } },
