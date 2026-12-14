@@ -49,6 +49,9 @@ export const uiTheme = {
     }
   },
   "button": {
+    "slots": {
+      "base": "duration-200 ease-out"
+    },
     "variants": {
       "size": {
         "xl": {
@@ -62,12 +65,12 @@ export const uiTheme = {
       {
         "color": "primary",
         "variant": "solid",
-        "class": "hover:bg-brand-700 active:bg-brand-800 aria-[expanded=true]:bg-brand-700 dark:hover:bg-brand-300 dark:active:bg-brand-200 dark:aria-[expanded=true]:bg-brand-300"
+        "class": "hover:bg-primary-hover active:bg-[color-mix(in_oklab,var(--ui-primary)_76%,black)] aria-[expanded=true]:bg-primary-hover"
       },
       {
         "color": "error",
         "variant": "solid",
-        "class": "hover:bg-red-700 active:bg-red-800 dark:hover:bg-red-300 dark:active:bg-red-200"
+        "class": "hover:bg-error-hover active:bg-[color-mix(in_oklab,var(--ui-error)_76%,black)]"
       },
       {
         "color": "primary",

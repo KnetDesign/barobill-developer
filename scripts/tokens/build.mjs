@@ -114,7 +114,9 @@ const utilMap = [
   ['--color-focus', '--bb-focus-ring'],
   ['--color-secondary-foreground', '--bb-secondary-foreground'],
   ['--color-secondary-hover', '--bb-secondary-hover'],
-  ['--color-secondary-line', '--bb-secondary-line']
+  ['--color-secondary-line', '--bb-secondary-line'],
+  ['--color-primary-hover', '--bb-primary-hover'],
+  ['--color-error-hover', '--bb-error-hover']
 ]
 const css = `/* ⚠ 자동 생성 파일 — 직접 수정하지 마세요.
  * 원본: design-tokens/tokens.json · 생성: npm run tokens
@@ -272,11 +274,14 @@ const uiTheme = {
   // 보조버튼(블루 주버튼 옆) = color="secondary" variant="solid" — 흰 면 · neutral-900 글자 · 라이트 면에서만 테두리 (2026-12-11 확정). 다른 variant는 그레이 계열(2026-12-14)
   // xl = 히어로·CTA 크기 52px(라이브러리 Frame 39746/39747 실측: 상하 14 · 좌우 32 · 16/24 Medium · 아이콘 24 · 간격 8, 2026-12-11 사용자 지정)
   button: {
+    // 호버 전환: 시안 프로토타입과 같은 0.2s ease-out 디졸브(색만 부드럽게 바뀜)
+    slots: { base: 'duration-200 ease-out' },
     variants: { size: { xl: { base: 'px-8 py-3.5 text-base/6 gap-2', leadingIcon: 'size-6', trailingIcon: 'size-6' } } },
     compoundVariants: [
       // 상태 점검(2026-12-11): 기본 hover/active가 primary/75로 '옅어져' disabled와 구분이 안 됨 → 한 단계 진하게(라이트) · 밝게(다크), active는 한 단계 더
-      { color: 'primary', variant: 'solid', class: 'hover:bg-brand-700 active:bg-brand-800 aria-[expanded=true]:bg-brand-700 dark:hover:bg-brand-300 dark:active:bg-brand-200 dark:aria-[expanded=true]:bg-brand-300' },
-      { color: 'error', variant: 'solid', class: 'hover:bg-red-700 active:bg-red-800 dark:hover:bg-red-300 dark:active:bg-red-200' },
+      // 2026-12-14 사용자: 호버는 '살짝 어두워지는 색'으로 통일 — 라이트·다크 모두 기본색에 검정 12%(hover 토큰), active는 24%. 전환 0.2s.
+      { color: 'primary', variant: 'solid', class: 'hover:bg-primary-hover active:bg-[color-mix(in_oklab,var(--ui-primary)_76%,black)] aria-[expanded=true]:bg-primary-hover' },
+      { color: 'error', variant: 'solid', class: 'hover:bg-error-hover active:bg-[color-mix(in_oklab,var(--ui-error)_76%,black)]' },
       { color: 'primary', variant: 'link', class: 'hover:text-brand-700 active:text-brand-800 dark:hover:text-brand-300 dark:active:text-brand-200 in-[.bb-surface-dark]:text-brand-300 in-[.bb-surface-dark]:hover:text-brand-200' },
       { color: 'primary', variant: 'soft', class: 'text-brand-700 dark:text-brand-300' },
       { color: 'primary', variant: ['outline', 'soft', 'subtle', 'ghost'], class: 'in-[.bb-surface-dark]:text-brand-300' },
