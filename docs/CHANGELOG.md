@@ -1,5 +1,11 @@
 # CHANGELOG
 
+## v0.5.6 — 2026-12-14 · 호버·카드 모션 정리
+- 버튼 호버 통일: 솔리드(primary·error)는 라이트/다크 모두 살짝 어두워짐(`primary-hover`·`error-hover` 토큰), outline·ghost·soft는 그레이 틴트, 전환 0.2s ease-out. 다크모드 outline·ghost·텍스트 링크는 대비 때문에 밝은 틴트 유지. 라이브러리 버튼 4세트 Hover 반응 Smart animate 0.2s Ease out.
+- 라이브러리↔코드 대조 후 맞춤: Primary Link Hover 글자 = `primary-soft-text`(코드 brand-700/300), Neutral Solid Hover = inverted 90%, Secondary Subtle Focus 면 = elevated, 업무 목적 카드 호버 그라데이션 84% 지점 primary 15%.
+- 업무 목적 카드(HomeSolutions): 블루 그라데이션 호버. 물결 글로우 시도는 사용자 요청으로 되돌림(2f49710).
+- Why 바로빌 카드 호버 1.0s, 기능 아코디언(FeatureSplit) 제목 상단 고정, 고객 사례 카드 링크·호버, 로고 마퀴(BbLogoMarquee).
+
 ## v0.5.5 — 2026-12-14 · 확정 문구 반영(시안)
 - 코드는 화면설계서 확정 문구와 이미 일치(재대조).
 - Figma 시안: 상품 FAQ 확정 답 21곳 채움, 「7 자주 묻는 질문」 Light·Dark 질문/분류/답 뒤바뀜 22건 수정, 전자문서 '(REST) …' 표기 3곳. 상세 `docs/CONTENT_QA.md`.

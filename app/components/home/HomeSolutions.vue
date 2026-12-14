@@ -17,7 +17,7 @@ import { solutions as s } from '~/data/home'
             :title="c.title"
             :description="c.description"
             :icon="c.icon"
-            class="group isolate overflow-hidden before:pointer-events-none before:absolute before:inset-0 before:-z-10 before:bg-[linear-gradient(to_bottom,transparent_55%,color-mix(in_oklab,var(--ui-primary)_14%,transparent)_84%,color-mix(in_oklab,var(--ui-primary)_75%,transparent)_100%)] before:opacity-0 before:transition-opacity before:duration-500 before:ease-[cubic-bezier(0.22,1,0.36,1)] hover:before:opacity-100"
+            class="group isolate overflow-hidden before:pointer-events-none before:absolute before:inset-0 before:-z-10 before:bg-[linear-gradient(to_bottom,transparent_55%,color-mix(in_oklab,var(--ui-primary)_15%,transparent)_84%,color-mix(in_oklab,var(--ui-primary)_75%,transparent)_100%)] before:opacity-0 before:transition-opacity before:duration-500 before:ease-[cubic-bezier(0.22,1,0.36,1)] hover:before:opacity-100"
             :ui="{ leading: 'mb-4', leadingIcon: 'size-7 text-accent', container: 'p-6 lg:p-8', footer: 'mt-5 pt-0' }"
           >
             <template #description>
