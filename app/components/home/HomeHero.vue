@@ -1,6 +1,8 @@
 <script setup lang="ts">
-/** 01 Hero · DARK — 와이어프레임 B판(6:6 + 연결 도식) + 흰 면 로고 2줄(회색조, 정지) */
+/** 01 Hero · DARK — 와이어프레임 B판(6:6 + 연결 도식) + 흰 면 로고 띠(시안 A 흐름 / B 정지 2줄 비교) */
 import { hero } from '~/data/home'
+const route = useRoute()
+const logoLayout = computed(() => route.query.logos === 'b' ? 'grid' : 'marquee')
 </script>
 
 <template>
@@ -23,12 +25,10 @@ import { hero } from '~/data/home'
         <GraphicHeroConnect :left="hero.diagram.left" :right="hero.diagram.right" :caption="hero.diagram.caption" />
       </div>
     </div>
-    <!-- 로고 띠: 흰 면 2×6 회색조 정지 [재동의 필요] -->
+    <!-- 로고 띠: 시안 A 흐르는 한 줄(기본) · 시안 B 정지 2줄(?logos=b) [재동의 필요] -->
     <div class="border-b border-default bg-default">
       <div class="bb-container py-8 lg:py-10">
-        <ul class="grid grid-cols-3 gap-x-6 gap-y-5 sm:grid-cols-4 lg:grid-cols-6" aria-label="이용 고객사">
-          <li v-for="l in hero.logos" :key="l" class="flex h-10 items-center justify-center text-[15px] font-bold tracking-[-0.01em] text-neutral-400 dark:text-neutral-500">{{ l }}</li>
-        </ul>
+        <BbLogoMarquee :items="hero.logos" :layout="logoLayout" />
         <p class="mt-2 text-center"><ConfirmTag label="고객사 로고 사용 동의(PM-D-12) 전 — 워드마크로 대체" /></p>
       </div>
     </div>
