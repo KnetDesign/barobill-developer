@@ -1,5 +1,5 @@
 <script setup lang="ts">
-/** 03 상황별 솔루션 — UPageGrid(묶음) × UPageCard 6장, 상품 칩 UBadge. 카드 전체가 링크 */
+/** 03 상황별 솔루션 — UPageGrid(묶음) × UPageCard 6장, 상품 칩 UBadge. 카드 전체가 링크 · hover: spotlight(primary) + '→' 밑줄·4px 이동 */
 import { solutions as s } from '~/data/home'
 </script>
 
@@ -17,6 +17,8 @@ import { solutions as s } from '~/data/home'
             :title="c.title"
             :description="c.description"
             :icon="c.icon"
+            spotlight
+            spotlight-color="primary"
             class="group"
             :ui="{ leading: 'mb-4', leadingIcon: 'size-7 text-accent', container: 'p-6 lg:p-8', footer: 'mt-5 pt-0' }"
           >
