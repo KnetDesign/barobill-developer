@@ -39,7 +39,7 @@ async function doLeave() {
             </ul>
           </template>
         </UAlert>
-        <UFormField label="탈퇴하는 이유 (선택)" class="mt-6"><USelect v-model="reason" placeholder="선택하세요" :items="['더 이상 API를 쓰지 않음', '다른 서비스로 이동', '테스트만 해 보려고 가입', '기타']" class="w-full" /></UFormField>
+        <UFormField label="탈퇴하는 이유 (선택)" class="mt-6"><template #hint><ConfirmTag label="선택지 화면설계서 미정 · 확인 필요" /></template><USelect v-model="reason" placeholder="선택하세요" :items="['더 이상 API를 쓰지 않음', '다른 서비스로 이동', '테스트만 해 보려고 가입', '기타']" class="w-full" /></UFormField>
         <UCheckbox v-model="agree" label="위 내용을 확인했고, 탈퇴에 동의합니다" class="mt-6" />
         <div class="mt-8 flex justify-end gap-3">
           <UButton to="/account" label="취소" color="neutral" variant="outline" size="lg" />
