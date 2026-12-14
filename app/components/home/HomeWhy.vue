@@ -1,5 +1,6 @@
 <script setup lang="ts">
-/** 02 WHY BAROBILL — 좌우 분할 머리말 + 미니 UI 카드 3장. 열 전체가 링크(02-1~02-3 스크롤) */
+/** 02 WHY BAROBILL — 좌우 분할 머리말 + 미니 UI 카드 3장. 열 전체가 링크(02-1~02-3 스크롤)
+ * hover: 패널 6px 떠오름 + 테두리 primary + 그림자 + 제목 accent, 한 번에 0.6s cubic-bezier(.22,1,.36,1). 동작 줄이기면 이동 없이 색만 */
 import { why } from '~/data/home'
 </script>
 
@@ -12,9 +13,9 @@ import { why } from '~/data/home'
           <a :href="it.to" class="group flex flex-col items-center text-center focus-visible:outline-offset-4" data-component="BbWhyCard">
             <span class="flex items-center gap-2">
               <UIcon :name="it.icon" class="size-6 text-accent" />
-              <span class="type-h3 text-highlighted">{{ it.label }}</span>
+              <span class="type-h3 text-highlighted transition-colors duration-600 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:text-accent">{{ it.label }}</span>
             </span>
-            <span class="mt-6 block aspect-[2/1] w-full rounded-xl bg-muted p-6 ring-1 ring-transparent transition-colors group-hover:ring-accented md:aspect-[4/3] lg:aspect-[6/5] lg:p-8">
+            <span class="mt-6 block aspect-[2/1] w-full rounded-xl bg-muted p-6 ring-1 ring-transparent transition-[translate,box-shadow,--tw-ring-color] duration-600 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:-translate-y-1.5 group-hover:shadow-[0_8px_24px_-8px_rgb(0_0_0/0.15)] group-hover:ring-primary motion-reduce:group-hover:translate-y-0 md:aspect-[4/3] lg:aspect-[6/5] lg:p-8">
               <GraphicRetention v-if="it.key === 'stability'" v-bind="why.retention" />
               <GraphicDocsNodes v-else-if="it.key === 'integration'" />
               <GraphicCostBars v-else v-bind="why.cost" />
