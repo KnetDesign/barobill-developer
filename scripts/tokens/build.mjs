@@ -274,8 +274,9 @@ const uiTheme = {
   button: {
     variants: { size: { xl: { base: 'px-8 py-3.5 text-base/6 gap-2', leadingIcon: 'size-6', trailingIcon: 'size-6' } } },
     compoundVariants: [
-      // 상태 점검(2026-12-11): 기본 hover/active가 primary/75로 '옅어져' disabled와 구분이 안 됨 → 한 단계 진하게(라이트) · 밝게(다크), active는 한 단계 더
-      { color: 'primary', variant: 'solid', class: 'hover:bg-brand-700 active:bg-brand-800 aria-[expanded=true]:bg-brand-700 dark:hover:bg-brand-300 dark:active:bg-brand-200 dark:aria-[expanded=true]:bg-brand-300' },
+      // 상태 점검(2026-12-11): 기본 hover/active가 primary/75로 '옅어져' disabled와 구분이 안 됨 → hover 700 · active 800
+      // 2026-12-14 사용자 지정: 주버튼(Solid)은 다크모드에서도 #2962FF·흰 글자 그대로(primary 토큰의 다크값 400을 따르지 않음)
+      { color: 'primary', variant: 'solid', class: 'bg-brand-500 text-white hover:bg-brand-700 active:bg-brand-800 aria-[expanded=true]:bg-brand-700 disabled:bg-brand-500 aria-disabled:bg-brand-500' },
       { color: 'error', variant: 'solid', class: 'hover:bg-red-700 active:bg-red-800 dark:hover:bg-red-300 dark:active:bg-red-200' },
       { color: 'primary', variant: 'link', class: 'hover:text-brand-700 active:text-brand-800 dark:hover:text-brand-300 dark:active:text-brand-200 in-[.bb-surface-dark]:text-brand-300 in-[.bb-surface-dark]:hover:text-brand-200' },
       { color: 'primary', variant: 'soft', class: 'text-brand-700 dark:text-brand-300' },

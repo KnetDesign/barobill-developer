@@ -62,7 +62,7 @@ export const uiTheme = {
       {
         "color": "primary",
         "variant": "solid",
-        "class": "hover:bg-brand-700 active:bg-brand-800 aria-[expanded=true]:bg-brand-700 dark:hover:bg-brand-300 dark:active:bg-brand-200 dark:aria-[expanded=true]:bg-brand-300"
+        "class": "bg-brand-500 text-white hover:bg-brand-700 active:bg-brand-800 aria-[expanded=true]:bg-brand-700 disabled:bg-brand-500 aria-disabled:bg-brand-500"
       },
       {
         "color": "error",

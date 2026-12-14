@@ -11,6 +11,7 @@
 | 2026-11-27 | 기술 | Nuxt 4 / Nuxt UI v4 / Tailwind v4 / Pretendard | 지침 |
 | 2026-11-27 | 토큰 | 원본 `design-tokens/tokens.json`, Figma↔코드 단방향 승인 흐름(무조건 덮어쓰기 금지) | 지침 |
 
+| 2026-12-14 | **주버튼 다크모드 색 고정** | Solid primary 버튼은 다크모드에서도 #2962FF 면·흰 글자, hover 700·active 800. primary 토큰의 다크값(400)은 링크·아웃라인 글자에만 적용 | 사용자 지시(스레드) |
 | 2026-12-11 | **secondary = 흰색 보조버튼** | 블루 주버튼 옆 버튼은 `color="secondary"` Solid(흰 면·neutral-900 글자·라이트 면 테두리). 라이브러리 `3 - Tokens/--ui-secondary` = White | 사용자 확정(스레드) |
 | 2026-12-11 | **카드 라운드 16px** | 카드·패널 rounded-2xl(16px) 확정 — 라이브러리 `7 - Barobill/radius/card` | 사용자 확정(전달서 코멘트) |
 | 2026-12-10 | **브랜드 블루** | #2962FF(primary 500) 기준 확정 — 팔레트 50~950은 라이브러리 Barobill 모드 값. 토큰 `primitive.color.brand` status=fixed | 사용자 확정 |

@@ -1,5 +1,9 @@
 # CHANGELOG
 
+## v0.5.5 — 2026-12-14
+- 주버튼(Solid primary) 다크모드에서도 색 고정: 면 #2962FF·흰 글자(이전에는 다크에서 #6D94FF·어두운 글자). hover 700 · active 800 · disabled 500(옅게). `scripts/tokens/build.mjs` → `app/ui.generated.ts`. 메인·상품·문서·요금·문의·/studio/buttons Light/Dark 실측 확인.
+- Figma 라이브러리 Button Primary의 다크 모드 값은 키트 스레드에서 맞춰야 함.
+
 ## v0.5.4 — 2026-12-11
 - 사용자 결정 반영: 메인 히어로 제목 58/75(type-hero: 모바일 28/36 · sm 32/40 · md 48/60 · lg 58/75), FAQ 아이콘 chevron 통일(BbFaqSection icon prop 삭제), 비용 비교 막대 가로형(Figma 시안 PC·모바일 변경, 코드는 기존 가로형 유지).
 - 메인 헤더: 히어로(다크 면) 위에서는 투명, 히어로가 헤더 아래로 지나가면 흰 헤더로 0.3초 전환(`data-header-solid-after` 기준). Light/Dark · 1440/390 확인.
