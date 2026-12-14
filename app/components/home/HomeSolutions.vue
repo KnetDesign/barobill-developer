@@ -1,5 +1,5 @@
 <script setup lang="ts">
-/** 03 상황별 솔루션 — UPageGrid(묶음) × UPageCard 6장, 상품 칩 UBadge. 카드 전체가 링크 · hover: spotlight(primary) + '→' 밑줄·4px 이동 */
+/** 03 상황별 솔루션 — UPageGrid(묶음) × UPageCard 6장, 상품 칩 UBadge. 카드 전체가 링크 · hover: 아래에서 올라오는 블루 그라데이션(아래 16%가 가장 진함, 링크 글자 아래로만 진해져 대비 유지, 0.5s) + '→' 밑줄·4px 이동 */
 import { solutions as s } from '~/data/home'
 </script>
 
@@ -17,9 +17,7 @@ import { solutions as s } from '~/data/home'
             :title="c.title"
             :description="c.description"
             :icon="c.icon"
-            spotlight
-            spotlight-color="primary"
-            class="group"
+            class="group isolate overflow-hidden before:pointer-events-none before:absolute before:inset-0 before:-z-10 before:bg-[linear-gradient(to_bottom,transparent_55%,color-mix(in_oklab,var(--ui-primary)_14%,transparent)_84%,color-mix(in_oklab,var(--ui-primary)_75%,transparent)_100%)] before:opacity-0 before:transition-opacity before:duration-500 before:ease-[cubic-bezier(0.22,1,0.36,1)] hover:before:opacity-100"
             :ui="{ leading: 'mb-4', leadingIcon: 'size-7 text-accent', container: 'p-6 lg:p-8', footer: 'mt-5 pt-0' }"
           >
             <template #description>
