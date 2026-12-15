@@ -36,6 +36,30 @@
     "description": "보조버튼 글자·아이콘(흰 면 위라 모드 무관)"
   },
   {
+    "token": "semantic.color.primaryHover",
+    "figma": "7 - Barobill/color/primary-hover",
+    "figmaVariableId": "VariableID:7680:154273",
+    "cssVar": "--bb-primary-hover",
+    "tailwind": "bg-primary-hover",
+    "light": "#1d45b2",
+    "dark": "#a5bdff",
+    "lightAlias": "{primitive.color.brand.700}",
+    "darkAlias": "{primitive.color.brand.300}",
+    "description": "주버튼(primary solid) hover 면 — Light brand-700(진해짐) / Dark brand-300(다크 글자 대비 유지). 기준: 메인 시작 섹션 버튼"
+  },
+  {
+    "token": "semantic.color.errorHover",
+    "figma": "7 - Barobill/color/error-hover",
+    "figmaVariableId": "VariableID:7680:154274",
+    "cssVar": "--bb-error-hover",
+    "tailwind": "bg-error-hover",
+    "light": "#d3232c",
+    "dark": "#d85356",
+    "lightAlias": "#d3232c",
+    "darkAlias": "#d85356",
+    "description": "위험 버튼(error solid) hover 면 — 기본색에서 살짝 어둡게(oklab 검정 12%)"
+  },
+  {
     "token": "semantic.color.secondaryHover",
     "figma": "7 - Barobill/color/secondary-hover",
     "figmaVariableId": "VariableID:7605:5206",

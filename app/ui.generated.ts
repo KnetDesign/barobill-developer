@@ -49,6 +49,9 @@ export const uiTheme = {
     }
   },
   "button": {
+    "slots": {
+      "base": "duration-200 ease-out"
+    },
     "variants": {
       "size": {
         "xl": {
@@ -62,12 +65,12 @@ export const uiTheme = {
       {
         "color": "primary",
         "variant": "solid",
-        "class": "hover:bg-brand-700 active:bg-brand-800 aria-[expanded=true]:bg-brand-700 dark:hover:bg-brand-300 dark:active:bg-brand-200 dark:aria-[expanded=true]:bg-brand-300"
+        "class": "hover:bg-primary-hover active:bg-primary-hover aria-[expanded=true]:bg-primary-hover"
       },
       {
         "color": "error",
         "variant": "solid",
-        "class": "hover:bg-red-700 active:bg-red-800 dark:hover:bg-red-300 dark:active:bg-red-200"
+        "class": "hover:bg-error-hover active:bg-[color-mix(in_oklab,var(--ui-error)_76%,black)]"
       },
       {
         "color": "primary",
@@ -92,7 +95,32 @@ export const uiTheme = {
       {
         "color": "secondary",
         "variant": "solid",
-        "class": "text-secondary-foreground bg-secondary ring ring-inset ring-secondary-line hover:bg-secondary-hover active:bg-secondary-hover disabled:bg-secondary aria-disabled:bg-secondary focus-visible:outline-primary"
+        "class": "text-secondary-foreground bg-secondary ring ring-inset ring-secondary-line hover:bg-secondary-hover active:bg-secondary-hover disabled:bg-secondary aria-disabled:bg-secondary focus-visible:outline-neutral-500! dark:focus-visible:outline-neutral-400! in-[.bb-surface-dark]:focus-visible:outline-white/70!"
+      },
+      {
+        "color": "secondary",
+        "variant": "outline",
+        "class": "ring ring-inset ring-accented text-default bg-transparent hover:bg-elevated active:bg-elevated disabled:bg-transparent aria-disabled:bg-transparent focus-visible:outline-neutral-500! dark:focus-visible:outline-neutral-400! in-[.bb-surface-dark]:focus-visible:outline-white/70! focus-visible:ring-inverted"
+      },
+      {
+        "color": "secondary",
+        "variant": "soft",
+        "class": "text-default bg-elevated hover:bg-accented/75 active:bg-accented/75 focus-visible:bg-accented/75 disabled:bg-elevated aria-disabled:bg-elevated focus-visible:outline-neutral-500! dark:focus-visible:outline-neutral-400! in-[.bb-surface-dark]:focus-visible:outline-white/70!"
+      },
+      {
+        "color": "secondary",
+        "variant": "subtle",
+        "class": "ring ring-inset ring-accented text-default bg-elevated hover:bg-accented/75 active:bg-accented/75 disabled:bg-elevated aria-disabled:bg-elevated focus-visible:outline-neutral-500! dark:focus-visible:outline-neutral-400! in-[.bb-surface-dark]:focus-visible:outline-white/70! focus-visible:ring-inverted"
+      },
+      {
+        "color": "secondary",
+        "variant": "ghost",
+        "class": "text-default hover:bg-elevated active:bg-elevated focus-visible:bg-elevated disabled:bg-transparent aria-disabled:bg-transparent focus-visible:outline-neutral-500! dark:focus-visible:outline-neutral-400! in-[.bb-surface-dark]:focus-visible:outline-white/70!"
+      },
+      {
+        "color": "secondary",
+        "variant": "link",
+        "class": "text-muted hover:text-default active:text-default disabled:text-muted aria-disabled:text-muted focus-visible:outline-neutral-500! dark:focus-visible:outline-neutral-400! in-[.bb-surface-dark]:focus-visible:outline-white/70!"
       }
     ],
     "defaultVariants": {

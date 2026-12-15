@@ -1,18 +1,18 @@
 <script setup lang="ts">
-/** 02-3 비용 경쟁력 — A판: 설문 카드 패널 + 아코디언 */
+/** 03 비용 경쟁력 — 328 시안: 그래픽 왼쪽(설문 카드 「바로빌을 선택한 이유」) + 글 열 오른쪽, 하단 안내 띠 + 요금 안내 링크.
+ * 요금 항목표(GraphicFeeSheet)는 결정 전 대안으로 파일만 보관 */
 import { cost as s } from '~/data/home'
 </script>
 
 <template>
-  <section :id="s.id" class="bb-section bg-default pt-0 lg:pt-0" :aria-labelledby="`${s.id}-title`" data-section="cost">
+  <section :id="s.id" class="bb-section bg-default" :aria-labelledby="`${s.id}-title`" data-section="cost">
     <div class="bb-container">
-      <BbFeatureSplit :id="s.id" :eyebrow="s.eyebrow" :title="s.title" :lead="s.lead" :items="s.items">
+      <BbFeatureSplit :id="s.id" :eyebrow="s.eyebrow" :title="s.title" :lead="s.lead" :items="s.items" visual-side="left">
         <template #visual>
           <GraphicSurvey v-bind="s.survey" />
         </template>
         <template #footer>
-          <p class="type-small text-toned">{{ s.note }}</p>
-          <UButton :to="s.link.to" :label="s.link.label" trailing-icon="i-lucide-arrow-right" variant="link" class="mt-4 px-0" />
+          <BbFeatureNote :text="s.note" :link="s.link" />
         </template>
       </BbFeatureSplit>
     </div>

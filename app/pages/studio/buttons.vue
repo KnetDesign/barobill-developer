@@ -2,7 +2,7 @@
 /** 버튼 상태 점검 — 검토 전용(운영 제외). 실제 사용 중인 color×variant×size 조합을 바탕(기본·muted·브랜드 다크)별로 나열. 상태(hover·active·focus)는 QA 스크립트가 직접 재현한다. */
 definePageMeta({ layout: 'default' })
 useHead({ title: '버튼 상태 점검 · BAROBILL Design Studio' })
-type C = { color: 'primary' | 'secondary' | 'neutral' | 'error', variant: 'solid' | 'outline' | 'link' | 'ghost' | 'soft', size: 'xs' | 'sm' | 'lg' | 'xl', label: string, icon?: boolean, where: string }
+type C = { color: 'primary' | 'secondary' | 'neutral' | 'error', variant: 'solid' | 'outline' | 'link' | 'ghost' | 'soft' | 'subtle', size: 'xs' | 'sm' | 'lg' | 'xl', label: string, icon?: boolean, where: string }
 const combos: C[] = [
   { color: 'primary', variant: 'solid', size: 'xl', label: '테스트 시작하기', where: '히어로·CTA 주버튼' },
   { color: 'secondary', variant: 'solid', size: 'xl', label: '견적 문의', icon: true, where: '히어로·CTA 보조버튼' },
@@ -13,7 +13,13 @@ const combos: C[] = [
   { color: 'primary', variant: 'link', size: 'sm', label: 'API 문서 보기', icon: true, where: '본문 링크' },
   { color: 'neutral', variant: 'ghost', size: 'sm', label: '로그인', where: '헤더 보조' },
   { color: 'primary', variant: 'soft', size: 'xl', label: '선택됨', where: '선택 칩' },
-  { color: 'error', variant: 'solid', size: 'lg', label: '탈퇴하기', where: '회원 탈퇴' }
+  { color: 'error', variant: 'solid', size: 'lg', label: '탈퇴하기', where: '회원 탈퇴' },
+  // secondary 그레이 계열 점검(2026-12-14) — 현재 페이지 사용은 solid뿐, 나머지는 라이브러리 variant 대응 확인용
+  { color: 'secondary', variant: 'outline', size: 'lg', label: 'Secondary Outline', where: '그레이 점검' },
+  { color: 'secondary', variant: 'soft', size: 'lg', label: 'Secondary Soft', where: '그레이 점검' },
+  { color: 'secondary', variant: 'subtle', size: 'lg', label: 'Secondary Subtle', where: '그레이 점검' },
+  { color: 'secondary', variant: 'ghost', size: 'lg', label: 'Secondary Ghost', where: '그레이 점검' },
+  { color: 'secondary', variant: 'link', size: 'lg', label: 'Secondary Link', icon: true, where: '그레이 점검' }
 ]
 const surfaces = [
   { id: 'default', name: '기본 면', cls: 'bg-default' },
