@@ -9,15 +9,15 @@ const logoLayout = computed(() => route.query.logos === 'b' ? 'grid' : 'marquee'
 <template>
   <section aria-labelledby="hero-title" data-section="hero">
     <div class="bb-surface-dark relative overflow-hidden bg-[#000c26] bg-[url('/images/home/hero-bg.jpg')] bg-cover bg-bottom pt-16" data-header-solid-after>
-      <div class="bb-container flex flex-col items-center py-20 text-center lg:min-h-[780px] lg:pt-[138px] lg:pb-[115px]">
+      <div class="bb-container flex flex-col items-center py-20 text-center lg:h-[780px] lg:pt-[138px] lg:pb-0">
         <span class="inline-flex items-center rounded-[10px] bg-white/10 px-5 py-2.5 text-[14px] font-medium leading-5 text-[#e5e7eb]">{{ hero.eyebrow }}</span>
-        <h1 id="hero-title" class="mt-2.5 text-[36px] font-bold leading-[48px] tracking-[-0.02em] text-white sm:text-[48px] sm:leading-[62px] lg:text-[58px] lg:leading-[75px] lg:tracking-[-0.96px]">
+        <h1 id="hero-title" class="mt-2.5 lg:mt-[26px] text-[36px] font-bold leading-[48px] tracking-[-0.02em] text-white sm:text-[48px] sm:leading-[62px] lg:text-[58px] lg:leading-[75px] lg:tracking-[-0.96px]">
           {{ hero.title[0] }}<br>{{ hero.title[1] }}
         </h1>
-        <p class="mt-2.5 text-[16px] font-medium leading-[26px] text-[#f9fafb] sm:text-[18px] sm:leading-7">
+        <p class="mt-2.5 lg:mt-[19px] text-[16px] font-medium leading-[26px] text-[#f9fafb] sm:text-[18px] sm:leading-7">
           <template v-for="(l, i) in hero.lead" :key="i">{{ l }}<br v-if="i < hero.lead.length - 1" class="max-sm:hidden"> </template>
         </p>
-        <div class="mt-10 flex w-full flex-col gap-3 sm:w-auto sm:flex-row">
+        <div class="mt-10 lg:mt-[77px] flex w-full flex-col gap-3 sm:w-auto sm:flex-row">
           <UButton :to="hero.primary.to" :label="hero.primary.label" size="xl" class="justify-center rounded-xl px-8 py-3.5 text-[16px]/[24px]" />
           <UButton :to="hero.secondary.to" :label="hero.secondary.label" size="xl" color="secondary" class="justify-center rounded-xl px-8 py-3.5 text-[16px]/[24px]" />
         </div>

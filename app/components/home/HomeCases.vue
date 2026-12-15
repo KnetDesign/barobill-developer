@@ -14,7 +14,7 @@ import { cases as s } from '~/data/home'
         <NuxtLink :to="s.link.to" class="group relative isolate flex min-h-[420px] flex-col overflow-hidden rounded-[20px] p-7 text-white sm:p-10 lg:min-h-[502px] lg:px-[50px] lg:pt-[110px] lg:pb-[58px]" data-component="BbCaseFeature">
           <span class="absolute inset-0 -z-10 bg-[linear-gradient(180deg,#05306f_0%,#0e4fad_45%,#0f4fae_60%,#0a2f5e_100%)] transition-transform duration-250 ease-out group-hover:scale-[1.03] motion-reduce:group-hover:scale-100" aria-hidden="true" />
           <span class="block text-center text-[30px] font-extrabold tracking-[.22em] sm:text-[42px]" role="img" :aria-label="`${s.feature.company} 로고 자리`">{{ s.feature.mark }}</span>
-          <p class="mt-auto pt-12 text-[18px]/[30px] font-bold sm:text-[22px]/[38px]">{{ s.feature.quote }}</p>
+          <p class="mt-auto pt-12 text-[18px]/[30px] font-bold tracking-[-0.01em] sm:text-[22px]/[38px]">{{ s.feature.quote }}</p>
           <div class="mt-8 flex flex-wrap items-center gap-5">
             <span class="grid h-[50px] place-items-center rounded-[10px] bg-white/10 px-5 text-[17px] font-extrabold tracking-[.18em]" aria-hidden="true">{{ s.feature.mark }}</span>
             <div>
