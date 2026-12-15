@@ -143,10 +143,10 @@ ${darkLines.join('\n')}
 }
 
 /* 브랜드 다크 면 스코프 — bg-brand-surface 섹션에 함께 붙인다. 안쪽의 Nuxt UI 컴포넌트·시맨틱 클래스가
-   다크 값으로 바뀐다. 브랜드 블루(primary)와 그 위 글자색(inverted)은 라이트 값 유지(Figma: 해당 프레임에 '3 - Tokens' Dark 모드 지정). 면 색(--bb-surface-*)은 바꾸지 않는다. */
+   다크 값으로 바뀐다. 브랜드 블루(primary)·그 hover(primary-hover)와 그 위 글자색(inverted)은 라이트 값 유지(Figma: 해당 프레임에 '3 - Tokens' Dark 모드 지정). 면 색(--bb-surface-*)은 바꾸지 않는다. */
 .bb-surface-dark {
   color-scheme: dark;
-${darkLines.filter(l => !/--bb-surface-|--ui-primary:|--ui-text-inverted:/.test(l)).join('\n')}
+${darkLines.filter(l => !/--bb-surface-|--ui-primary:|--bb-primary-hover:|--ui-text-inverted:/.test(l)).join('\n')}
   color: var(--ui-text);
 }
 
