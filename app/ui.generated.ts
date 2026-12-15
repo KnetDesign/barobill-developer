@@ -65,7 +65,7 @@ export const uiTheme = {
       {
         "color": "primary",
         "variant": "solid",
-        "class": "hover:bg-primary-hover active:bg-[color-mix(in_oklab,var(--ui-primary)_76%,black)] aria-[expanded=true]:bg-primary-hover"
+        "class": "hover:bg-primary-hover active:bg-primary-hover aria-[expanded=true]:bg-primary-hover"
       },
       {
         "color": "error",

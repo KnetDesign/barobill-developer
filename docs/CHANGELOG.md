@@ -1,5 +1,15 @@
 # CHANGELOG
 
+## v0.5.8 — 2026-12-15 · 메인 UX 개선 4건(사용자 승인)
+- WHY 카드 목업: 근거 글자(유지율 기준일·비용 막대 라벨·문서 노드·200 OK) 13px 이상, 장식용 코드 줄은 회색 막대.
+- 고객 사례 피처 카드: 브랜드 다크 면 → 흰 카드(bg-default)+테두리, 로고(현재 워드마크) 원색.
+- 02-1~02-3 기능 섹션(BbFeatureSplit): 열린 아코디언 항목에 맞춰 왼쪽 그래픽이 해당 부분을 강조(탭형 연동, 0.3s), 열린 항목은 제목 accent + 왼쪽 2px 선, 트리거 아이콘은 셰브런 하나로 통일. 02-3 그래픽은 설문 카드 → 비용 명세 카드(GraphicFeeSheet, 항목 3개와 1:1).
+- 모바일(<lg) 하단 고정 CTA(BbStickyCta) '테스트 시작하기': 스크롤 35%부터 표시, 하단 CTA 섹션 도달 시 숨김. 맨 위로 버튼은 그 위로 이동.
+
+## v0.5.7 — 2026-12-15
+- Primary 솔리드 hover 기준을 메인 시작 섹션 버튼으로 확정: Light #2962FF → brand-700 #1d45b2, Dark #6d94ff → brand-300 #a5bdff(active 동일). 라이브러리 `7 - Barobill/color/primary-hover`도 primary-700/300 alias.
+- 브랜드 다크 섹션(히어로·하단 CTA)에서 primary-hover가 다크 값으로 바뀌던 문제 수정.
+
 ## v0.5.6 — 2026-12-14 · 호버·카드 모션 정리
 - 버튼 호버 통일: 솔리드(primary·error)는 라이트/다크 모두 살짝 어두워짐(`primary-hover`·`error-hover` 토큰), outline·ghost·soft는 그레이 틴트, 전환 0.2s ease-out. 다크모드 outline·ghost·텍스트 링크는 대비 때문에 밝은 틴트 유지. 라이브러리 버튼 4세트 Hover 반응 Smart animate 0.2s Ease out.
 - 라이브러리↔코드 대조 후 맞춤: Primary Link Hover 글자 = `primary-soft-text`(코드 brand-700/300), Neutral Solid Hover = inverted 90%, Secondary Subtle Focus 면 = elevated, 업무 목적 카드 호버 그라데이션 84% 지점 primary 15%.

@@ -4,5 +4,5 @@ import { faq as s } from '~/data/home'
 </script>
 
 <template>
-  <BbFaqSection id="m05-title" :eyebrow="s.eyebrow" :title="s.title" :items="s.items" :link="s.link" data-section="faq" />
+  <BbFaqSection id="m05-title" layout="stacked" :eyebrow="s.eyebrow" :title="s.title" :items="s.items" :link="s.link" data-section="faq" />
 </template>
