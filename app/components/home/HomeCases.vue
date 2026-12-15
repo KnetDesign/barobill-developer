@@ -28,9 +28,9 @@ import { cases as s } from '~/data/home'
         </NuxtLink>
         <div class="grid gap-6 lg:gap-8">
           <NuxtLink v-for="c in s.items" :key="c.company" :to="s.link.to" class="flex flex-col rounded-[20px] bg-muted p-6 ring ring-transparent transition-[box-shadow] duration-250 hover:shadow-[0_8px_24px_-12px_rgb(0_0_0/0.15)] hover:ring-accented sm:p-8" data-component="BbCaseCard">
-            <p class="text-[15px]/[24px] font-semibold text-highlighted lg:text-[16px]/[24px]">{{ c.quote }}</p>
-            <div class="mt-auto flex items-center gap-6 pt-8">
-              <span class="w-[92px] shrink-0 text-[13px] font-extrabold tracking-tight text-toned" aria-hidden="true">{{ c.company.split(' · ')[0] }}</span>
+            <p class="text-[15px]/[24px] font-semibold text-highlighted lg:mt-4 lg:text-[16px]/[24px]">{{ c.quote }}</p>
+            <div class="mt-auto flex items-center gap-6 pt-8 lg:gap-2.5 lg:pt-6">
+              <span class="flex h-[50px] w-[92px] shrink-0 items-center text-[13px] lg:w-[127px] font-extrabold tracking-tight text-toned" aria-hidden="true">{{ c.company.split(' · ')[0] }}</span>
               <p>
                 <b class="block text-[14px]/[20px] font-bold text-highlighted">{{ c.company }}</b>
                 <span class="block text-[12px]/[18px] text-muted">{{ c.since }}</span>
