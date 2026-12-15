@@ -103,6 +103,19 @@ body {
 @keyframes bb-breathe { 0%, 100% { opacity: .85; } 50% { opacity: 1; } }
 @keyframes bb-pulse-dot { 0% { box-shadow: 0 0 0 0 rgba(52, 211, 153, .55); } 100% { box-shadow: 0 0 0 8px rgba(52, 211, 153, 0); } }
 @keyframes bb-type { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: none; } }
+/* 포인터 모션 (plugins/pointer-fx) */
+[data-vf] .rw { transition-property: opacity, filter, transform, font-weight; }
+[data-vf][data-in] .rw { transition-delay: 0ms; transition-duration: .6s, .6s, .6s, .35s; }
+.bb-spot { opacity: 0; transition: opacity .6s var(--ease-out-soft);
+  background: radial-gradient(520px circle at var(--mx, 50%) var(--my, 40%), var(--bb-spot-color, rgba(41, 98, 255, .22)), transparent 60%); }
+[data-spotlight]:hover .bb-spot { opacity: 1; }
+.bb-cursor { position: fixed; left: 0; top: 0; z-index: 9999; width: 28px; height: 28px; border-radius: 9999px; pointer-events: none;
+  border: 1.5px solid rgba(41, 98, 255, .7); background: rgba(41, 98, 255, .06); mix-blend-mode: normal;
+  transition: width .25s var(--ease-out-soft), height .25s var(--ease-out-soft), background-color .25s, border-color .25s, opacity .2s; }
+.dark .bb-cursor { border-color: rgba(140, 170, 255, .8); background: rgba(140, 170, 255, .08); }
+.bb-cursor[data-hover] { width: 52px; height: 52px; background: rgba(41, 98, 255, .12); border-color: rgba(41, 98, 255, .35); }
+.bb-cursor[data-down] { width: 22px; height: 22px; }
+.bb-cursor[data-hide] { opacity: 0; }
 @media (prefers-reduced-motion: reduce) { [data-reveal], [data-reveal] .rw, [data-reveal="stagger"] > * { opacity: 1; transform: none; filter: none; } }
 
 /* 섹션 번호 눈썹 (개발자 감도: 모노 번호 + 대시) */
