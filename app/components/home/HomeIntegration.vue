@@ -4,7 +4,7 @@ import { integration as s } from '~/data/home'
 </script>
 
 <template>
-  <section :id="s.id" class="bb-section bg-default" :aria-labelledby="`${s.id}-title`" data-section="integration">
+  <section :id="s.id" class="bb-section bg-default lg:pb-[119px]" :aria-labelledby="`${s.id}-title`" data-section="integration">
     <div class="bb-container">
       <BbFeatureSplit :id="s.id" :eyebrow="s.eyebrow" :title="s.title" :lead="s.lead" :items="s.items" visual-side="right">
         <template #visual="{ active }">

@@ -10,7 +10,7 @@ const s = computed(() => props.data)
 </script>
 
 <template>
-  <section :id="s.id" class="bb-section bb-surface-dark bg-[#061226]" :aria-labelledby="`${s.id}-title`" data-section="start" data-component="BbStartSection">
+  <section :id="s.id" class="bb-section bb-surface-dark bg-[#061226] lg:pb-[113px]" :aria-labelledby="`${s.id}-title`" data-section="start" data-component="BbStartSection">
     <div class="bb-container">
       <div class="grid gap-6 lg:grid-cols-[592fr_488fr] lg:items-end lg:gap-[136px]">
         <header>

@@ -12,8 +12,8 @@ const surface = [
 <template>
   <section class="bb-section bg-default" aria-labelledby="m03-title" data-section="solutions">
     <div class="bb-container">
-      <BbSectionHeader id="m03-title" scale="main" :eyebrow="s.eyebrow" :title="['우리 회사에 필요한 API,', '업무 목적에 맞게 선택하세요']" />
-      <div v-for="(g, gi) in s.groups" :key="g.label" :class="gi === 0 ? 'mt-10 lg:mt-[50px]' : 'mt-14 lg:mt-20'">
+      <BbSectionHeader id="m03-title" scale="main" class="lg:[&>div>p:first-child]:leading-[26px]" :eyebrow="s.eyebrow" :title="['우리 회사에 필요한 API,', '업무 목적에 맞게 선택하세요']" />
+      <div v-for="(g, gi) in s.groups" :key="g.label" :class="gi === 0 ? 'mt-10 lg:mt-12' : 'mt-14 lg:mt-20'">
         <h3 class="text-[20px]/[28px] font-bold text-highlighted lg:text-[24px]/[32px]">{{ g.label }}</h3>
         <ul class="mt-5 grid gap-4 sm:grid-cols-2 lg:mt-[30px] lg:grid-cols-3 lg:gap-6">
           <li v-for="c in g.items" :key="c.title">
