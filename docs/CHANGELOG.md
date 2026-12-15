@@ -1,5 +1,21 @@
 # CHANGELOG
 
+## v0.5.6 — 2026-12-14 · 호버·카드 모션 정리
+- 버튼 호버 통일: 솔리드(primary·error)는 라이트/다크 모두 살짝 어두워짐(`primary-hover`·`error-hover` 토큰), outline·ghost·soft는 그레이 틴트, 전환 0.2s ease-out. 다크모드 outline·ghost·텍스트 링크는 대비 때문에 밝은 틴트 유지. 라이브러리 버튼 4세트 Hover 반응 Smart animate 0.2s Ease out.
+- 라이브러리↔코드 대조 후 맞춤: Primary Link Hover 글자 = `primary-soft-text`(코드 brand-700/300), Neutral Solid Hover = inverted 90%, Secondary Subtle Focus 면 = elevated, 업무 목적 카드 호버 그라데이션 84% 지점 primary 15%.
+- 업무 목적 카드(HomeSolutions): 블루 그라데이션 호버. 물결 글로우 시도는 사용자 요청으로 되돌림(2f49710).
+- Why 바로빌 카드 호버 1.0s, 기능 아코디언(FeatureSplit) 제목 상단 고정, 고객 사례 카드 링크·호버, 로고 마퀴(BbLogoMarquee).
+
+## v0.5.5 — 2026-12-14 · 확정 문구 반영(시안)
+- 코드는 화면설계서 확정 문구와 이미 일치(재대조).
+- Figma 시안: 상품 FAQ 확정 답 21곳 채움, 「7 자주 묻는 질문」 Light·Dark 질문/분류/답 뒤바뀜 22건 수정, 전자문서 '(REST) …' 표기 3곳. 상세 `docs/CONTENT_QA.md`.
+- 펼침 문구: 시안 메인 접힌 아코디언 답 53곳·기본구조 '자주 막히는 곳'(Bb/FaqItem 교체) 채움. 코드 SaaS·재판매 FAQ (제안) 답 2건을 확정 전 표시로, 탈퇴 사유 선택지에 확인 태그.
+
+## v0.5.4 — 2026-12-11
+- 사용자 결정 반영: 메인 히어로 제목 58/75(type-hero: 모바일 28/36 · sm 32/40 · md 48/60 · lg 58/75), FAQ 아이콘 chevron 통일(BbFaqSection icon prop 삭제), 비용 비교 막대 가로형(Figma 시안 PC·모바일 변경, 코드는 기존 가로형 유지).
+- 메인 헤더: 히어로(다크 면) 위에서는 투명, 히어로가 헤더 아래로 지나가면 흰 헤더로 0.3초 전환(`data-header-solid-after` 기준). Light/Dark · 1440/390 확인.
+- Figma 시안: 로컬 카드형 아코디언 85개 → 라이브러리 Bb/FaqItem 교체.
+
 ## v0.5.3 — 2026-12-11
 - BbFaqSection: FAQ 답의 정의 목록(defs, 항목별 하위 목록)·글머리 목록(list)·덧붙임(note) 렌더링. 계좌·문자·카카오 FAQ 4건 전체 답 노출. Light/Dark 확인.
 - Figma 시안: 메인 모바일 390(「00 메인 · Mobile 390 · Light」) 신규 — 메인 기준 26:2. Light-2(183:22099)는 컨셉 탐색용으로 기준에서 제외.

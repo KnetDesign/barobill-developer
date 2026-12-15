@@ -6,6 +6,7 @@
  */
 import type { ProductPage } from '~/data/products/types'
 defineProps<{ data: NonNullable<ProductPage['security']> }>()
+const secIl = (ref?: string) => productIllust('', { at: 'security', ref })
 </script>
 
 <template>
@@ -32,7 +33,9 @@ defineProps<{ data: NonNullable<ProductPage['security']> }>()
             ratio="aspect-video lg:aspect-auto"
             class="rounded-none lg:h-full"
             :class="c.wide === 'image-right' ? 'order-last' : 'order-first'"
-          />
+          >
+            <template v-if="secIl(c.image.ref)" #default><component :is="secIl(c.image.ref)!.comp" v-bind="secIl(c.image.ref)!.props" /></template>
+          </BbImageBox>
           <div class="flex flex-1 flex-col p-6 lg:p-8">
             <span class="grid size-11 place-items-center rounded-xl bg-accented text-accent">
               <UIcon :name="c.icon" class="size-6" />

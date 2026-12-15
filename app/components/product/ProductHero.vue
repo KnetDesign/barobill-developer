@@ -1,7 +1,8 @@
 <script setup lang="ts">
 /** Hero · 이 API로 하는 일 — PageHero 가로형(≥1024 2열 글·이미지, 미만 1열 글→버튼→이미지 16:10). breadcrumb 없음. */
 import type { ProductPage } from '~/data/products/types'
-defineProps<{ data: ProductPage['hero'] }>()
+const props = defineProps<{ data: ProductPage['hero'], slug?: string }>()
+const il = computed(() => props.slug ? productIllust(props.slug, { at: 'hero' }) : null)
 </script>
 
 <template>
@@ -22,7 +23,9 @@ defineProps<{ data: ProductPage['hero'] }>()
           <UButton :to="data.secondary.to" :target="data.secondary.external ? '_blank' : undefined" :label="data.secondary.label" trailing-icon="i-lucide-arrow-right" size="xl" color="secondary" />
         </div>
       </div>
-      <BbImageBox :caption="data.image.caption" :ref-id="data.image.ref" :icon="data.image.icon" class="rounded-2xl" />
+      <BbImageBox :caption="data.image.caption" :ref-id="data.image.ref" :icon="data.image.icon" class="rounded-2xl">
+        <template v-if="il" #default><component :is="il.comp" v-bind="il.props" /></template>
+      </BbImageBox>
     </div>
   </section>
 </template>

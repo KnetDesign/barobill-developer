@@ -27,7 +27,8 @@ const faq = [
   { label: '예전의 수익형·할인형은 어떻게 되나요?', content: '파트너 하나로 통합했습니다.' },
   { label: '처음엔 우리 회사만 쓰다가 나중에 재판매해도 되나요?' },
   { label: "지불 방식을 '회원사가 각자'에서 '파트너가 한꺼번에'로 바꿀 수 있나요?" },
-  { label: '정산 요율을 조정할 수 있나요?', content: '차액형 · 요율형 중 선택할 수 있습니다.' }
+  /* 화면설계서 답은 (제안) · 요율 조정 기준 확인 필요 → 확정 전. 제안: '차액형 · 요율형 중 선택할 수 있습니다.' */
+  { label: '정산 요율을 조정할 수 있나요?' }
 ]
 </script>
 
@@ -40,9 +41,13 @@ const faq = [
       description="판매가를 직접 정해 차액을 받거나, 정해진 요율로 정산받을 수 있습니다. 정산은 매월 합니다."
       :primary="{ label: '테스트 시작하기', to: '/signup' }"
       :secondary="{ label: '견적 문의', to: '/support/contact?type=quote' }"
-      :image="{ caption: '재판매 수익 구조 이미지', icon: 'i-tabler-chart-arrows-vertical' }"
     >
       <p class="mt-3"><ConfirmTag label="설명 문구 (제안)" /></p>
+      <template #aside>
+        <BbImageBox caption="재판매 수익 구조 이미지" icon="i-tabler-chart-arrows-vertical" class="rounded-2xl">
+          <component :is="pageIllusts.resell.comp" />
+        </BbImageBox>
+      </template>
     </SubHero>
 
     <section class="bb-section bg-muted" aria-labelledby="rs-fit" data-section="sol-fit">

@@ -53,7 +53,9 @@ const faq = [
     >
       <template #aside>
         <div class="grid gap-3">
-          <BbImageBox caption="계좌·카드·홈택스 내역이 자사 ERP 화면에 모인 장면" icon="i-tabler-layout-dashboard" class="rounded-2xl" />
+          <BbImageBox caption="계좌·카드·홈택스 내역이 자사 ERP 화면에 모인 장면" icon="i-tabler-layout-dashboard" class="rounded-2xl">
+            <component :is="pageIllusts.accountingData.comp" />
+          </BbImageBox>
           <ul class="grid grid-cols-3 gap-3 text-center">
             <li class="rounded-xl bg-muted px-3 py-4"><p class="type-small font-semibold text-highlighted">계좌 · 카드 · 홈택스를 한 곳에서</p></li>
             <li class="rounded-xl bg-muted px-3 py-4"><p class="type-small font-semibold text-highlighted">카드사 13곳 승인·매입 내역</p></li>

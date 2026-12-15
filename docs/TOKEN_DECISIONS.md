@@ -11,9 +11,9 @@
 ## 요약
 | 상태 | 개수 |
 |---|---|
-| 확정(와이어프레임·라이브러리) | 31 |
+| 확정(와이어프레임·라이브러리) | 35 |
 | 라이브러리 값 채택 · 확정 필요 | 19 |
-| 디자인 후 확정 | 64 |
+| 디자인 후 확정 | 60 |
 
 ## 확정(와이어프레임·라이브러리)
 | 그룹 | 토큰 | 현재 값 | CSS 변수 | Figma 변수 | 근거 |
@@ -49,6 +49,10 @@
 | 타이포 | `typography.caption.lineHeight` | base: 16px | `--bb-type-caption-lh` | — | 와이어프레임 0. 타이포 토큰 |
 | 타이포 | `typography.eyebrow.size` | base: 14px | `--bb-type-eyebrow-size` | — | 와이어프레임 0. 타이포 토큰 |
 | 타이포 | `typography.eyebrow.lineHeight` | base: 24px | `--bb-type-eyebrow-lh` | — | 와이어프레임 0. 타이포 토큰 |
+| 타이포 | `typography.hero.size` | base: 28px · sm: 32px · md: 48px · lg: 58px | `--bb-type-hero-size` | — | Figma 시안 메인(v0.4.9) · 라이브러리 Barobill/* 텍스트 스타일 |
+| 타이포 | `typography.hero.lineHeight` | base: 36px · sm: 40px · md: 60px · lg: 75px | `--bb-type-hero-lh` | — | Figma 시안 메인(v0.4.9) · 라이브러리 Barobill/* 텍스트 스타일 |
+| 타이포 | `typography.hero.weight` | 700 | `--bb-type-hero-weight` | — | Figma 시안 메인(v0.4.9) · 라이브러리 Barobill/* 텍스트 스타일 |
+| 타이포 | `typography.hero.tracking` | -0.0165em | `--bb-type-hero-tracking` | — | Figma 시안 메인(v0.4.9) · 라이브러리 Barobill/* 텍스트 스타일 |
 
 ## 라이브러리 값 채택 · 확정 필요
 | 그룹 | 토큰 | 현재 값 | CSS 변수 | Figma 변수 | 근거 |
@@ -104,10 +108,6 @@
 | 타이포 | `typography.caption.tracking` | 0em | `--bb-type-caption-tracking` | — | 레퍼런스(토스페이먼츠) 실측: 제목 700 · 리드 500 · 자간 거의 없음 |
 | 타이포 | `typography.eyebrow.weight` | 600 | `--bb-type-eyebrow-weight` | — | 레퍼런스(토스페이먼츠) 실측: 제목 700 · 리드 500 · 자간 거의 없음 |
 | 타이포 | `typography.eyebrow.tracking` | 0em | `--bb-type-eyebrow-tracking` | — | 레퍼런스(토스페이먼츠) 실측: 제목 700 · 리드 500 · 자간 거의 없음 |
-| 타이포 | `typography.hero.size` | base: 58px | `--bb-type-hero-size` | — | Figma 시안 메인(v0.4.9) · 라이브러리 Barobill/* 텍스트 스타일 |
-| 타이포 | `typography.hero.lineHeight` | base: 75px | `--bb-type-hero-lh` | — | Figma 시안 메인(v0.4.9) · 라이브러리 Barobill/* 텍스트 스타일 |
-| 타이포 | `typography.hero.weight` | 700 | `--bb-type-hero-weight` | — | Figma 시안 메인(v0.4.9) · 라이브러리 Barobill/* 텍스트 스타일 |
-| 타이포 | `typography.hero.tracking` | -0.0165em | `--bb-type-hero-tracking` | — | Figma 시안 메인(v0.4.9) · 라이브러리 Barobill/* 텍스트 스타일 |
 | 타이포 | `typography.statement.size` | base: 45px | `--bb-type-statement-size` | — | Figma 시안 메인(v0.4.9) · 라이브러리 Barobill/* 텍스트 스타일 |
 | 타이포 | `typography.statement.lineHeight` | base: 62px | `--bb-type-statement-lh` | — | Figma 시안 메인(v0.4.9) · 라이브러리 Barobill/* 텍스트 스타일 |
 | 타이포 | `typography.statement.weight` | 700 | `--bb-type-statement-weight` | — | Figma 시안 메인(v0.4.9) · 라이브러리 Barobill/* 텍스트 스타일 |
