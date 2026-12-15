@@ -39,7 +39,7 @@ export const why = {
     { key: 'cost', label: '비용 경쟁력', icon: 'i-lucide-receipt', to: '#m02-3', desc: '합리적인 이용 단가로 초기 도입부터 지속적인 서비스 운영까지 기업의 비용 부담을 줄입니다.' }
   ],
   retention: { value: '93.3', unit: '%', label: '2009년 연동 고객 유지율', note: '2026년 11월 조사 기준', review: '02-1 표현과 통일 · 법무 확인' },
-  cost: { title: '월 이용 비용 비교', zero: '기본료·도입비·유지보수비 0원', bars: [{ name: '바로빌', ratio: 28.7, highlight: true }, { name: 'A사', ratio: 57 }, { name: 'B사', ratio: 100 }] }
+  cost: { title: '기본료·도입비·유지보수비', zero: '0원', bars: [{ name: '바로빌', ratio: 28.7, highlight: true }, { name: 'A사', ratio: 57 }, { name: 'B사', ratio: 100 }] }
 }
 
 export const stability = {
@@ -48,8 +48,8 @@ export const stability = {
   title: ['연동 후, 운영은', '바로빌이 함께 합니다'],
   lead: '매달 약 700만 건을 처리하는 안정적인 엔진을 그대로 연동하세요. 서버·장애 대응·백업과 국세청·은행·카드사 정책 변화 대응까지 바로빌이 맡습니다.',
   items: [
-    { label: 'AWS 서울 리전 운영', icon: 'i-lucide-cloud', content: '외부에서 함부로 접근할 수 없도록, 서버를 분리된 내부망에 두고 접근을 통제합니다.' },
-    { label: '트래픽 분산 처리', icon: 'i-lucide-split', content: '요청이 몰려도 로드밸런서가 API 요청을 여러 서버로 나눠 안정적으로 처리합니다.' },
+    { label: 'AWS 서울 리전 운영', icon: 'i-lucide-cloud', sub: 'VPC 내부망 · 보안 그룹 접근 통제', content: '외부에서 함부로 접근할 수 없도록, 서버를 분리된 내부망에 두고 접근을 통제합니다.' },
+    { label: '트래픽 분산 처리', icon: 'i-lucide-split', sub: '로드밸런서 분산', content: '요청이 몰려도 로드밸런서가 API 요청을 여러 서버로 나눠 안정적으로 처리합니다.' },
     { label: '실시간 모니터링', icon: 'i-lucide-activity', content: '이상 징후가 생기면 APM 모니터링으로 감지하고, 담당 채널에 실시간으로 알려 즉시 대응합니다.' },
     { label: '자동 백업', icon: 'i-lucide-database-backup', content: '서비스에 영향이 없도록, 트래픽이 적은 시간대에 데이터를 자동으로 백업합니다.' }
   ]
@@ -69,7 +69,7 @@ export const integration = {
   link: { label: 'API 개발 문서 보기', to: links.docs },
   quote: { text: '“빠르게 도입하고 운영 전환할 수 있는 서비스”', who: '주식회사 지구하다 김** 차장', meta: '2026년 10월 연동 경험 설문' },
   terminal: {
-    prompt: '바로빌 현금영수증 발행 연동 코드 작성해 줘',
+    prompt: '바로빌 현금영수증 발행 연동 코드 작성해줘',
     steps: ['llms.txt에서 관련 문서를 찾았습니다', '현금영수증 발행 문서(.md)를 읽었습니다', '코드 작성 완료'],
     ref: '참조 문서: 현금영수증 발행'
   }
@@ -96,7 +96,7 @@ export const cost = {
     ],
     note: '단가는 파트너 등록 후 콘솔에서 확인할 수 있습니다.'
   },
-  survey: { title: '바로빌을 선택한 이유', rows: [{ rank: 1, name: '단가', ratio: 60 }, { rank: 2, name: '개발 환경', ratio: 30 }, { rank: 3, name: '서비스 범위', ratio: 10 }], source: '2026년 10월 연동 경험 설문' }
+  survey: { title: '바로빌을 선택한 이유', rows: [{ rank: 1, name: '합리적인 이용 단가', desc: '기본료·도입비 없이 쓴 만큼만' }, { rank: 2, name: '편리한 개발 환경', desc: '개발자 친화적인 문서·테스트 환경' }, { rank: 3, name: '폭넓은 서비스 범위', desc: '세금계산서·홈택스·카드·계좌·팩스 등' }], source: '2026년 10월 연동 경험 설문' }
 }
 
 export const start = {

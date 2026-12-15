@@ -1,20 +1,16 @@
 <script setup lang="ts">
-/** WHY 카드 1 — 유지율 원 그래프(값만큼 채움). 회색조 + 브랜드 1색. 근거 글자(라벨·기준일)는 13px 이상(2026-12-15 UX 검토) */
+/** WHY 카드 1 — 유지율 막대(Figma Bb/WhyCard 운영 안정성 · 328 시안): 라벨 → 큰 수치 → 막대(값만큼 채움) → 기준일. 근거 글자 13px 이상 */
 const props = defineProps<{ value: string, unit: string, label: string, note: string }>()
 const pct = computed(() => Math.max(0, Math.min(100, parseFloat(props.value))))
-const C = 2 * Math.PI * 44
 </script>
 
 <template>
-  <div data-component="GraphicRetention" class="flex h-full items-center gap-5">
-    <svg viewBox="0 0 100 100" class="size-24 shrink-0 -rotate-90 lg:size-28" aria-hidden="true">
-      <circle cx="50" cy="50" r="44" fill="none" stroke-width="10" class="stroke-neutral-200 dark:stroke-neutral-700" />
-      <circle cx="50" cy="50" r="44" fill="none" stroke-width="10" stroke-linecap="round" class="stroke-primary" :stroke-dasharray="`${(pct / 100) * C} ${C}`" />
-    </svg>
-    <div class="min-w-0">
-      <p class="text-[32px] font-bold leading-10 tracking-[-0.02em] text-highlighted lg:text-[40px] lg:leading-[48px]">{{ value }}<span class="text-[20px]">{{ unit }}</span></p>
-      <p class="type-small mt-1 text-toned">{{ label }}</p>
-      <p class="mt-2 text-[13px] leading-5 text-muted">{{ note }}</p>
+  <div data-component="GraphicRetention" class="flex w-full flex-col text-left">
+    <p class="text-[13px] font-medium leading-4 text-highlighted">{{ label }}</p>
+    <p class="mt-[25px] text-[45px] font-extrabold leading-[40px] tracking-[-0.02em] text-highlighted">{{ value }}<span class="text-[30px]">{{ unit }}</span></p>
+    <div class="relative mt-[25px] h-[21px] overflow-hidden rounded-[3px] bg-accented" role="img" :aria-label="`${label} ${value}${unit}`">
+      <span class="absolute inset-y-0 left-0 rounded-[3px] bg-primary" :style="{ width: `${pct}%` }" />
     </div>
+    <p class="mt-3.5 text-[13px] leading-4 text-muted">{{ note }}</p>
   </div>
 </template>

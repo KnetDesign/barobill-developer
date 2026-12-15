@@ -1,18 +1,16 @@
 <script setup lang="ts">
-/** WHY 카드 3 — 월 이용 비용 비교: 가로 막대, 금액 숫자 없음, 바로빌만 강조(실제 요금 비율 아님). 라벨 13px 이상 */
+/** WHY 카드 3 — 비용 경쟁력(Figma Bb/WhyCard · 328 시안): 제목 → 바로빌(짧은 막대 + 0원) / A사·B사(옅은 긴 막대). 금액 숫자 없음(실제 요금 비율 아님). 라벨 13px 이상 */
 defineProps<{ title: string, zero: string, bars: { name: string, ratio: number, highlight?: boolean }[] }>()
 </script>
 
 <template>
-  <div data-component="GraphicCostBars" class="flex h-full flex-col justify-center">
-    <p class="type-small font-semibold text-highlighted">{{ title }}</p>
-    <ul class="mt-4 space-y-3">
-      <li v-for="b in bars" :key="b.name" class="grid grid-cols-[52px_1fr] items-center gap-3">
-        <span class="text-[13px] leading-5" :class="b.highlight ? 'font-bold text-highlighted' : 'text-muted'">{{ b.name }}</span>
-        <span class="relative block">
-          <span v-if="b.highlight" class="mb-1 block text-[13px] font-semibold leading-5 text-accent">{{ zero }}</span>
-          <span class="block h-2.5 rounded-full" :class="b.highlight ? 'bg-primary' : 'bg-neutral-300 dark:bg-neutral-600'" :style="{ width: `${b.ratio}%` }" />
-        </span>
+  <div data-component="GraphicCostBars" class="flex w-full flex-col items-center gap-[30px]">
+    <p class="text-[13px] font-medium leading-4 text-highlighted">{{ title }}</p>
+    <ul class="flex w-full flex-col gap-3 px-5">
+      <li v-for="b in bars" :key="b.name" class="grid grid-cols-[53px_1fr] items-center">
+        <span class="text-left text-[13px] leading-4" :class="b.highlight ? 'font-bold text-accent' : 'text-highlighted'">{{ b.name }}</span>
+        <span v-if="b.highlight" class="flex items-center gap-2"><i class="block h-5 w-[71px] rounded bg-primary" /><b class="text-[13px] font-bold leading-4 text-accent">{{ zero }}</b></span>
+        <i v-else class="block h-5 rounded bg-[#e8eef9] dark:bg-white/10" />
       </li>
     </ul>
   </div>
