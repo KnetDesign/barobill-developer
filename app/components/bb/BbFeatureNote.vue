@@ -4,8 +4,8 @@ defineProps<{ text: string, icon?: string, link?: { label: string, to: string, e
 </script>
 
 <template>
-  <p class="flex items-center gap-2 rounded-[10px] bg-primary/10 px-5 py-[15px] text-[14px] leading-5 text-accent" data-component="BbFeatureNote">
+  <p class="flex items-center gap-2 rounded-[10px] bg-primary/10 px-5 py-[15px] text-[14px] leading-5 text-accent xl:min-w-[389px] xl:whitespace-nowrap" data-component="BbFeatureNote">
     <UIcon v-if="icon" :name="icon" class="size-4 shrink-0" />{{ text }}<slot />
   </p>
-  <UButton v-if="link" :to="link.to" :target="link.external ? '_blank' : undefined" :label="link.label" trailing-icon="i-lucide-arrow-right" variant="link" size="lg" class="px-0" />
+  <UButton v-if="link" :to="link.to" :target="link.external ? '_blank' : undefined" :label="link.label" trailing-icon="i-lucide-arrow-right" variant="link" size="lg" class="px-3 py-2 text-[14px]/[20px] font-medium max-lg:px-0" :ui="{ trailingIcon: 'size-5' }" />
 </template>

@@ -9,8 +9,8 @@ const off = 'ring-2 ring-transparent opacity-60'
 <template>
   <GraphicPanel>
     <div data-component="GraphicInfraTree" class="flex w-full max-w-[547px] flex-col items-center">
-      <div :class="active === 0 ? on : off" class="flex w-full max-w-[360px] items-center gap-4 rounded-[18px] bg-default p-5 transition-[opacity,box-shadow] duration-300" data-slot="root">
-        <span class="grid size-11 shrink-0 place-items-center rounded-xl bg-accent-soft text-highlighted"><UIcon :name="items[0]!.icon" class="size-5" /></span>
+      <div :class="active === 0 ? on : off" class="flex w-full max-w-[360px] items-center justify-center gap-4 rounded-[18px] bg-default p-5 transition-[opacity,box-shadow] duration-300" data-slot="root">
+        <span class="grid size-11 shrink-0 place-items-center rounded-[12px] bg-[#f2f6ff] text-highlighted dark:bg-primary/15"><UIcon :name="items[0]!.icon" class="size-5" /></span>
         <span class="min-w-0">
           <b class="block text-[18px] font-bold leading-7 tracking-[-0.01em] text-highlighted">{{ items[0]!.label }}</b>
           <span v-if="items[0]!.sub" class="mt-[5px] block text-[16px] leading-6 text-toned max-sm:text-[14px]">{{ items[0]!.sub }}</span>
@@ -21,7 +21,7 @@ const off = 'ring-2 ring-transparent opacity-60'
       </svg>
       <div class="grid w-full grid-cols-3 gap-3 sm:gap-6" data-slot="children">
         <div v-for="(it, i) in items.slice(1)" :key="it.label" :class="active === i + 1 ? on : off" class="flex flex-col gap-3 rounded-[18px] bg-default p-3 transition-[opacity,box-shadow] duration-300 sm:p-5">
-          <span class="grid size-9 place-items-center rounded-xl bg-elevated text-default"><UIcon :name="it.icon" class="size-5" /></span>
+          <span class="grid size-9 place-items-center rounded-[12px] bg-[#f3f4f6] text-default dark:bg-white/10"><UIcon :name="it.icon" class="size-5" /></span>
           <span>
             <b class="block text-[14px] font-bold leading-5 text-highlighted sm:text-[16px] sm:leading-6">{{ it.label }}</b>
             <span v-if="it.sub" class="mt-[5px] block text-[14px] leading-5 text-toned sm:text-[16px] sm:leading-6">{{ it.sub }}</span>

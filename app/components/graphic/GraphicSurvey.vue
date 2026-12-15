@@ -6,18 +6,18 @@ defineProps<{ title: string, rows: { rank: number, name: string, desc: string }[
 
 <template>
   <GraphicPanel>
-    <div data-component="GraphicSurvey" class="w-full max-w-[520px] rounded-2xl bg-default p-6 ring-1 ring-default sm:p-8">
+    <div data-component="GraphicSurvey" class="w-full max-w-[520px] rounded-[16px] bg-default p-6 ring-1 ring-[#e5e7eb] sm:mt-[26px] sm:p-8 dark:ring-default">
       <p class="text-[20px] font-bold leading-8 text-highlighted sm:text-[22px]">{{ title }}</p>
       <ol class="mt-6 space-y-1.5 sm:mt-[25px]">
         <li v-for="r in rows" :key="r.rank" class="flex items-center gap-4 rounded-[10px] px-4 sm:gap-[23px] sm:px-5" :class="r.rank === 1 ? 'bg-[#dde4ef] py-[15px] dark:bg-white/10' : 'py-2.5'">
-          <span class="grid size-[51px] shrink-0 place-items-center rounded-[10px] font-bold" :class="r.rank === 1 ? 'bg-white text-[22px] text-accent dark:bg-default' : 'bg-elevated text-[17px] text-muted'">{{ r.rank }}위</span>
+          <span class="grid size-[51px] shrink-0 place-items-center rounded-[10px] font-bold" :class="r.rank === 1 ? 'bg-white text-[22px] text-accent dark:bg-default' : 'bg-[#f3f4f6] text-[17px] text-[#6a7282] dark:bg-elevated dark:text-muted'">{{ r.rank }}위</span>
           <span class="min-w-0">
             <b class="block text-[16px] font-bold leading-7 sm:text-[18px]" :class="r.rank === 1 ? 'text-highlighted' : 'text-default'">{{ r.name }}</b>
             <span class="block text-[14px] leading-6 sm:text-[16px]" :class="r.rank === 1 ? 'text-default' : 'text-dimmed'">{{ r.desc }}</span>
           </span>
         </li>
       </ol>
-      <p class="mt-5 text-[12px] leading-4 text-muted">{{ source }}</p>
+      <p class="mt-5 text-[12px] leading-4 text-[#6a7282] dark:text-muted">{{ source }}</p>
     </div>
   </GraphicPanel>
 </template>

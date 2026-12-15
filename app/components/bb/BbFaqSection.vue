@@ -13,7 +13,7 @@ withDefaults(defineProps<{ id?: string, eyebrow?: string, title?: string | strin
 
 <template>
   <section class="bb-section" :class="tone === 'muted' ? 'bg-muted' : 'bg-default'" :aria-labelledby="id" data-section="sub-faq" data-component="BbFaqSection">
-    <div class="bb-container grid gap-10" :class="layout === 'split' ? 'lg:grid-cols-12 lg:gap-8' : 'lg:gap-[50px]'">
+    <div class="bb-container grid gap-10" :class="layout === 'split' ? 'lg:grid-cols-12 lg:gap-8' : 'lg:gap-[46px]'">
       <div :class="layout === 'split' && 'lg:col-span-4'">
         <BbSectionHeader :id="id" :eyebrow="eyebrow" :title="title" :scale="layout === 'stacked' ? 'main' : 'default'" />
         <UButton v-if="link && layout === 'split'" :to="link.to" :label="link.label" trailing-icon="i-lucide-arrow-right" variant="link" color="neutral" class="mt-6 px-0" />
@@ -23,7 +23,7 @@ withDefaults(defineProps<{ id?: string, eyebrow?: string, title?: string | strin
         default-value="0"
         :unmount-on-hide="false"
         :class="layout === 'split' && 'lg:col-span-8'"
-        :ui="{ root: 'flex flex-col gap-3', item: `rounded-xl px-6 border-0 ${tone === 'muted' ? 'bg-default' : 'bg-muted'}`, trigger: layout === 'stacked' ? 'py-5 text-[16px]/[24px] font-bold lg:text-[18px]/[24px]' : 'py-5', body: 'pb-6', trailingIcon: 'text-muted' }"
+        :ui="{ root: 'flex flex-col gap-3', item: `rounded-[12px] px-6 border-0 ${tone === 'muted' ? 'bg-default' : 'bg-muted'}`, trigger: layout === 'stacked' ? 'py-5 text-[16px]/[24px] font-bold lg:text-[18px]/[28px]' : 'py-5', body: 'pb-6', trailingIcon: 'text-muted' }"
       >
         <template #body="{ item }">
           <div v-if="item.content" class="space-y-3 type-body text-toned">
@@ -47,8 +47,8 @@ withDefaults(defineProps<{ id?: string, eyebrow?: string, title?: string | strin
           <p v-else class="type-body text-muted">답변 문구 확정 전입니다.<ConfirmTag label="화면설계서에 답변 미작성" /></p>
         </template>
       </UAccordion>
-      <div v-if="link && layout === 'stacked'" class="-mt-5 text-center">
-        <UButton :to="link.to" :label="link.label" trailing-icon="i-lucide-arrow-right" variant="outline" color="neutral" size="xl" class="rounded-[10px] bg-default px-4 py-3.5 text-[16px]/[24px]" />
+      <div v-if="link && layout === 'stacked'" class="-mt-4 text-center">
+        <UButton :to="link.to" :label="link.label" trailing-icon="i-lucide-arrow-right" variant="outline" color="neutral" size="xl" class="rounded-[12px] bg-default px-4 py-3.5 text-[16px]/[24px] font-medium text-highlighted ring-[#d1d5dc] dark:ring-accented" :ui="{ trailingIcon: 'size-6' }" />
       </div>
     </div>
   </section>
