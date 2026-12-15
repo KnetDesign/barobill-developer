@@ -13,7 +13,7 @@ const items = [
     <div class="bb-container grid gap-10 lg:grid-cols-12 lg:gap-8">
       <div data-reveal class="lg:col-span-4">
         <p class="eyebrow-mono">자주 묻는 질문</p>
-        <h2 id="m05-title" class="mt-3 text-h2">시작하기 전에<br>많이 묻는 것</h2>
+        <h2 id="m05-title" data-reveal="words" class="mt-3 text-h2">시작하기 전에<br>많이 묻는 것</h2>
         <ULink to="/support/faq" class="group mt-6 inline-flex items-center gap-1 text-[15px] font-bold text-highlighted hover:text-accent">질문 전체 보기<UIcon name="i-tabler-arrow-right" class="size-4 transition-transform group-hover:translate-x-1" /></ULink>
       </div>
       <div data-reveal data-reveal-delay="1" class="lg:col-span-8">

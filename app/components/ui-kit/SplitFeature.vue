@@ -17,12 +17,12 @@ const accItems = computed(() => props.items.map((x, i) => ({ ...x, value: String
 <template>
   <section :id="id" class="bb-section scroll-mt-16" :class="surface === 'muted' ? 'bg-muted' : 'bg-default'" :aria-labelledby="`${id}-title`">
     <div class="bb-container grid items-center gap-12 lg:grid-cols-12 lg:gap-8">
-      <div data-reveal class="order-2 lg:order-1 lg:col-span-7 lg:pr-10">
+      <div data-reveal="scale" class="order-2 lg:order-1 lg:col-span-7 lg:pr-10">
         <slot name="visual" />
       </div>
-      <div data-reveal data-reveal-delay="1" class="order-1 lg:order-2 lg:col-span-5">
+      <div data-reveal="right" data-reveal-delay="1" class="order-1 lg:order-2 lg:col-span-5">
         <p class="eyebrow-mono"><span>{{ eyebrow.split(' ')[0] }}</span>{{ eyebrow.split(' ').slice(1).join(' ') }}</p>
-        <h2 :id="`${id}-title`" class="mt-3 text-h2"><template v-for="(l, i) in title" :key="i">{{ l }}<br v-if="i < title.length - 1"></template></h2>
+        <h2 :id="`${id}-title`" data-reveal="words" data-reveal-delay="1" class="mt-3 text-h2"><template v-for="(l, i) in title" :key="i">{{ l }}<br v-if="i < title.length - 1"></template></h2>
         <p class="mt-4 text-[16px] leading-[26px] text-toned">{{ lead }}</p>
         <UAccordion
           class="mt-8"

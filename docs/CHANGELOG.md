@@ -1,5 +1,10 @@
 # CHANGELOG
 
+## 미배포 — 2026-12-15 · 스크롤 등장 모션 확장 (레퍼런스: outsidetheboxtemplate.framer.website)
+- `data-reveal` 변형 추가: `words`(제목 단어 단위 blur-in) · `stagger`(카드 시차) · `left`/`right`(좌우 슬라이드, lg 이상) · `scale`(목업 스케일 인, lg 이상)
+- 메인 전 섹션 제목에 `words`, Why·Solutions·Start 카드에 `stagger`, SplitFeature 비주얼 `scale`·텍스트 `right`, Cases 좌우 적용. 히어로는 제목만
+- 단어 분할은 페이지 하이드레이션 이후(`app:suspense:resolve`)에 실행해 불일치 방지. reduced-motion·`?clean=1`은 즉시 표시
+
 ## v0.3.3 — 2026-12-10
 - 시안 뷰어 v7: 시안이 페이지 스크롤로 끝까지 이어짐(라이브 시안도 전체 높이), 왼쪽 메뉴·오른쪽 목록 고정
 - 편집 모드: 시안·재료 삭제/복원, 제목·설명·재료명·컨셉 문구 수정, 시안 목록 드래그 순서 변경(공유 저장 + 브라우저 저장)

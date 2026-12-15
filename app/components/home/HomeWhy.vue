@@ -13,13 +13,13 @@ const items = [
       <div data-reveal class="grid gap-4 lg:grid-cols-12 lg:items-end lg:gap-8">
         <div class="lg:col-span-7">
           <p class="eyebrow-mono"><span>00</span>WHY BAROBILL</p>
-          <h2 id="m02-title" class="mt-3 text-h2">기업이 원하는 API,<br>바로빌을 선택하는 이유 3가지</h2>
+          <h2 id="m02-title" data-reveal="words" class="mt-3 text-h2">기업이 원하는 API,<br>바로빌을 선택하는 이유 3가지</h2>
         </div>
         <p class="text-[16px] leading-[26px] text-toned lg:col-span-5 lg:text-right">바로빌은 2009년부터 쌓아 온 운영 노하우,<br class="max-lg:hidden"> 빠르고 간편한 연동, 합리적인 단가로 선택받습니다.</p>
       </div>
 
-      <ul class="mt-12 grid gap-8 md:mt-14 md:grid-cols-3 md:gap-6 lg:gap-8">
-        <li v-for="(it, i) in items" :key="it.t" data-reveal :data-reveal-delay="i + 1">
+      <ul data-reveal="stagger" class="mt-12 grid gap-8 md:mt-14 md:grid-cols-3 md:gap-6 lg:gap-8">
+        <li v-for="(it, i) in items" :key="it.t">
           <a :href="it.to" class="group block focus-visible:outline-offset-4" :aria-label="it.t">
             <div :class="concept === 'b' ? 'why-light' : 'why-card text-white'" class="relative aspect-[6/5] overflow-hidden rounded-xl p-6 transition-transform duration-300 ease-out-soft group-hover:-translate-y-1 group-hover:shadow-[0_24px_48px_-20px_rgba(29,69,178,.55)] lg:p-7">
               <p class="relative z-10 text-[18px] font-bold leading-[28px]">{{ it.t }}</p>

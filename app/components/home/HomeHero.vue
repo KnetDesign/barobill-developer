@@ -18,7 +18,7 @@ const logos = ['kakao', 'toss mobile', 'KB신용정보', 'KORAIL', 'FUJIFILM', '
       <div class="bb-container grid items-center gap-14 py-20 lg:min-h-[660px] lg:grid-cols-12 lg:gap-8 lg:py-24">
         <div class="lg:col-span-5">
           <p data-reveal class="inline-flex items-center gap-2 rounded-md border border-brand-200 bg-white px-2.5 py-1 font-mono text-[12px] font-semibold tracking-[.04em] text-brand-700 shadow-sm dark:border-brand-800 dark:bg-brand-950 dark:text-brand-300"><span class="size-1.5 rounded-full bg-emerald-500 [animation:bb-pulse-dot_2s_ease-out_infinite]" aria-hidden="true" />기업 업무·데이터 연동 · SINCE 2009</p>
-          <h1 id="hero-title" data-reveal data-reveal-delay="1" class="mt-5 text-display text-highlighted"><span class="bg-gradient-to-r from-brand-600 via-brand-500 to-[#00aeff] bg-clip-text text-transparent">기술의 연결,</span><br>더 큰 비즈니스 가치</h1>
+          <h1 id="hero-title" data-reveal="words" data-reveal-delay="1" class="mt-5 text-display text-highlighted"><span class="bg-gradient-to-r from-brand-600 via-brand-500 to-[#00aeff] bg-clip-text text-transparent">기술의 연결,</span><br>더 큰 비즈니스 가치</h1>
           <p data-reveal data-reveal-delay="2" class="mt-6 max-w-[480px] text-[16px] leading-[26px] text-toned md:text-[18px] md:leading-[30px]">기업에 필요한 기술을 하나로, 더 나은 비즈니스를 위한 연결. 세금계산서 발행부터 홈택스·계좌·카드 조회, 문자·팩스 발송까지 바로빌 API로 완성하세요.</p>
           <div data-reveal data-reveal-delay="3" class="mt-10 flex flex-col gap-3 sm:flex-row">
             <UButton to="/signup" size="xl" trailing-icon="i-tabler-arrow-right" class="h-12 justify-center rounded-lg px-6 text-[16px] font-semibold shadow-[0_10px_24px_-10px_rgba(41,98,255,.7)] sm:w-48">테스트 시작하기</UButton>
@@ -85,7 +85,7 @@ const logos = ['kakao', 'toss mobile', 'KB신용정보', 'KORAIL', 'FUJIFILM', '
       </div>
       <div class="bb-container pt-20 pb-16 text-center md:pt-24 md:pb-20">
         <p data-reveal class="inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/[.06] py-1.5 pl-3 pr-4 font-mono text-[12px] font-medium tracking-[.04em] text-white/80 backdrop-blur"><span class="size-1.5 rounded-full bg-emerald-400 [animation:bb-pulse-dot_2s_ease-out_infinite]" aria-hidden="true" />기업 업무·데이터 연동 · SINCE 2009</p>
-        <h1 id="hero-title" data-reveal data-reveal-delay="1" class="headline mt-6 text-display">기술의 연결,<br>더 큰 비즈니스 가치</h1>
+        <h1 id="hero-title" data-reveal="words" data-reveal-delay="1" class="headline mt-6 text-display">기술의 연결,<br>더 큰 비즈니스 가치</h1>
         <p data-reveal data-reveal-delay="2" class="mx-auto mt-6 max-w-[620px] text-[16px] leading-[26px] text-white/70 md:text-[18px] md:leading-[30px]">기업에 필요한 기술을 하나로, 더 나은 비즈니스를 위한 연결.<br class="max-sm:hidden"> 세금계산서 발행부터 홈택스·계좌·카드 조회, 문자·팩스 발송까지 바로빌 API로 완성하세요.</p>
         <div data-reveal data-reveal-delay="3" class="mt-10 flex flex-col justify-center gap-3 sm:flex-row">
           <UButton to="/signup" size="xl" color="neutral" class="h-12 justify-center rounded-lg bg-white px-7 text-[16px] font-semibold text-[#0b1b47] hover:bg-white/90 sm:w-44">테스트 시작하기</UButton>
