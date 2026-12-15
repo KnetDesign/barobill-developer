@@ -15,7 +15,7 @@ export const taxInvoice: ProductPage = {
   hero: {
     badge: { label: '국세청 표준인증 41000022', logo: 'nts' },
     title: '전자세금계산서 API',
-    description: '바로빌 전자세금계산서 API는 자사 ERP·주문 시스템에서 전자세금계산서를 발행하고, 국세청에 전송하는 API입니다.',
+    description: '홈택스에 접속할 필요 없이 우리 회사 ERP·주문 시스템에서 전자세금계산서를 직접 발행할 수 있습니다. 세금계산서 발행부터 국세청 전송까지 간편하게 처리하세요.',
     primary: { label: '연동 문의하기', to: links.contact },
     secondary: { label: 'API 개발가이드 보기', to: links.docs, external: true },
     image: { caption: '이미지 박스 · 이 API로 하는 일 (내용 미정)', icon: 'i-tabler-file-invoice' }
@@ -73,18 +73,18 @@ export const taxInvoice: ProductPage = {
   },
   security: {
     eyebrow: 'INTEGRATION · SECURITY',
-    title: ['연동은 쉽게,', '보안은 철저하게'],
+    title: ['API 연동은 쉽고 편리하게,', '철저한 보안으로 안심하고 이용하세요'],
     lead: '첫 테스트부터 실제 운영까지, 확신을 갖고 시작하세요.',
     cards: [
-      { title: '간편한 테스트, 확실한 연동 검증', desc: '코드 작성 없이 API를 직접 호출해 보고, 실제 운영 환경과 동일한 조건에서 연동을 검증하세요.', icon: 'i-tabler-flask', chips: ['Playground', '무료 테스트베드', '18개 언어 예제코드'], link: { label: '테스트 인증키 즉시 발급', to: links.signup } },
-      { title: 'AI에 최적화된 개발 문서', desc: 'AI 도구가 쉽게 이해할 수 있는 API 명세와 개발 문서로 코드 작성부터 연동까지 개발 부담을 줄일 수 있습니다.', icon: 'i-tabler-sparkles', chips: ['OpenAPI', 'Postman Collection', 'llms.txt'], link: { label: 'API 레퍼런스 보기', to: links.docs, external: true }, image: { caption: 'AI 도구가 문서를 읽는 화면', ref: 'REF-087', icon: 'i-tabler-file-code' }, wide: 'image-left' },
+      { title: '간편한 테스트, 확실한 연동 검증', desc: '코드 작성 없이 API를 직접 호출해 보고, 실제 운영 환경과 동일한 조건에서 연동을 검증하세요.', icon: 'i-tabler-flask', chips: ['Playground', '무료 테스트베드', 'Postman Collection'], link: { label: '테스트 인증키 즉시 발급', to: links.signup } },
+      { title: 'AI로 빠르고 편리한 API 연동', desc: 'AI 도구가 쉽게 이해할 수 있는 API 명세와 개발 문서로 코드 작성부터 연동까지 개발 부담을 줄일 수 있습니다.', icon: 'i-tabler-sparkles', chips: ['OpenAPI', 'llms.txt', '18개 언어 예제코드'], link: { label: 'API 레퍼런스 보기', to: links.docs, external: true }, image: { caption: 'AI 도구가 문서를 읽는 화면', ref: 'REF-087', icon: 'i-tabler-file-code' }, wide: 'image-left' },
       { title: '민감한 데이터까지 안전한 보호', desc: '데이터 전송부터 저장까지 암호화를 적용해 고객의 민감한 정보를 안전하게 보호합니다.', icon: 'i-tabler-lock', list: ['TLS 1.2 이상 전 구간 암호화', 'AES-256 저장 데이터 암호화(At-Rest)', 'Field Level 암호화', 'AWS KMS 기반 암호키 관리'], image: { caption: '보안 일러스트', ref: 'REF-086', icon: 'i-tabler-shield-lock' }, wide: 'image-right' },
       { title: '접근 통제부터 보안 모니터링까지', desc: '엄격한 접근 통제와 지속적인 보안 모니터링으로 안전한 서비스 운영 환경을 유지합니다.', icon: 'i-tabler-shield-check', list: ['IP Whitelisting', 'AWS 서울 리전 내부망 분리 · 접근 통제', '실시간 모니터링 · 이상 징후 감지'] }
     ],
     review: '보안 항목 사실 여부 · 공개 범위 — 개발팀 확인'
   },
   related: {
-    title: ['세금계산서와 함께 활용하면', '업무가 더 편리해지는 API'],
+    title: ['세금계산서 발행과 업무 관리를 위해', '필요한 API를 함께 연동하세요'],
     stages: [
       { label: '발행 전', items: [
         { title: '사업자등록상태조회', desc: '발행 전 거래처의 사업자 상태 확인', icon: 'i-tabler-id-badge-2', to: '/api/business-status' },

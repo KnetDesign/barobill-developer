@@ -1,20 +1,42 @@
 <script setup lang="ts">
-/** 02-3 비용 경쟁력 — 설문 결과 카드: 숫자 없이 길이(6:3:1), 1위 단가는 굵고 진하게 */
-defineProps<{ title: string, rows: { rank: number, name: string, ratio: number }[], source: string }>()
+/**
+ * 02-3 비용 경쟁력 — 설문 결과 카드 (화면설계서 2026-12-11 사용자 시안)
+ * 머리(제목 | 고객 설문) → 순위 행 3(원형 배지 + 제목 + 설명, 1위 행만 주색 면) → 구분선 아래 출처.
+ * ratio는 이전 막대형의 6:3:1 기록용(화면에 쓰지 않음).
+ */
+defineProps<{
+  title: string
+  badge?: string
+  rows: { rank: number, name: string, desc?: string, ratio?: number }[]
+  source: string
+}>()
 </script>
 
 <template>
   <div data-component="GraphicSurvey" class="flex aspect-[4/3] w-full items-center justify-center rounded-2xl bg-muted p-6 sm:p-10 lg:aspect-[696/640]">
-    <div class="w-full max-w-[440px] rounded-xl bg-default p-6 ring-1 ring-default sm:p-8">
-      <p class="type-title text-highlighted">{{ title }}</p>
-      <ol class="mt-6 space-y-4">
-        <li v-for="r in rows" :key="r.rank" class="grid grid-cols-[24px_88px_1fr] items-center gap-3">
-          <span class="grid size-6 place-items-center rounded-full text-[12px] font-bold" :class="r.rank === 1 ? 'bg-primary text-white' : 'bg-neutral-100 text-neutral-600 dark:bg-neutral-800 dark:text-neutral-300'">{{ r.rank }}</span>
-          <span class="type-small" :class="r.rank === 1 ? 'font-bold text-highlighted' : 'text-toned'">{{ r.name }}</span>
-          <span class="block h-2.5 rounded-full" :class="r.rank === 1 ? 'bg-primary' : 'bg-neutral-300 dark:bg-neutral-600'" :style="{ width: `${r.ratio}%` }" />
+    <figure class="m-0 w-full max-w-[520px] rounded-xl bg-default p-6 ring-1 ring-default sm:p-10">
+      <div class="flex items-center justify-between gap-3">
+        <p class="type-title font-bold text-highlighted">{{ title }}</p>
+        <span v-if="badge" class="type-caption text-muted">{{ badge }}</span>
+      </div>
+      <ol class="mt-4 space-y-2">
+        <li
+          v-for="r in rows"
+          :key="r.rank"
+          class="flex items-center gap-4 rounded-xl px-4 py-3"
+          :class="r.rank === 1 ? 'bg-accent-soft' : ''"
+        >
+          <span
+            class="grid size-10 shrink-0 place-items-center rounded-full text-[13px] font-bold"
+            :class="r.rank === 1 ? 'bg-primary text-white' : 'bg-elevated text-toned'"
+          >{{ r.rank }}위</span>
+          <span class="min-w-0">
+            <span class="block text-[18px]/[28px] font-bold" :class="r.rank === 1 ? 'text-highlighted' : 'text-default'">{{ r.name }}</span>
+            <span v-if="r.desc" class="type-small block text-muted">{{ r.desc }}</span>
+          </span>
         </li>
       </ol>
-      <p class="type-caption mt-6 text-muted">{{ source }}</p>
-    </div>
+      <figcaption class="type-caption mt-4 border-t border-default pt-4 text-muted">{{ source }}</figcaption>
+    </figure>
   </div>
 </template>

@@ -17,7 +17,7 @@ export const links = {
 export const hero = {
   eyebrow: '기업 업무·데이터 연동 · SINCE 2009',
   title: ['기술의 연결,', '더 큰 비즈니스 가치'],
-  lead: ['기업에 필요한 기술을 하나로, 더 나은 비즈니스를 위한 연결.', '세금계산서 발행부터 홈택스·계좌·카드 조회, 문자·팩스 발송까지', '바로빌 API로 완성하세요.'],
+  lead: ['세금계산서 발행부터 홈택스·계좌·카드 조회, 문자·팩스 발송까지.', '검증된 API와 전문적인 기술 지원으로 개발 시간과 비용을 줄이고,', '필요한 서비스를 빠르게 연동하세요.'],
   primary: { label: '테스트 시작하기', to: links.signup },
   secondary: { label: '견적 문의', to: links.quote },
   // [재동의 필요] PM-D-12 — 공식 로고 파일·게재 동의 전까지 워드마크
@@ -87,7 +87,7 @@ export const cost = {
   ],
   note: '파트너 등록 후 콘솔에서 단가를 확인할 수 있습니다.',
   link: { label: '요금 안내 보기', to: links.pricing },
-  survey: { title: '바로빌을 선택한 이유', rows: [{ rank: 1, name: '단가', ratio: 60 }, { rank: 2, name: '개발 환경', ratio: 30 }, { rank: 3, name: '서비스 범위', ratio: 10 }], source: '2026년 10월 연동 경험 설문' }
+  survey: { title: '바로빌을 선택한 이유', badge: '고객 설문', rows: [{ rank: 1, name: '합리적인 이용 단가', desc: '기본료·도입비 없이 쓴 만큼만', ratio: 60 }, { rank: 2, name: '편리한 개발 환경', desc: '개발자 친화적인 문서·테스트 환경', ratio: 30 }, { rank: 3, name: '폭넓은 서비스 범위', desc: '세금계산서·홈택스·카드·계좌·팩스 등', ratio: 10 }], source: '2026년 10월 연동 경험 설문' }
 }
 
 export const start = {
