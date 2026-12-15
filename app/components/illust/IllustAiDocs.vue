@@ -3,6 +3,8 @@
  * 1-1 03 카드2 · AI 도구가 문서를 읽는 화면 — 바로빌 API 문서(뒤) + 프롬프트 → 코드가 써지는 모습(앞).
  * 02-2 메인 이미지(문서+터미널 단계 목록)와 겹치지 않게 단계 목록 없이 축약. AI 도구 이름·API 호출 장면 없음.
  */
+/** 카드 칩과 같은 3종(REF-087 다운로드 버튼) · 2026-12-15 */
+const formats = ['OpenAPI', 'Postman', 'llms.txt']
 const params = [['공급자 정보', '필수'], ['공급받는자 정보', '필수'], ['품목 · 금액', '필수']]
 const lines: [string, ('k' | 's' | 'n' | 'm' | 't')?][][] = [
   [['const', 'k'], [' 세금계산서 = {', 't']],
@@ -17,8 +19,10 @@ const lines: [string, ('k' | 's' | 'n' | 'm' | 't')?][][] = [
     <IllustWindow url="developers.barobill.co.kr/docs" class="absolute top-[6%] left-[6%] w-[60%]">
       <div class="p-[1em]">
         <div class="flex items-start justify-between gap-[0.5em]">
-          <div><p class="text-[0.5625em] text-muted">문서 발행 · 전자세금계산서</p><p class="mt-[0.2em] text-[0.875em] font-bold text-highlighted">세금계산서 발행</p></div>
-          <IllustChip label="AI로 열기" icon="i-lucide-sparkles" tone="soft" size="sm" />
+          <div><p class="text-[0.5625em] text-muted">REST API › 세금계산서</p><p class="mt-[0.2em] text-[0.875em] font-bold text-highlighted">세금계산서 발행</p></div>
+        </div>
+        <div class="mt-[0.6em] flex flex-wrap gap-[0.3em]">
+          <span v-for="f in formats" :key="f" class="inline-flex items-center gap-[0.25em] rounded-[0.4em] bg-accent-soft px-[0.5em] py-[0.25em] text-[0.5625em] font-semibold text-accent"><UIcon name="i-tabler-download" class="size-[1.1em]" />{{ f }}</span>
         </div>
         <ul class="mt-[0.75em]">
           <li v-for="p in params" :key="p[0]" class="flex items-center justify-between border-t border-default py-[0.45em] text-[0.625em]">

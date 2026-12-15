@@ -1,10 +1,13 @@
 <script setup lang="ts">
-/** 1-1 03 카드3 · 보안 — 가운데 방패(가는 선 · 대칭) + 보안 항목 4개(본문 항목과 같은 말). 수치·인증명 없음 */
+/**
+ * 1-1 03-2 카드3 '민감한 데이터까지 안전한 보호' — 가운데 방패 + 카드 본문 암호화 항목 4개(같은 말 · 사용자 확정 문구 2026-12-04).
+ * 2026-12-15: 접근 통제·모니터링(카드4 내용)을 빼고 카드3 목록과 1:1로 맞춤.
+ */
 const nodes = [
-  { icon: 'i-tabler-lock', t: '전 구간 암호화', cls: 'top-[14%] left-[6%]' },
-  { icon: 'i-tabler-database', t: '저장 데이터 암호화', cls: 'bottom-[14%] left-[6%]' },
-  { icon: 'i-tabler-user-shield', t: '접근 통제', cls: 'top-[14%] right-[6%]' },
-  { icon: 'i-tabler-activity', t: '실시간 모니터링', cls: 'right-[6%] bottom-[14%]' }
+  { icon: 'i-tabler-arrows-exchange', t: 'TLS 전 구간 암호화', cls: 'top-[14%] left-[6%]' },
+  { icon: 'i-tabler-database', t: 'AES-256 저장 암호화', cls: 'bottom-[14%] left-[6%]' },
+  { icon: 'i-tabler-forms', t: 'Field Level 암호화', cls: 'top-[14%] right-[6%]' },
+  { icon: 'i-tabler-key', t: 'KMS 암호키 관리', cls: 'right-[6%] bottom-[14%]' }
 ]
 </script>
 
