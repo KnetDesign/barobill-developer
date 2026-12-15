@@ -55,7 +55,7 @@
   --ui-primary: var(--color-brand-500);
   --ui-secondary: var(--color-white);
   --bb-secondary-foreground: var(--color-neutral-900);
-  --bb-primary-hover: #2151d7;
+  --bb-primary-hover: var(--color-brand-700);
   --bb-error-hover: #d3232c;
   --bb-secondary-hover: var(--color-neutral-100);
   --bb-secondary-line: var(--color-neutral-300);
@@ -89,7 +89,7 @@
   --ui-primary: var(--color-brand-400);
   --ui-secondary: var(--color-white);
   --bb-secondary-foreground: var(--color-neutral-900);
-  --bb-primary-hover: #5b7cd7;
+  --bb-primary-hover: var(--color-brand-300);
   --bb-error-hover: #d85356;
   --bb-secondary-hover: var(--color-neutral-100);
   --bb-secondary-line: var(--color-white);

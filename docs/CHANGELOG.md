@@ -1,5 +1,9 @@
 # CHANGELOG
 
+## v0.5.7 — 2026-12-15
+- Primary 솔리드 hover 기준을 메인 시작 섹션 버튼으로 확정: Light #2962FF → brand-700 #1d45b2, Dark #6d94ff → brand-300 #a5bdff(active 동일). 라이브러리 `7 - Barobill/color/primary-hover`도 primary-700/300 alias.
+- 브랜드 다크 섹션(히어로·하단 CTA)에서 primary-hover가 다크 값으로 바뀌던 문제 수정.
+
 ## v0.5.6 — 2026-12-14 · 호버·카드 모션 정리
 - 버튼 호버 통일: 솔리드(primary·error)는 라이트/다크 모두 살짝 어두워짐(`primary-hover`·`error-hover` 토큰), outline·ghost·soft는 그레이 틴트, 전환 0.2s ease-out. 다크모드 outline·ghost·텍스트 링크는 대비 때문에 밝은 틴트 유지. 라이브러리 버튼 4세트 Hover 반응 Smart animate 0.2s Ease out.
 - 라이브러리↔코드 대조 후 맞춤: Primary Link Hover 글자 = `primary-soft-text`(코드 brand-700/300), Neutral Solid Hover = inverted 90%, Secondary Subtle Focus 면 = elevated, 업무 목적 카드 호버 그라데이션 84% 지점 primary 15%.

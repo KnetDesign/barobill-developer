@@ -280,7 +280,7 @@ const uiTheme = {
     compoundVariants: [
       // 상태 점검(2026-12-11): 기본 hover/active가 primary/75로 '옅어져' disabled와 구분이 안 됨 → 한 단계 진하게(라이트) · 밝게(다크), active는 한 단계 더
       // 2026-12-14 사용자: 호버는 '살짝 어두워지는 색'으로 통일 — 라이트·다크 모두 기본색에 검정 12%(hover 토큰), active는 24%. 전환 0.2s.
-      { color: 'primary', variant: 'solid', class: 'hover:bg-primary-hover active:bg-[color-mix(in_oklab,var(--ui-primary)_76%,black)] aria-[expanded=true]:bg-primary-hover' },
+      { color: 'primary', variant: 'solid', class: 'hover:bg-primary-hover active:bg-primary-hover aria-[expanded=true]:bg-primary-hover' },
       { color: 'error', variant: 'solid', class: 'hover:bg-error-hover active:bg-[color-mix(in_oklab,var(--ui-error)_76%,black)]' },
       { color: 'primary', variant: 'link', class: 'hover:text-brand-700 active:text-brand-800 dark:hover:text-brand-300 dark:active:text-brand-200 in-[.bb-surface-dark]:text-brand-300 in-[.bb-surface-dark]:hover:text-brand-200' },
       { color: 'primary', variant: 'soft', class: 'text-brand-700 dark:text-brand-300' },
