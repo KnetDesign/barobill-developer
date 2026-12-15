@@ -6,11 +6,11 @@ const pct = computed(() => Math.max(0, Math.min(100, parseFloat(props.value))))
 
 <template>
   <div data-component="GraphicRetention" class="flex w-full flex-col text-left">
-    <p class="text-[13px] font-medium leading-4 text-highlighted">{{ label }}</p>
-    <p class="mt-[25px] text-[45px] font-extrabold leading-[40px] tracking-[-0.02em] text-highlighted">{{ value }}<span class="text-[30px]">{{ unit }}</span></p>
+    <p class="text-[13px] font-medium leading-[15px] text-highlighted">{{ label }}</p>
+    <p class="mt-[25px] text-[45px] font-extrabold leading-4 tracking-[-0.02em] text-highlighted">{{ value }}<span class="text-[30px]">{{ unit }}</span></p>
     <div class="relative mt-[25px] h-[21px] overflow-hidden rounded-[3px] bg-accented" role="img" :aria-label="`${label} ${value}${unit}`">
       <span class="absolute inset-y-0 left-0 rounded-[3px] bg-primary" :style="{ width: `${pct}%` }" />
     </div>
-    <p class="mt-3.5 text-[13px] leading-4 text-muted">{{ note }}</p>
+    <p class="mt-3.5 text-[13px] leading-3 text-muted">{{ note }}</p>
   </div>
 </template>

@@ -26,7 +26,7 @@ const right = computed(() => props.visualSide === 'right')
 </script>
 
 <template>
-  <div data-component="BbFeatureSplit" class="grid gap-10 lg:gap-x-20 lg:gap-y-0" :class="right ? 'lg:grid-cols-[509fr_627fr]' : 'lg:grid-cols-[627fr_509fr]'">
+  <div data-component="BbFeatureSplit" class="grid gap-10 lg:h-[640px] lg:grid-rows-[auto_1fr] lg:gap-x-20 lg:gap-y-0" :class="right ? 'lg:grid-cols-[minmax(0,509fr)_minmax(0,627fr)]' : 'lg:grid-cols-[minmax(0,627fr)_minmax(0,509fr)]'">
     <div class="order-2 lg:order-none lg:row-span-2 lg:row-start-1" :class="right ? 'lg:col-start-2' : 'lg:col-start-1'" data-slot="visual">
       <slot name="visual" :active="active" />
     </div>
@@ -43,11 +43,11 @@ const right = computed(() => props.visualSide === 'right')
         :items="accItems"
         class="mt-10 lg:mt-[70px]"
         :ui="{
-          item: 'relative border-b border-default before:absolute before:inset-y-0 before:-left-4 before:w-0.5 before:rounded-full before:bg-primary before:opacity-0 before:transition-opacity before:duration-300 data-[state=open]:before:opacity-100',
+          item: 'relative border-b border-default last:border-b before:absolute before:inset-y-0 before:-left-4 before:w-0.5 before:rounded-full before:bg-primary before:opacity-0 before:transition-opacity before:duration-300 data-[state=open]:before:opacity-100',
           trigger: 'py-5 text-[18px]/[28px] font-bold',
           label: 'text-highlighted transition-colors duration-300 group-data-[state=open]:text-accent',
           trailingIcon: 'size-5 text-muted',
-          body: 'pb-5 text-[16px]/[24px] text-default'
+          body: 'pt-0 pb-6 text-[16px]/[24px] text-toned'
         }"
       >
         <template #body="{ item }">
@@ -55,7 +55,7 @@ const right = computed(() => props.visualSide === 'right')
         </template>
       </UAccordion>
     </div>
-    <div v-if="$slots.footer" class="order-3 flex flex-wrap items-center gap-x-[17px] gap-y-3 lg:flex-nowrap lg:order-none lg:row-start-2 lg:mt-6 lg:self-start" :class="right ? 'lg:col-start-1' : 'lg:col-start-2'" data-slot="footer">
+    <div v-if="$slots.footer" class="order-3 flex flex-wrap items-center gap-x-[17px] gap-y-3 xl:flex-nowrap lg:order-none lg:row-start-2 lg:mt-6 lg:self-start" :class="right ? 'lg:col-start-1' : 'lg:col-start-2'" data-slot="footer">
       <slot name="footer" />
     </div>
   </div>
