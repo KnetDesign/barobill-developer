@@ -1,7 +1,8 @@
 <script setup lang="ts">
 /** 04 고객 사례 — A판(안 D): 피처 카드 1 + 인터뷰 카드 2. [재동의 필요]
  * 카드 3장 모두 카드 전체 링크(블로그 고객 인터뷰). hover: 피처 시각물 1.03배 확대(카드 밖 자름) ·
- * 작은 카드 테두리 한 단계 진하게 + 그림자 살짝 · 0.25초. 동작 줄이기면 확대 없이 테두리만. */
+ * 작은 카드 테두리 한 단계 진하게 + 그림자 살짝 · 0.25초. 동작 줄이기면 확대 없이 테두리만.
+ * 피처 카드는 흰 면(bg-default)+테두리, 로고는 원색(승인 전이라 지금은 워드마크) — 2026-12-15 UX 검토로 브랜드 다크 면에서 변경 */
 import { cases as s } from '~/data/home'
 </script>
 
@@ -11,10 +12,10 @@ import { cases as s } from '~/data/home'
       <BbSectionHeader id="m04-title" :eyebrow="s.eyebrow" :title="s.title" layout="center" />
       <p class="mt-2 text-center"><ConfirmTag :label="s.review" /></p>
       <div class="mt-12 grid gap-6 lg:mt-16 lg:grid-cols-12 lg:gap-8">
-        <NuxtLink :to="s.link.to" class="group flex flex-col overflow-hidden rounded-2xl bg-muted ring ring-transparent transition-shadow duration-250 hover:ring-accented lg:col-span-7" data-component="BbCaseFeature">
+        <NuxtLink :to="s.link.to" class="group flex flex-col overflow-hidden rounded-2xl bg-default ring ring-default transition-shadow duration-250 hover:ring-accented lg:col-span-7" data-component="BbCaseFeature">
           <div class="overflow-hidden">
-          <div class="grid aspect-[16/9] place-items-center bg-brand-surface transition-transform duration-250 ease-out group-hover:scale-[1.03] motion-reduce:group-hover:scale-100 sm:aspect-[14/6]" data-slot="image" role="img" :aria-label="`${s.feature.company} 이미지 자리`">
-            <span class="text-[28px] font-extrabold tracking-[.2em] text-white/90 sm:text-[36px]">{{ s.feature.mark }}</span>
+          <div class="grid aspect-[16/9] place-items-center border-b border-default bg-default transition-transform duration-250 ease-out group-hover:scale-[1.03] motion-reduce:group-hover:scale-100 sm:aspect-[14/6]" data-slot="image" role="img" :aria-label="`${s.feature.company} 이미지 자리`">
+            <span class="text-[28px] font-extrabold tracking-[.2em] text-highlighted sm:text-[36px]">{{ s.feature.mark }}</span>
           </div>
           </div>
           <div class="flex flex-1 flex-col p-6 sm:p-10">

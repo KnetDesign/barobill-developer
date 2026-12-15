@@ -7,8 +7,8 @@ import { integration as s } from '~/data/home'
   <section :id="s.id" class="bb-section bg-default" :aria-labelledby="`${s.id}-title`" data-section="integration">
     <div class="bb-container">
       <BbFeatureSplit :id="s.id" :eyebrow="s.eyebrow" :title="s.title" :lead="s.lead" :items="s.items">
-        <template #visual>
-          <GraphicDocsTerminal :prompt="s.terminal.prompt" :steps="s.terminal.steps" :reference="s.terminal.ref" :quote="s.quote" />
+        <template #visual="{ active }">
+          <GraphicDocsTerminal :prompt="s.terminal.prompt" :steps="s.terminal.steps" :reference="s.terminal.ref" :quote="s.quote" :active="active" />
         </template>
         <template #footer>
           <p class="type-small flex items-center gap-2 text-toned">

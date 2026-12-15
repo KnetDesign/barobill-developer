@@ -7,8 +7,8 @@ import { cost as s } from '~/data/home'
   <section :id="s.id" class="bb-section bg-default pt-0 lg:pt-0" :aria-labelledby="`${s.id}-title`" data-section="cost">
     <div class="bb-container">
       <BbFeatureSplit :id="s.id" :eyebrow="s.eyebrow" :title="s.title" :lead="s.lead" :items="s.items">
-        <template #visual>
-          <GraphicSurvey v-bind="s.survey" />
+        <template #visual="{ active }">
+          <GraphicFeeSheet v-bind="s.fees" :active="active" />
         </template>
         <template #footer>
           <p class="type-small text-toned">{{ s.note }}</p>

@@ -15,7 +15,7 @@ function toTop() { window.scrollTo({ top: 0, behavior: 'smooth' }) }
       variant="outline"
       size="lg"
       aria-label="맨 위로"
-      class="fixed right-4 bottom-4 z-40 rounded-full bg-default shadow-md sm:right-6 sm:bottom-6"
+      class="fixed right-4 bottom-4 z-40 rounded-full bg-default shadow-md transition-[bottom] duration-300 sm:right-6 sm:bottom-6 max-lg:in-[body:has([data-component=BbStickyCta][aria-hidden=false])]:bottom-[calc(88px+env(safe-area-inset-bottom))]"
       @click="toTop"
     />
   </Transition>

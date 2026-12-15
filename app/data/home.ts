@@ -87,6 +87,15 @@ export const cost = {
   ],
   note: '파트너 등록 후 콘솔에서 단가를 확인할 수 있습니다.',
   link: { label: '요금 안내 보기', to: links.pricing },
+  fees: {
+    title: '바로빌 API 비용 구성',
+    rows: [
+      { name: '월 기본료', value: '0원' },
+      { name: '연동비 · 도입비 · 유지보수비 · 기술지원비', value: '0원' },
+      { name: 'API 사용료', value: '사용한 만큼' }
+    ],
+    note: '단가는 파트너 등록 후 콘솔에서 확인할 수 있습니다.'
+  },
   survey: { title: '바로빌을 선택한 이유', rows: [{ rank: 1, name: '단가', ratio: 60 }, { rank: 2, name: '개발 환경', ratio: 30 }, { rank: 3, name: '서비스 범위', ratio: 10 }], source: '2026년 10월 연동 경험 설문' }
 }
 
