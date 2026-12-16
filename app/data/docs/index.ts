@@ -72,6 +72,11 @@ export const guideNav: { label?: string, items: G[] }[] = [
 
 export const guideTitle = (slug: string) => guides[slug]?.title ?? wireframeGuides[slug]?.title ?? slug
 export const guideOrder: string[] = guideNav.flatMap(g => g.items.flatMap(i => typeof i === 'string' ? [i] : i.children))
+/** 가이드 목차 순서 기준 이전(-1)/다음(+1) 링크 */
+export const guideLink = (slug: string, step: -1 | 1) => {
+  const s = guideOrder[guideOrder.indexOf(slug) + step]
+  return s ? { label: guideTitle(s), to: `/docs/guides/${s}` } : undefined
+}
 
 const guideFiles = import.meta.glob('./guides/*.md', { query: '?raw', import: 'default', eager: true }) as Record<string, string>
 export const guideBody = (slug: string) => guideFiles[`./guides/${slug}.md`]
