@@ -1,5 +1,5 @@
 <script setup lang="ts">
-/** 01 운영 안정성 패널(328 시안) — 위 카드(AWS 서울 리전) → 흰 연결선 → 아래 카드 3개.
+/** 01 운영 안정성 패널(328 시안) — 위 카드(AWS 서울 리전) → 흰 연결선 → 아래 카드 3개. 카드는 아이콘+제목만(와이어프레임 4-2·4-5 ③: 내부 구성 이름 비노출, sub는 선택 prop).
  * active(아코디언 열린 항목)와 같은 카드를 primary 2px 테두리로 강조, 나머지는 옅게 — 0.3s */
 withDefaults(defineProps<{ items: { label: string, icon: string, sub?: string }[], active?: number }>(), { active: 0 })
 const on = 'ring-2 ring-primary opacity-100'
@@ -16,8 +16,8 @@ const off = 'ring-2 ring-transparent opacity-60'
           <span v-if="items[0]!.sub" class="mt-[5px] block text-[16px] leading-6 text-toned max-sm:text-[14px]">{{ items[0]!.sub }}</span>
         </span>
       </div>
-      <svg viewBox="0 0 364 72" preserveAspectRatio="none" class="h-[72px] w-[66.6%] text-white dark:text-white/30 max-sm:h-10" aria-hidden="true">
-        <path d="M182 0 V36 M0 72 V36 H364 V72 M182 36 V72" stroke="currentColor" fill="none" vector-effect="non-scaling-stroke" />
+      <svg viewBox="0 0 364 98" preserveAspectRatio="none" class="h-[98px] w-[66.6%] text-white dark:text-white/30 max-sm:h-10" aria-hidden="true">
+        <path d="M182 0 V49 M0 98 V49 H364 V98 M182 49 V98" stroke="currentColor" fill="none" vector-effect="non-scaling-stroke" />
       </svg>
       <div class="grid w-full grid-cols-3 gap-3 sm:gap-6" data-slot="children">
         <div v-for="(it, i) in items.slice(1)" :key="it.label" :class="active === i + 1 ? on : off" class="flex flex-col gap-3 rounded-[18px] bg-default p-3 transition-[opacity,box-shadow] duration-300 sm:p-5">
