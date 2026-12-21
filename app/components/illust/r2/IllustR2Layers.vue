@@ -68,11 +68,11 @@ onBeforeUnmount(() => ro?.disconnect())
         <path class="r2-line" :d="l.d" stroke="#2962ff" stroke-width="1.6" stroke-linecap="round" :stroke-dasharray="l.dashed ? '2.6 2.4' : undefined" />
         <path v-if="l.head !== false" :d="head(l.d)" fill="#2962ff" stroke="#2962ff" stroke-width="0.5" stroke-linejoin="round" />
       </svg>
-      <div v-else class="absolute" :class="l.at">
+      <div v-else class="absolute isolate" :class="l.at">
         <!-- 창 -->
         <IllustR2Window v-if="l.kind === 'window'" :title="l.title" :icon="l.icon" :tag="l.tag" tag-tone="accent" :plate="l.plate">
           <ul v-if="l.rows" class="px-[1em] py-[0.45em]">
-            <li v-for="(r, j) in l.rows" :key="j" class="-mx-[0.5em] flex items-center gap-[0.6em] rounded-[0.5em] border-b border-[#f1f3f8] px-[0.5em] py-[0.5em] last:border-0" :class="[r.hl ? 'bg-[#eef4ff] ring-1 ring-[#b9cffb]' : '', r.dim ? 'opacity-45' : '']">
+            <li v-for="(r, j) in l.rows" :key="j" class="flex items-center gap-[0.6em] rounded-[0.6em] border-b border-[#f1f3f8] py-[0.5em] last:border-0" :class="[r.hl && l.rows.filter(x => x.hl).length === 1 ? 'r2-lift relative z-10 -mx-[1.5em] border-0 bg-white px-[1.5em] py-[0.62em]' : r.hl ? '-mx-[0.5em] bg-[#eef4ff] px-[0.5em] ring-1 ring-[#b9cffb]' : '-mx-[0.5em] px-[0.5em]', r.dim ? 'opacity-45' : '']">
               <span class="size-[0.95em] shrink-0 rounded-[0.3em]" :class="r.hl ? 'r2-blue' : 'bg-[#e8eefb]'" />
               <span v-if="r.label" class="text-[0.625em] font-bold whitespace-nowrap text-[#1b2333]">{{ r.label }}</span>
               <IllustR2Bar v-else :w="`${(r.w ?? 50) * 0.5}%`" :tone="r.hl ? 'blue' : 'soft'" />

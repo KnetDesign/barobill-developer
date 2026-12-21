@@ -25,6 +25,8 @@ withDefaults(defineProps<{ label: string, ratio?: number, units?: number }>(), {
 /* 레퍼런스 2 카드 그림자 — 3겹 블루 틴트 + 1px 헤어라인 + 위쪽 안쪽 하이라이트(리서치 2026-12-21: Stripe 계열 다층 그림자) */
 .r2-shadow { box-shadow: inset 0 1px 0 rgb(255 255 255 / .9), 0 0 0 1px rgb(16 24 64 / .05), 0 1px 2px rgb(16 24 64 / .06), 0 0.7em 2em -0.5em rgb(41 98 255 / .16), 0 2em 4em -1em rgb(16 24 64 / .10); }
 .r2-shadow-sm { box-shadow: 0 0 0 1px rgb(16 24 64 / .04), 0 1px 2px rgb(16 24 64 / .08), 0 0.6em 1.4em -0.4em rgb(41 98 255 / .26); }
+/* 표에서 주인공 한 줄을 창 밖으로 살짝 들어 올린다 — 2단 깊이(창 + 떠오른 줄) */
+.r2-lift { box-shadow: 0 0 0 1px rgb(41 98 255 / .28), 0 0.15em 0.3em rgb(16 24 64 / .06), 0 0.9em 1.8em -0.5em rgb(41 98 255 / .32); }
 .r2-blue { background: linear-gradient(180deg, #5b8cff 0%, #2962ff 100%); }
 .r2-navy { background: linear-gradient(180deg, #2f4ea8 0%, #17307a 100%); }
 .r2-green { background: linear-gradient(180deg, #34d399 0%, #10b981 100%); }

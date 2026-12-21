@@ -6,7 +6,7 @@ withDefaults(defineProps<{ title?: string, icon?: string, tag?: string, tagTone?
 <template>
   <div class="relative">
     <div v-if="plate" class="absolute inset-x-[4%] -top-[0.6em] h-[3em] rounded-[1.1em] bg-[#e3ebfd]" />
-    <div class="r2-shadow relative overflow-hidden rounded-[1.1em] bg-white">
+    <div class="r2-shadow relative rounded-[1.1em] bg-white">
       <div v-if="head && title" class="flex items-center gap-[0.55em] border-b border-[#eef1f7] px-[1em] py-[0.8em]">
         <span class="r2-blue grid size-[1.6em] shrink-0 place-items-center rounded-[0.45em] text-white"><UIcon :name="icon" class="size-[1em]" /></span>
         <span class="text-[0.8125em] font-bold whitespace-nowrap text-[#1b2333]">{{ title }}</span>
