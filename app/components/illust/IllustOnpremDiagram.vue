@@ -4,6 +4,7 @@
  * 점선 경계 = 고객사 내부망: 자사 시스템 → 발행 모듈 · 전송엔진 · 수집 모듈(선택).
  * 경계 밖 국세청 · 홈택스, 번호 화살표 ① 국세청 전송 · ② 홈택스 수집. 바로빌 상자는 경계 밖, 데이터 흐름과 연결하지 않음.
  */
+withDefaults(defineProps<{ ratio?: number }>(), { ratio: 488 / 380 })
 const modules = [
   { name: '발행 모듈', icon: 'i-tabler-file-invoice' },
   { name: '전송엔진', icon: 'i-tabler-send' },
@@ -12,7 +13,7 @@ const modules = [
 </script>
 
 <template>
-  <IllustStage label="고객사 내부망 안의 자사 시스템과 발행 모듈·전송엔진·수집 모듈이 국세청 전송과 홈택스 수집을 직접 처리하는 구성도" :ratio="488 / 380" :units="26">
+  <IllustStage label="고객사 내부망 안의 자사 시스템과 발행 모듈·전송엔진·수집 모듈이 국세청 전송과 홈택스 수집을 직접 처리하는 구성도" :ratio="ratio" :units="26">
     <!-- 고객사 내부망 -->
     <div class="absolute top-[5%] left-[4%] h-[90%] w-[60%] rounded-[1.2em] border-2 border-dashed border-(--ui-border-accented) bg-default/50">
       <p class="absolute -top-[0.7em] left-[1em] bg-muted px-[0.5em] text-[0.625em] font-bold text-toned">고객사 내부망</p>

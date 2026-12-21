@@ -33,7 +33,8 @@ const figmaSlots = [
   { id: 'fs-flow4', where: '2-4 SaaS 04 연동 구조 · REF-175', comp: IllustPartnerFlow, props: { multi: true, ratio: 592 / 412 }, w: 592, h: 412 },
   { id: 'fs-resell', where: '2-5 재판매 Hero · REF-188', comp: IllustResellFlow, w: 592, h: 370 },
   { id: 'fs-resell03', where: '2-5 재판매 03 연동 구조 · REF-175', comp: IllustPartnerFlow, props: { multi: true, ratio: 592 / 412, cta: '수익형 파트너 등록' }, w: 592, h: 412 },
-  { id: 'fs-opdiag', where: '1-13 구축형 02 구성도 · p-onprem-002', comp: IllustOnpremDiagram, w: 488, h: 380 }
+  { id: 'fs-opdiag', where: '1-13 구축형 02 구성도 · p-onprem-002', comp: IllustOnpremDiagram, w: 488, h: 380 },
+  { id: 'fs-opdiag-w', where: '1-13 구축형 템플릿 구성도 592×380', comp: IllustOnpremDiagram, props: { ratio: 592 / 380 }, w: 592, h: 380 }
 ]
 const show = (code: string) => !only.value || only.value === code
 </script>
