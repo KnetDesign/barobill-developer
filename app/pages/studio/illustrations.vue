@@ -1,7 +1,7 @@
 <script setup lang="ts">
 /** 상품/이미지 박스 일러스트 모음 — 검토 전용(운영 제외). 실제 박스와 같은 바탕·비율로 확인. ?p=1-2 처럼 상품 지정 가능 */
 import type { Component } from 'vue'
-import { IllustTaxHero, IllustOrderIssue, IllustMonthlyBatch, IllustPartnerApprove, IllustEmbed, IllustResell, IllustAiDocs, IllustSecurity, IllustOnprem, IllustResellFlow, IllustAccountingData } from '#components'
+import { IllustTaxHero, IllustOrderIssue, IllustMonthlyBatch, IllustPartnerApprove, IllustEmbed, IllustResell, IllustAiDocs, IllustSecurity, IllustOnprem, IllustResellFlow, IllustAccountingData, IllustHubTiles, IllustPartnerFlow, IllustSaasWidgets } from '#components'
 import { productIllusts } from '~/data/illustrations'
 
 definePageMeta({ layout: 'default' })
@@ -24,6 +24,15 @@ const etcItems = [
   { id: 'resell-flow', name: 'IllustResellFlow', where: '솔루션 · 재판매 Hero', comp: IllustResellFlow },
   { id: 'accounting', name: 'IllustAccountingData', where: '솔루션 · 회계 데이터 Hero', comp: IllustAccountingData }
 ]
+/** 피그마 솔루션·구축형 자리(설계서 v64) — 피그마 Figure 크기 그대로 그려 캡처 */
+const figmaSlots = [
+  { id: 'fs-onprem', where: '1-13 구축형 Hero · REF-095', comp: IllustOnprem, w: 592, h: 370 },
+  { id: 'fs-hub', where: '2-1 회계·경비 Hero · REF-128', comp: IllustHubTiles, w: 576, h: 432 },
+  { id: 'fs-flow1', where: '2-1 회계·경비 04 연동 구조 · REF-131', comp: IllustPartnerFlow, props: { ratio: 576 / 640 }, w: 576, h: 640 },
+  { id: 'fs-saas', where: '2-4 SaaS Hero · REF-191', comp: IllustSaasWidgets, w: 592, h: 412 },
+  { id: 'fs-flow4', where: '2-4 SaaS 04 연동 구조 · REF-175', comp: IllustPartnerFlow, props: { multi: true, ratio: 592 / 412 }, w: 592, h: 412 },
+  { id: 'fs-resell', where: '2-5 재판매 Hero · REF-188', comp: IllustResellFlow, w: 592, h: 370 }
+]
 const show = (code: string) => !only.value || only.value === code
 </script>
 
@@ -32,6 +41,16 @@ const show = (code: string) => !only.value || only.value === code
     <p class="type-eyebrow text-accent">IMAGE BOX ILLUSTRATIONS</p>
     <h1 class="type-h1 mt-3 text-highlighted">상품/이미지 박스 일러스트</h1>
     <p class="type-body mt-3 max-w-[760px] text-toned">모든 상품이 같은 구도입니다. 왼쪽 위에 맥락(업무 화면 · API 콘솔 · 달력), 오른쪽 아래에 결과물을 둡니다. 메인 02 카드처럼 평면 · 1px 선 · 여백 위주, 회색조 + Primary 1색. 회사명 · 금액 · 번호는 모두 가상 예시입니다.</p>
+
+    <section v-if="show('fs')" class="mt-14">
+      <h2 class="type-h3 text-highlighted">피그마 솔루션 · 구축형 자리</h2>
+      <ul class="mt-6 flex flex-wrap gap-8">
+        <li v-for="it in figmaSlots" :key="it.id">
+          <div :id="it.id" class="overflow-hidden rounded-2xl bg-muted" :style="{ width: `${it.w}px`, height: `${it.h}px` }"><component :is="it.comp" v-bind="it.props" /></div>
+          <p class="type-small mt-3 font-semibold text-highlighted">{{ it.where }}</p>
+        </li>
+      </ul>
+    </section>
 
     <section v-if="show('1-1')" class="mt-14">
       <h2 class="type-h3 text-highlighted">1-1 전자세금계산서 <span class="type-small text-muted">· 공통 그림 포함</span></h2>

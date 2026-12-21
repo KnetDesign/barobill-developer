@@ -1,45 +1,53 @@
 <script setup lang="ts">
-/** 1-13 구축형 Hero · 구성도 축소판 — 고객사 내부망(자사 시스템 · 자사 서버 모듈) → 국세청 · 홈택스 직접 연계 */
-const mods = [
-  { t: '발행 모듈', i: 'i-tabler-file-invoice', on: true },
-  { t: '전송엔진', i: 'i-tabler-send' },
-  { t: '관리자 사이트', i: 'i-tabler-layout-dashboard' }
+/**
+ * 1-13 전자세금계산서 구축형 Hero — 설계서 v64 REF-095(기획팀 AI 시안) · REF-173(층 이름 + 설명 라벨) · REF-174(흰 면 · 얇은 그림자 · 점선 바닥층).
+ * 3단 아이소메트릭 스택: 위 업무 시스템(ERP · 주문 · 정산) / 가운데 전자세금계산서 엔진(Primary) / 아래 고객사 서버(On-Premise) / 맨 아래 점선 바닥.
+ * 'Agent' 문구 · 로고 · 브랜드명은 쓰지 않는다(설계서 주석).
+ */
+const layers = [
+  { name: '업무 시스템', desc: 'ERP · 주문 · 정산', icon: 'i-tabler-stack-2', tone: 'plain' },
+  { name: '전자세금계산서 엔진', desc: '발행 · 전송 · 보관', icon: 'i-tabler-file-invoice', tone: 'brand' },
+  { name: '고객사 서버', desc: 'On-Premise', icon: 'i-tabler-server-2', tone: 'plain' }
 ]
 </script>
 
 <template>
-  <IllustStage label="자사 서버에 구축한 발행 모듈이 국세청·홈택스와 직접 연계되는 구성">
-    <div class="absolute top-1/2 left-[6%] w-[58%] -translate-y-1/2 rounded-[1em] border border-dashed border-accent-line p-[1em]">
-      <p class="flex items-center gap-[0.35em] text-[0.6875em] font-semibold text-accent"><UIcon name="i-tabler-lock" class="size-[1.15em]" />고객사 내부망</p>
-      <div class="mt-[0.75em] grid grid-cols-[36%_1fr] gap-[0.75em]">
-        <div class="flex flex-col items-center justify-center rounded-[0.75em] bg-default p-[0.75em] ring-1 ring-default">
-          <span class="grid size-[2.2em] place-items-center rounded-[0.5em] bg-muted text-muted"><UIcon name="i-tabler-building-factory-2" class="size-[1.3em]" /></span>
-          <p class="mt-[0.5em] text-[0.75em] font-bold text-highlighted">자사 시스템</p>
-          <p class="text-[0.5625em] text-muted">ERP · 그룹웨어</p>
+  <IllustStage label="고객사 서버 위에 전자세금계산서 엔진을 설치하고 그 위에서 업무 시스템이 연결되는 3단 구조">
+    <div class="absolute inset-0 grid place-items-center">
+      <div class="relative h-[88%] w-[46%] -translate-x-[3%] translate-y-[5%]">
+        <!-- 점선 바닥층 -->
+        <div class="onprem-slab absolute top-[70%] left-0 w-full border-2 border-dashed border-(--ui-border-accented) bg-transparent" />
+        <div
+          v-for="(l, i) in layers" :key="l.name"
+          class="onprem-slab absolute left-0 w-full"
+          :class="l.tone === 'brand' ? 'onprem-brand bg-primary text-white' : 'onprem-plain bg-default text-highlighted'"
+          :style="{ top: `${-2 + i * 24}%`, zIndex: 10 - i }"
+        >
+          <div class="flex size-full items-end justify-between px-[8%] pb-[7%]">
+            <span class="flex items-center gap-[0.5em]">
+              <UIcon :name="l.icon" class="size-[1.6em]" :class="l.tone === 'brand' ? 'text-white' : 'text-accent'" />
+              <b class="text-[1.05em] whitespace-nowrap">{{ l.name }}</b>
+            </span>
+            <span class="text-[0.75em] whitespace-nowrap" :class="l.tone === 'brand' ? 'text-white/80' : 'text-muted'">{{ l.desc }}</span>
+          </div>
         </div>
-        <div class="rounded-[0.75em] bg-default p-[0.75em] ring-1 ring-default">
-          <p class="flex items-center gap-[0.35em] text-[0.6875em] font-bold text-highlighted"><UIcon name="i-tabler-server-2" class="size-[1.2em] text-muted" />자사 서버</p>
-          <ul class="mt-[0.5em] space-y-[0.3em]">
-            <li v-for="m in mods" :key="m.t" class="flex items-center gap-[0.4em] rounded-[0.4em] px-[0.55em] py-[0.35em] text-[0.625em] font-semibold" :class="m.on ? 'bg-primary text-inverted' : 'bg-accent-soft text-accent'">
-              <UIcon :name="m.i" class="size-[1.15em]" />{{ m.t }}
-            </li>
-          </ul>
-        </div>
-      </div>
-    </div>
-    <svg viewBox="0 0 100 10" class="absolute top-1/2 left-[64%] w-[8%] -translate-y-1/2 overflow-visible text-accent-line" fill="none" aria-hidden="true">
-      <path d="M0 5 H 100" stroke="currentColor" stroke-width="1.5" vector-effect="non-scaling-stroke" />
-      <circle cx="0" cy="5" r="2.5" class="fill-current" /><circle cx="100" cy="5" r="2.5" class="fill-current" />
-    </svg>
-    <div class="absolute top-1/2 right-[6%] w-[22%] -translate-y-1/2 space-y-[0.6em]">
-      <div class="flex flex-col items-center rounded-[0.875em] bg-default p-[0.9em] ring-1 ring-default">
-        <IllustSeal class="w-[64%]" />
-        <span class="mt-[0.5em] text-[0.625em] text-muted">발행 · 직접 전송</span>
-      </div>
-      <div class="flex items-center gap-[0.5em] rounded-[0.875em] bg-default px-[0.75em] py-[0.6em] ring-1 ring-default">
-        <span class="grid size-[1.9em] place-items-center rounded-[0.5em] bg-accent-soft text-accent"><UIcon name="i-tabler-receipt-tax" class="size-[1.1em]" /></span>
-        <div><p class="text-[0.75em] font-bold text-highlighted">홈택스</p><p class="text-[0.5625em] text-muted">매입·매출 수집</p></div>
       </div>
     </div>
   </IllustStage>
 </template>
+
+<style scoped>
+/* 아이소메트릭 판: 정사각 판을 눕혀 돌린 뒤, 두께는 아래쪽으로 겹친 그림자로 표현 */
+.onprem-slab {
+  aspect-ratio: 1.9;
+  border-radius: 1.2em;
+  transform: rotateX(60deg) rotateZ(-32deg);
+  transform-origin: 50% 50%;
+}
+.onprem-plain {
+  box-shadow: inset 0 0 0 1px var(--ui-border), 0.14em 0.14em 0 #e3e8f0, 0.28em 0.28em 0 #dfe5ee, 0.42em 0.42em 0 #d9e0ea, 0.56em 0.56em 0 #d5dce7, 1.2em 1.6em 2.4em rgb(15 26 51 / 0.12);
+}
+.onprem-brand {
+  box-shadow: 0.14em 0.14em 0 #2152e0, 0.28em 0.28em 0 #1d4bd0, 0.42em 0.42em 0 #1a44c0, 0.56em 0.56em 0 #173db0, 1.2em 1.6em 2.4em rgb(41 98 255 / 0.3);
+}
+</style>
