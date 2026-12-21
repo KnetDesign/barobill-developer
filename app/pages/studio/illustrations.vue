@@ -1,7 +1,7 @@
 <script setup lang="ts">
 /** 상품/이미지 박스 일러스트 모음 — 검토 전용(운영 제외). 실제 박스와 같은 바탕·비율로 확인. ?p=1-2 처럼 상품 지정 가능 */
 import type { Component } from 'vue'
-import { IllustTaxHero, IllustOrderIssue, IllustMonthlyBatch, IllustPartnerApprove, IllustEmbed, IllustResell, IllustAiDocs, IllustSecurity, IllustOnprem, IllustResellFlow, IllustAccountingData, IllustHubTiles, IllustPartnerFlow, IllustSaasWidgets, IllustOnpremDiagram } from '#components'
+import { IllustTaxHero, IllustOrderIssue, IllustMonthlyBatch, IllustPartnerApprove, IllustEmbed, IllustResell, IllustAiDocs, IllustSecurity, IllustOnprem, IllustResellFlow, IllustAccountingData, IllustHubTiles, IllustPartnerFlow, IllustSaasWidgets, IllustOnpremDiagram, IllustR2TaxOrder, IllustR2TaxBatch, IllustR2TaxReverse, IllustR2Embed, IllustR2Resell } from '#components'
 import { productIllusts } from '~/data/illustrations'
 
 definePageMeta({ layout: 'default' })
@@ -25,6 +25,13 @@ const etcItems = [
   { id: 'accounting', name: 'IllustAccountingData', where: '솔루션 · 회계 데이터 Hero', comp: IllustAccountingData }
 ]
 /** 피그마 솔루션·구축형 자리(설계서 v64) — 피그마 Figure 크기 그대로 그려 캡처 */
+const r2Slots = [
+  { id: 'r2-order', where: '카드1 · 주문·거래 내역으로 바로 발행 (REF-138)', comp: IllustR2TaxOrder },
+  { id: 'r2-batch', where: '카드2 · 여러 거래처 세금계산서 일괄 발행 (REF-139)', comp: IllustR2TaxBatch },
+  { id: 'r2-reverse', where: '카드3 · 공급받는자가 작성하는 역발행 (REF-140)', comp: IllustR2TaxReverse },
+  { id: 'r2-embed', where: '카드4 · 서비스에 기능 추가 (REF-141)', comp: IllustR2Embed },
+  { id: 'r2-resell', where: '카드5 · API 재판매 (REF-142)', comp: IllustR2Resell }
+]
 const figmaSlots = [
   { id: 'fs-onprem', where: '1-13 구축형 Hero · REF-095', comp: IllustOnprem, w: 592, h: 370 },
   { id: 'fs-hub', where: '2-1 회계·경비 Hero · REF-128', comp: IllustHubTiles, w: 576, h: 432 },
@@ -50,6 +57,16 @@ const show = (code: string) => !only.value || only.value === code
     <p class="type-eyebrow text-accent">IMAGE BOX ILLUSTRATIONS</p>
     <h1 class="type-h1 mt-3 text-highlighted">상품/이미지 박스 일러스트</h1>
     <p class="type-body mt-3 max-w-[760px] text-toned">모든 상품이 같은 구도입니다. 왼쪽 위에 맥락(업무 화면 · API 콘솔 · 달력), 오른쪽 아래에 결과물을 둡니다. 메인 02 카드처럼 평면 · 1px 선 · 여백 위주, 회색조 + Primary 1색. 회사명 · 금액 · 번호는 모두 가상 예시입니다.</p>
+
+    <section v-if="show('r2')" class="mt-14">
+      <h2 class="type-h3 text-highlighted">레퍼런스 2 스타일 · 1-1 카드</h2>
+      <ul class="mt-6 flex flex-wrap gap-8">
+        <li v-for="it in r2Slots" :key="it.id">
+          <div :id="it.id" class="overflow-hidden rounded-2xl" style="width: 341px; height: 213px"><component :is="it.comp" /></div>
+          <p class="type-small mt-3 font-semibold text-highlighted">{{ it.where }}</p>
+        </li>
+      </ul>
+    </section>
 
     <section v-if="show('fs')" class="mt-14">
       <h2 class="type-h3 text-highlighted">피그마 솔루션 · 구축형 자리</h2>
