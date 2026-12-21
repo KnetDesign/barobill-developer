@@ -188,6 +188,61 @@ onBeforeUnmount(() => ro?.disconnect())
             <span class="flex flex-col items-center"><UIcon name="i-tabler-file-filled" class="size-[1.5em]" :class="{ PDF: 'text-[#ef4459]', HWP: 'text-[#2f8cff]', JPG: 'text-[#a35cff]', XLSX: 'text-[#10b981]', DOCX: 'text-primary' }[t] ?? 'text-primary'" /><span class="text-[0.5625em] font-extrabold text-[#5b6578]">{{ t }}</span></span>
           </span>
         </div>
+        <!-- 상품별 주인공 사물(4차) — 표 대신 한눈에 상품을 알아보게 -->
+        <div v-else-if="l.kind === 'faxmachine'" class="relative pt-[2.6em]">
+          <div class="r2-shadow-sm absolute inset-x-[22%] top-0 h-[4em] rounded-t-[0.4em] bg-white px-[0.7em] pt-[0.7em]"><div class="space-y-[0.4em]"><IllustR2Bar w="70%" tone="blue" h="0.36em" /><IllustR2Bar w="88%" tone="line" h="0.3em" /><IllustR2Bar w="60%" tone="line" h="0.3em" /></div></div>
+          <div class="r2-shadow relative rounded-[1em] bg-gradient-to-b from-white to-[#eef2fa] p-[0.9em]">
+            <div class="mx-auto -mt-[0.2em] mb-[0.7em] h-[0.45em] w-[64%] rounded-full bg-[#1b2333]/80" />
+            <div class="flex items-center gap-[0.7em]">
+              <div class="r2-navy flex h-[2.6em] flex-1 items-center rounded-[0.5em] px-[0.7em]"><span class="text-[0.6875em] font-bold whitespace-nowrap text-[#9fd0ff] tabular-nums">02-1234-5678</span></div>
+              <div class="grid grid-cols-3 gap-[0.25em]"><i v-for="n in 6" :key="n" class="block size-[0.75em] rounded-[0.2em]" :class="n === 6 ? 'r2-blue' : 'bg-[#dfe5f1]'" /></div>
+            </div>
+            <div class="mt-[0.7em] flex items-center gap-[0.4em]"><i class="block size-[0.45em] rounded-full bg-[#10b981]" /><IllustR2Bar w="40%" tone="gray" h="0.3em" /></div>
+          </div>
+        </div>
+        <div v-else-if="l.kind === 'bubble'" class="relative">
+          <div v-for="k in (l.stack ?? 0)" :key="k" class="absolute inset-x-[6%] h-full rounded-[1.2em]" :class="l.tone === 'yellow' ? 'bg-[#fff3a3]' : 'bg-[#d9e4fc]'" :style="{ top: `-${k * 0.55}em`, transform: `scale(${1 - k * 0.06})`, opacity: 1 - k * 0.25 }" />
+          <div class="r2-shadow relative overflow-hidden rounded-[1.2em] bg-white">
+            <div class="flex items-center gap-[0.5em] px-[0.9em] py-[0.65em]" :class="l.tone === 'yellow' ? 'bg-gradient-to-b from-[#ffe94d] to-[#fbd400] text-[#3b1e1e]' : 'r2-blue text-white'">
+              <UIcon :name="l.tone === 'yellow' ? 'i-tabler-message-circle-filled' : 'i-tabler-message-2-filled'" class="size-[1.15em]" />
+              <span class="text-[0.75em] font-extrabold whitespace-nowrap">{{ l.title }}</span>
+            </div>
+            <div class="space-y-[0.45em] px-[0.9em] py-[0.8em]"><IllustR2Bar v-for="n in (l.lines ?? 3)" :key="n" :w="`${92 - n * 14}%`" :tone="n === 1 ? 'soft' : 'line'" h="0.38em" /></div>
+            <div v-if="l.button" class="px-[0.9em] pb-[0.85em]"><span class="block rounded-[0.5em] bg-[#f1f3f8] py-[0.45em] text-center text-[0.625em] font-bold text-[#1b2333]">{{ l.button }}</span></div>
+          </div>
+          <i class="absolute -bottom-[0.55em] left-[1.4em] block size-[1.1em] rotate-45 rounded-[0.15em] bg-white" />
+        </div>
+        <div v-else-if="l.kind === 'passbook'" class="r2-shadow relative overflow-hidden rounded-[1em] bg-white">
+          <div class="r2-blue relative px-[1em] pt-[0.9em] pb-[1.1em] text-white">
+            <div class="flex items-center gap-[0.45em]"><span class="grid size-[1.6em] place-items-center rounded-full bg-white/20"><UIcon name="i-tabler-building-bank" class="size-[0.95em]" /></span><span class="text-[0.6875em] font-bold opacity-90">입출금 계좌</span></div>
+            <p class="mt-[0.55em] text-[0.875em] font-extrabold tracking-[0.04em] tabular-nums">110-***-482910</p>
+            <i class="absolute -top-[2em] -right-[1.5em] block size-[5em] rounded-full bg-white/10" />
+          </div>
+          <div class="flex items-center gap-[0.5em] px-[1em] py-[0.8em]">
+            <span class="text-[0.625em] font-semibold text-[#8a95aa]">{{ l.amount ? '입금' : '예금주' }}</span>
+            <span class="text-[0.75em] font-extrabold whitespace-nowrap text-[#1b2333] tabular-nums">{{ l.amount ?? l.holder ?? '(주)바로상사' }}</span>
+            <UIcon v-if="l.ok" name="i-tabler-circle-check-filled" class="ml-auto size-[1.2em] text-[#10b981]" />
+          </div>
+        </div>
+        <div v-else-if="l.kind === 'cert'" class="r2-shadow relative rounded-[0.9em] bg-white px-[1.1em] pt-[1em] pb-[1.1em]">
+          <div class="flex flex-col items-center"><span class="text-[0.75em] font-extrabold tracking-[0.2em] text-[#1b2333]">사업자등록증</span><i class="mt-[0.35em] block h-[0.12em] w-[40%] rounded-full bg-[#dfe5f1]" /></div>
+          <div class="mt-[0.8em] space-y-[0.5em]">
+            <div class="flex items-center gap-[0.6em]"><IllustR2Bar w="22%" tone="gray" h="0.32em" /><span class="text-[0.625em] font-bold text-[#1b2333] tabular-nums">123-45-67890</span></div>
+            <div v-for="n in 3" :key="n" class="flex items-center gap-[0.6em]"><IllustR2Bar w="22%" tone="gray" h="0.32em" /><IllustR2Bar :w="`${30 + n * 9}%`" tone="soft" h="0.32em" /></div>
+          </div>
+          <span v-if="l.stamp" class="absolute -right-[1.2em] -bottom-[0.9em] grid size-[4.4em] -rotate-12 place-items-center rounded-full bg-white/85 ring-[0.2em] backdrop-blur-[1px]" :class="{ red: 'text-[#e5374f] ring-[#e5374f]', green: 'text-[#0c9a62] ring-[#10b981]', amber: 'text-[#c27803] ring-[#f59e0b]' }[l.stampTone ?? 'red']">
+            <span class="grid size-[86%] place-items-center rounded-full ring-1 ring-current"><span class="text-[0.875em] font-black whitespace-nowrap">{{ l.stamp }}</span></span>
+          </span>
+        </div>
+        <div v-else-if="l.kind === 'envelope'" class="relative aspect-[1.45]">
+          <div class="r2-shadow-sm absolute inset-x-[12%] -top-[18%] h-[80%] rounded-[0.5em] bg-white px-[0.8em] pt-[0.8em]">
+            <div class="flex items-center gap-[0.4em]"><span class="r2-blue grid size-[1.4em] place-items-center rounded-[0.35em] text-white"><UIcon name="i-tabler-file-dollar" class="size-[0.85em]" /></span><span class="text-[0.6875em] font-bold text-[#1b2333]">청구서</span></div>
+            <div class="mt-[0.6em] space-y-[0.4em]"><IllustR2Bar w="80%" tone="line" h="0.3em" /><IllustR2Bar w="60%" tone="line" h="0.3em" /></div>
+          </div>
+          <div class="r2-shadow absolute inset-x-0 bottom-0 h-[62%] overflow-hidden rounded-[0.8em] bg-gradient-to-b from-[#e9f0ff] to-[#d6e2fd]">
+            <svg viewBox="0 0 100 50" preserveAspectRatio="none" class="absolute inset-0 size-full"><path d="M0 0 L50 30 L100 0" fill="none" stroke="#b9cdf8" stroke-width="1.2" /><path d="M0 50 L38 22 M100 50 L62 22" stroke="#c6d6fa" stroke-width="1" /></svg>
+          </div>
+        </div>
         <div v-else-if="l.kind === 'steps'" class="r2-shadow flex items-center rounded-full bg-white px-[1em] py-[0.7em]">
           <template v-for="k in l.n" :key="k">
             <span class="grid size-[1.6em] shrink-0 place-items-center rounded-full" :class="k <= l.cur ? 'r2-blue text-white' : 'bg-[#eef1f6] text-[#a3adc0]'"><UIcon v-if="k < l.cur" name="i-tabler-check" class="size-[0.95em]" /><span v-else class="text-[0.625em] font-bold">{{ k }}</span></span>

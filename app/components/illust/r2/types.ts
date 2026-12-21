@@ -21,4 +21,9 @@ export type R2Layer =
   | { kind: 'donut', at: string, z?: number }
   | { kind: 'coupon', at: string, title: string, z?: number }
   | { kind: 'files', at: string, types: string[], z?: number }
+  | { kind: 'faxmachine', at: string, z?: number }
+  | { kind: 'bubble', at: string, title: string, tone?: 'yellow' | 'blue', lines?: number, button?: string, stack?: number, z?: number }
+  | { kind: 'passbook', at: string, holder?: string, ok?: boolean, amount?: string, z?: number }
+  | { kind: 'cert', at: string, stamp?: string, stampTone?: 'red' | 'green' | 'amber', z?: number }
+  | { kind: 'envelope', at: string, z?: number }
   | { kind: 'steps', at: string, n: number, cur: number, z?: number }

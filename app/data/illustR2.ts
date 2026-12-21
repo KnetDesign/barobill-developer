@@ -61,10 +61,10 @@ export const r2Cards: Record<string, R2Card[]> = {
   ],
   'bank-account': [
     { title: '무통장 입금 확인 및 주문 처리', label: '계좌 입금이 확인되면 입금 대기 주문이 자동으로 처리되는 모습', layers: [
-      { kind: 'tile', at: 'top-[30%] left-[6%] w-[16%]', icon: 'i-tabler-building-bank', label: '입금', tone: 'white' },
-      { kind: 'arrow', d: 'M 38 50 C 44 50 46 50 52 50', dashed: true },
-      { kind: 'window', at: 'top-[12%] left-[35%] w-[56%]', title: '입금 대기 주문', icon: 'i-tabler-shopping-cart', rows: [{ w: 56, pill: ['대기', 'gray'] }, { w: 70, hl: true, pill: ['입금 확인', 'green'] }, { w: 48, pill: ['대기', 'gray'] }, { w: 60, pill: ['대기', 'gray'] }] },
-      { kind: 'button', at: 'top-[83%] left-[50%]', label: '주문 처리', icon: 'i-tabler-check', z: 3 }
+      { kind: 'passbook', at: 'top-[26%] left-[5%] w-[36%]', amount: '+ 1,250,000' },
+      { kind: 'arrow', d: 'M 70 50 C 76 50 78 50 84 50', dashed: true },
+      { kind: 'window', at: 'top-[12%] left-[54%] w-[42%]', title: '입금 대기 주문', icon: 'i-tabler-shopping-cart', rows: [{ w: 56, pill: ['대기', 'gray'] }, { w: 70, hl: true, pill: ['입금 확인', 'green'] }, { w: 48, pill: ['대기', 'gray'] }] },
+      { kind: 'button', at: 'top-[80%] left-[62%]', label: '주문 처리', icon: 'i-tabler-check', z: 3 }
     ] },
     { title: '회계전표 작성 간소화', label: '계좌 입금 한 건으로 회계전표가 만들어지는 모습', layers: [
       { kind: 'window', at: 'top-[14%] left-[7%] w-[44%]', title: '계좌 거래내역', icon: 'i-tabler-building-bank', plate: true, rows: [{ w: 54 }, { w: 70, hl: true }, { w: 46 }, { w: 60 }] },
@@ -78,10 +78,9 @@ export const r2Cards: Record<string, R2Card[]> = {
   ],
   'business-status': [
     { title: '세금계산서 발급 전 사업자 상태 확인', label: '세금계산서를 발급하기 전에 거래처가 폐업자인지 확인해 알려 주는 모습', layers: [
-      { kind: 'invoice', at: 'top-[16%] left-[8%] w-[46%]' },
-      { kind: 'arrow', d: 'M 92 50 C 98 50 100 50 106 50', dashed: true },
-      { kind: 'person', at: 'top-[20%] left-[68%] w-[24%]', title: '거래처', icon: 'i-tabler-building', z: 2 },
-      { kind: 'badge', at: 'top-[58%] left-[71%]', label: '폐업자', tone: 'red', icon: 'i-tabler-alert-circle-filled', z: 3 }
+      { kind: 'invoice', at: 'top-[22%] left-[6%] w-[40%]' },
+      { kind: 'arrow', d: 'M 80 50 C 86 50 88 50 94 50', dashed: true },
+      { kind: 'cert', at: 'top-[16%] left-[62%] w-[30%]', stamp: '폐업', stampTone: 'red', z: 2 }
     ] },
     { title: '기존 거래처 사업자 상태 관리', label: '거래처 목록에서 상태가 바뀐 거래처를 표시해 주는 모습', layers: [
       { kind: 'window', at: 'top-[14%] left-[7%] w-[58%]', title: '거래처 관리', icon: 'i-tabler-building-store', rows: [{ w: 60, pill: ['계속', 'green'] }, { w: 66, hl: true, pill: ['휴업', 'amber'] }, { w: 50, pill: ['계속', 'green'] }, { w: 56, pill: ['간이', 'blue'] }] },
@@ -102,9 +101,10 @@ export const r2Cards: Record<string, R2Card[]> = {
       { kind: 'phone', at: 'top-[10%] left-[70%] h-[80%] w-[21%]', title: '배송 안내', rows: 3, z: 2 }
     ] },
     { title: '여러 고객에게 한 번에 문자 발송', label: '고객 목록에서 여러 명을 골라 문자를 한 번에 보내는 모습', layers: [
-      { kind: 'window', at: 'top-[12%] left-[8%] w-[50%]', title: '고객 목록', icon: 'i-tabler-users', rows: [{ w: 56, hl: true }, { w: 48, hl: true }, { w: 62, hl: true }, { w: 44, hl: true }] },
-      { kind: 'arrow', d: 'M 96 50 C 102 50 104 50 110 50', dashed: true },
-      { kind: 'tile', at: 'top-[28%] left-[71%] w-[18%]', icon: 'i-tabler-message-2', label: '단체 문자', tone: 'blue', badge: '248', z: 2 }
+      { kind: 'window', at: 'top-[12%] left-[6%] w-[46%]', title: '고객 목록', icon: 'i-tabler-users', rows: [{ w: 56, hl: true }, { w: 48, hl: true }, { w: 62, hl: true }, { w: 44, hl: true }] },
+      { kind: 'arrow', d: 'M 90 50 C 96 50 98 50 104 50', dashed: true },
+      { kind: 'bubble', at: 'top-[24%] left-[66%] w-[30%]', title: '단체 문자', tone: 'blue', lines: 2, stack: 2, z: 2 },
+      { kind: 'badge', at: 'top-[8%] left-[82%]', label: '248명', tone: 'blue', icon: 'i-tabler-users', z: 3 }
     ] },
     { title: '날짜와 시간 지정하여 예약 발송', label: '달력에서 날짜와 시간을 골라 문자를 예약하는 모습', layers: [
       { kind: 'calendar', at: 'top-[10%] left-[10%] w-[40%]', hl: 15 },
@@ -114,9 +114,9 @@ export const r2Cards: Record<string, R2Card[]> = {
   ],
   kakao: [
     { title: '거래 및 결제 안내 자동 발송', label: '결제가 끝나면 고객에게 결제 완료 알림톡이 자동으로 가는 모습', layers: [
-      { kind: 'window', at: 'top-[14%] left-[7%] w-[46%]', title: '결제 내역', icon: 'i-tabler-credit-card', plate: true, rows: [{ w: 54 }, { w: 68, hl: true, pill: ['결제 완료', 'green'] }, { w: 46 }, { w: 58 }] },
-      { kind: 'arrow', d: 'M 88 50 C 96 50 98 50 104 50', dashed: true },
-      { kind: 'phone', at: 'top-[10%] left-[68%] h-[80%] w-[21%]', title: '알림톡', yellow: true, rows: 3, button: '주문 상세', z: 2 }
+      { kind: 'window', at: 'top-[16%] left-[6%] w-[44%]', title: '결제 내역', icon: 'i-tabler-credit-card', rows: [{ w: 54 }, { w: 68, hl: true, pill: ['결제 완료', 'green'] }, { w: 46 }] },
+      { kind: 'arrow', d: 'M 86 48 C 92 48 94 48 100 48', dashed: true },
+      { kind: 'bubble', at: 'top-[18%] left-[64%] w-[32%]', title: '알림톡', tone: 'yellow', lines: 3, button: '주문 상세', z: 2 }
     ] },
     { title: '예약 및 일정 안내 자동 발송', label: '예약이 확정되면 예약 확정 알림톡이 휴대폰으로 가는 모습', layers: [
       { kind: 'calendar', at: 'top-[14%] left-[8%] w-[38%]', hl: 15 },
@@ -131,11 +131,10 @@ export const r2Cards: Record<string, R2Card[]> = {
   ],
   fax: [
     { title: '각종 서류 팩스 제출 간편화', label: '여러 파일을 골라 팩스로 한 번에 제출하는 모습', layers: [
-      { kind: 'files', at: 'top-[36%] left-[7%]', types: ['PDF', 'JPG', 'HWP'] },
-      { kind: 'arrow', d: 'M 62 50 C 68 50 72 50 78 50', dashed: true },
-      { kind: 'tile', at: 'top-[24%] left-[52%] w-[20%]', icon: 'i-tabler-printer', label: '팩스', tone: 'blue', z: 2 },
-      { kind: 'check', at: 'top-[18%] left-[67%] w-[8%]', z: 3 },
-      { kind: 'button', at: 'top-[76%] left-[46%]', label: '팩스로 제출', icon: 'i-tabler-send', z: 2 }
+      { kind: 'files', at: 'top-[40%] left-[6%]', types: ['PDF', 'JPG', 'HWP'] },
+      { kind: 'arrow', d: 'M 62 54 C 68 54 72 54 78 54', dashed: true },
+      { kind: 'faxmachine', at: 'top-[12%] left-[52%] w-[36%]', z: 2 },
+      { kind: 'check', at: 'top-[8%] left-[80%] w-[8%]', z: 3 }
     ] },
     { title: '거래문서 팩스 시스템에서 발송', label: '발주서 보내기에서 팩스를 골라 바로 보내는 모습', layers: [
       { kind: 'doc', at: 'top-[14%] left-[8%] w-[34%]', title: '발주서', icon: 'i-tabler-file-invoice', lines: 3, total: true },
@@ -152,10 +151,10 @@ export const r2Cards: Record<string, R2Card[]> = {
   ],
   'account-holder': [
     { title: '거래처 계좌의 예금주 확인', label: '거래처 계좌를 등록할 때 예금주가 거래처명과 같은지 확인하는 모습', layers: [
-      { kind: 'window', at: 'top-[12%] left-[8%] w-[46%]', title: '거래처 계좌', icon: 'i-tabler-building-bank', fields: [{ w: 46 }, { w: 64, ok: true }] },
-      { kind: 'arrow', d: 'M 90 50 C 96 50 98 50 104 50', dashed: true },
-      { kind: 'person', at: 'top-[20%] left-[68%] w-[23%]', title: '예금주', icon: 'i-tabler-user-check', z: 2 },
-      { kind: 'badge', at: 'top-[56%] left-[67%]', label: '거래처명 일치', tone: 'green', icon: 'i-tabler-circle-check-filled', z: 3 }
+      { kind: 'passbook', at: 'top-[24%] left-[8%] w-[40%]', holder: '(주)바로상사', ok: true },
+      { kind: 'arrow', d: 'M 82 50 C 88 50 90 50 96 50', dashed: true },
+      { kind: 'person', at: 'top-[18%] left-[64%] w-[24%]', title: '바로상사', icon: 'i-tabler-building', z: 2 },
+      { kind: 'badge', at: 'top-[62%] left-[62%]', label: '거래처명 일치', tone: 'green', icon: 'i-tabler-circle-check-filled', z: 3 }
     ] },
     { title: '판매자·입점사 정산 계좌 확인', label: '판매자 정산 계좌의 예금주를 한 번에 확인하고 한 명을 다시 확인하는 모습', layers: [
       { kind: 'window', at: 'top-[14%] left-[7%] w-[58%]', title: '정산 계좌 확인', icon: 'i-tabler-users', rows: [{ w: 56, pill: ['일치', 'green'] }, { w: 50, pill: ['일치', 'green'] }, { w: 64, hl: true, pill: ['확인 필요', 'amber'] }, { w: 46, pill: ['일치', 'green'] }] },
@@ -200,9 +199,11 @@ export const r2Cards: Record<string, R2Card[]> = {
       { kind: 'doc', at: 'top-[30%] left-[60%] w-[32%]', title: '거래명세서', icon: 'i-tabler-truck-delivery', lines: 3, total: true, z: 2 }
     ] },
     { title: '청구 누락 및 입금 지연 방지', label: '청구서를 열지 않은 거래처에 알림을 다시 보내는 모습', layers: [
-      { kind: 'window', at: 'top-[12%] left-[7%] w-[58%]', title: '청구서 열람', icon: 'i-tabler-mail-opened', rows: [{ w: 56, pill: ['열람', 'green'] }, { w: 66, hl: true, pill: ['미열람', 'red'] }, { w: 48, pill: ['열람', 'green'] }, { w: 60, pill: ['열람', 'green'] }] },
-      { kind: 'tile', at: 'top-[24%] left-[72%] w-[17%]', icon: 'i-tabler-mail-forward', label: '알림', tone: 'blue', z: 2 },
-      { kind: 'button', at: 'top-[72%] left-[52%]', label: '재전송', icon: 'i-tabler-send', cursor: true, z: 3 }
+      { kind: 'envelope', at: 'top-[26%] left-[10%] w-[36%]' },
+      { kind: 'badge', at: 'top-[16%] left-[38%]', label: '미열람 3일', tone: 'red', icon: 'i-tabler-eye-off', z: 3 },
+      { kind: 'arrow', d: 'M 80 56 C 86 56 88 56 94 56', dashed: true },
+      { kind: 'tile', at: 'top-[34%] left-[62%] w-[17%]', icon: 'i-tabler-bell-ringing', label: '재알림', tone: 'blue', z: 2 },
+      { kind: 'button', at: 'top-[74%] left-[61%]', label: '재전송', icon: 'i-tabler-send', cursor: true, z: 3 }
     ] }
   ]
 }
