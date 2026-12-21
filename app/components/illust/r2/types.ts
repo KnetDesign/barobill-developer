@@ -2,7 +2,7 @@
 export type R2Tone = 'blue' | 'green' | 'red' | 'amber' | 'gray' | 'navy' | 'yellow'
 export interface R2Row { w?: number, hl?: boolean, pill?: [string, R2Tone], dim?: boolean, label?: string }
 export type R2Layer =
-  | { kind: 'window', at: string, title: string, icon?: string, tag?: string, plate?: boolean, rows?: R2Row[], fields?: { label?: string, w?: number, active?: boolean, ok?: boolean, text?: string }[], toggles?: boolean[], stats?: R2Tone[], button?: string, z?: number }
+  | { kind: 'window', at: string, title: string, icon?: string, tag?: string, plate?: boolean, rows?: R2Row[], fields?: { label?: string, w?: number, active?: boolean, ok?: boolean, text?: string }[], toggles?: boolean[], stats?: R2Tone[], button?: string, noValues?: boolean, z?: number }
   | { kind: 'invoice', at: string, stack?: string, z?: number }
   | { kind: 'receipt', at: string, z?: number }
   | { kind: 'doc', at: string, title: string, icon?: string, lines?: number, total?: boolean, z?: number }

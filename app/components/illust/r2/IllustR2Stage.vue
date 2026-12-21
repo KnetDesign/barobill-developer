@@ -17,12 +17,14 @@ withDefaults(defineProps<{ label: string, ratio?: number, units?: number }>(), {
 <style>
 .r2 {
   background:
-    radial-gradient(60% 70% at 50% 45%, rgb(255 255 255 / .95), rgb(255 255 255 / 0) 70%),
-    linear-gradient(160deg, #eef3ff 0%, #f5f7ff 55%, #edf2fe 100%);
+    radial-gradient(42% 55% at 22% 18%, rgb(255 255 255 / .9), rgb(255 255 255 / 0) 70%),
+    radial-gradient(70% 80% at 50% 55%, rgb(255 255 255 / .55), rgb(255 255 255 / 0) 75%),
+    radial-gradient(circle at 1px 1px, rgb(41 98 255 / .09) 1px, transparent 1.2px) 0 0 / 14px 14px,
+    linear-gradient(160deg, #eef3ff 0%, #f4f7ff 55%, #ecf1fe 100%);
 }
-/* 레퍼런스 2 카드 그림자 — 블루 톤으로 넓고 옅게 */
-.r2-shadow { box-shadow: 0 0.2em 0.5em rgb(41 98 255 / .06), 0 1.4em 3em -0.8em rgb(41 98 255 / .22); }
-.r2-shadow-sm { box-shadow: 0 0.15em 0.4em rgb(41 98 255 / .08), 0 0.8em 1.6em -0.6em rgb(41 98 255 / .28); }
+/* 레퍼런스 2 카드 그림자 — 3겹 블루 틴트 + 1px 헤어라인 + 위쪽 안쪽 하이라이트(리서치 2026-12-21: Stripe 계열 다층 그림자) */
+.r2-shadow { box-shadow: inset 0 1px 0 rgb(255 255 255 / .9), 0 0 0 1px rgb(16 24 64 / .05), 0 1px 2px rgb(16 24 64 / .06), 0 0.7em 2em -0.5em rgb(41 98 255 / .16), 0 2em 4em -1em rgb(16 24 64 / .10); }
+.r2-shadow-sm { box-shadow: 0 0 0 1px rgb(16 24 64 / .04), 0 1px 2px rgb(16 24 64 / .08), 0 0.6em 1.4em -0.4em rgb(41 98 255 / .26); }
 .r2-blue { background: linear-gradient(180deg, #5b8cff 0%, #2962ff 100%); }
 .r2-navy { background: linear-gradient(180deg, #2f4ea8 0%, #17307a 100%); }
 .r2-green { background: linear-gradient(180deg, #34d399 0%, #10b981 100%); }

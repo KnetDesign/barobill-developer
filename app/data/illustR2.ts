@@ -31,7 +31,7 @@ export const r2Cards: Record<string, R2Card[]> = {
       { kind: 'chip', at: 'top-[80%] left-[47%]', label: '자동 수집', icon: 'i-tabler-refresh', z: 3 }
     ] },
     { title: '대금 지급 전 세금계산서 확인', label: '지급 전에 거래처의 매입 세금계산서가 있는지 확인하고 지급을 승인하는 모습', layers: [
-      { kind: 'window', at: 'top-[12%] left-[7%] w-[50%]', title: '지급 예정', icon: 'i-tabler-calendar-dollar', plate: true, rows: [{ w: 56 }, { w: 70, hl: true }, { w: 48 }, { w: 60 }] },
+      { kind: 'window', at: 'top-[12%] left-[7%] w-[50%]', title: '지급 예정', icon: 'i-tabler-calendar-dollar', plate: true, noValues: true, rows: [{ w: 56 }, { w: 70, hl: true }, { w: 48 }, { w: 60 }] },
       { kind: 'invoice', at: 'top-[30%] left-[50%] w-[36%]', z: 2 },
       { kind: 'button', at: 'top-[83%] left-[56%]', label: '지급 승인', icon: 'i-tabler-check', tone: 'green', z: 3 }
     ] },

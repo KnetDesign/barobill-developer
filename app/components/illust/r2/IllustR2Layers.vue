@@ -6,7 +6,7 @@
 import type { R2Layer } from './types'
 
 const props = defineProps<{ label: string, layers: R2Layer[] }>()
-const toneBg: Record<string, string> = { blue: 'bg-[#e8efff] text-primary', green: 'bg-[#dcf7ea] text-[#0c9a62]', red: 'bg-[#ffe4e8] text-[#e5374f]', amber: 'bg-[#fff1d6] text-[#c27803]', gray: 'bg-[#eef1f6] text-[#7a869c]', navy: 'bg-[#e2e8f7] text-[#17307a]', yellow: 'bg-[#fee500] text-[#3b1e1e]' }
+const toneBg: Record<string, string> = { blue: 'bg-[#e8efff] text-primary', green: 'bg-[#e3f6ee] text-[#16865a]', red: 'bg-[#fdeaed] text-[#d2384d]', amber: 'bg-[#fdf2df] text-[#b8730a]', gray: 'bg-[#eef1f6] text-[#7a869c]', navy: 'bg-[#e2e8f7] text-[#17307a]', yellow: 'bg-[#fee500] text-[#3b1e1e]' }
 const tileBg: Record<string, string> = { blue: 'r2-blue text-white', navy: 'r2-navy text-white', green: 'r2-green text-white', yellow: 'bg-gradient-to-b from-[#ffe94d] to-[#fbd400] text-[#3b1e1e]', white: 'bg-white text-primary', red: 'bg-gradient-to-b from-[#ff7a8c] to-[#ef4459] text-white', amber: 'bg-gradient-to-b from-[#ffc65c] to-[#f59e0b] text-white', gray: 'bg-white text-[#7a869c]' }
 /** 화살표 머리 — 마지막 제어점 → 끝점 방향으로 삼각형 */
 function head(d: string) {
@@ -18,14 +18,54 @@ function head(d: string) {
   const p1 = [bx + Math.sin(a) * W, by - Math.cos(a) * W]; const p2 = [bx - Math.sin(a) * W, by + Math.cos(a) * W]
   return `M ${x + Math.cos(a) * 1.2} ${y + Math.sin(a) * 1.2} L ${p1[0]} ${p1[1]} L ${p2[0]} ${p2[1]} Z`
 }
+/** 표 오른쪽 값 — 스켈레톤만 있으면 무슨 화면인지 안 읽혀서 가상의 금액을 섞는다(실제 단가 아님) */
+const amounts = ['1,250,000', '840,000', '3,120,000', '562,000', '2,080,000', '96,000']
 const sorted = computed(() => props.layers.map((l, i) => ({ l, i })).sort((a, b) => (a.l.z ?? 0) - (b.l.z ?? 0)))
+
+/**
+ * 자동 구도 — 장면 전체(그림자 제외 실제 요소 + 화살표 선)의 외곽을 재서 캔버스 가운데로 옮기고,
+ * 좌우 8% · 상하 11% 여백 안에 꽉 차게(최대 1.18배) 키운다. 카드마다 쏠림·빈 공간이 생기지 않게 하는 공통 기준.
+ */
+const scene = ref<HTMLElement>()
+const fit = ref('')
+function measure() {
+  const el = scene.value
+  const canvas = el?.parentElement
+  if (!el || !canvas) return
+  el.style.transform = 'none'
+  const c = canvas.getBoundingClientRect()
+  if (!c.width) return
+  let x0 = Infinity; let y0 = Infinity; let x1 = -Infinity; let y1 = -Infinity
+  el.querySelectorAll<Element>('*').forEach((n) => {
+    if (n.matches('svg.r2-arrow, svg.r2-arrow *:not(.r2-line), [data-nofit], [data-nofit] *')) return
+    const r = n.getBoundingClientRect()
+    if (r.width < 1 && r.height < 1) return
+    x0 = Math.min(x0, r.left); y0 = Math.min(y0, r.top); x1 = Math.max(x1, r.right); y1 = Math.max(y1, r.bottom)
+  })
+  if (!Number.isFinite(x0)) return
+  const bw = x1 - x0; const bh = y1 - y0
+  const s = Math.min((c.width * 0.84) / bw, (c.height * 0.78) / bh, 1.18)
+  const cx = (x0 + x1) / 2 - c.left; const cy = (y0 + y1) / 2 - c.top
+  fit.value = `translate(${c.width / 2 - s * cx}px, ${c.height / 2 - s * cy}px) scale(${s})`
+  el.style.transform = fit.value
+}
+let ro: ResizeObserver | undefined
+onMounted(async () => {
+  await nextTick()
+  await document.fonts?.ready
+  measure()
+  ro = new ResizeObserver(() => measure())
+  if (scene.value?.parentElement) ro.observe(scene.value.parentElement)
+})
+onBeforeUnmount(() => ro?.disconnect())
 </script>
 
 <template>
   <IllustR2Stage :label="label">
+    <div ref="scene" class="absolute inset-0 origin-top-left" :style="{ transform: fit || undefined }">
     <template v-for="{ l, i } in sorted" :key="i">
-      <svg v-if="l.kind === 'arrow'" viewBox="0 0 160 100" class="absolute inset-0 size-full" fill="none" aria-hidden="true">
-        <path :d="l.d" stroke="#2962ff" stroke-width="1.5" stroke-linecap="round" :stroke-dasharray="l.dashed ? '3 2.6' : undefined" />
+      <svg v-if="l.kind === 'arrow'" viewBox="0 0 160 100" class="r2-arrow absolute inset-0 size-full overflow-visible" fill="none" aria-hidden="true">
+        <path class="r2-line" :d="l.d" stroke="#2962ff" stroke-width="1.6" stroke-linecap="round" :stroke-dasharray="l.dashed ? '2.6 2.4' : undefined" />
         <path v-if="l.head !== false" :d="head(l.d)" fill="#2962ff" stroke="#2962ff" stroke-width="0.5" stroke-linejoin="round" />
       </svg>
       <div v-else class="absolute" :class="l.at">
@@ -36,14 +76,15 @@ const sorted = computed(() => props.layers.map((l, i) => ({ l, i })).sort((a, b)
               <span class="size-[0.95em] shrink-0 rounded-[0.3em]" :class="r.hl ? 'r2-blue' : 'bg-[#e8eefb]'" />
               <span v-if="r.label" class="text-[0.625em] font-bold whitespace-nowrap text-[#1b2333]">{{ r.label }}</span>
               <IllustR2Bar v-else :w="`${(r.w ?? 50) * 0.5}%`" :tone="r.hl ? 'blue' : 'soft'" />
-              <span v-if="r.pill" class="ml-auto rounded-full px-[0.6em] py-[0.15em] text-[0.5625em] font-bold whitespace-nowrap" :class="toneBg[r.pill[1]]">{{ r.pill[0] }}</span>
-              <IllustR2Bar v-else w="20%" tone="line" class="ml-auto" />
+              <span v-if="r.pill" class="ml-auto rounded-full px-[0.6em] py-[0.15em] text-[0.625em] font-bold whitespace-nowrap" :class="toneBg[r.pill[1]]">{{ r.pill[0] }}</span>
+              <IllustR2Bar v-else-if="l.noValues" w="20%" tone="line" class="ml-auto" />
+              <span v-else class="ml-auto text-[0.625em] font-semibold whitespace-nowrap tabular-nums" :class="r.hl ? 'text-[#1b2333]' : 'text-[#9aa6bd]'">{{ amounts[j % amounts.length] }}</span>
             </li>
           </ul>
           <div v-if="l.fields" class="space-y-[0.55em] px-[1em] py-[0.85em]">
             <div v-for="(f, j) in l.fields" :key="j">
               <IllustR2Bar v-if="!f.label" w="28%" tone="gray" h="0.32em" />
-              <p v-else class="text-[0.5625em] font-semibold text-[#8a95aa]">{{ f.label }}</p>
+              <p v-else class="text-[0.625em] font-semibold text-[#8a95aa]">{{ f.label }}</p>
               <div class="mt-[0.3em] flex h-[1.9em] items-center rounded-[0.45em] bg-[#f7f9fd] px-[0.6em] ring-1" :class="f.active ? 'ring-2 ring-primary' : f.ok ? 'ring-[#7fd8b1] bg-[#f1fbf6]' : 'ring-[#e6ebf5]'">
                 <span v-if="f.text" class="text-[0.625em] font-semibold text-[#1b2333]">{{ f.text }}</span>
                 <IllustR2Bar v-else :w="`${f.w ?? 50}%`" :tone="f.active ? 'blue' : 'soft'" h="0.38em" />
@@ -98,9 +139,9 @@ const sorted = computed(() => props.layers.map((l, i) => ({ l, i })).sort((a, b)
           <div class="flex flex-col items-center">
             <UIcon v-if="l.icon" :name="l.icon" class="size-[2em]" />
             <span v-if="l.label" class="mt-[0.2em] text-[0.625em] font-extrabold whitespace-nowrap">{{ l.label }}</span>
-            <span v-if="l.sub" class="text-[0.5em] font-semibold opacity-75">{{ l.sub }}</span>
+            <span v-if="l.sub" class="text-[0.5625em] font-semibold opacity-75">{{ l.sub }}</span>
           </div>
-          <span v-if="l.badge" class="absolute -top-[0.7em] -right-[0.8em] rounded-full bg-[#ff9f1a] px-[0.55em] py-[0.15em] text-[0.5625em] font-extrabold text-white">{{ l.badge }}</span>
+          <span v-if="l.badge" class="absolute -top-[0.7em] -right-[0.8em] rounded-full bg-[#ff9f1a] px-[0.55em] py-[0.15em] text-[0.625em] font-extrabold text-white">{{ l.badge }}</span>
         </div>
         <div v-else-if="l.kind === 'person'" class="r2-shadow flex flex-col items-center rounded-[1.1em] bg-white px-[0.9em] pt-[1em] pb-[0.95em]">
           <span class="r2-blue grid size-[2.3em] place-items-center rounded-full text-white"><UIcon :name="l.icon ?? 'i-tabler-user-filled'" class="size-[1.25em]" /></span>
@@ -116,14 +157,14 @@ const sorted = computed(() => props.layers.map((l, i) => ({ l, i })).sort((a, b)
                 <span class="text-[0.625em] font-bold whitespace-nowrap" :class="l.yellow ? 'text-[#3b1e1e]' : ''">{{ l.title }}</span>
               </div>
               <div class="space-y-[0.4em] p-[0.7em]"><IllustR2Bar v-for="n in (l.rows ?? 3)" :key="n" :w="`${88 - n * 12}%`" :tone="n === 1 ? 'soft' : 'line'" h="0.34em" /></div>
-              <div v-if="l.button" class="px-[0.7em] pb-[0.7em]"><span class="block rounded-[0.45em] bg-[#f1f3f8] py-[0.4em] text-center text-[0.5625em] font-bold text-[#1b2333]">{{ l.button }}</span></div>
+              <div v-if="l.button" class="px-[0.7em] pb-[0.7em]"><span class="block rounded-[0.45em] bg-[#f1f3f8] py-[0.4em] text-center text-[0.625em] font-bold text-[#1b2333]">{{ l.button }}</span></div>
             </div>
           </div>
         </div>
         <div v-else-if="l.kind === 'calendar'" class="r2-shadow rounded-[1em] bg-white p-[0.8em]">
           <div class="flex items-center gap-[0.45em]"><span class="r2-blue grid size-[1.5em] place-items-center rounded-[0.4em] text-white"><UIcon name="i-tabler-calendar" class="size-[0.9em]" /></span><IllustR2Bar w="36%" tone="soft" /></div>
           <div class="mt-[0.6em] grid grid-cols-7 gap-[0.3em]">
-            <span v-for="d in 21" :key="d" class="grid aspect-square place-items-center rounded-[0.35em] text-[0.5em] font-bold" :class="d === l.hl ? 'r2-blue text-white' : 'bg-[#f4f6fb] text-[#a3adc0]'">{{ d + 9 }}</span>
+            <span v-for="d in 21" :key="d" class="grid aspect-square place-items-center rounded-[0.35em] text-[0.5625em] font-bold" :class="d === l.hl ? 'r2-blue text-white' : 'bg-[#f4f6fb] text-[#a3adc0]'">{{ d + 9 }}</span>
           </div>
         </div>
         <span v-else-if="l.kind === 'dot'" class="block size-[0.8em] -translate-1/2 rounded-full bg-white ring-[0.2em] ring-primary" />
@@ -139,21 +180,22 @@ const sorted = computed(() => props.layers.map((l, i) => ({ l, i })).sort((a, b)
           <div class="size-full rounded-full [background:conic-gradient(#2962ff_0_42%,#8db4f7_42%_68%,#cfdcf8_68%_86%,#f7a9b4_86%_100%)] [mask:radial-gradient(circle,transparent_52%,#000_53%)]" />
         </div>
         <div v-else-if="l.kind === 'coupon'" class="r2-shadow overflow-hidden rounded-[1em] bg-white">
-          <div class="bg-gradient-to-br from-[#7c5cff] to-[#c25cff] px-[1em] py-[0.9em] text-white"><span class="rounded-full bg-white/25 px-[0.55em] py-[0.1em] text-[0.5em] font-bold">브랜드 메시지</span><p class="mt-[0.4em] text-[0.875em] leading-[1.25] font-extrabold whitespace-pre-line">{{ l.title }}</p></div>
+          <div class="bg-gradient-to-br from-[#7c5cff] to-[#c25cff] px-[1em] py-[0.9em] text-white"><span class="rounded-full bg-white/25 px-[0.55em] py-[0.1em] text-[0.5625em] font-bold">브랜드 메시지</span><p class="mt-[0.4em] text-[0.875em] leading-[1.25] font-extrabold whitespace-pre-line">{{ l.title }}</p></div>
           <div class="space-y-[0.4em] px-[1em] py-[0.8em]"><IllustR2Bar w="80%" tone="soft" h="0.34em" /><IllustR2Bar w="56%" tone="line" h="0.34em" /><span class="r2-blue mt-[0.6em] block rounded-[0.5em] py-[0.42em] text-center text-[0.625em] font-bold text-white">쿠폰 받기</span></div>
         </div>
         <div v-else-if="l.kind === 'files'" class="flex gap-[0.5em]">
           <span v-for="t in l.types" :key="t" class="r2-shadow-sm grid h-[3.4em] w-[2.8em] place-items-center rounded-[0.5em] bg-white">
-            <span class="flex flex-col items-center"><UIcon name="i-tabler-file-filled" class="size-[1.5em]" :class="{ PDF: 'text-[#ef4459]', HWP: 'text-[#2f8cff]', JPG: 'text-[#a35cff]', XLSX: 'text-[#10b981]', DOCX: 'text-primary' }[t] ?? 'text-primary'" /><span class="text-[0.5em] font-extrabold text-[#5b6578]">{{ t }}</span></span>
+            <span class="flex flex-col items-center"><UIcon name="i-tabler-file-filled" class="size-[1.5em]" :class="{ PDF: 'text-[#ef4459]', HWP: 'text-[#2f8cff]', JPG: 'text-[#a35cff]', XLSX: 'text-[#10b981]', DOCX: 'text-primary' }[t] ?? 'text-primary'" /><span class="text-[0.5625em] font-extrabold text-[#5b6578]">{{ t }}</span></span>
           </span>
         </div>
         <div v-else-if="l.kind === 'steps'" class="r2-shadow flex items-center rounded-full bg-white px-[1em] py-[0.7em]">
           <template v-for="k in l.n" :key="k">
-            <span class="grid size-[1.6em] shrink-0 place-items-center rounded-full" :class="k <= l.cur ? 'r2-blue text-white' : 'bg-[#eef1f6] text-[#a3adc0]'"><UIcon v-if="k < l.cur" name="i-tabler-check" class="size-[0.95em]" /><span v-else class="text-[0.5625em] font-bold">{{ k }}</span></span>
+            <span class="grid size-[1.6em] shrink-0 place-items-center rounded-full" :class="k <= l.cur ? 'r2-blue text-white' : 'bg-[#eef1f6] text-[#a3adc0]'"><UIcon v-if="k < l.cur" name="i-tabler-check" class="size-[0.95em]" /><span v-else class="text-[0.625em] font-bold">{{ k }}</span></span>
             <i v-if="k < l.n" class="mx-[0.3em] block h-[0.2em] flex-1 rounded-full" :class="k < l.cur ? 'bg-primary' : 'bg-[#e3e8f2]'" />
           </template>
         </div>
       </div>
     </template>
+    </div>
   </IllustR2Stage>
 </template>

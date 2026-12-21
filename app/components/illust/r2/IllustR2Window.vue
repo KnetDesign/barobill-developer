@@ -10,8 +10,8 @@ withDefaults(defineProps<{ title?: string, icon?: string, tag?: string, tagTone?
       <div v-if="head && title" class="flex items-center gap-[0.55em] border-b border-[#eef1f7] px-[1em] py-[0.8em]">
         <span class="r2-blue grid size-[1.6em] shrink-0 place-items-center rounded-[0.45em] text-white"><UIcon :name="icon" class="size-[1em]" /></span>
         <span class="text-[0.8125em] font-bold whitespace-nowrap text-[#1b2333]">{{ title }}</span>
-        <span v-if="tag" class="ml-auto text-[0.5625em] font-semibold" :class="tagTone === 'accent' ? 'text-primary' : 'text-[#9aa6bd]'">{{ tag }}</span>
-        <span v-else class="ml-auto h-[0.9em] w-[2.6em] rounded-full bg-[#eef2fb]" />
+        <span v-if="tag" class="ml-auto text-[0.625em] font-bold" :class="tagTone === 'accent' ? 'text-primary' : 'text-[#9aa6bd]'">{{ tag }}</span>
+        <span v-else class="ml-auto flex gap-[0.25em]"><i v-for="n in 3" :key="n" class="block size-[0.32em] rounded-full bg-[#dbe2f0]" /></span>
       </div>
       <slot />
     </div>
