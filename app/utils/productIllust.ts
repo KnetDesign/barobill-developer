@@ -5,6 +5,8 @@
 import type { Component } from 'vue'
 import { productIllusts } from '~/data/illustrations'
 import IllustScene from '~/components/illust/IllustScene.vue'
+import IllustLayers from '~/components/illust/IllustLayers.vue'
+import { layerIllusts } from '~/data/illustLayers'
 import IllustTaxHero from '~/components/illust/IllustTaxHero.vue'
 import IllustOrderIssue from '~/components/illust/IllustOrderIssue.vue'
 import IllustMonthlyBatch from '~/components/illust/IllustMonthlyBatch.vue'
@@ -36,6 +38,10 @@ export function productIllust(slug: string, spot: Spot): IllustRef | null {
     if (spot.to === '/solutions/resell') return { comp: IllustResell }
     return null
   }
+  // 설계서 v64 기획팀 AI 시안 기준 레이어 장면이 있으면 먼저 쓴다
+  const L = layerIllusts[slug]
+  if (L && spot.at === 'hero' && L.hero) return { comp: IllustLayers, props: { ...L.hero } }
+  if (L && spot.at === 'scene' && L.cards?.[spot.index]) return { comp: IllustLayers, props: { ...L.cards[spot.index] } }
   const p = productIllusts.find(x => x.slug === slug)
   if (!p) return null
   if (spot.at === 'hero') return { comp: IllustScene, props: { scene: p.hero } }
