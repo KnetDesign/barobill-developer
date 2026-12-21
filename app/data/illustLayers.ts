@@ -166,21 +166,24 @@ export const layerIllusts: Record<string, LayerIllust> = {
         label: '세금계산서 작성 화면에서 공급받는자가 폐업자라 발급 전 확인을 알리는 모습',
         layers: [
           { kind: 'app', at: bg, app: { menu: ['대시보드', '세금계산서', '거래처', '매입·매출', '장부', '설정'], active: 1, title: '세금계산서 작성', badge: '정발행' } },
-          { kind: 'panel', at: 'top-[28%] left-[38%] w-[54%]', float: true, secs: [{ t: 'head', icon: 'i-tabler-alert-circle-filled', tone: 'bad', title: '발급 전 확인 필요', sub: '공급받는자 사업자 상태' }, { t: 'kv', rows: [['사업자번호', '456-78-*****'], ['상호', 'D COMPANY'], ['사업자 상태', '폐업자', 'bad']] }, { t: 'text', text: '' }] }
+          { kind: 'panel', at: 'top-[12%] left-[38%] w-[54%]', float: true, secs: [{ t: 'head', icon: 'i-tabler-alert-circle-filled', tone: 'bad', title: '발급 전 확인 필요', sub: '공급받는자 사업자 상태' }, { t: 'kv', rows: [['사업자번호', '456-78-*****'], ['상호', 'D COMPANY'], ['사업자 상태', '폐업자', 'bad']] }, { t: 'text', text: '' }] },
+          { kind: 'toast', at: 'bottom-[8%] left-[6%] w-[46%]', float: true, dark: true, mark: 'barobill', sub: 'BAROBILL API', title: '사업자 상태 실시간 조회' }
         ]
       },
       {
         label: '거래처 관리 화면에서 사업자 상태가 바뀐 거래처 2곳을 알려 주는 모습',
         layers: [
           { kind: 'app', at: bg, app: { menu: ['대시보드', '거래처', '세금계산서', '장부', '설정'], active: 1, title: '거래처 관리', sub: '거래처 248곳 · 매주 상태 확인', cols: ['', '', '사업자 상태', '과세유형'], rows: [['', '', '계속사업자', '일반과세자'], ['', '', '휴업자', '—'], ['', '', '계속사업자', '간이과세자'], ['', '', '계속사업자', '간이과세자'], ['', '', '계속사업자', '면세사업자']] } },
-          { kind: 'panel', at: 'top-[18%] left-[5%] w-[58%]', float: true, secs: [{ t: 'head', title: '사업자 상태 변경', badge: '2건', tone: 'warn' }, { t: 'flow', label: 'B COMPANY', from: '계속사업자', to: '휴업자' }, { t: 'flow', label: 'D COMPANY', from: '일반과세자', to: '간이과세자', toTone: 'accent' }, { t: 'text', text: '' }] }
+          { kind: 'panel', at: 'top-[12%] left-[5%] w-[60%]', float: true, secs: [{ t: 'head', title: '사업자 상태 변경', badge: '2건', tone: 'warn' }, { t: 'flow', label: 'B COMPANY', from: '계속사업자', to: '휴업자' }, { t: 'flow', label: 'D COMPANY', from: '일반과세자', to: '간이과세자', toTone: 'accent' }, { t: 'text', text: '' }] },
+          { kind: 'toast', at: 'bottom-[8%] right-[5%] w-[46%]', float: true, mark: 'i-tabler-bell-ringing', title: '매주 거래처 상태 자동 확인', sub2: '거래처 248곳 · 12.14 09:00' }
         ]
       },
       {
         label: '기업회원 가입 단계에서 사업자등록번호로 영업 상태를 확인하는 모습',
         layers: [
           { kind: 'panel', at: 'top-[6%] left-[5%] w-[90%]', secs: [{ t: 'head', title: '기업회원 가입', sub: '사업자 정보를 입력해 주세요', size: 'lg' }, { t: 'steps', labels: ['약관 동의', '사업자 확인', '계정 정보'], cur: 1 }, { t: 'text', text: '' }] },
-          { kind: 'panel', at: 'top-[44%] left-[18%] w-[64%]', float: true, secs: [{ t: 'fields', rows: [['사업자등록번호', '123-45-*****', 'ok']] }, { t: 'flow', from: '계속사업자', to: '일반과세자', toTone: 'muted' }, { t: 'note', text: '확인 완료', tone: 'ok' }] }
+          { kind: 'panel', at: 'top-[44%] left-[18%] w-[64%]', float: true, secs: [{ t: 'fields', rows: [['사업자등록번호', '123-45-*****', 'ok']] }, { t: 'flow', from: '계속사업자', to: '일반과세자', toTone: 'muted' }, { t: 'note', text: '확인 완료', tone: 'ok' }] },
+          { kind: 'chip', at: 'bottom-[7%] right-[6%]', label: '휴·폐업 사업자는 가입 전 안내', icon: 'i-tabler-shield-check', tone: 'soft' }
         ]
       }
     ]
@@ -259,7 +262,7 @@ export const layerIllusts: Record<string, LayerIllust> = {
       label: '팩스 전송 코드 패널, 팩스로 받은 견적서 문서, 보낼 수 있는 파일 형식 타일이 놓인 모습',
       layers: [
         { kind: 'code', at: 'top-[28%] left-[2%] w-[48%]', float: true, lines: [[['POST', 'k'], [' /api/v1/faxes', 'p']], [['multipart/form-data', 'c']], [['fax { ', 't'], ['"senderNum"', 'm'], [': ', 't'], ['"02****5678"', 's'], [',', 't']], [['  ', 't'], ['"receiverNum"', 'm'], [': ', 't'], ['"031****5678"', 's'], [',', 't']], [['  ', 't'], ['"subject"', 'm'], [': ', 't'], ['"견적서"', 's'], [' }', 't']], [['files ', 't'], ['견적서.pdf', 's']]], result: '200 OK · 접수 완료' },
-        { kind: 'doc', at: 'top-[10%] left-[40%] w-[38%]', float: true, doc: { title: '견 적 서', icon: 'i-tabler-printer', badge: 'FAX', fields: [['수신', 'A COMPANY 귀하'], ['보낸 곳', 'B COMPANY'], ['품목', '사무용품 외 3건']], total: ['합계', '2,420,000원'] } },
+        { kind: 'doc', at: 'top-[10%] left-[40%] w-[38%]', float: true, doc: { title: '견 적 서', icon: 'i-tabler-printer', badge: 'FAX', fields: [['수신', 'A COMPANY'], ['보낸 곳', 'B COMPANY'], ['품목', '사무용품 외 3건']], total: ['합계', '2,420,000원'] } },
         { kind: 'tiles', at: 'top-[4%] right-[3%] w-[18%]', size: 'size-[3em]', justify: 'justify-end', items: [{ label: 'PDF', file: 'PDF' }, { label: 'DOCX', file: 'DOCX' }, { label: 'XLSX', file: 'XLSX' }, { label: 'PPTX', file: 'PPTX' }, { label: 'HWP', file: 'HWP' }, { label: 'JPG', file: 'JPG' }] }
       ]
     },
@@ -268,7 +271,8 @@ export const layerIllusts: Record<string, LayerIllust> = {
         label: '문서함에서 서류 3개 파일을 골라 팩스로 제출하는 모습',
         layers: [
           { kind: 'app', at: bg, app: { menu: ['대시보드', '문서함', '거래처', '팩스 발송', '발송 내역', '설정'], active: 1, title: '문서함', sub: '제출 서류', cols: ['문서명'], rows: [['보험금 청구서'], ['영수증'], ['위임장'], ['금융 신청서'], ['사업자 서류']] } },
-          { kind: 'panel', at: 'top-[10%] left-[38%] w-[54%]', float: true, secs: [{ t: 'head', title: '팩스로 제출', badge: '3개 파일' }, { t: 'files', rows: [['PDF', '보험금 청구서.pdf', '2장'], ['JPG', '영수증.jpg', '1장'], ['HWP', '위임장.hwp', '1장']] }, { t: 'button', label: '팩스로 제출 · 4장' }] }
+          { kind: 'panel', at: 'top-[10%] left-[38%] w-[54%]', float: true, secs: [{ t: 'head', title: '팩스로 제출', badge: '3개 파일' }, { t: 'files', rows: [['PDF', '보험금 청구서.pdf', '2장'], ['JPG', '영수증.jpg', '1장'], ['HWP', '위임장.hwp', '1장']] }, { t: 'button', label: '팩스로 제출 · 4장' }] },
+          { kind: 'toast', at: 'bottom-[8%] left-[6%] w-[42%]', float: true, mark: 'i-tabler-printer', title: '팩스 전송 완료', sub2: '수신 02-****-1234 · 4장' }
         ]
       },
       {
@@ -302,7 +306,8 @@ export const layerIllusts: Record<string, LayerIllust> = {
         label: '거래처 계좌를 변경할 때 예금주가 거래처명과 같은지 확인하는 모습',
         layers: [
           { kind: 'app', at: bg, app: { title: '거래처 상세', sub: 'B COMPANY', tabs: [['기본 정보'], ['계좌']] } },
-          { kind: 'panel', at: 'top-[16%] left-[28%] w-[62%]', float: true, secs: [{ t: 'head', title: '계좌 변경', right: 'B COMPANY' }, { t: 'kv', rows: [['변경 전', '110-***-123456', 'strike'], ['변경 후', '1002-***-567890', 'accent']], mono: true }, { t: 'note', text: '예금주 B COMPANY · 거래처명과 일치', tone: 'ok' }] }
+          { kind: 'panel', at: 'top-[14%] left-[26%] w-[66%]', float: true, secs: [{ t: 'head', title: '계좌 변경', right: 'B COMPANY' }, { t: 'kv', rows: [['변경 전', '110-***-123456', 'strike'], ['변경 후', '1002-***-567890', 'accent']], mono: true }, { t: 'note', text: '예금주 B COMPANY · 거래처명과 일치', tone: 'ok' }] },
+          { kind: 'toast', at: 'bottom-[8%] left-[8%] w-[46%]', float: true, dark: true, mark: 'barobill', sub: 'BAROBILL API', title: '예금주 성명 조회 완료' }
         ]
       },
       {
@@ -316,7 +321,8 @@ export const layerIllusts: Record<string, LayerIllust> = {
         label: '환불 처리 화면에서 환불 계좌 예금주가 신청자 명의와 같은지 확인하는 모습',
         layers: [
           { kind: 'app', at: bg, app: { title: '환불 처리', sub: '고객 요청 4건' } },
-          { kind: 'panel', at: 'top-[12%] left-[16%] w-[58%]', float: true, secs: [{ t: 'head', title: '환불 계좌 확인', badge: '환불 전' }, { t: 'kv', rows: [['은행', 'KB국민은행'], ['계좌번호', '123-****-5678'], ['예금주', '✓ 신청자 명의와 일치', 'ok']] }, { t: 'button', label: '환불 진행' }] }
+          { kind: 'panel', at: 'top-[12%] left-[16%] w-[58%]', float: true, secs: [{ t: 'head', title: '환불 계좌 확인', badge: '환불 전' }, { t: 'kv', rows: [['은행', 'KB국민은행'], ['계좌번호', '123-****-5678'], ['예금주', '✓ 신청자 명의와 일치', 'ok']] }, { t: 'button', label: '환불 진행' }] },
+          { kind: 'toast', at: 'bottom-[7%] right-[4%] w-[40%]', float: true, mark: 'i-tabler-user-check', title: '환불 계좌 확인 완료', sub2: '예금주 · 신청자 명의 일치' }
         ]
       }
     ]
@@ -336,13 +342,14 @@ export const layerIllusts: Record<string, LayerIllust> = {
       {
         label: '매출채권 팩토링 심사 단계에서 세금계산서 3건의 발급 사실을 조회하는 모습',
         layers: [
-          { kind: 'panel', at: 'top-[12%] left-[6%] w-[88%]', float: true, secs: [{ t: 'head', title: '매출채권 팩토링', right: '(주)한결로지스 · 12,000,000원' }, { t: 'steps', labels: ['채권 양도 신청', '세금계산서 제출', '심사', '대금 지급'], cur: 2 }, { t: 'kv', rows: [['매출채권 3건', '공급받는자 (주)한빛물산 외 2곳']] }, { t: 'button', label: '제3자 발급사실 조회', icon: 'i-tabler-search', cursor: true }] }
+          { kind: 'panel', at: 'top-[6%] left-[6%] w-[88%]', float: true, secs: [{ t: 'head', title: '매출채권 팩토링', right: '(주)한결로지스 · 12,000,000원' }, { t: 'steps', labels: ['채권 양도 신청', '세금계산서 제출', '심사', '대금 지급'], cur: 2 }, { t: 'kv', rows: [['매출채권 3건', '공급받는자 (주)한빛물산 외 2곳']] }, { t: 'button', label: '제3자 발급사실 조회', icon: 'i-tabler-search', cursor: true }] },
+          { kind: 'toast', at: 'bottom-[5%] right-[6%] w-[48%]', float: true, mark: 'nts', title: '세금계산서 3건 발급 확인', sub2: '국세청 발급 내역 조회 결과' }
         ]
       },
       {
         label: '입찰 실적 심사에서 민간 납품실적 증빙 세금계산서 3건의 발급을 확인하는 모습',
         layers: [
-          { kind: 'panel', at: 'top-[6%] left-[12%] w-[76%]', float: true, secs: [{ t: 'head', title: '입찰 실적 심사', right: 'Northgate Systems' }, { t: 'table', cols: ['민간 납품실적 증빙', '세금계산서 3건'], rows: [{ c: ['(주)한빛물산', ''], mark: 'ok', tag: '발급 확인' }, { c: ['다온유통', ''], mark: 'ok', tag: '발급 확인' }, { c: ['Meridian Foods', ''], mark: 'ok', tag: '발급 확인' }] }, { t: 'note', text: '제3자 발급사실 조회 완료', tone: 'ok', right: '3건 모두 발급 확인' }] }
+          { kind: 'panel', at: 'top-[16%] left-[10%] w-[80%]', float: true, secs: [{ t: 'head', title: '입찰 실적 심사', right: 'Northgate Systems' }, { t: 'table', cols: ['민간 납품실적 증빙', '세금계산서 3건'], rows: [{ c: ['(주)한빛물산', ''], mark: 'ok', tag: '발급 확인' }, { c: ['다온유통', ''], mark: 'ok', tag: '발급 확인' }, { c: ['Meridian Foods', ''], mark: 'ok', tag: '발급 확인' }] }, { t: 'note', text: '제3자 발급사실 조회 완료', tone: 'ok', right: '3건 모두 발급 확인' }] }
         ]
       },
       {
@@ -382,7 +389,8 @@ export const layerIllusts: Record<string, LayerIllust> = {
         label: '청구서 열람 현황에서 미열람 3일째인 거래처에 재전송하는 모습',
         layers: [
           { kind: 'app', at: bg, app: { crumb: '청구서 › 12월 발행', title: '청구서 열람 현황', tabs: [['전체', '5'], ['열람', '4'], ['미열람', '1']], cols: ['거래처', '청구서 번호', '청구 금액', '열람 상태'], rows: [['다온유통', 'IV-2412-051', '880,000원', '열람 · 12.11'], ['', '', '', ''], ['새솔테크', 'IV-2412-039', '990,000원', '열람 · 12.09'], ['(주)한빛물산', 'IV-2412-032', '3,300,000원', '열람 · 12.06'], ['Meridian Foods', 'IV-2412-027', '2,200,000원', '열람 · 12.04']] } },
-          { kind: 'lift', at: 'top-[44%] left-[4%] w-[92%]', float: true, cells: ['Bluepeak Labs', 'IV-2412-044', '1,650,000원'], tag: ['미열람 · 3일째', 'warn'], button: '재전송' }
+          { kind: 'lift', at: 'top-[44%] left-[4%] w-[92%]', float: true, cells: ['Bluepeak Labs', 'IV-2412-044', '1,650,000원'], tag: ['미열람 · 3일째', 'warn'], button: '재전송' },
+          { kind: 'toast', at: 'bottom-[6%] right-[5%] w-[42%]', float: true, mark: 'i-tabler-mail-forward', title: '청구서 재전송 완료', sub2: 'Bluepeak Labs · IV-2412-044' }
         ]
       }
     ]
