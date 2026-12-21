@@ -1,7 +1,7 @@
 <script setup lang="ts">
 /** 상품/이미지 박스 일러스트 모음 — 검토 전용(운영 제외). 실제 박스와 같은 바탕·비율로 확인. ?p=1-2 처럼 상품 지정 가능 */
 import type { Component } from 'vue'
-import { IllustTaxHero, IllustOrderIssue, IllustMonthlyBatch, IllustPartnerApprove, IllustEmbed, IllustResell, IllustAiDocs, IllustSecurity, IllustOnprem, IllustResellFlow, IllustAccountingData, IllustHubTiles, IllustPartnerFlow, IllustSaasWidgets } from '#components'
+import { IllustTaxHero, IllustOrderIssue, IllustMonthlyBatch, IllustPartnerApprove, IllustEmbed, IllustResell, IllustAiDocs, IllustSecurity, IllustOnprem, IllustResellFlow, IllustAccountingData, IllustHubTiles, IllustPartnerFlow, IllustSaasWidgets, IllustOnpremDiagram } from '#components'
 import { productIllusts } from '~/data/illustrations'
 
 definePageMeta({ layout: 'default' })
@@ -31,7 +31,9 @@ const figmaSlots = [
   { id: 'fs-flow1', where: '2-1 회계·경비 04 연동 구조 · REF-131', comp: IllustPartnerFlow, props: { ratio: 576 / 640 }, w: 576, h: 640 },
   { id: 'fs-saas', where: '2-4 SaaS Hero · REF-191', comp: IllustSaasWidgets, w: 592, h: 412 },
   { id: 'fs-flow4', where: '2-4 SaaS 04 연동 구조 · REF-175', comp: IllustPartnerFlow, props: { multi: true, ratio: 592 / 412 }, w: 592, h: 412 },
-  { id: 'fs-resell', where: '2-5 재판매 Hero · REF-188', comp: IllustResellFlow, w: 592, h: 370 }
+  { id: 'fs-resell', where: '2-5 재판매 Hero · REF-188', comp: IllustResellFlow, w: 592, h: 370 },
+  { id: 'fs-resell03', where: '2-5 재판매 03 연동 구조 · REF-175', comp: IllustPartnerFlow, props: { multi: true, ratio: 592 / 412, cta: '수익형 파트너 등록' }, w: 592, h: 412 },
+  { id: 'fs-opdiag', where: '1-13 구축형 02 구성도 · p-onprem-002', comp: IllustOnpremDiagram, w: 488, h: 380 }
 ]
 const show = (code: string) => !only.value || only.value === code
 </script>

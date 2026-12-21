@@ -4,7 +4,7 @@
  * 위: 바로빌 개발자센터(파트너 등록) · 바로빌 회원 사이트 → 가운데 파트너 콘솔(인증키 테스트·운영 · 회원사 연결됨) → 아래 API 호출 패널(GET 계좌 · 카드 · 홈택스 매입).
  * multi: 회원사 A·B·C(2-4) / 단일 A COMPANY(2-1). 인증키는 가림.
  */
-const props = withDefaults(defineProps<{ multi?: boolean, ratio?: number }>(), { multi: false, ratio: 0.9 })
+const props = withDefaults(defineProps<{ multi?: boolean, ratio?: number, cta?: string }>(), { multi: false, ratio: 0.9, cta: '파트너 등록' })
 const calls = [['/api/v1/bank-accounts/{accountNum}/histories'], ['/api/v1/cards/{collectTarget}/{cardNum}/histories'], ['/api/v1/hometax-taxinvoice/purchases']]
 const members = ['A', 'B', 'C']
 const label = computed(() => props.multi ? '파트너 등록, 회원 사이트, 파트너 콘솔, 회원사별 API 호출이 선으로 이어지는 연동 구조' : '개발자센터 파트너 등록, 회원 사이트 연결, 파트너 콘솔, API 호출이 선으로 이어지는 연동 구조')
@@ -24,7 +24,7 @@ const label = computed(() => props.multi ? '파트너 등록, 회원 사이트, 
         <p class="text-[0.875em] font-bold text-highlighted">바로빌 개발자센터</p>
         <p class="mt-[0.15em] text-[0.5625em] text-muted">API 연동 문서 · 개발 도구 · 콘솔</p>
         <div class="mt-[0.6em] flex gap-[0.4em]"><i v-for="n in 3" :key="n" class="h-[0.3em] w-[3em] rounded-full bg-muted" /></div>
-        <span class="mt-[0.8em] inline-block rounded-[0.55em] bg-primary px-[0.9em] py-[0.4em] text-[0.625em] font-semibold text-white">파트너 등록</span>
+        <span class="mt-[0.8em] inline-block rounded-[0.55em] bg-primary px-[0.9em] py-[0.4em] text-[0.625em] font-semibold text-white">{{ cta }}</span>
       </div>
     </IllustWindow>
     <!-- 회원 사이트 -->
