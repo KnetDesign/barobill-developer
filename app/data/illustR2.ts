@@ -25,10 +25,10 @@ export const r2Cards: Record<string, R2Card[]> = {
   ],
   hometax: [
     { title: '매입·매출 내역 자동수집', label: '홈택스의 매입·매출 내역이 우리 회사 시스템으로 자동으로 모이는 모습', layers: [
-      { kind: 'tile', at: 'top-[33%] left-[7%] w-[17%]', icon: 'i-tabler-building-community', label: '홈택스', tone: 'white' },
-      { kind: 'arrow', d: 'M 42 53 C 48 53 50 53 56 53', dashed: true },
-      { kind: 'window', at: 'top-[14%] left-[37%] w-[54%]', title: '매입·매출', icon: 'i-tabler-arrows-exchange', rows: [{ w: 64, pill: ['매출', 'blue'] }, { w: 50, pill: ['매입', 'gray'] }, { w: 70, pill: ['매출', 'blue'] }, { w: 46, pill: ['매입', 'gray'] }] },
-      { kind: 'chip', at: 'top-[80%] left-[47%]', label: '자동 수집', icon: 'i-tabler-refresh', z: 3 }
+      { kind: 'tile', at: 'top-[34%] left-[6%] w-[17%]', icon: 'i-tabler-building-community', label: '홈택스', tone: 'white' },
+      { kind: 'arrow', d: 'M 40 54 C 48 54 52 54 60 54', dashed: true },
+      { kind: 'invoice', at: 'top-[30%] left-[42%] w-[40%]', stack: '128', z: 2 },
+      { kind: 'chip', at: 'top-[6%] left-[50%]', label: '매일 자동 수집', icon: 'i-tabler-refresh', z: 3 }
     ] },
     { title: '대금 지급 전 세금계산서 확인', label: '지급 전에 거래처의 매입 세금계산서가 있는지 확인하고 지급을 승인하는 모습', layers: [
       { kind: 'window', at: 'top-[12%] left-[7%] w-[50%]', title: '지급 예정', icon: 'i-tabler-calendar-dollar', plate: true, noValues: true, rows: [{ w: 56 }, { w: 70, hl: true }, { w: 48 }, { w: 60 }] },
@@ -54,9 +54,11 @@ export const r2Cards: Record<string, R2Card[]> = {
       { kind: 'chip', at: 'top-[4%] left-[58%]', label: '월말 마감', icon: 'i-tabler-calendar-event', z: 3 }
     ] },
     { title: '부서·지점별 카드 사용내역 통합 관리', label: '부서와 지점의 법인카드 사용 내역을 한 화면에서 모아 보는 모습', layers: [
-      { kind: 'window', at: 'top-[12%] left-[8%] w-[50%]', title: '부서별 사용 현황', icon: 'i-tabler-chart-donut', rows: [{ w: 60, pill: ['영업팀', 'blue'] }, { w: 48, pill: ['개발팀', 'navy'] }, { w: 54, pill: ['부산지점', 'gray'] }, { w: 40, pill: ['재무팀', 'gray'] }] },
-      { kind: 'donut', at: 'top-[22%] left-[64%] w-[25%]', z: 2 },
-      { kind: 'card', at: 'top-[66%] left-[58%] w-[17%]', z: 3 }
+      { kind: 'donut', at: 'top-[16%] left-[8%] w-[30%]', z: 1 },
+      { kind: 'badge', at: 'top-[18%] left-[46%]', label: '영업팀 42%', tone: 'blue', icon: 'i-tabler-point-filled', z: 2 },
+      { kind: 'badge', at: 'top-[38%] left-[46%]', label: '개발팀 26%', tone: 'navy', icon: 'i-tabler-point-filled', z: 2 },
+      { kind: 'badge', at: 'top-[58%] left-[46%]', label: '부산지점 18%', tone: 'gray', icon: 'i-tabler-point-filled', z: 2 },
+      { kind: 'card', at: 'top-[30%] left-[74%] w-[22%]', z: 3 }
     ] }
   ],
   'bank-account': [
@@ -73,7 +75,9 @@ export const r2Cards: Record<string, R2Card[]> = {
       { kind: 'check', at: 'top-[72%] left-[86%] w-[8.5%]', z: 3 }
     ] },
     { title: '수납 내역 및 미수금 관리', label: '청구·입금·미수 금액을 한눈에 보고 미입금 거래처를 찾는 모습', layers: [
-      { kind: 'window', at: 'top-[10%] left-[10%] w-[80%]', title: '수납 현황', icon: 'i-tabler-report-money', stats: ['gray', 'blue', 'red'], rows: [{ w: 56, pill: ['완납', 'green'] }, { w: 66, hl: true, pill: ['미입금', 'red'] }, { w: 48, pill: ['완납', 'green'] }] }
+      { kind: 'bars', at: 'top-[20%] left-[12%] h-[60%] w-[40%]', values: [46, 62, 54, 78, 88] },
+      { kind: 'chip', at: 'top-[22%] left-[64%]', label: '수납률 87%', icon: 'i-tabler-chart-bar', z: 2 },
+      { kind: 'badge', at: 'top-[50%] left-[66%]', label: '미입금 2건', tone: 'red', icon: 'i-tabler-alert-circle-filled', z: 2 }
     ] }
   ],
   'business-status': [
