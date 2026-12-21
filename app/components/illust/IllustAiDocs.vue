@@ -13,12 +13,12 @@ const lines: [string, ('k' | 's' | 'n' | 'm' | 't')?][][] = [
   [['}', 't']]
 ]
 /** Figma 보안 카드 이미지 자리(401×345 등)처럼 세로가 긴 박스용 비율 */
-const props = withDefaults(defineProps<{ ratio?: number }>(), { ratio: 1.6 })
+const props = withDefaults(defineProps<{ ratio?: number, units?: number }>(), { ratio: 1.6 })
 const tall = computed(() => props.ratio < 1.4)
 </script>
 
 <template>
-  <IllustStage :ratio="ratio" :units="tall ? 29 : 37.5" label="AI 도구가 바로빌 API 문서를 읽고 연동 코드를 작성하는 모습">
+  <IllustStage :ratio="ratio" :units="props.units ?? (tall ? 29 : 37.5)" label="AI 도구가 바로빌 API 문서를 읽고 연동 코드를 작성하는 모습">
     <IllustWindow url="developers.barobill.co.kr/docs" :class="tall ? 'top-[7%] left-[6%] w-[82%]' : 'top-[6%] left-[6%] w-[60%]'" class="absolute">
       <div class="p-[1em]">
         <div class="flex items-start justify-between gap-[0.5em]">

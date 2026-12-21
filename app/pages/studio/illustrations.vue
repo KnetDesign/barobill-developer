@@ -36,7 +36,11 @@ const figmaSlots = [
   { id: 'fs-opdiag', where: '1-13 구축형 02 구성도 · p-onprem-002', comp: IllustOnpremDiagram, w: 488, h: 380 },
   { id: 'fs-opdiag-w', where: '1-13 구축형 템플릿 구성도 592×380', comp: IllustOnpremDiagram, props: { ratio: 592 / 380 }, w: 592, h: 380 },
   { id: 'fs-aidocs', where: '1-1 보안 섹션 카드2 401×345', comp: IllustAiDocs, props: { ratio: 401 / 345 }, w: 401, h: 345, surface: 'brand' },
-  { id: 'fs-security', where: '1-1 보안 섹션 카드3 401×340', comp: IllustSecurity, props: { ratio: 401 / 340 }, w: 401, h: 340, surface: 'brand' }
+  { id: 'fs-security', where: '1-1 보안 섹션 카드3 401×340', comp: IllustSecurity, props: { ratio: 401 / 340 }, w: 401, h: 340, surface: 'brand' },
+  { id: 'fs-aidocs-m', where: '1-1 모바일 보안 카드2 350×197', comp: IllustAiDocs, props: { ratio: 350 / 197, units: 30 }, w: 350, h: 197, surface: 'brand' },
+  { id: 'fs-security-m', where: '1-1 모바일 보안 카드3 350×197', comp: IllustSecurity, props: { ratio: 350 / 197, units: 30 }, w: 350, h: 197, surface: 'brand' },
+  { id: 'fs-embed-11', where: '1-11 자사 서비스 탑재 264×165', comp: IllustEmbed, props: { item: '발급 확인', icon: 'i-tabler-file-search', title: '세금계산서 발급 확인', fields: [['승인번호', '2026****1024']], button: '조회하기' }, w: 264, h: 165 },
+  { id: 'fs-resell-11', where: '1-11 재판매 264×165', comp: IllustResell, props: { product: '제3자 발급사실 조회' }, w: 264, h: 165 }
 ]
 const show = (code: string) => !only.value || only.value === code
 </script>

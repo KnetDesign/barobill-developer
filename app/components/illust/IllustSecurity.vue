@@ -10,11 +10,11 @@ const nodes = [
   { icon: 'i-tabler-key', t: 'KMS 암호키 관리', cls: 'right-[6%] bottom-[14%]' }
 ]
 /** Figma 보안 카드 이미지 자리(401×345 등)처럼 세로가 긴 박스용 비율 */
-const props = withDefaults(defineProps<{ ratio?: number }>(), { ratio: 1.6 })
+const props = withDefaults(defineProps<{ ratio?: number, units?: number }>(), { ratio: 1.6 })
 </script>
 
 <template>
-  <IllustStage :ratio="ratio" :units="props.ratio < 1.4 ? 30 : 37.5" label="암호화와 접근 통제로 데이터를 보호하는 모습">
+  <IllustStage :ratio="ratio" :units="props.units ?? (props.ratio < 1.4 ? 30 : 37.5)" label="암호화와 접근 통제로 데이터를 보호하는 모습">
     <div class="absolute top-1/2 left-1/2 aspect-square w-[40%] -translate-x-1/2 -translate-y-1/2 rounded-full ring-1 ring-default" />
     <div class="absolute top-1/2 left-1/2 aspect-square w-[27%] -translate-x-1/2 -translate-y-1/2 rounded-full bg-default ring-1 ring-default" />
     <svg viewBox="0 0 64 72" class="absolute top-1/2 left-1/2 w-[13%] -translate-x-1/2 -translate-y-1/2" fill="none" aria-hidden="true">
