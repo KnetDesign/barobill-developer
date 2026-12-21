@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import { r2Cards } from '~/data/illustR2'
 /** 상품/이미지 박스 일러스트 모음 — 검토 전용(운영 제외). 실제 박스와 같은 바탕·비율로 확인. ?p=1-2 처럼 상품 지정 가능 */
 import type { Component } from 'vue'
 import { IllustTaxHero, IllustOrderIssue, IllustMonthlyBatch, IllustPartnerApprove, IllustEmbed, IllustResell, IllustAiDocs, IllustSecurity, IllustOnprem, IllustResellFlow, IllustAccountingData, IllustHubTiles, IllustPartnerFlow, IllustSaasWidgets, IllustOnpremDiagram, IllustR2TaxOrder, IllustR2TaxBatch, IllustR2TaxReverse, IllustR2Embed, IllustR2Resell } from '#components'
@@ -32,6 +33,7 @@ const r2Slots = [
   { id: 'r2-embed', where: '카드4 · 서비스에 기능 추가 (REF-141)', comp: IllustR2Embed },
   { id: 'r2-resell', where: '카드5 · API 재판매 (REF-142)', comp: IllustR2Resell }
 ]
+const r2All = Object.entries(r2Cards)
 const figmaSlots = [
   { id: 'fs-onprem', where: '1-13 구축형 Hero · REF-095', comp: IllustOnprem, w: 592, h: 370 },
   { id: 'fs-hub', where: '2-1 회계·경비 Hero · REF-128', comp: IllustHubTiles, w: 576, h: 432 },
@@ -66,6 +68,19 @@ const show = (code: string) => !only.value || only.value === code
           <p class="type-small mt-3 font-semibold text-highlighted">{{ it.where }}</p>
         </li>
       </ul>
+    </section>
+
+    <section v-if="show('r2all')" class="mt-14">
+      <h2 class="type-h3 text-highlighted">레퍼런스 2 스타일 · 상품별 02 카드</h2>
+      <div v-for="[slug, cards] in r2All" :key="slug" class="mt-8">
+        <p class="type-small font-semibold text-muted">{{ slug }}</p>
+        <ul class="mt-3 flex flex-wrap gap-6">
+          <li v-for="(c, i) in cards" :key="i">
+            <div :id="`r2-${slug}-${i}`" class="overflow-hidden rounded-2xl" style="width: 341px; height: 213px"><IllustR2Layers :label="c.label" :layers="c.layers" /></div>
+            <p class="type-small mt-2 text-highlighted">{{ c.title }}</p>
+          </li>
+        </ul>
+      </div>
     </section>
 
     <section v-if="show('fs')" class="mt-14">
