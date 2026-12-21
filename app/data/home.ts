@@ -48,8 +48,8 @@ export const stability = {
   title: ['연동 후, 운영은', '바로빌이 함께 합니다'],
   lead: '매달 약 700만 건을 처리하는 안정적인 엔진을 그대로 연동하세요. 서버·장애 대응·백업과 국세청·은행·카드사 정책 변화 대응까지 바로빌이 맡습니다.',
   items: [
-    { label: 'AWS 서울 리전 운영', icon: 'i-lucide-cloud', sub: 'VPC 내부망 · 보안 그룹 접근 통제', content: '외부에서 함부로 접근할 수 없도록, 서버를 분리된 내부망에 두고 접근을 통제합니다.' },
-    { label: '트래픽 분산 처리', icon: 'i-lucide-split', sub: '로드밸런서 분산', content: '요청이 몰려도 로드밸런서가 API 요청을 여러 서버로 나눠 안정적으로 처리합니다.' },
+    { label: 'AWS 서울 리전 운영', icon: 'i-lucide-cloud', content: '외부에서 함부로 접근할 수 없도록, 서버를 분리된 내부망에 두고 접근을 통제합니다.' },
+    { label: '트래픽 분산 처리', icon: 'i-lucide-split', content: '요청이 몰려도 로드밸런서가 API 요청을 여러 서버로 나눠 안정적으로 처리합니다.' },
     { label: '실시간 모니터링', icon: 'i-lucide-activity', content: '이상 징후가 생기면 APM 모니터링으로 감지하고, 담당 채널에 실시간으로 알려 즉시 대응합니다.' },
     { label: '자동 백업', icon: 'i-lucide-database-backup', content: '서비스에 영향이 없도록, 트래픽이 적은 시간대에 데이터를 자동으로 백업합니다.' }
   ]

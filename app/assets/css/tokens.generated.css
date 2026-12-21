@@ -224,6 +224,42 @@
   --bb-type-microLabel-lh: 16px;
   --bb-type-microLabel-weight: 600;
   --bb-type-microLabel-tracking: 0em;
+  --bb-type-code-size: 13px;
+  --bb-type-code-lh: 20px;
+  --bb-type-code-weight: 400;
+  --bb-type-code-tracking: 0em;
+  --bb-type-codeSmall-size: 12px;
+  --bb-type-codeSmall-lh: 16px;
+  --bb-type-codeSmall-weight: 400;
+  --bb-type-codeSmall-tracking: 0em;
+  --bb-type-codeLabel-size: 14px;
+  --bb-type-codeLabel-lh: 20px;
+  --bb-type-codeLabel-weight: 600;
+  --bb-type-codeLabel-tracking: 0em;
+  --bb-type-codeSmallLabel-size: 12px;
+  --bb-type-codeSmallLabel-lh: 16px;
+  --bb-type-codeSmallLabel-weight: 600;
+  --bb-type-codeSmallLabel-tracking: 0em;
+  --bb-type-smallLabel-size: 14px;
+  --bb-type-smallLabel-lh: 20px;
+  --bb-type-smallLabel-weight: 600;
+  --bb-type-smallLabel-tracking: 0em;
+  --bb-type-captionLabel-size: 12px;
+  --bb-type-captionLabel-lh: 16px;
+  --bb-type-captionLabel-weight: 600;
+  --bb-type-captionLabel-tracking: 0em;
+  --bb-type-bodyLabel-size: 16px;
+  --bb-type-bodyLabel-lh: 24px;
+  --bb-type-bodyLabel-weight: 600;
+  --bb-type-bodyLabel-tracking: 0em;
+  --bb-type-bodyLarge-size: 18px;
+  --bb-type-bodyLarge-lh: 28px;
+  --bb-type-bodyLarge-weight: 400;
+  --bb-type-bodyLarge-tracking: 0em;
+  --bb-type-logoWordmark-size: 15px;
+  --bb-type-logoWordmark-lh: 26px;
+  --bb-type-logoWordmark-weight: 700;
+  --bb-type-logoWordmark-tracking: -0.01em;
 }
 @media (min-width: 640px) {
   :root {
@@ -259,6 +295,7 @@
     --bb-type-h3-lh: 32px;
     --bb-type-hero-size: 58px;
     --bb-type-hero-lh: 75px;
+    --bb-type-logoWordmark-size: 17px;
   }
 }
 @media (min-width: 1440px) {
@@ -302,6 +339,24 @@
 @utility text-micro { font-size: var(--bb-type-micro-size); line-height: var(--bb-type-micro-lh); font-weight: var(--bb-type-micro-weight); letter-spacing: var(--bb-type-micro-tracking); }
 @utility type-microLabel { font-size: var(--bb-type-microLabel-size); line-height: var(--bb-type-microLabel-lh); font-weight: var(--bb-type-microLabel-weight); letter-spacing: var(--bb-type-microLabel-tracking); }
 @utility text-microLabel { font-size: var(--bb-type-microLabel-size); line-height: var(--bb-type-microLabel-lh); font-weight: var(--bb-type-microLabel-weight); letter-spacing: var(--bb-type-microLabel-tracking); }
+@utility type-code { font-size: var(--bb-type-code-size); line-height: var(--bb-type-code-lh); font-weight: var(--bb-type-code-weight); letter-spacing: var(--bb-type-code-tracking); }
+@utility text-code { font-size: var(--bb-type-code-size); line-height: var(--bb-type-code-lh); font-weight: var(--bb-type-code-weight); letter-spacing: var(--bb-type-code-tracking); }
+@utility type-codeSmall { font-size: var(--bb-type-codeSmall-size); line-height: var(--bb-type-codeSmall-lh); font-weight: var(--bb-type-codeSmall-weight); letter-spacing: var(--bb-type-codeSmall-tracking); }
+@utility text-codeSmall { font-size: var(--bb-type-codeSmall-size); line-height: var(--bb-type-codeSmall-lh); font-weight: var(--bb-type-codeSmall-weight); letter-spacing: var(--bb-type-codeSmall-tracking); }
+@utility type-codeLabel { font-size: var(--bb-type-codeLabel-size); line-height: var(--bb-type-codeLabel-lh); font-weight: var(--bb-type-codeLabel-weight); letter-spacing: var(--bb-type-codeLabel-tracking); }
+@utility text-codeLabel { font-size: var(--bb-type-codeLabel-size); line-height: var(--bb-type-codeLabel-lh); font-weight: var(--bb-type-codeLabel-weight); letter-spacing: var(--bb-type-codeLabel-tracking); }
+@utility type-codeSmallLabel { font-size: var(--bb-type-codeSmallLabel-size); line-height: var(--bb-type-codeSmallLabel-lh); font-weight: var(--bb-type-codeSmallLabel-weight); letter-spacing: var(--bb-type-codeSmallLabel-tracking); }
+@utility text-codeSmallLabel { font-size: var(--bb-type-codeSmallLabel-size); line-height: var(--bb-type-codeSmallLabel-lh); font-weight: var(--bb-type-codeSmallLabel-weight); letter-spacing: var(--bb-type-codeSmallLabel-tracking); }
+@utility type-smallLabel { font-size: var(--bb-type-smallLabel-size); line-height: var(--bb-type-smallLabel-lh); font-weight: var(--bb-type-smallLabel-weight); letter-spacing: var(--bb-type-smallLabel-tracking); }
+@utility text-smallLabel { font-size: var(--bb-type-smallLabel-size); line-height: var(--bb-type-smallLabel-lh); font-weight: var(--bb-type-smallLabel-weight); letter-spacing: var(--bb-type-smallLabel-tracking); }
+@utility type-captionLabel { font-size: var(--bb-type-captionLabel-size); line-height: var(--bb-type-captionLabel-lh); font-weight: var(--bb-type-captionLabel-weight); letter-spacing: var(--bb-type-captionLabel-tracking); }
+@utility text-captionLabel { font-size: var(--bb-type-captionLabel-size); line-height: var(--bb-type-captionLabel-lh); font-weight: var(--bb-type-captionLabel-weight); letter-spacing: var(--bb-type-captionLabel-tracking); }
+@utility type-bodyLabel { font-size: var(--bb-type-bodyLabel-size); line-height: var(--bb-type-bodyLabel-lh); font-weight: var(--bb-type-bodyLabel-weight); letter-spacing: var(--bb-type-bodyLabel-tracking); }
+@utility text-bodyLabel { font-size: var(--bb-type-bodyLabel-size); line-height: var(--bb-type-bodyLabel-lh); font-weight: var(--bb-type-bodyLabel-weight); letter-spacing: var(--bb-type-bodyLabel-tracking); }
+@utility type-bodyLarge { font-size: var(--bb-type-bodyLarge-size); line-height: var(--bb-type-bodyLarge-lh); font-weight: var(--bb-type-bodyLarge-weight); letter-spacing: var(--bb-type-bodyLarge-tracking); }
+@utility text-bodyLarge { font-size: var(--bb-type-bodyLarge-size); line-height: var(--bb-type-bodyLarge-lh); font-weight: var(--bb-type-bodyLarge-weight); letter-spacing: var(--bb-type-bodyLarge-tracking); }
+@utility type-logoWordmark { font-size: var(--bb-type-logoWordmark-size); line-height: var(--bb-type-logoWordmark-lh); font-weight: var(--bb-type-logoWordmark-weight); letter-spacing: var(--bb-type-logoWordmark-tracking); }
+@utility text-logoWordmark { font-size: var(--bb-type-logoWordmark-size); line-height: var(--bb-type-logoWordmark-lh); font-weight: var(--bb-type-logoWordmark-weight); letter-spacing: var(--bb-type-logoWordmark-tracking); }
 
 /* 레이아웃 유틸리티 */
 @utility bb-container {

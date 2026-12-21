@@ -208,5 +208,14 @@ export const type = {
   "compact": "text-(length:--bb-type-compact-size) leading-(--bb-type-compact-lh) font-(--bb-type-compact-weight) tracking-(--bb-type-compact-tracking)",
   "compactLabel": "text-(length:--bb-type-compactLabel-size) leading-(--bb-type-compactLabel-lh) font-(--bb-type-compactLabel-weight) tracking-(--bb-type-compactLabel-tracking)",
   "micro": "text-(length:--bb-type-micro-size) leading-(--bb-type-micro-lh) font-(--bb-type-micro-weight) tracking-(--bb-type-micro-tracking)",
-  "microLabel": "text-(length:--bb-type-microLabel-size) leading-(--bb-type-microLabel-lh) font-(--bb-type-microLabel-weight) tracking-(--bb-type-microLabel-tracking)"
+  "microLabel": "text-(length:--bb-type-microLabel-size) leading-(--bb-type-microLabel-lh) font-(--bb-type-microLabel-weight) tracking-(--bb-type-microLabel-tracking)",
+  "code": "text-(length:--bb-type-code-size) leading-(--bb-type-code-lh) font-(--bb-type-code-weight) tracking-(--bb-type-code-tracking)",
+  "codeSmall": "text-(length:--bb-type-codeSmall-size) leading-(--bb-type-codeSmall-lh) font-(--bb-type-codeSmall-weight) tracking-(--bb-type-codeSmall-tracking)",
+  "codeLabel": "text-(length:--bb-type-codeLabel-size) leading-(--bb-type-codeLabel-lh) font-(--bb-type-codeLabel-weight) tracking-(--bb-type-codeLabel-tracking)",
+  "codeSmallLabel": "text-(length:--bb-type-codeSmallLabel-size) leading-(--bb-type-codeSmallLabel-lh) font-(--bb-type-codeSmallLabel-weight) tracking-(--bb-type-codeSmallLabel-tracking)",
+  "smallLabel": "text-(length:--bb-type-smallLabel-size) leading-(--bb-type-smallLabel-lh) font-(--bb-type-smallLabel-weight) tracking-(--bb-type-smallLabel-tracking)",
+  "captionLabel": "text-(length:--bb-type-captionLabel-size) leading-(--bb-type-captionLabel-lh) font-(--bb-type-captionLabel-weight) tracking-(--bb-type-captionLabel-tracking)",
+  "bodyLabel": "text-(length:--bb-type-bodyLabel-size) leading-(--bb-type-bodyLabel-lh) font-(--bb-type-bodyLabel-weight) tracking-(--bb-type-bodyLabel-tracking)",
+  "bodyLarge": "text-(length:--bb-type-bodyLarge-size) leading-(--bb-type-bodyLarge-lh) font-(--bb-type-bodyLarge-weight) tracking-(--bb-type-bodyLarge-tracking)",
+  "logoWordmark": "text-(length:--bb-type-logoWordmark-size) leading-(--bb-type-logoWordmark-lh) font-(--bb-type-logoWordmark-weight) tracking-(--bb-type-logoWordmark-tracking)"
 } as const

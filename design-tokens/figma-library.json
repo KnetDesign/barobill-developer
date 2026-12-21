@@ -1,7 +1,7 @@
 {
   "$comment": "Nuxt UI x Barobill 공통 라이브러리 스냅샷. 매 작업 시작 때 라이브러리와 비교해 바뀐 것만 코드에 반영한다(.claude/skills/sync-library). 직접 수정 가능 — 생성물 아님.",
   "fileKey": "YL3VrIHkmk8NhhXthd7PIH",
-  "syncedAt": "2026-12-11",
+  "syncedAt": "2026-12-16",
   "collections": {
     "1 - Primary": { "mode": "Barobill", "note": "brand 50~950, 500 = #2962FF. 2026-12-11 alpha/400·500 계열을 브랜드 블루로 수정(이전엔 Nuxt 초록)" },
     "2 - Neutral": { "mode": "Gray", "note": "코드는 Tailwind gray. 시안 파일에서 Gray 모드 지정" },
@@ -12,7 +12,7 @@
   "textStyles": {
     "prefix": "Barobill/",
     "rule": "코드 text-{name}(type-{name}) 1개 = 스타일 1~3개(/Mobile·/Tablet·/Desktop). 브레이크포인트는 tokens.json typography.*.size 키(base·sm·md·lg)",
-    "names": ["Display", "H1", "H2", "H3", "Title", "Lead", "Body", "Small", "Caption", "Eyebrow"]
+    "names": ["Display", "H1", "H2", "H3", "Title", "Lead", "Body", "Small", "Caption", "Eyebrow", "Hero", "Statement", "Logo Label", "Compact", "Compact Label", "Micro", "Micro Label", "Code", "Code Small", "Code Label", "Code Small Label", "Small Label", "Caption Label", "Body Label", "Body Large", "Logo Wordmark"]
   },
   "components": {
     "Bb/SectionHeader": { "node": "7599:1660", "key": "54e5c3a2b6b65fca63520d6810e1df9593e00dba", "code": "app/components/bb/BbSectionHeader.vue", "variants": "layout=stack|center|split" },

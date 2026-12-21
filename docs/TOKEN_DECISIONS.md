@@ -13,7 +13,7 @@
 |---|---|
 | 확정(와이어프레임·라이브러리) | 35 |
 | 라이브러리 값 채택 · 확정 필요 | 19 |
-| 디자인 후 확정 | 60 |
+| 디자인 후 확정 | 96 |
 
 ## 확정(와이어프레임·라이브러리)
 | 그룹 | 토큰 | 현재 값 | CSS 변수 | Figma 변수 | 근거 |
@@ -132,6 +132,42 @@
 | 타이포 | `typography.microLabel.lineHeight` | base: 16px | `--bb-type-microLabel-lh` | — | Figma 시안 메인(v0.4.9) · 라이브러리 Barobill/* 텍스트 스타일 |
 | 타이포 | `typography.microLabel.weight` | 600 | `--bb-type-microLabel-weight` | — | Figma 시안 메인(v0.4.9) · 라이브러리 Barobill/* 텍스트 스타일 |
 | 타이포 | `typography.microLabel.tracking` | 0em | `--bb-type-microLabel-tracking` | — | Figma 시안 메인(v0.4.9) · 라이브러리 Barobill/* 텍스트 스타일 |
+| 타이포 | `typography.code.size` | base: 13px | `--bb-type-code-size` | — | 라이브러리 Barobill/* 텍스트 스타일 (2026-12-16 감사 정리) |
+| 타이포 | `typography.code.lineHeight` | base: 20px | `--bb-type-code-lh` | — | 라이브러리 Barobill/* 텍스트 스타일 (2026-12-16 감사 정리) |
+| 타이포 | `typography.code.weight` | 400 | `--bb-type-code-weight` | — | 라이브러리 Barobill/* 텍스트 스타일 (2026-12-16 감사 정리) |
+| 타이포 | `typography.code.tracking` | 0em | `--bb-type-code-tracking` | — | 라이브러리 Barobill/* 텍스트 스타일 (2026-12-16 감사 정리) |
+| 타이포 | `typography.codeSmall.size` | base: 12px | `--bb-type-codeSmall-size` | — | 라이브러리 Barobill/* 텍스트 스타일 (2026-12-16 감사 정리) |
+| 타이포 | `typography.codeSmall.lineHeight` | base: 16px | `--bb-type-codeSmall-lh` | — | 라이브러리 Barobill/* 텍스트 스타일 (2026-12-16 감사 정리) |
+| 타이포 | `typography.codeSmall.weight` | 400 | `--bb-type-codeSmall-weight` | — | 라이브러리 Barobill/* 텍스트 스타일 (2026-12-16 감사 정리) |
+| 타이포 | `typography.codeSmall.tracking` | 0em | `--bb-type-codeSmall-tracking` | — | 라이브러리 Barobill/* 텍스트 스타일 (2026-12-16 감사 정리) |
+| 타이포 | `typography.codeLabel.size` | base: 14px | `--bb-type-codeLabel-size` | — | 라이브러리 Barobill/* 텍스트 스타일 (2026-12-16 감사 정리) |
+| 타이포 | `typography.codeLabel.lineHeight` | base: 20px | `--bb-type-codeLabel-lh` | — | 라이브러리 Barobill/* 텍스트 스타일 (2026-12-16 감사 정리) |
+| 타이포 | `typography.codeLabel.weight` | 600 | `--bb-type-codeLabel-weight` | — | 라이브러리 Barobill/* 텍스트 스타일 (2026-12-16 감사 정리) |
+| 타이포 | `typography.codeLabel.tracking` | 0em | `--bb-type-codeLabel-tracking` | — | 라이브러리 Barobill/* 텍스트 스타일 (2026-12-16 감사 정리) |
+| 타이포 | `typography.codeSmallLabel.size` | base: 12px | `--bb-type-codeSmallLabel-size` | — | 라이브러리 Barobill/* 텍스트 스타일 (2026-12-16 감사 정리) |
+| 타이포 | `typography.codeSmallLabel.lineHeight` | base: 16px | `--bb-type-codeSmallLabel-lh` | — | 라이브러리 Barobill/* 텍스트 스타일 (2026-12-16 감사 정리) |
+| 타이포 | `typography.codeSmallLabel.weight` | 600 | `--bb-type-codeSmallLabel-weight` | — | 라이브러리 Barobill/* 텍스트 스타일 (2026-12-16 감사 정리) |
+| 타이포 | `typography.codeSmallLabel.tracking` | 0em | `--bb-type-codeSmallLabel-tracking` | — | 라이브러리 Barobill/* 텍스트 스타일 (2026-12-16 감사 정리) |
+| 타이포 | `typography.smallLabel.size` | base: 14px | `--bb-type-smallLabel-size` | — | 라이브러리 Barobill/* 텍스트 스타일 (2026-12-16 감사 정리) |
+| 타이포 | `typography.smallLabel.lineHeight` | base: 20px | `--bb-type-smallLabel-lh` | — | 라이브러리 Barobill/* 텍스트 스타일 (2026-12-16 감사 정리) |
+| 타이포 | `typography.smallLabel.weight` | 600 | `--bb-type-smallLabel-weight` | — | 라이브러리 Barobill/* 텍스트 스타일 (2026-12-16 감사 정리) |
+| 타이포 | `typography.smallLabel.tracking` | 0em | `--bb-type-smallLabel-tracking` | — | 라이브러리 Barobill/* 텍스트 스타일 (2026-12-16 감사 정리) |
+| 타이포 | `typography.captionLabel.size` | base: 12px | `--bb-type-captionLabel-size` | — | 라이브러리 Barobill/* 텍스트 스타일 (2026-12-16 감사 정리) |
+| 타이포 | `typography.captionLabel.lineHeight` | base: 16px | `--bb-type-captionLabel-lh` | — | 라이브러리 Barobill/* 텍스트 스타일 (2026-12-16 감사 정리) |
+| 타이포 | `typography.captionLabel.weight` | 600 | `--bb-type-captionLabel-weight` | — | 라이브러리 Barobill/* 텍스트 스타일 (2026-12-16 감사 정리) |
+| 타이포 | `typography.captionLabel.tracking` | 0em | `--bb-type-captionLabel-tracking` | — | 라이브러리 Barobill/* 텍스트 스타일 (2026-12-16 감사 정리) |
+| 타이포 | `typography.bodyLabel.size` | base: 16px | `--bb-type-bodyLabel-size` | — | 라이브러리 Barobill/* 텍스트 스타일 (2026-12-16 감사 정리) |
+| 타이포 | `typography.bodyLabel.lineHeight` | base: 24px | `--bb-type-bodyLabel-lh` | — | 라이브러리 Barobill/* 텍스트 스타일 (2026-12-16 감사 정리) |
+| 타이포 | `typography.bodyLabel.weight` | 600 | `--bb-type-bodyLabel-weight` | — | 라이브러리 Barobill/* 텍스트 스타일 (2026-12-16 감사 정리) |
+| 타이포 | `typography.bodyLabel.tracking` | 0em | `--bb-type-bodyLabel-tracking` | — | 라이브러리 Barobill/* 텍스트 스타일 (2026-12-16 감사 정리) |
+| 타이포 | `typography.bodyLarge.size` | base: 18px | `--bb-type-bodyLarge-size` | — | 라이브러리 Barobill/* 텍스트 스타일 (2026-12-16 감사 정리) |
+| 타이포 | `typography.bodyLarge.lineHeight` | base: 28px | `--bb-type-bodyLarge-lh` | — | 라이브러리 Barobill/* 텍스트 스타일 (2026-12-16 감사 정리) |
+| 타이포 | `typography.bodyLarge.weight` | 400 | `--bb-type-bodyLarge-weight` | — | 라이브러리 Barobill/* 텍스트 스타일 (2026-12-16 감사 정리) |
+| 타이포 | `typography.bodyLarge.tracking` | 0em | `--bb-type-bodyLarge-tracking` | — | 라이브러리 Barobill/* 텍스트 스타일 (2026-12-16 감사 정리) |
+| 타이포 | `typography.logoWordmark.size` | base: 15px · lg: 17px | `--bb-type-logoWordmark-size` | — | 라이브러리 Barobill/* 텍스트 스타일 (2026-12-16 감사 정리) |
+| 타이포 | `typography.logoWordmark.lineHeight` | base: 26px | `--bb-type-logoWordmark-lh` | — | 라이브러리 Barobill/* 텍스트 스타일 (2026-12-16 감사 정리) |
+| 타이포 | `typography.logoWordmark.weight` | 700 | `--bb-type-logoWordmark-weight` | — | 라이브러리 Barobill/* 텍스트 스타일 (2026-12-16 감사 정리) |
+| 타이포 | `typography.logoWordmark.tracking` | -0.01em | `--bb-type-logoWordmark-tracking` | — | 라이브러리 Barobill/* 텍스트 스타일 (2026-12-16 감사 정리) |
 | 컴포넌트 기본값 | `componentDefaults.button` | size: lg · color: primary · variant: solid | `app/ui.generated.ts` | — | 디자인 후 확정 |
 | 컴포넌트 기본값 | `componentDefaults.badge` | size: md · color: primary · variant: soft | `app/ui.generated.ts` | — | 디자인 후 확정 |
 | 컴포넌트 기본값 | `componentDefaults.input` | size: lg · color: primary · variant: outline | `app/ui.generated.ts` | — | 디자인 후 확정 |
