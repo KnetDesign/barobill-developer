@@ -9,18 +9,19 @@ const months = ['8월', '9월', '10월', '11월', '12월']
 const pts: [number, number][] = [[4, 78], [27, 64], [50, 58], [73, 38], [96, 18]]
 const line = pts.map((p, i) => `${i ? 'L' : 'M'} ${p[0]} ${p[1]}`).join(' ')
 const area = `${line} L 96 100 L 4 100 Z`
-const settle = [{ m: '12월', st: '정산 예정', now: true }, { m: '11월', st: '정산 완료' }, { m: '10월', st: '정산 완료' }]
+// 작은 카드에서도 읽히도록 units를 낮추고 정산 행은 2개만
+const settle = [{ m: '12월', st: '정산 예정', now: true }, { m: '11월', st: '정산 완료' }]
 </script>
 
 <template>
-  <IllustStage :label="`${product} API를 재판매하고 월별 마진을 정산받는 모습`">
-    <IllustWindow title="API 판매 정산" icon="i-tabler-chart-line" class="absolute top-[6%] left-[4%] w-[58%]">
+  <IllustStage :units="27" :label="`${product} API를 재판매하고 월별 마진을 정산받는 모습`">
+    <IllustWindow title="API 판매 정산" icon="i-tabler-chart-line" class="absolute top-[6%] left-[4%] w-[64%]">
       <div class="p-[1em]">
         <div class="flex items-center justify-between">
           <div><p class="text-[0.5625em] text-muted">{{ product }} API</p><p class="text-[0.75em] font-bold text-highlighted">월별 판매 추이</p></div>
           <IllustChip label="매월 정산" tone="soft" size="sm" />
         </div>
-        <div class="relative mt-[0.7em] h-[7.2em]">
+        <div class="relative mt-[0.6em] h-[4.6em]">
           <div class="absolute inset-0 flex flex-col justify-between">
             <i v-for="n in 4" :key="n" class="block border-t border-dashed border-default" />
           </div>
@@ -34,7 +35,7 @@ const settle = [{ m: '12월', st: '정산 예정', now: true }, { m: '11월', st
       </div>
     </IllustWindow>
     <!-- 월별 마진 카드 -->
-    <div class="illust-float absolute right-[4%] bottom-[8%] w-[37%] rounded-[0.875em] bg-default p-[0.9em] ring-1 ring-default">
+    <div class="illust-float absolute right-[4%] bottom-[7%] w-[44%] rounded-[0.875em] bg-default p-[0.9em] ring-1 ring-default">
       <div class="flex items-center gap-[0.5em]">
         <span class="grid size-[1.9em] place-items-center rounded-[0.5em] bg-accent-soft text-accent"><UIcon name="i-tabler-coins" class="size-[1.1em]" /></span>
         <div><p class="text-[0.75em] font-bold text-highlighted">월별 마진</p><p class="text-[0.5625em] text-muted">재판매 수익 정산</p></div>
