@@ -12,11 +12,14 @@ const lines: [string, ('k' | 's' | 'n' | 'm' | 't')?][][] = [
   [['  합계금액: ', 't'], ['1100000', 'n']],
   [['}', 't']]
 ]
+/** Figma 보안 카드 이미지 자리(401×345 등)처럼 세로가 긴 박스용 비율 */
+const props = withDefaults(defineProps<{ ratio?: number }>(), { ratio: 1.6 })
+const tall = computed(() => props.ratio < 1.4)
 </script>
 
 <template>
-  <IllustStage label="AI 도구가 바로빌 API 문서를 읽고 연동 코드를 작성하는 모습">
-    <IllustWindow url="developers.barobill.co.kr/docs" class="absolute top-[6%] left-[6%] w-[60%]">
+  <IllustStage :ratio="ratio" :units="tall ? 29 : 37.5" label="AI 도구가 바로빌 API 문서를 읽고 연동 코드를 작성하는 모습">
+    <IllustWindow url="developers.barobill.co.kr/docs" :class="tall ? 'top-[7%] left-[6%] w-[82%]' : 'top-[6%] left-[6%] w-[60%]'" class="absolute">
       <div class="p-[1em]">
         <div class="flex items-start justify-between gap-[0.5em]">
           <div><p class="text-[0.5625em] text-muted">REST API › 세금계산서</p><p class="mt-[0.2em] text-[0.875em] font-bold text-highlighted">세금계산서 발행</p></div>
@@ -31,7 +34,7 @@ const lines: [string, ('k' | 's' | 'n' | 'm' | 't')?][][] = [
         </ul>
       </div>
     </IllustWindow>
-    <div class="illust-float absolute right-[6%] bottom-[8%] w-[50%] overflow-hidden rounded-[0.875em] bg-default ring-1 ring-default">
+    <div :class="tall ? 'w-[70%]' : 'w-[50%]'" class="illust-float absolute right-[6%] bottom-[7%] overflow-hidden rounded-[0.875em] bg-default ring-1 ring-default">
       <div class="flex items-center gap-[0.5em] border-b border-default px-[1em] py-[0.7em]">
         <UIcon name="i-lucide-sparkles" class="size-[1.1em] shrink-0 text-accent" />
         <span class="truncate text-[0.6875em] font-semibold text-highlighted">전자세금계산서 발행 코드 작성해 줘</span>

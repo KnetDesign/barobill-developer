@@ -34,7 +34,9 @@ const figmaSlots = [
   { id: 'fs-resell', where: '2-5 재판매 Hero · REF-188', comp: IllustResellFlow, w: 592, h: 370 },
   { id: 'fs-resell03', where: '2-5 재판매 03 연동 구조 · REF-175', comp: IllustPartnerFlow, props: { multi: true, ratio: 592 / 412, cta: '수익형 파트너 등록' }, w: 592, h: 412 },
   { id: 'fs-opdiag', where: '1-13 구축형 02 구성도 · p-onprem-002', comp: IllustOnpremDiagram, w: 488, h: 380 },
-  { id: 'fs-opdiag-w', where: '1-13 구축형 템플릿 구성도 592×380', comp: IllustOnpremDiagram, props: { ratio: 592 / 380 }, w: 592, h: 380 }
+  { id: 'fs-opdiag-w', where: '1-13 구축형 템플릿 구성도 592×380', comp: IllustOnpremDiagram, props: { ratio: 592 / 380 }, w: 592, h: 380 },
+  { id: 'fs-aidocs', where: '1-1 보안 섹션 카드2 401×345', comp: IllustAiDocs, props: { ratio: 401 / 345 }, w: 401, h: 345, surface: 'brand' },
+  { id: 'fs-security', where: '1-1 보안 섹션 카드3 401×340', comp: IllustSecurity, props: { ratio: 401 / 340 }, w: 401, h: 340, surface: 'brand' }
 ]
 const show = (code: string) => !only.value || only.value === code
 </script>
@@ -49,7 +51,7 @@ const show = (code: string) => !only.value || only.value === code
       <h2 class="type-h3 text-highlighted">피그마 솔루션 · 구축형 자리</h2>
       <ul class="mt-6 flex flex-wrap gap-8">
         <li v-for="it in figmaSlots" :key="it.id">
-          <div :id="it.id" class="overflow-hidden rounded-2xl bg-muted" :style="{ width: `${it.w}px`, height: `${it.h}px` }"><component :is="it.comp" v-bind="it.props" /></div>
+          <div :id="it.id" class="overflow-hidden rounded-2xl" :class="it.surface === 'brand' ? 'bb-surface-dark bg-brand-surface-raised' : 'bg-muted'" :style="{ width: `${it.w}px`, height: `${it.h}px` }"><component :is="it.comp" v-bind="it.props" /></div>
           <p class="type-small mt-3 font-semibold text-highlighted">{{ it.where }}</p>
         </li>
       </ul>
