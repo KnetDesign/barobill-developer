@@ -3,7 +3,7 @@ import { r2Cards } from '~/data/illustR2'
 import { r3Tax, r3Cards, r3Common } from '~/data/illustR3'
 /** 상품/이미지 박스 일러스트 모음 — 검토 전용(운영 제외). 실제 박스와 같은 바탕·비율로 확인. ?p=1-2 처럼 상품 지정 가능 */
 import type { Component } from 'vue'
-import { IllustTaxHero, IllustOrderIssue, IllustMonthlyBatch, IllustPartnerApprove, IllustEmbed, IllustResell, IllustAiDocs, IllustSecurity, IllustOnprem, IllustResellFlow, IllustAccountingData, IllustHubTiles, IllustPartnerFlow, IllustSaasWidgets, IllustOnpremDiagram, IllustR2TaxOrder, IllustR2TaxBatch, IllustR2TaxReverse, IllustR2Embed, IllustR2Resell, IllustR3TaxHero, IllustR4HeroA, IllustR4HeroB, IllustR4HeroC, IllustR5HeroD, IllustR5HeroE, IllustR5HeroF, IllustR6HeroD, IllustR6HeroE, IllustR6HeroF, IllustR7HeroG, IllustR7HeroH, IllustR7HeroI, IllustR8TaxHero, IllustR9TaxLaptop, IllustR10Order, IllustR10Batch, IllustR10Reverse, IllustR10Embed, IllustR10Resell, IllustR11Order, IllustR11Batch, IllustR11Reverse, IllustR11Embed, IllustR11Resell, IllustR12Order, IllustR12Batch, IllustR12Reverse, IllustR12Embed, IllustR12Resell, IllustR13Order, IllustR13Batch, IllustR13Reverse, IllustR13Embed, IllustR13Resell, IllustR14Order, IllustR14Batch, IllustR14Reverse, IllustR14Embed, IllustR14Resell, IllustR15Order, IllustR15Batch, IllustR15Reverse, IllustR15Embed, IllustR15Resell, IllustR16Order, IllustR16Batch, IllustR16Reverse, IllustR16Embed, IllustR16Resell } from '#components'
+import { IllustTaxHero, IllustOrderIssue, IllustMonthlyBatch, IllustPartnerApprove, IllustEmbed, IllustResell, IllustAiDocs, IllustSecurity, IllustOnprem, IllustResellFlow, IllustAccountingData, IllustHubTiles, IllustPartnerFlow, IllustSaasWidgets, IllustOnpremDiagram, IllustR2TaxOrder, IllustR2TaxBatch, IllustR2TaxReverse, IllustR2Embed, IllustR2Resell, IllustR3TaxHero, IllustR4HeroA, IllustR4HeroB, IllustR4HeroC, IllustR5HeroD, IllustR5HeroE, IllustR5HeroF, IllustR6HeroD, IllustR6HeroE, IllustR6HeroF, IllustR7HeroG, IllustR7HeroH, IllustR7HeroI, IllustR8TaxHero, IllustR9TaxLaptop, IllustR10Order, IllustR10Batch, IllustR10Reverse, IllustR10Embed, IllustR10Resell, IllustR11Order, IllustR11Batch, IllustR11Reverse, IllustR11Embed, IllustR11Resell, IllustR12Order, IllustR12Batch, IllustR12Reverse, IllustR12Embed, IllustR12Resell, IllustR13Order, IllustR13Batch, IllustR13Reverse, IllustR13Embed, IllustR13Resell, IllustR14Order, IllustR14Batch, IllustR14Reverse, IllustR14Embed, IllustR14Resell, IllustR15Order, IllustR15Batch, IllustR15Reverse, IllustR15Embed, IllustR15Resell, IllustR16Order, IllustR16Batch, IllustR16Reverse, IllustR16Embed, IllustR16Resell, IllustR17Order, IllustR17Batch, IllustR17Reverse, IllustR17Embed, IllustR17Resell } from '#components'
 import { productIllusts } from '~/data/illustrations'
 
 definePageMeta({ layout: 'default' })
@@ -119,6 +119,16 @@ const figmaSlots = [
   { id: 'c16-embed-m', where: 'r16 embed m', comp: IllustR16Embed, props: { ratio: 310 / 194, units: 25 }, w: 310, h: 194 },
   { id: 'c16-resell-s', where: 'r16 resell 238', comp: IllustR16Resell, props: { ratio: 238 / 150, units: 19 }, w: 238, h: 150 },
   { id: 'c16-resell-m', where: 'r16 resell m', comp: IllustR16Resell, props: { ratio: 310 / 194, units: 25 }, w: 310, h: 194 },
+  { id: 'c17-order', where: 'r17 order', comp: IllustR17Order, props: {}, w: 341, h: 213 },
+  { id: 'c17-order-m', where: 'r17 order m', comp: IllustR17Order, props: { ratio: 310 / 194, units: 24 }, w: 310, h: 194 },
+  { id: 'c17-batch', where: 'r17 batch', comp: IllustR17Batch, props: {}, w: 341, h: 213 },
+  { id: 'c17-batch-m', where: 'r17 batch m', comp: IllustR17Batch, props: { ratio: 310 / 194, units: 24 }, w: 310, h: 194 },
+  { id: 'c17-reverse', where: 'r17 reverse', comp: IllustR17Reverse, props: {}, w: 341, h: 213 },
+  { id: 'c17-reverse-m', where: 'r17 reverse m', comp: IllustR17Reverse, props: { ratio: 310 / 194, units: 24 }, w: 310, h: 194 },
+  { id: 'c17-embed-s', where: 'r17 embed 238', comp: IllustR17Embed, props: { ratio: 238 / 150, units: 17 }, w: 238, h: 150 },
+  { id: 'c17-embed-m', where: 'r17 embed m', comp: IllustR17Embed, props: { ratio: 310 / 194, units: 22 }, w: 310, h: 194 },
+  { id: 'c17-resell-s', where: 'r17 resell 238', comp: IllustR17Resell, props: { ratio: 238 / 150, units: 17 }, w: 238, h: 150 },
+  { id: 'c17-resell-m', where: 'r17 resell m', comp: IllustR17Resell, props: { ratio: 310 / 194, units: 22 }, w: 310, h: 194 },
   { id: 'fs-r9', where: '1-1 Hero r9 노트북+국세청', comp: IllustR9TaxLaptop, props: {}, w: 592, h: 375 },
   { id: 'fs-r9-m', where: 'r9 모바일', comp: IllustR9TaxLaptop, props: { ratio: 350 / 219 }, w: 350, h: 219 },
   { id: 'fs-r8w', where: '1-1 Hero r8 white', comp: IllustR8TaxHero, props: { variant: 'white' }, w: 592, h: 375 },
