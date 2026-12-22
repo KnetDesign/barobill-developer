@@ -3,7 +3,7 @@ import { r2Cards } from '~/data/illustR2'
 import { r3Tax, r3Cards, r3Common } from '~/data/illustR3'
 /** 상품/이미지 박스 일러스트 모음 — 검토 전용(운영 제외). 실제 박스와 같은 바탕·비율로 확인. ?p=1-2 처럼 상품 지정 가능 */
 import type { Component } from 'vue'
-import { IllustTaxHero, IllustOrderIssue, IllustMonthlyBatch, IllustPartnerApprove, IllustEmbed, IllustResell, IllustAiDocs, IllustSecurity, IllustOnprem, IllustResellFlow, IllustAccountingData, IllustHubTiles, IllustPartnerFlow, IllustSaasWidgets, IllustOnpremDiagram, IllustR2TaxOrder, IllustR2TaxBatch, IllustR2TaxReverse, IllustR2Embed, IllustR2Resell } from '#components'
+import { IllustTaxHero, IllustOrderIssue, IllustMonthlyBatch, IllustPartnerApprove, IllustEmbed, IllustResell, IllustAiDocs, IllustSecurity, IllustOnprem, IllustResellFlow, IllustAccountingData, IllustHubTiles, IllustPartnerFlow, IllustSaasWidgets, IllustOnpremDiagram, IllustR2TaxOrder, IllustR2TaxBatch, IllustR2TaxReverse, IllustR2Embed, IllustR2Resell, IllustR3TaxHero } from '#components'
 import { productIllusts } from '~/data/illustrations'
 
 definePageMeta({ layout: 'default' })
@@ -45,8 +45,10 @@ const figmaSlots = [
   { id: 'fs-resell03', where: '2-5 재판매 03 연동 구조 · REF-175', comp: IllustPartnerFlow, props: { multi: true, ratio: 592 / 412, cta: '수익형 파트너 등록' }, w: 592, h: 412 },
   { id: 'fs-opdiag', where: '1-13 구축형 02 구성도 · p-onprem-002', comp: IllustOnpremDiagram, w: 488, h: 380 },
   { id: 'fs-opdiag-w', where: '1-13 구축형 템플릿 구성도 592×380', comp: IllustOnpremDiagram, props: { ratio: 592 / 380 }, w: 592, h: 380 },
-  { id: 'fs-aidocs', where: '1-1 보안 섹션 카드2 401×421', comp: IllustAiDocs, props: { ratio: 401 / 421 }, w: 401, h: 421, surface: 'brand' },
-  { id: 'fs-security', where: '1-1 보안 섹션 카드3 401×421', comp: IllustSecurity, props: { ratio: 401 / 421 }, w: 401, h: 421, surface: 'brand' },
+  { id: 'fs-r3hero', where: '1-1 Hero 592×375 (레퍼런스 3)', comp: IllustR3TaxHero, props: { ratio: 592 / 375 }, w: 592, h: 375 },
+  { id: 'fs-r3hero-m', where: '1-1 Hero 모바일 350×219', comp: IllustR3TaxHero, props: { ratio: 350 / 219 }, w: 350, h: 219 },
+  { id: 'fs-aidocs', where: '1-1 보안 섹션 카드2 401×421', comp: IllustAiDocs, props: { ratio: 401 / 421, accent: true }, w: 401, h: 421, surface: 'brand' },
+  { id: 'fs-security', where: '1-1 보안 섹션 카드3 401×421', comp: IllustSecurity, props: { ratio: 401 / 421, accent: true }, w: 401, h: 421, surface: 'brand' },
   { id: 'fs-aidocs-325', where: '보안 카드2 401×325 (1-2~1-7)', comp: IllustAiDocs, props: { ratio: 401 / 325 }, w: 401, h: 325, surface: 'brand' },
   { id: 'fs-security-320', where: '보안 카드3 401×320 (1-2~1-7)', comp: IllustSecurity, props: { ratio: 401 / 320 }, w: 401, h: 320, surface: 'brand' },
   { id: 'fs-aidocs-m', where: '1-1 모바일 보안 카드2 350×197', comp: IllustAiDocs, props: { ratio: 350 / 197, units: 30 }, w: 350, h: 197, surface: 'brand' },

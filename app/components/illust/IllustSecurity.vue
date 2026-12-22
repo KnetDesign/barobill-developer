@@ -10,7 +10,7 @@ const nodes = [
   { icon: 'i-tabler-key', t: 'KMS 암호키 관리', cls: 'right-[6%] bottom-[14%]' }
 ]
 /** Figma 보안 카드 이미지 자리(401×345 등)처럼 세로가 긴 박스용 비율 */
-const props = withDefaults(defineProps<{ ratio?: number, units?: number }>(), { ratio: 1.6 })
+const props = withDefaults(defineProps<{ ratio?: number, units?: number, accent?: boolean }>(), { ratio: 1.6, accent: false })
 </script>
 
 <template>
@@ -27,5 +27,6 @@ const props = withDefaults(defineProps<{ ratio?: number, units?: number }>(), { 
       <span class="grid size-[2em] place-items-center rounded-[0.5em] bg-accent-soft text-accent"><UIcon :name="n.icon" class="size-[1.15em]" /></span>
       <span class="text-[0.75em] font-semibold text-highlighted">{{ n.t }}</span>
     </div>
+    <span v-if="accent" class="r3-tag absolute top-[64%] left-1/2 inline-flex -translate-x-1/2 rotate-[-6deg] items-center gap-[0.45em] rounded-[0.75em] px-[1em] py-[0.6em] text-white"><UIcon name="i-tabler-shield-lock" class="size-[1.25em]" /><span class="text-[0.875em] font-semibold whitespace-nowrap">민감 데이터 암호화</span></span>
   </IllustStage>
 </template>
