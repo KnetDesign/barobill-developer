@@ -43,8 +43,7 @@ const tall = computed(() => props.ratio < 1.4)
     </div>
     <!-- 레퍼런스 3 강조(accent): 기울어진 태그 + 커서 이름표 -->
     <template v-if="accent">
-      <span class="r3-tag absolute top-[44%] left-[4%] inline-flex rotate-[-7deg] items-center gap-[0.45em] rounded-[0.75em] px-[1em] py-[0.62em] text-white"><UIcon name="i-tabler-file-text" class="size-[1.25em]" /><span class="text-[0.875em] font-semibold whitespace-nowrap">llms.txt로 문서 읽기</span></span>
-      <span class="absolute top-[85%] left-[58%]"><svg viewBox="0 0 24 24" class="size-[1.7em] drop-shadow-[0_0.15em_0.25em_rgb(41_98_255/.35)]" aria-hidden="true"><path d="M4 3l16 7.5-7 1.8L9.5 20z" fill="#6d3cff" stroke="white" stroke-width="1.4" stroke-linejoin="round" /></svg><span class="absolute top-[1.4em] left-[1.3em] rounded-[0.35em] bg-[#6d3cff] px-[0.65em] py-[0.28em] text-[0.75em] font-semibold whitespace-nowrap text-white">AI 코딩 도구</span></span>
+      <span class="r3-tag absolute top-[44%] left-[4%] inline-flex items-center gap-[0.45em] rounded-[0.75em] px-[1em] py-[0.62em] text-white"><UIcon name="i-tabler-file-text" class="size-[1.25em]" /><span class="text-[0.875em] font-semibold whitespace-nowrap">llms.txt로 문서 읽기</span></span>
     </template>
   </IllustStage>
 </template>

@@ -41,7 +41,7 @@ const lines: Tok[][] = [
     <svg viewBox="0 0 100 100" preserveAspectRatio="none" class="absolute inset-0 size-full text-primary" fill="none" aria-hidden="true">
       <path d="M 17 82 H 30" stroke="currentColor" stroke-width="1.5" vector-effect="non-scaling-stroke" />
     </svg>
-    <div class="r3-tag absolute bottom-[10%] left-[4%] flex -rotate-6 items-center gap-[0.45em] rounded-[0.7em] px-[0.9em] py-[0.6em] text-white">
+    <div class="r3-tag absolute bottom-[10%] left-[4%] flex items-center gap-[0.45em] rounded-[0.7em] px-[0.9em] py-[0.6em] text-white">
       <UIcon name="i-tabler-code" class="size-[1.2em]" /><span class="text-[0.8125em] font-bold">BAROBILL API</span>
     </div>
 
@@ -51,13 +51,8 @@ const lines: Tok[][] = [
       <div class="pointer-events-none absolute top-[36%] right-[5%] aspect-square w-[19%] opacity-70"><IllustSeal faint class="size-full text-[0.85em]" /></div>
     </div>
     <!-- 주인공 태그: 국세청 전송 완료(세금계산서 우측 상단에 걸침) -->
-    <span class="r3-tag absolute top-[20%] right-[3%] inline-flex rotate-[-7deg] items-center gap-[0.5em] rounded-[0.8em] px-[1.1em] py-[0.7em] text-white">
+    <span class="r3-tag absolute top-[20%] right-[3%] inline-flex items-center gap-[0.5em] rounded-[0.8em] px-[1.1em] py-[0.7em] text-white">
       <UIcon name="i-tabler-circle-check-filled" class="size-[1.3em]" /><span class="text-[0.9375em] font-semibold whitespace-nowrap">국세청 전송 완료</span>
-    </span>
-    <!-- 커서 + 이름표: 개발팀이 '발행' 호출 -->
-    <span class="absolute top-[12%] left-[29%]">
-      <svg viewBox="0 0 24 24" class="size-[1.7em] drop-shadow-[0_0.15em_0.25em_rgb(41_98_255/.35)]" aria-hidden="true"><path d="M4 3l16 7.5-7 1.8L9.5 20z" fill="#6d3cff" stroke="white" stroke-width="1.4" stroke-linejoin="round" /></svg>
-      <span class="absolute top-[1.4em] left-[1.3em] rounded-[0.35em] bg-[#6d3cff] px-[0.65em] py-[0.28em] text-[0.75em] font-semibold whitespace-nowrap text-white">개발팀</span>
     </span>
   </IllustStage>
 </template>

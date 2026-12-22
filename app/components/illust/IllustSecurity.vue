@@ -27,6 +27,6 @@ const props = withDefaults(defineProps<{ ratio?: number, units?: number, accent?
       <span class="grid size-[2em] place-items-center rounded-[0.5em] bg-accent-soft text-accent"><UIcon :name="n.icon" class="size-[1.15em]" /></span>
       <span class="text-[0.75em] font-semibold text-highlighted">{{ n.t }}</span>
     </div>
-    <span v-if="accent" class="r3-tag absolute top-[64%] left-1/2 inline-flex -translate-x-1/2 rotate-[-6deg] items-center gap-[0.45em] rounded-[0.75em] px-[1em] py-[0.6em] text-white"><UIcon name="i-tabler-shield-lock" class="size-[1.25em]" /><span class="text-[0.875em] font-semibold whitespace-nowrap">민감 데이터 암호화</span></span>
+    <span v-if="accent" class="r3-tag absolute top-[64%] left-1/2 inline-flex -translate-x-1/2 items-center gap-[0.45em] rounded-[0.75em] px-[1em] py-[0.6em] text-white"><UIcon name="i-tabler-shield-lock" class="size-[1.25em]" /><span class="text-[0.875em] font-semibold whitespace-nowrap">민감 데이터 암호화</span></span>
   </IllustStage>
 </template>

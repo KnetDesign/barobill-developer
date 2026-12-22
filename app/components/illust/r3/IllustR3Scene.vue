@@ -2,7 +2,7 @@
 /**
  * 레퍼런스 3 스타일(사용자 2026-12-22, Watchlist 온보딩 카드) — 상품 카드 이미지.
  * 원칙: 연회색 판 + 옅은 파스텔 광원 · 장면은 카드 가장자리에서 잘려 '확대 컷'처럼 · 주인공은 기울어진 파란 그라데이션 태그 하나
- * · 커서 + 이름표로 '사람이 쓰는 중' 느낌 · 실제 단어 라벨(스켈레톤 최소화).
+ * · 커서·기울기는 쓰지 않음(사용자 2026-12-22: 디자인 타입만 적용) · 실제 단어 라벨(스켈레톤 최소화).
  * variant: chips(칩 목록 위로 태그) · bars(막대 차트 + 툴팁 + 커서) · tag(점 격자 + 놓을 자리 + 사람들)
  */
 import type { R3Scene } from './types'
@@ -41,7 +41,7 @@ const cursorStyle = computed(() => props.scene.variant === 'bars' && !props.scen
         <div class="absolute inset-x-[3%] bottom-[16%] top-[30%] flex items-end gap-[4.6%]">
           <div v-for="(v, i) in scene.bars" :key="i" class="relative flex h-full flex-1 flex-col justify-end">
             <div class="rounded-[0.45em]" :class="scene.hlAll || i === scene.hl ? 'r3-bar-hl' : 'r3-bar'" :style="{ height: `${v}%` }" />
-            <span class="absolute -bottom-[1.6em] left-1/2 -translate-x-1/2 text-[0.6875em] font-medium tabular-nums" :class="scene.hlAll || i === scene.hl ? 'text-[#3a4252] font-semibold' : 'text-[#a3adc0]'">{{ scene.ticks?.[i] ?? String(i + 1).padStart(2, '0') }}</span>
+            <span class="absolute -bottom-[1.6em] left-1/2 -translate-x-1/2 text-[0.6875em] font-medium tabular-nums" :class="scene.hlAll || i === scene.hl ? 'text-primary font-semibold' : 'text-[#8a95aa]'">{{ scene.ticks?.[i] ?? String(i + 1).padStart(2, '0') }}</span>
           </div>
         </div>
       </template>
@@ -49,7 +49,7 @@ const cursorStyle = computed(() => props.scene.variant === 'bars' && !props.scen
       <!-- 점 격자 + 놓을 자리 + 사람들 -->
       <template v-else-if="scene.variant === 'tag'">
         <div class="r3-dots absolute inset-0" />
-        <div class="absolute top-[34%] left-[52%] h-[22%] w-[38%] -rotate-[4deg] rounded-[0.8em] border-[0.12em] border-dashed border-[#9aa6bd] bg-[repeating-linear-gradient(120deg,#e9edf5_0_0.7em,transparent_0.7em_1.4em)]"><span v-if="scene.target" class="absolute right-[0.6em] bottom-[0.45em] rounded-[0.35em] bg-white/90 px-[0.55em] py-[0.15em] text-[0.6875em] font-semibold text-[#5b6578]">{{ scene.target }}</span></div>
+        <div class="absolute top-[34%] left-[52%] h-[22%] w-[38%]  rounded-[0.8em] border-[0.12em] border-dashed border-[#9aa6bd] bg-white/80 bg-[repeating-linear-gradient(120deg,#e9edf5_0_0.7em,transparent_0.7em_1.4em)]"><span v-if="scene.target" class="absolute right-[0.6em] bottom-[0.45em] rounded-[0.35em] bg-white/90 px-[0.55em] py-[0.15em] text-[0.6875em] font-semibold text-[#5b6578]">{{ scene.target }}</span></div>
         <span class="r3-chip absolute top-[26%] left-[10%] grid size-[2.2em] place-items-center rounded-full bg-white"><UIcon name="i-tabler-grip-vertical" class="size-[1.1em] text-[#5b6578]" /></span>
         <div v-if="scene.steps" class="r3-chip absolute top-[66%] left-[6%] flex items-center gap-[0.4em] rounded-full bg-white p-[0.35em]">
           <template v-for="(st, i) in scene.steps" :key="i">
@@ -71,7 +71,7 @@ const cursorStyle = computed(() => props.scene.variant === 'bars' && !props.scen
       </span>
 
       <!-- 주인공: 기울어진 그라데이션 태그 -->
-      <span v-if="scene.tag" class="r3-tag absolute inline-flex items-center gap-[0.6em] rounded-[0.8em] px-[1.2em] py-[0.75em] text-white" :class="tagAt" :style="{ transform: `rotate(${scene.tag.rotate ?? -8}deg)` }">
+      <span v-if="scene.tag" class="r3-tag absolute inline-flex items-center gap-[0.6em] rounded-[0.8em] px-[1.2em] py-[0.75em] text-white" :class="tagAt" >
         <UIcon :name="scene.tag.icon" class="size-[1.35em]" />
         <span class="text-[1.0625em] font-semibold whitespace-nowrap">{{ scene.tag.label }}</span>
       </span>
@@ -80,7 +80,7 @@ const cursorStyle = computed(() => props.scene.variant === 'bars' && !props.scen
       <span v-if="scene.check" class="absolute top-[7%] right-[5%] grid size-[2em] place-items-center rounded-full bg-primary text-white ring-[0.2em] ring-white"><UIcon name="i-tabler-check" class="size-[1.15em] [&_path]:stroke-[3]" /></span>
 
       <!-- 커서 + 이름표 -->
-      <span v-if="scene.cursor" class="absolute" :class="cursorAt" :style="cursorStyle">
+      <span v-if="false && scene.cursor" class="absolute" :class="cursorAt" :style="cursorStyle">
         <svg viewBox="0 0 24 24" class="size-[1.9em] drop-shadow-[0_0.15em_0.25em_rgb(41_98_255/.35)]" aria-hidden="true"><path d="M4 3l16 7.5-7 1.8L9.5 20z" :fill="scene.cursor.tone === 'violet' ? '#6d3cff' : '#2962ff'" stroke="white" stroke-width="1.4" stroke-linejoin="round" /></svg>
         <span class="absolute top-[1.5em] left-[1.4em] rounded-[0.35em] px-[0.7em] py-[0.3em] text-[0.8125em] font-semibold whitespace-nowrap text-white" :class="scene.cursor.tone === 'violet' ? 'bg-[#6d3cff]' : 'bg-primary'">{{ scene.cursor.label }}</span>
       </span>
@@ -89,12 +89,8 @@ const cursorStyle = computed(() => props.scene.variant === 'bars' && !props.scen
 </template>
 
 <style>
-.r3 {
-  background:
-    radial-gradient(55% 60% at 15% 0%, rgb(186 200 255 / .45), transparent 70%),
-    radial-gradient(50% 55% at 90% 5%, rgb(190 240 255 / .5), transparent 70%),
-    #f5f7fa;
-}
+/* 바탕은 투명(사용자 2026-12-22) — 박스 바탕은 Figma 이미지 칸·BbImageBox가 맡는다 */
+.r3 { background: transparent; }
 .r3-chip { box-shadow: 0 0 0 1px rgb(16 24 64 / .05), 0 0.15em 0.4em rgb(16 24 64 / .05), 0 0.5em 1.2em -0.4em rgb(16 24 64 / .08); }
 .r3-bar { background: #fff; box-shadow: 0 0 0 1px rgb(16 24 64 / .05), 0 0.3em 0.8em -0.3em rgb(16 24 64 / .08); }
 .r3-bar-hl { background: linear-gradient(180deg, #5b7cff 0%, #5fb4ff 100%); box-shadow: 0 0.8em 1.8em -0.4em rgb(41 98 255 / .45); }
