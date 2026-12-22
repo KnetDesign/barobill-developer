@@ -67,7 +67,7 @@ const show = (code: string) => !only.value || only.value === code
       <h2 class="type-h3 text-highlighted">레퍼런스 3 스타일 · 1-1 카드</h2>
       <ul class="mt-6 flex flex-wrap gap-8">
         <li v-for="c in [...r3Tax, ...r3Common]" :key="c.id">
-          <div :id="c.id" class="overflow-hidden rounded-2xl" style="width: 341px; height: 213px"><IllustR3Scene :label="c.label" :scene="c.scene" /></div>
+          <div :id="c.id" class="overflow-hidden rounded-2xl" style="width: 341px; height: 213px"><IllustR3Scene :label="c.title" :scene="c.scene" /></div>
           <p class="type-small mt-3 font-semibold text-highlighted">{{ c.title }}</p>
         </li>
       </ul>
