@@ -12,4 +12,6 @@ export interface R3Scene {
   cursor?: { label: string, at?: string, tone?: 'blue' | 'violet' }
   check?: boolean
   target?: string
+  hlAll?: boolean
+  steps?: { label: string, done?: boolean, cur?: boolean }[]
 }

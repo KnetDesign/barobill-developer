@@ -40,8 +40,8 @@ const cursorStyle = computed(() => props.scene.variant === 'bars' && !props.scen
         <div class="absolute inset-x-[4%] top-[30%] border-t border-dashed border-[#b9cdf8]" />
         <div class="absolute inset-x-[3%] bottom-[16%] top-[30%] flex items-end gap-[4.6%]">
           <div v-for="(v, i) in scene.bars" :key="i" class="relative flex h-full flex-1 flex-col justify-end">
-            <div class="rounded-[0.45em]" :class="i === scene.hl ? 'r3-bar-hl' : 'r3-bar'" :style="{ height: `${v}%` }" />
-            <span class="absolute -bottom-[1.6em] left-1/2 -translate-x-1/2 text-[0.6875em] font-medium tabular-nums" :class="i === scene.hl ? 'text-[#3a4252] font-semibold' : 'text-[#a3adc0]'">{{ scene.ticks?.[i] ?? String(i + 1).padStart(2, '0') }}</span>
+            <div class="rounded-[0.45em]" :class="scene.hlAll || i === scene.hl ? 'r3-bar-hl' : 'r3-bar'" :style="{ height: `${v}%` }" />
+            <span class="absolute -bottom-[1.6em] left-1/2 -translate-x-1/2 text-[0.6875em] font-medium tabular-nums" :class="scene.hlAll || i === scene.hl ? 'text-[#3a4252] font-semibold' : 'text-[#a3adc0]'">{{ scene.ticks?.[i] ?? String(i + 1).padStart(2, '0') }}</span>
           </div>
         </div>
       </template>
@@ -51,6 +51,14 @@ const cursorStyle = computed(() => props.scene.variant === 'bars' && !props.scen
         <div class="r3-dots absolute inset-0" />
         <div class="absolute top-[34%] left-[52%] h-[22%] w-[38%] -rotate-[4deg] rounded-[0.8em] border-[0.12em] border-dashed border-[#9aa6bd] bg-[repeating-linear-gradient(120deg,#e9edf5_0_0.7em,transparent_0.7em_1.4em)]"><span v-if="scene.target" class="absolute right-[0.6em] bottom-[0.45em] rounded-[0.35em] bg-white/90 px-[0.55em] py-[0.15em] text-[0.6875em] font-semibold text-[#5b6578]">{{ scene.target }}</span></div>
         <span class="r3-chip absolute top-[26%] left-[10%] grid size-[2.2em] place-items-center rounded-full bg-white"><UIcon name="i-tabler-grip-vertical" class="size-[1.1em] text-[#5b6578]" /></span>
+        <div v-if="scene.steps" class="r3-chip absolute top-[66%] left-[6%] flex items-center gap-[0.4em] rounded-full bg-white p-[0.35em]">
+          <template v-for="(st, i) in scene.steps" :key="i">
+            <span class="inline-flex items-center gap-[0.35em] rounded-full px-[0.7em] py-[0.38em] text-[0.75em] font-semibold whitespace-nowrap" :class="st.cur ? 'bg-primary text-white' : st.done ? 'bg-[#e8efff] text-primary' : 'bg-[#f1f3f7] text-[#8a95aa]'">
+              <UIcon :name="st.done ? 'i-tabler-check' : st.cur ? 'i-tabler-clock' : 'i-tabler-circle-dashed'" class="size-[1.05em]" />{{ st.label }}
+            </span>
+            <UIcon v-if="i < scene.steps.length - 1" name="i-tabler-chevron-right" class="size-[0.9em] text-[#b6bfcf]" />
+          </template>
+        </div>
         <div v-if="scene.people" class="r3-chip absolute top-[64%] left-[12%] flex items-center gap-[0.35em] rounded-full bg-white p-[0.4em] pr-[0.5em]">
           <span v-for="(p, i) in scene.people" :key="i" class="grid size-[2.3em] place-items-center rounded-full text-[0.8125em] font-bold text-white ring-[0.15em] ring-white" :class="p.tone ?? 'bg-[#8b97ab]'">{{ p.initial }}</span>
           <span class="grid size-[2.3em] place-items-center rounded-full border border-dashed border-[#c4ccda] text-[#5b6578]"><UIcon name="i-tabler-plus" class="size-[1.1em]" /></span>

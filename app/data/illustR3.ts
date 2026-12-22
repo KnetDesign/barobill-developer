@@ -19,18 +19,19 @@ export const r3Tax: R3Card[] = [
   } },
   { id: 'r3-batch', title: '여러 거래처 세금계산서 일괄 발행', label: '월별 발행 건수 막대에서 이번 달 일괄 발행 건을 가리키는 모습', scene: {
     variant: 'bars',
-    bars: [34, 40, 30, 46, 38, 52, 90],
-    ticks: ['11.24', '11.25', '11.26', '11.27', '11.28', '11.29', '11.30'],
-    hl: 6,
-    tooltip: { label: '월말 정산 · 3건 일괄 발행' },
-    cursor: { label: '정산 담당', tone: 'violet' }
+    bars: [62, 48, 74, 56, 80, 44, 66],
+    ticks: ['한빛상사', '대성물산', '누리테크', '오름유통', '바른인쇄', '세광전기', '초록농산'],
+    hl: 4,
+    hlAll: true,
+    tooltip: { label: '월말 · 거래처 7곳 일괄 발행', at: 'top-[10%] left-[30%]' },
+    cursor: { label: '정산 담당', at: 'top-[20%] left-[62%]', tone: 'violet' }
   } },
   { id: 'r3-reverse', title: '공급받는자가 작성하는 역발행', label: '역발행 요청 태그를 공급자에게 보내고 공급자가 승인하는 모습', scene: {
     variant: 'tag',
     tag: { label: '역발행 요청', icon: 'i-tabler-arrow-back-up', at: 'top-[24%] left-[26%]', rotate: -8 },
     target: '공급자 승인 대기',
-    people: [{ initial: '공', tone: 'bg-[#2962ff]' }, { initial: '수', tone: 'bg-[#10b981]' }, { initial: '세', tone: 'bg-[#8b5cf6]' }],
-    cursor: { label: '공급자', at: 'top-[70%] left-[50%]' }
+    steps: [{ label: '공급받는자 작성', done: true }, { label: '역발행 요청', done: true }, { label: '공급자 승인', cur: true }],
+    cursor: { label: '공급자', at: 'top-[80%] left-[78%]' }
   } }
 ]
 
