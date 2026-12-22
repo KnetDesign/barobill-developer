@@ -16,8 +16,6 @@ const hlX = computed(() => 3 + ((props.scene.hl ?? 0) + 0.5) * 94 / n.value)
 /** 오른쪽 끝 막대면 툴팁을 막대 왼쪽으로 뒤집어 잘리지 않게 */
 const flip = computed(() => (props.scene.hl ?? 0) >= n.value - 3)
 const tipStyle = computed(() => props.scene.variant === 'bars' && !props.scene.tooltip?.at ? { left: `${hlX.value + (flip.value ? -2 : 2)}%`, top: `${barTop(props.scene.bars![props.scene.hl ?? 0]!) - 9}%`, transform: flip.value ? 'translateX(-100%)' : undefined } : undefined)
-const cursorAt = computed(() => props.scene.cursor?.at ?? ({ chips: 'top-[66%] left-[70%]', bars: '', tag: 'top-[70%] left-[52%]' })[props.scene.variant])
-const cursorStyle = computed(() => props.scene.variant === 'bars' && !props.scene.cursor?.at ? { left: `${hlX.value + ((props.scene.hl ?? 0) === n.value - 1 ? -12 : 1)}%`, top: `${barTop(props.scene.bars![props.scene.hl ?? 0]!) + 5}%` } : undefined)
 </script>
 
 <template>
@@ -79,11 +77,6 @@ const cursorStyle = computed(() => props.scene.variant === 'bars' && !props.scen
       <!-- 선택 표시 -->
       <span v-if="scene.check" class="absolute top-[7%] right-[5%] grid size-[2em] place-items-center rounded-full bg-primary text-white ring-[0.2em] ring-white"><UIcon name="i-tabler-check" class="size-[1.15em] [&_path]:stroke-[3]" /></span>
 
-      <!-- 커서 + 이름표 -->
-      <span v-if="false && scene.cursor" class="absolute" :class="cursorAt" :style="cursorStyle">
-        <svg viewBox="0 0 24 24" class="size-[1.9em] drop-shadow-[0_0.15em_0.25em_rgb(41_98_255/.35)]" aria-hidden="true"><path d="M4 3l16 7.5-7 1.8L9.5 20z" :fill="scene.cursor.tone === 'violet' ? '#6d3cff' : '#2962ff'" stroke="white" stroke-width="1.4" stroke-linejoin="round" /></svg>
-        <span class="absolute top-[1.5em] left-[1.4em] rounded-[0.35em] px-[0.7em] py-[0.3em] text-[0.8125em] font-semibold whitespace-nowrap text-white" :class="scene.cursor.tone === 'violet' ? 'bg-[#6d3cff]' : 'bg-primary'">{{ scene.cursor.label }}</span>
-      </span>
     </IllustStage>
   </div>
 </template>
