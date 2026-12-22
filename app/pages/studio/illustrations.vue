@@ -77,6 +77,8 @@ const figmaSlots = [
   { id: 'c12-reverse-m', where: 'r12 reverse m', comp: IllustR12Reverse, props: { ratio: 310 / 194 }, w: 310, h: 194 },
   { id: 'c12-embed-m', where: 'r12 embed m', comp: IllustR12Embed, props: { ratio: 310 / 194, units: 23 }, w: 310, h: 194 },
   { id: 'c12-resell-m', where: 'r12 resell m', comp: IllustR12Resell, props: { ratio: 310 / 194, units: 23 }, w: 310, h: 194 },
+  { id: 'c12-embed-s', where: 'r12 embed 238×150 (Light-2 안쪽 박스)', comp: IllustR12Embed, props: { ratio: 238 / 150, units: 18 }, w: 238, h: 150 },
+  { id: 'c12-resell-s', where: 'r12 resell 238×150 (Light-2 안쪽 박스)', comp: IllustR12Resell, props: { ratio: 238 / 150, units: 18 }, w: 238, h: 150 },
   { id: 'fs-r9', where: '1-1 Hero r9 노트북+국세청', comp: IllustR9TaxLaptop, props: {}, w: 592, h: 375 },
   { id: 'fs-r9-m', where: 'r9 모바일', comp: IllustR9TaxLaptop, props: { ratio: 350 / 219 }, w: 350, h: 219 },
   { id: 'fs-r8w', where: '1-1 Hero r8 white', comp: IllustR8TaxHero, props: { variant: 'white' }, w: 592, h: 375 },
