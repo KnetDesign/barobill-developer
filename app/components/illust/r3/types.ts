@@ -7,8 +7,9 @@ export interface R3Scene {
   ticks?: string[]
   hl?: number
   people?: { initial: string, tone?: string }[]
-  tooltip?: { label: string, at: string }
-  tag?: { label: string, icon: string, at: string, rotate?: number }
-  cursor?: { label: string, at: string, tone?: 'blue' | 'violet' }
+  tooltip?: { label: string, at?: string }
+  tag?: { label: string, icon: string, at?: string, rotate?: number }
+  cursor?: { label: string, at?: string, tone?: 'blue' | 'violet' }
   check?: boolean
+  target?: string
 }

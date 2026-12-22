@@ -7,7 +7,17 @@
  */
 import type { R3Scene } from './types'
 
-defineProps<{ label: string, scene: R3Scene }>()
+const props = defineProps<{ label: string, scene: R3Scene }>()
+/** 틀마다 기본 위치 — 데이터에는 단어만 적으면 되게 */
+const tagAt = computed(() => props.scene.tag?.at ?? ({ chips: 'top-[44%] left-[28%]', bars: 'top-[8%] left-[8%]', tag: 'top-[24%] left-[24%]' })[props.scene.variant])
+const barTop = (v: number) => 84 - 54 * v / 100
+const n = computed(() => props.scene.bars?.length ?? 7)
+const hlX = computed(() => 3 + ((props.scene.hl ?? 0) + 0.5) * 94 / n.value)
+/** 오른쪽 끝 막대면 툴팁을 막대 왼쪽으로 뒤집어 잘리지 않게 */
+const flip = computed(() => (props.scene.hl ?? 0) >= n.value - 3)
+const tipStyle = computed(() => props.scene.variant === 'bars' && !props.scene.tooltip?.at ? { left: `${hlX.value + (flip.value ? -2 : 2)}%`, top: `${barTop(props.scene.bars![props.scene.hl ?? 0]!) - 9}%`, transform: flip.value ? 'translateX(-100%)' : undefined } : undefined)
+const cursorAt = computed(() => props.scene.cursor?.at ?? ({ chips: 'top-[66%] left-[70%]', bars: '', tag: 'top-[70%] left-[52%]' })[props.scene.variant])
+const cursorStyle = computed(() => props.scene.variant === 'bars' && !props.scene.cursor?.at ? { left: `${hlX.value + ((props.scene.hl ?? 0) === n.value - 1 ? -12 : 1)}%`, top: `${barTop(props.scene.bars![props.scene.hl ?? 0]!) + 5}%` } : undefined)
 </script>
 
 <template>
@@ -39,7 +49,7 @@ defineProps<{ label: string, scene: R3Scene }>()
       <!-- 점 격자 + 놓을 자리 + 사람들 -->
       <template v-else-if="scene.variant === 'tag'">
         <div class="r3-dots absolute inset-0" />
-        <div class="absolute top-[34%] left-[52%] h-[22%] w-[38%] -rotate-[4deg] rounded-[0.8em] border-[0.12em] border-dashed border-[#9aa6bd] bg-[repeating-linear-gradient(120deg,#e9edf5_0_0.7em,transparent_0.7em_1.4em)]" />
+        <div class="absolute top-[34%] left-[52%] h-[22%] w-[38%] -rotate-[4deg] rounded-[0.8em] border-[0.12em] border-dashed border-[#9aa6bd] bg-[repeating-linear-gradient(120deg,#e9edf5_0_0.7em,transparent_0.7em_1.4em)]"><span v-if="scene.target" class="absolute right-[0.6em] bottom-[0.45em] rounded-[0.35em] bg-white/90 px-[0.55em] py-[0.15em] text-[0.6875em] font-semibold text-[#5b6578]">{{ scene.target }}</span></div>
         <span class="r3-chip absolute top-[26%] left-[10%] grid size-[2.2em] place-items-center rounded-full bg-white"><UIcon name="i-tabler-grip-vertical" class="size-[1.1em] text-[#5b6578]" /></span>
         <div v-if="scene.people" class="r3-chip absolute top-[64%] left-[12%] flex items-center gap-[0.35em] rounded-full bg-white p-[0.4em] pr-[0.5em]">
           <span v-for="(p, i) in scene.people" :key="i" class="grid size-[2.3em] place-items-center rounded-full text-[0.8125em] font-bold text-white ring-[0.15em] ring-white" :class="p.tone ?? 'bg-[#8b97ab]'">{{ p.initial }}</span>
@@ -48,12 +58,12 @@ defineProps<{ label: string, scene: R3Scene }>()
       </template>
 
       <!-- 툴팁(막대 위 이름표) -->
-      <span v-if="scene.tooltip" class="r3-tip absolute inline-flex items-center gap-[0.45em] rounded-[0.4em] px-[0.75em] py-[0.32em] text-[0.75em] font-semibold whitespace-nowrap text-white" :class="scene.tooltip.at">
+      <span v-if="scene.tooltip" class="r3-tip absolute inline-flex items-center gap-[0.45em] rounded-[0.4em] px-[0.75em] py-[0.32em] text-[0.75em] font-semibold whitespace-nowrap text-white" :class="scene.tooltip.at" :style="tipStyle">
         <i class="block size-[0.45em] rounded-full bg-white" />{{ scene.tooltip.label }}
       </span>
 
       <!-- 주인공: 기울어진 그라데이션 태그 -->
-      <span v-if="scene.tag" class="r3-tag absolute inline-flex items-center gap-[0.6em] rounded-[0.8em] px-[1.2em] py-[0.75em] text-white" :class="scene.tag.at" :style="{ transform: `rotate(${scene.tag.rotate ?? -8}deg)` }">
+      <span v-if="scene.tag" class="r3-tag absolute inline-flex items-center gap-[0.6em] rounded-[0.8em] px-[1.2em] py-[0.75em] text-white" :class="tagAt" :style="{ transform: `rotate(${scene.tag.rotate ?? -8}deg)` }">
         <UIcon :name="scene.tag.icon" class="size-[1.35em]" />
         <span class="text-[1.0625em] font-semibold whitespace-nowrap">{{ scene.tag.label }}</span>
       </span>
@@ -62,7 +72,7 @@ defineProps<{ label: string, scene: R3Scene }>()
       <span v-if="scene.check" class="absolute top-[7%] right-[5%] grid size-[2em] place-items-center rounded-full bg-primary text-white ring-[0.2em] ring-white"><UIcon name="i-tabler-check" class="size-[1.15em] [&_path]:stroke-[3]" /></span>
 
       <!-- 커서 + 이름표 -->
-      <span v-if="scene.cursor" class="absolute" :class="scene.cursor.at">
+      <span v-if="scene.cursor" class="absolute" :class="cursorAt" :style="cursorStyle">
         <svg viewBox="0 0 24 24" class="size-[1.9em] drop-shadow-[0_0.15em_0.25em_rgb(41_98_255/.35)]" aria-hidden="true"><path d="M4 3l16 7.5-7 1.8L9.5 20z" :fill="scene.cursor.tone === 'violet' ? '#6d3cff' : '#2962ff'" stroke="white" stroke-width="1.4" stroke-linejoin="round" /></svg>
         <span class="absolute top-[1.5em] left-[1.4em] rounded-[0.35em] px-[0.7em] py-[0.3em] text-[0.8125em] font-semibold whitespace-nowrap text-white" :class="scene.cursor.tone === 'violet' ? 'bg-[#6d3cff]' : 'bg-primary'">{{ scene.cursor.label }}</span>
       </span>

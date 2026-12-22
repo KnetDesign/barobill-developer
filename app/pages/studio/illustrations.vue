@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { r2Cards } from '~/data/illustR2'
-import { r3Tax } from '~/data/illustR3'
+import { r3Tax, r3Cards, r3Common } from '~/data/illustR3'
 /** 상품/이미지 박스 일러스트 모음 — 검토 전용(운영 제외). 실제 박스와 같은 바탕·비율로 확인. ?p=1-2 처럼 상품 지정 가능 */
 import type { Component } from 'vue'
 import { IllustTaxHero, IllustOrderIssue, IllustMonthlyBatch, IllustPartnerApprove, IllustEmbed, IllustResell, IllustAiDocs, IllustSecurity, IllustOnprem, IllustResellFlow, IllustAccountingData, IllustHubTiles, IllustPartnerFlow, IllustSaasWidgets, IllustOnpremDiagram, IllustR2TaxOrder, IllustR2TaxBatch, IllustR2TaxReverse, IllustR2Embed, IllustR2Resell } from '#components'
@@ -66,11 +66,24 @@ const show = (code: string) => !only.value || only.value === code
     <section v-if="show('r3')" class="mt-14">
       <h2 class="type-h3 text-highlighted">레퍼런스 3 스타일 · 1-1 카드</h2>
       <ul class="mt-6 flex flex-wrap gap-8">
-        <li v-for="c in r3Tax" :key="c.id">
+        <li v-for="c in [...r3Tax, ...r3Common]" :key="c.id">
           <div :id="c.id" class="overflow-hidden rounded-2xl" style="width: 341px; height: 213px"><IllustR3Scene :label="c.label" :scene="c.scene" /></div>
           <p class="type-small mt-3 font-semibold text-highlighted">{{ c.title }}</p>
         </li>
       </ul>
+    </section>
+
+    <section v-if="show('r3all')" class="mt-14">
+      <h2 class="type-h3 text-highlighted">레퍼런스 3 스타일 · 상품별 02 카드</h2>
+      <div v-for="[slug, cards] in Object.entries(r3Cards)" :key="slug" class="mt-8">
+        <p class="type-small font-semibold text-muted">{{ slug }}</p>
+        <ul class="mt-3 flex flex-wrap gap-6">
+          <li v-for="(c, i) in cards" :key="i">
+            <div :id="`r3-${slug}-${i}`" class="overflow-hidden rounded-2xl" style="width: 341px; height: 213px"><IllustR3Scene :label="c.title" :scene="c.scene" /></div>
+            <p class="type-small mt-2 text-highlighted">{{ c.title }}</p>
+          </li>
+        </ul>
+      </div>
     </section>
 
     <section v-if="show('r2')" class="mt-14">
