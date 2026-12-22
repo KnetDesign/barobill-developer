@@ -1,0 +1,9 @@
+/* 1-1 02 카드 r11 — 구성: 설계서 REF-133~142, 디자인: 업로드 레퍼런스 재분석(사용자 2026-12-22 "래퍼런스에서 어떤걸 가져와야하는지 다시 분석").
+   가져온 것: 무채색 바탕 + 강조색 한 곳 · 주인공 하나, 나머지는 옅게 물러남 · 가는 연회색 연결선(둥근 꺾임) · 두꺼운 연한 테두리 판 · 짧은+넓은 겹 그림자 · 주인공 아래 빛 번짐 · 실제 글자.
+   버린 것: 기울기·원근, 커서, 타사 로고, 여러 색의 동시 강조, 뼈대 막대 남발. */
+.r11-plate { background: linear-gradient(180deg, #f7f8fa, #eef0f4); box-shadow: 0 0 0 1px rgb(15 23 42 / .06), inset 0 1px 0 #fff, 0 1px 2px rgb(15 23 42 / .04), 0 26px 50px -28px rgb(15 23 42 / .2); }
+.r11-in { background: #fff; box-shadow: 0 0 0 1px rgb(15 23 42 / .05); }
+.r11-float { background: #fff; box-shadow: 0 0 0 1px rgb(15 23 42 / .06), 0 1px 2px rgb(15 23 42 / .06), 0 4px 8px -4px rgb(15 23 42 / .08), 0 22px 40px -18px rgb(15 23 42 / .26); }
+.r11-accent { background: radial-gradient(90% 70% at 30% 10%, rgb(255 255 255 / .28), transparent 60%), linear-gradient(180deg, #3b74ff, #2962ff 55%, #1f55f0); box-shadow: inset 0 1px 0 rgb(255 255 255 / .45), inset 0 0 0 1px rgb(255 255 255 / .14), 0 2px 4px rgb(41 98 255 / .25), 0 14px 26px -10px rgb(41 98 255 / .55); }
+.r11-glow { background: radial-gradient(closest-side, rgb(41 98 255 / .32), rgb(41 98 255 / .1) 55%, transparent); filter: blur(0.6em); }
+.r11-line { stroke: #d3d9e4; stroke-width: 1; fill: none; vector-effect: non-scaling-stroke; }
