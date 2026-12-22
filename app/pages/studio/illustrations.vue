@@ -3,7 +3,7 @@ import { r2Cards } from '~/data/illustR2'
 import { r3Tax, r3Cards, r3Common } from '~/data/illustR3'
 /** 상품/이미지 박스 일러스트 모음 — 검토 전용(운영 제외). 실제 박스와 같은 바탕·비율로 확인. ?p=1-2 처럼 상품 지정 가능 */
 import type { Component } from 'vue'
-import { IllustTaxHero, IllustOrderIssue, IllustMonthlyBatch, IllustPartnerApprove, IllustEmbed, IllustResell, IllustAiDocs, IllustSecurity, IllustOnprem, IllustResellFlow, IllustAccountingData, IllustHubTiles, IllustPartnerFlow, IllustSaasWidgets, IllustOnpremDiagram, IllustR2TaxOrder, IllustR2TaxBatch, IllustR2TaxReverse, IllustR2Embed, IllustR2Resell, IllustR3TaxHero, IllustR4HeroA, IllustR4HeroB, IllustR4HeroC } from '#components'
+import { IllustTaxHero, IllustOrderIssue, IllustMonthlyBatch, IllustPartnerApprove, IllustEmbed, IllustResell, IllustAiDocs, IllustSecurity, IllustOnprem, IllustResellFlow, IllustAccountingData, IllustHubTiles, IllustPartnerFlow, IllustSaasWidgets, IllustOnpremDiagram, IllustR2TaxOrder, IllustR2TaxBatch, IllustR2TaxReverse, IllustR2Embed, IllustR2Resell, IllustR3TaxHero, IllustR4HeroA, IllustR4HeroB, IllustR4HeroC, IllustR5HeroD, IllustR5HeroE, IllustR5HeroF } from '#components'
 import { productIllusts } from '~/data/illustrations'
 
 definePageMeta({ layout: 'default' })
@@ -45,6 +45,12 @@ const figmaSlots = [
   { id: 'fs-resell03', where: '2-5 재판매 03 연동 구조 · REF-175', comp: IllustPartnerFlow, props: { multi: true, ratio: 592 / 412, cta: '수익형 파트너 등록' }, w: 592, h: 412 },
   { id: 'fs-opdiag', where: '1-13 구축형 02 구성도 · p-onprem-002', comp: IllustOnpremDiagram, w: 488, h: 380 },
   { id: 'fs-opdiag-w', where: '1-13 구축형 템플릿 구성도 592×380', comp: IllustOnpremDiagram, props: { ratio: 592 / 380 }, w: 592, h: 380 },
+  { id: 'fs-r5d', where: '1-1 Hero 시안 D 중심 오브젝트형', comp: IllustR5HeroD, props: {}, w: 592, h: 375 },
+  { id: 'fs-r5e', where: '1-1 Hero 시안 E 노드 연결형', comp: IllustR5HeroE, props: {}, w: 592, h: 375 },
+  { id: 'fs-r5f', where: '1-1 Hero 시안 F 목록 포커스형', comp: IllustR5HeroF, props: {}, w: 592, h: 375 },
+  { id: 'fs-r5d-m', where: 'D 모바일', comp: IllustR5HeroD, props: { ratio: 350 / 219 }, w: 350, h: 219 },
+  { id: 'fs-r5e-m', where: 'E 모바일', comp: IllustR5HeroE, props: { ratio: 350 / 219 }, w: 350, h: 219 },
+  { id: 'fs-r5f-m', where: 'F 모바일', comp: IllustR5HeroF, props: { ratio: 350 / 219 }, w: 350, h: 219 },
   { id: 'fs-r4a', where: '1-1 Hero 시안 A 업무 화면 연결형', comp: IllustR4HeroA, props: {}, w: 592, h: 375 },
   { id: 'fs-r4b', where: '1-1 Hero 시안 B 레이어 스택형', comp: IllustR4HeroB, props: {}, w: 592, h: 375 },
   { id: 'fs-r4c', where: '1-1 Hero 시안 C 허브 흐름형', comp: IllustR4HeroC, props: {}, w: 592, h: 375 },
