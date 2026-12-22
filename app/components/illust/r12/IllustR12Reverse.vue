@@ -34,7 +34,7 @@ const steps = [
     <div class="absolute top-1/2 left-[2%] w-[42%] -translate-y-1/2">
       <div class="absolute top-[1em] bottom-[1em] left-[0.55em] w-px bg-[#dfe3ea]" />
       <div v-for="(s, i) in steps" :key="i" class="relative mb-[0.4em] flex items-center gap-[0.5em]">
-        <span class="relative z-10 grid size-[1.1em] shrink-0 place-items-center rounded-full" :class="s.on ? 'bg-[#10b981] shadow-[0_0_0_0.22em_#d1fae5]' : 'bg-white ring-1 ring-[#dfe3ea]'"><UIcon v-if="s.on" name="i-tabler-check" class="size-[0.75em] text-white" /></span>
+        <span class="relative z-10 grid size-[1.1em] shrink-0 place-items-center rounded-full" :class="s.on ? 'bg-[#2962ff] shadow-[0_0_0_0.22em_#dbe6ff]' : 'bg-white ring-1 ring-[#dfe3ea]'"><UIcon v-if="s.on" name="i-tabler-check" class="size-[0.75em] text-white" /></span>
         <div class="r11-float min-w-0 flex-1 rounded-[0.65em] px-[0.6em] py-[0.42em]" >
           <p class="text-[0.375em]" :class="s.on ? 'font-mono text-[#5b6473]' : 'text-[#b4bbc7]'">{{ s.k }}</p>
           <p class="truncate text-[0.5em]" :class="s.on ? 'font-bold text-[#1b2130]' : 'font-medium text-[#8f98a8]'">{{ s.t }}</p>

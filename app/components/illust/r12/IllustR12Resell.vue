@@ -18,7 +18,7 @@ const d = pts.map((p, i) => `${i ? 'L' : 'M'}${p[0]} ${p[1]}`).join(' ')
       <p class="text-[0.4375em] text-[#8f98a8]">월별 마진</p>
       <div class="flex items-baseline gap-[0.4em]">
         <p class="text-[0.875em] font-extrabold tabular-nums tracking-[-0.01em] text-[#1b2130]">1,730,000<span class="text-[0.7em] font-bold">원</span></p>
-        <span class="inline-flex items-center gap-[0.15em] text-[0.5em] font-bold text-[#059669]"><UIcon name="i-tabler-trending-up" class="size-[1.1em]" />12.4%</span>
+        <span class="inline-flex items-center gap-[0.15em] text-[0.5em] font-bold text-[#2962ff]"><UIcon name="i-tabler-trending-up" class="size-[1.1em]" />12.4%</span>
       </div>
       <div class="relative mt-[0.25em] h-[2.6em]">
         <svg viewBox="0 0 100 44" class="absolute inset-0 size-full overflow-visible" fill="none" preserveAspectRatio="none" aria-hidden="true">

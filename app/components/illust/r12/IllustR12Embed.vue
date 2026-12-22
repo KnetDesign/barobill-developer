@@ -22,14 +22,14 @@ withDefaults(defineProps<{ ratio?: number, units?: number }>(), { ratio: 264 / 2
       <div v-for="c in ['A', 'B', 'C', 'D']" :key="c" class="r11-float flex items-center gap-[0.35em] rounded-full py-[0.25em] pr-[0.4em] pl-[0.25em]">
         <span class="grid size-[1.35em] place-items-center rounded-full bg-[#f1f3f7] text-[0.5625em] font-bold text-[#3a4152]">{{ c }}</span>
         <span class="text-[0.5625em] font-semibold text-[#3a4152]">회원사 {{ c }}</span>
-        <UIcon name="i-tabler-circle-check-filled" class="ml-auto size-[0.9em] text-[#10b981]" />
+        <UIcon name="i-tabler-circle-check-filled" class="ml-auto size-[0.9em] text-[#2962ff]" />
       </div>
     </div>
     <!-- 주인공: BAROBILL API 카드 (강조색은 이 아이콘 한 곳) -->
     <div class="r11-float absolute right-[3%] bottom-[16%] flex w-[58%] items-center gap-[0.55em] rounded-[0.95em] px-[0.7em] py-[0.65em]">
       <span class="r11-accent relative grid size-[2em] shrink-0 place-items-center rounded-[0.6em] text-white"><UIcon name="i-tabler-plug-connected" class="size-[1.15em]" /></span>
       <div class="min-w-0">
-        <p class="flex items-center gap-[0.3em] text-[0.625em] font-extrabold tracking-[0.01em] text-[#1b2130]">BAROBILL API<i class="size-[0.45em] rounded-full bg-[#10b981]" /></p>
+        <p class="flex items-center gap-[0.3em] text-[0.625em] font-extrabold tracking-[0.01em] text-[#1b2130]">BAROBILL API<i class="size-[0.45em] rounded-full bg-[#2962ff]" /></p>
         <p class="mt-[0.1em] flex items-center gap-[0.25em] font-mono text-[0.4375em] text-[#8f98a8]"><UIcon name="i-tabler-key" class="size-[1.1em]" />••••••••3f2a</p>
       </div>
     </div>

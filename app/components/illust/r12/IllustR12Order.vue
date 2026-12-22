@@ -21,14 +21,14 @@ const rows = [
       <div v-for="(r, i) in rows" :key="i" class="relative grid h-[1.55em] grid-cols-[1.2fr_1fr_1fr_0.9fr] items-center border-b border-[#f2f3f6] text-[#8f98a8]">
         <template v-if="r">
           <span class="font-mono text-[0.4375em]">{{ r[0] }}</span><span class="text-[0.4375em]">{{ r[1] }}</span><span class="text-right text-[0.4375em] tabular-nums">{{ r[2] }}</span>
-          <span class="text-right"><span class="rounded-full px-[0.5em] py-[0.05em] text-[0.375em] font-semibold" :class="r[3] === '대기' ? 'bg-[#f3f4f7] text-[#a3abb9]' : 'bg-[#ecfdf5] text-[#059669]/80'">{{ r[3] }}</span></span>
+          <span class="text-right"><span class="rounded-full px-[0.5em] py-[0.05em] text-[0.375em] font-semibold" :class="r[3] === '대기' ? 'bg-[#f3f4f7] text-[#a3abb9]' : 'bg-[#eef3ff] text-[#2962ff]/80'">{{ r[3] }}</span></span>
         </template>
         <!-- 주인공 1: 떠오른 주문 한 건 -->
         <div v-else class="r11-float absolute top-1/2 -right-[0.6em] -left-[1.4em] z-10 grid -translate-y-1/2 grid-cols-[1.2fr_1fr_1fr_0.9fr] items-center rounded-[0.65em] px-[1.4em] py-[0.5em] ring-1 ring-[#d6e2ff]">
           <span class="font-mono text-[0.5em] font-semibold text-[#1b2130]">ORD-24120</span>
           <span class="text-[0.5em] font-medium text-[#1b2130]">새봄유통</span>
           <span class="text-right text-[0.5625em] font-bold tabular-nums text-[#1b2130]">615,000</span>
-          <span class="text-right"><span class="rounded-full bg-[#ecfdf5] px-[0.5em] py-[0.08em] text-[0.4375em] font-bold text-[#059669]">발행 완료</span></span>
+          <span class="text-right"><span class="rounded-full bg-[#eef3ff] px-[0.5em] py-[0.08em] text-[0.4375em] font-bold text-[#2962ff]">발행 완료</span></span>
         </div>
       </div>
     </IllustR12App>
@@ -42,7 +42,7 @@ const rows = [
       <div class="flex items-center gap-[0.55em]">
         <span class="grid size-[1.7em] shrink-0 place-items-center rounded-[0.5em] bg-[#f1f3f7] text-[#5b6473]"><UIcon name="i-tabler-building-bank" class="size-[0.95em]" /></span>
         <span class="text-[0.625em] font-semibold text-[#1b2130]">국세청 전송 완료</span>
-        <UIcon name="i-tabler-circle-check-filled" class="ml-auto size-[1.05em] text-[#10b981]" />
+        <UIcon name="i-tabler-circle-check-filled" class="ml-auto size-[1.05em] text-[#2962ff]" />
       </div>
     </div>
   </IllustStage>
