@@ -73,6 +73,15 @@ const show = (code: string) => !only.value || only.value === code
       </ul>
     </section>
 
+    <section v-if="show('r3s')" class="mt-14">
+      <h2 class="type-h3 text-highlighted">레퍼런스 3 스타일 · 작은 칸(폭 264) 공통 카드 — 글자 크게</h2>
+      <ul class="mt-6 flex flex-wrap gap-8">
+        <li v-for="c in r3Common" :key="c.id">
+          <div :id="`${c.id}-s`" class="overflow-hidden rounded-2xl" style="width: 264px; height: 165px"><IllustR3Scene :label="c.title" :scene="c.scene" :units="21" /></div>
+        </li>
+      </ul>
+    </section>
+
     <section v-if="show('r3all')" class="mt-14">
       <h2 class="type-h3 text-highlighted">레퍼런스 3 스타일 · 상품별 02 카드</h2>
       <div v-for="[slug, cards] in Object.entries(r3Cards)" :key="slug" class="mt-8">

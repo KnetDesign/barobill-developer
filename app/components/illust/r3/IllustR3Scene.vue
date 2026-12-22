@@ -7,7 +7,7 @@
  */
 import type { R3Scene } from './types'
 
-const props = defineProps<{ label: string, scene: R3Scene }>()
+const props = withDefaults(defineProps<{ label: string, scene: R3Scene, units?: number }>(), { units: 30 })
 /** 틀마다 기본 위치 — 데이터에는 단어만 적으면 되게 */
 const tagAt = computed(() => props.scene.tag?.at ?? ({ chips: 'top-[44%] left-[28%]', bars: 'top-[8%] left-[8%]', tag: 'top-[24%] left-[24%]' })[props.scene.variant])
 const barTop = (v: number) => 84 - 54 * v / 100
@@ -22,7 +22,7 @@ const cursorStyle = computed(() => props.scene.variant === 'bars' && !props.scen
 
 <template>
   <div class="r3 relative size-full overflow-hidden">
-    <IllustStage :label="label" :ratio="scene.ratio ?? 1.6" :units="30">
+    <IllustStage :label="label" :ratio="scene.ratio ?? 1.6" :units="units">
       <!-- 칩 목록 -->
       <template v-if="scene.variant === 'chips'">
         <div class="absolute inset-x-0 top-[14%] flex flex-col gap-[0.75em]">
