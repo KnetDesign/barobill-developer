@@ -160,7 +160,7 @@ const figmaSlots = [
   { id: 'c21-cash2', where: 'r21 1-2 card2', comp: IllustR21CashIssue, props: {}, w: 335, h: 194 },
   { id: 'c21-embed', where: 'r21 common embed', comp: IllustR21CommonEmbed, props: { product: '현금영수증' }, w: 310, h: 194 },
   ...Object.entries(R21P).flatMap(([pg, d]) => [...d.cards.map((spec, i) => ({ id: `c21-${pg.replace('-', '')}-${i + 1}`, where: `r21 ${pg} card${i + 1}`, comp: IllustR21Scene, props: { spec, ratio: R21W[i]! / 194, units: R21W[i]! / 13.1 }, w: R21W[i]!, h: 194, surface: undefined as string | undefined })), { id: `c21-${pg.replace('-', '')}-embed`, where: `r21 ${pg} embed`, comp: IllustR21CommonEmbed, props: { product: d.product }, w: 310, h: 194, surface: undefined as string | undefined }]),
-  ...Object.entries(R22).map(([k, spec]) => { const w = k.endsWith('-2') ? 335 : k.endsWith('-3') ? 310 : (k === '1-1-1' ? 341 : 287); return { id: `c22-${k}`, where: `r22 ${k}`, comp: IllustR22Window, props: { spec, ratio: w / 194, units: 40 }, w, h: 194, surface: undefined as string | undefined } }),
+  ...Object.entries(R22).map(([k, spec]) => { const w = k.endsWith('-2') ? 335 : k.endsWith('-3') ? 310 : (k === '1-1-1' ? 341 : 287); return { id: `c22-${k}`, where: `r22 ${k}`, comp: IllustR22Window, props: { spec, ratio: w / 194, units: 40, w }, w, h: 194, surface: undefined as string | undefined } }),
   { id: 'c21-resell', where: 'r21 common resell', comp: IllustR21CommonResell, props: {}, w: 273, h: 194 },
   { id: 'fs-r9', where: '1-1 Hero r9 노트북+국세청', comp: IllustR9TaxLaptop, props: {}, w: 592, h: 375 },
   { id: 'fs-r9-m', where: 'r9 모바일', comp: IllustR9TaxLaptop, props: { ratio: 350 / 219 }, w: 350, h: 219 },

@@ -1,5 +1,6 @@
 <script setup lang="ts">
 /** r22 · 02 카드 통일 스타일(사용자 시안 2026-12-23): 업무 시스템 창(사이드 메뉴 + 표) · 한 줄이 떠오름 · 처리 단계 카드(아이콘 2개 + 완료 체크). 1em ≈ 카드 폭/40. */
+import type { SceneSpec } from '../r21/IllustR21Scene.vue'
 export interface R22Spec {
   app: string
   menu: string[]
@@ -10,8 +11,12 @@ export interface R22Spec {
   rows: [string, string, string, string?][]
   hi: number
   steps: [{ icon: string, label: string }, { icon: string, label: string }]
+  front?: SceneSpec['front']
+  fw?: number
+  toast?: string
+  calendar?: boolean
 }
-withDefaults(defineProps<{ spec: R22Spec, ratio?: number, units?: number, label?: string }>(), { ratio: 310 / 194, units: 40, label: '' })
+withDefaults(defineProps<{ spec: R22Spec, ratio?: number, units?: number, label?: string, w?: number }>(), { ratio: 310 / 194, units: 40, label: '', w: 310 })
 </script>
 
 <template>
@@ -34,7 +39,15 @@ withDefaults(defineProps<{ spec: R22Spec, ratio?: number, units?: number, label?
           <div class="min-w-0 flex-1 px-[1.6em] pt-[1.2em]">
             <div class="text-[1.15em] font-bold whitespace-nowrap text-[#1f2633]">{{ spec.title }}</div>
             <div class="mt-[0.2em] text-[0.62em] whitespace-nowrap text-[#9aa2b1]">{{ spec.sub }}</div>
-            <div class="r22-tbl mt-[0.8em] text-[0.68em]">
+            <div v-if="spec.calendar" class="mt-[0.9em] grid grid-cols-7 gap-[0.45em]">
+              <span v-for="d in ['일', '월', '화', '수', '목', '금', '토']" :key="d" class="text-center text-[0.6em] text-[#a3abb9]">{{ d }}</span>
+              <div v-for="d in 21" :key="d" class="relative h-[2.6em] rounded-[0.55em]" :class="d === 11 ? 'bg-white ring-[0.14em] ring-primary shadow-[0_0.5em_1em_-0.4em_rgba(41,98,255,0.5)]' : 'bg-[#f6f7fa]'">
+                <span class="absolute top-[0.3em] left-[0.45em] text-[0.6em] font-semibold" :class="d === 11 ? 'text-primary' : 'text-[#9aa2b1]'">{{ 13 + d }}</span>
+                <span v-if="d === 11" class="r22-ic absolute right-[0.3em] bottom-[0.3em] left-[0.3em] rounded-[0.3em] text-center text-[0.5em] leading-[1.6em] font-semibold text-white">예약 확정</span>
+                <i v-else-if="d % 5 === 2" class="absolute right-[0.4em] bottom-[0.45em] left-[0.4em] h-[0.35em] rounded-full bg-[#dfe5ee]" />
+              </div>
+            </div>
+            <div v-else class="r22-tbl mt-[0.8em] text-[0.68em]">
               <div class="r22-row border-b border-[#eef1f5] pb-[0.6em] text-[0.92em] text-[#a3abb9]"><span>{{ spec.cols[0] }}</span><span>{{ spec.cols[1] }}</span><span class="text-right">{{ spec.cols[2] }}</span><span class="text-center">{{ spec.cols[3] }}</span></div>
               <template v-for="(r, i) in spec.rows" :key="i">
                 <div v-if="i === spec.hi" class="r22-row r22-lift relative z-10 -mx-[2.4em] my-[-0.1em] rounded-[1.1em] border border-[#e6eaf1] bg-white px-[2.4em] py-[1.5em]">
@@ -50,8 +63,12 @@ withDefaults(defineProps<{ spec: R22Spec, ratio?: number, units?: number, label?
           </div>
         </div>
       </div>
+      <!-- 설계 레퍼런스의 앞 카드(형태는 화면설계서 그대로) -->
+      <div v-if="spec.front" class="absolute inset-0">
+        <IllustR21Scene :spec="{ back: { icon: '', title: '' }, front: spec.front, fw: spec.fw, toast: spec.toast }" front-only :ratio="ratio" :units="w / 11.6" :label="spec.front.title" />
+      </div>
       <!-- 처리 단계 카드 -->
-      <div class="r22-lift absolute right-[3%] bottom-[4%] w-[42%] rounded-[1.4em] border border-[#e6eaf1] bg-white px-[1.1em] py-[1em]">
+      <div v-else class="r22-lift absolute right-[3%] bottom-[4%] w-[42%] rounded-[1.4em] border border-[#e6eaf1] bg-white px-[1.1em] py-[1em]">
         <div class="relative space-y-[0.85em]">
           <i class="absolute top-[2.2em] left-[1.1em] h-[1.2em] w-px bg-[#d9dfe8]" />
           <div class="flex items-center gap-[0.8em]"><span class="r22-ic grid size-[2.2em] shrink-0 place-items-center rounded-[0.65em] text-white"><UIcon :name="spec.steps[0].icon" class="size-[1.1em]" /></span><span class="text-[0.8em] font-semibold whitespace-nowrap text-[#1f2633]">{{ spec.steps[0].label }}</span></div>

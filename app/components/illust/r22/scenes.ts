@@ -1,7 +1,8 @@
 import type { R22Spec } from './IllustR22Window.vue'
+import { PAGES } from '../r21/scenes'
 
 /** r22 02 카드 장면 — 사용자 시안 스타일(업무 시스템 표 + 떠오른 줄 + 처리 단계). 내용은 화면설계서 02 레퍼런스(REF) 기준. */
-export const R22: Record<string, R22Spec> = {
+const BASE: Record<string, R22Spec> = {
   '1-1-1': { app: '주문 시스템', menu: ['대시보드', '주문 관리', '청구서', '상품', '고객', '설정'], active: 1, title: '주문 관리', sub: '11월 28일 기준 · 132건', cols: ['주문번호', '거래처', '공급가액', '세금계산서'], rows: [['ORD-24118', '가나상사', '1,320,000', '발행 완료'], ['ORD-24119', '다온물산', '2,480,000', '발행 완료'], ['ORD-24120', '새봄유통', '615,000', '발행 완료'], ['ORD-24121', '하늘식품', '980,000'], ['ORD-24122', '라온상회', '450,000'], ['ORD-24123', '푸른테크', '1,150,000']], hi: 2, steps: [{ icon: 'i-tabler-file-invoice', label: '세금계산서 발행' }, { icon: 'i-tabler-building-bank', label: '국세청 전송 완료' }] },
   '1-2-1': { app: '쇼핑몰 관리자', menu: ['대시보드', '주문 관리', '결제', '상품', '고객', '설정'], active: 1, title: '주문 관리', sub: '12월 14일 기준 · 86건', cols: ['주문번호', '주문자', '결제금액', '현금영수증'], rows: [['ORD-24131', '김*진', '29,000', '발급 완료'], ['ORD-24132', '이*수', '54,000', '발급 완료'], ['ORD-24133', '박*영', '29,000', '발급 완료'], ['ORD-24134', '최*민', '12,000'], ['ORD-24135', '정*아', '87,000'], ['ORD-24136', '한*결', '33,000']], hi: 1, steps: [{ icon: 'i-tabler-receipt', label: '현금영수증 발급' }, { icon: 'i-tabler-message-circle', label: '소비자에게 알림 전송' }] },
   '1-2-2': { app: '매장 관리자', menu: ['대시보드', '판매 내역', '현금영수증', '정산', '고객', '설정'], active: 2, title: '현금영수증 발급', sub: '단말기 없이 · 오늘 24건', cols: ['거래번호', '용도', '금액', '상태'], rows: [['CR-1201', '소득공제', '15,000', '발급 완료'], ['CR-1202', '지출증빙', '220,000', '발급 완료'], ['CR-1203', '소득공제', '29,000', '발급 완료'], ['CR-1204', '소득공제', '8,500'], ['CR-1205', '지출증빙', '64,000'], ['CR-1206', '소득공제', '11,000']], hi: 1, steps: [{ icon: 'i-tabler-receipt', label: '발급 완료' }, { icon: 'i-tabler-bell', label: '소비자에게 알림' }] },
@@ -31,3 +32,17 @@ export const R22: Record<string, R22Spec> = {
   '1-12-2': { app: '물류 시스템', menu: ['대시보드', '출고 관리', '거래명세서', '거래처', '문서함', '설정'], active: 1, title: '출고 관리', sub: '발행 이력 · (주)한빛물산', cols: ['출고번호', '거래처', '금액', '거래명세서'], rows: [['OUT-1210-01', '다온유통', '1,050,000', '승인 완료'], ['OUT-1210-02', '(주)한빛물산', '3,300,000', '열람'], ['OUT-1209-07', '새봄상사', '1,750,000', '승인 완료'], ['OUT-1209-03', 'Meridian Foods', '580,000'], ['OUT-1208-05', 'Bluepeak Labs', '920,000'], ['OUT-1208-02', 'Northgate Systems', '1,180,000']], hi: 1, steps: [{ icon: 'i-tabler-file-invoice', label: '거래명세서 발행' }, { icon: 'i-tabler-history', label: '발행 이력 · 승인 확인' }] },
   '1-12-3': { app: '정산 시스템', menu: ['대시보드', '청구서', '열람 현황', '입금', '거래처', '설정'], active: 2, title: '청구서 열람 현황', sub: '12월 발행 · 전체 5 · 미열람 1', cols: ['거래처', '청구 금액', '열람', '조치'], rows: [['다온유통', '880,000', '열람 12.10', '—'], ['Bluepeak Labs', '1,650,000', '미열람 3일째', '재전송'], ['새봄상사', '990,000', '열람 12.08', '—'], ['(주)한빛물산', '3,300,000', '열람 12.06'], ['Meridian Foods', '2,200,000', '열람 12.06'], ['가나상사', '450,000', '열람 12.05']], hi: 1, steps: [{ icon: 'i-tabler-eye-off', label: '미열람 1건 확인' }, { icon: 'i-tabler-send', label: '청구서 재전송' }] },
 }
+
+/** 형태는 화면설계서 레퍼런스(r21 장면의 앞 카드) 그대로, 스타일은 r22. 떠오른 줄은 레퍼런스가 줄을 강조할 때만. */
+const KEEP_ROW = new Set(['1-1-1', '1-3-2'])
+const FRONT12: Record<string, Partial<R22Spec>> = {
+  '1-2-1': { front: { icon: 'i-tabler-receipt', title: '주문 ORD-24132', pill: '현금 결제', lines: [{ t: 'kv', w: 36 }, { t: 'kv', w: 42 }, { t: 'kv', w: 30, hi: true }], button: '현금영수증 발행' }, fw: 46 },
+  '1-2-2': { front: { icon: 'i-tabler-receipt', title: '현금영수증 발급', lines: [{ t: 'radio', text: '소득공제용', on: true }, { t: 'input', text: '010-****-5678', hi: true }, { t: 'tl', hi: true, tag: '발급 완료' }, { t: 'tl', tag: '국세청 전송 대기' }], button: '발급하기' }, fw: 44 },
+}
+export const R22: Record<string, R22Spec> = Object.fromEntries(Object.entries(BASE).map(([k, b]) => {
+  const [a, pg, i] = k.split('-')
+  const page = `${a}-${pg}`
+  const r21 = PAGES[page]?.cards[Number(i) - 1]
+  const extra: Partial<R22Spec> = FRONT12[k] ?? (r21 ? { front: r21.front, fw: r21.fw, toast: r21.toast, calendar: r21.back.kind === 'calendar', title: r21.back.kind === 'calendar' ? r21.back.title : b.title } : {})
+  return [k, { ...b, ...extra, hi: KEEP_ROW.has(k) ? b.hi : -1 }]
+}))

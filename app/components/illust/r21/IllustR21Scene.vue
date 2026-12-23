@@ -2,16 +2,16 @@
 /** Light-2 확장 02 카드 공통 장면 — 뒤 ERP 목록 창 + 앞 카드(보이는 글자는 몇 개만, 나머지 막대). 디자인: r18(ref3 값). 그라데이션은 카드당 한 곳. */
 export interface SceneLine { t: 'check' | 'toggle' | 'kv' | 'sk' | 'input' | 'radio' | 'file' | 'bar' | 'row' | 'tiles' | 'steps' | 'tl' | 'donut' | 'coupon', text?: string, on?: boolean, tag?: string, w?: number, hi?: boolean, items?: string[] }
 export interface SceneSpec { back: { icon: string, title: string, hi?: number, kind?: 'rows' | 'calendar', tag?: string }, front: { icon?: string, title: string, pill?: string, lines: SceneLine[], button?: string, badge?: boolean, phone?: boolean }, fw?: number, toast?: string, link?: boolean }
-const props = withDefaults(defineProps<{ spec: SceneSpec, ratio?: number, units?: number, label?: string }>(), { ratio: 310 / 194, units: 23.7, label: '' })
+const props = withDefaults(defineProps<{ spec: SceneSpec, ratio?: number, units?: number, label?: string, frontOnly?: boolean }>(), { ratio: 310 / 194, units: 23.7, label: '', frontOnly: false })
 const rows = [[52, 20], [40, 24], [58, 18], [44, 22], [36, 26], [50, 20]]
 </script>
 
 <template>
   <div class="relative size-full overflow-hidden">
     <IllustStage :ratio="ratio" :units="units" :label="label || spec.front.title">
-      <div class="r3-dots absolute inset-0" />
+      <div v-if="!frontOnly" class="r3-dots absolute inset-0" />
       <!-- 뒤: ERP 목록 창 -->
-      <div class="r3-chip absolute top-[7%] left-[4%] w-[56%] rounded-[1em] bg-white px-[1em] pt-[0.9em] pb-[0.8em]">
+      <div v-if="!frontOnly" class="r3-chip absolute top-[7%] left-[4%] w-[56%] rounded-[1em] bg-white px-[1em] pt-[0.9em] pb-[0.8em]">
         <div class="flex items-center gap-[0.5em]"><UIcon :name="spec.back.icon" class="size-[1.15em] text-[#5b6578]" /><span class="text-[0.875em] font-semibold whitespace-nowrap text-[#3a4252]">{{ spec.back.title }}</span><i class="sk ml-auto h-[0.9em] w-[2.2em] bg-[#f1f3f7]" /></div>
         <div v-if="spec.back.kind === 'calendar'" class="mt-[0.6em] grid grid-cols-5 gap-[0.35em]">
           <div v-for="d in 15" :key="d" class="relative h-[1.7em] rounded-[0.4em]" :class="d === 8 ? 'bg-white ring-[0.14em] ring-primary' : 'bg-[#f4f6f9]'">
@@ -30,10 +30,11 @@ const rows = [[52, 20], [40, 24], [58, 18], [44, 22], [36, 26], [50, 20]]
         </div>
       </div>
       <!-- 앞 카드 -->
-      <div class="r3-chip absolute top-1/2 right-[4%] -translate-y-1/2 bg-white" :class="spec.front.phone ? 'rounded-[1.5em] px-[0.75em] pt-[1.3em] pb-[1em] ring-[0.3em] ring-[#2b3445]' : 'rounded-[1em] px-[0.95em] pt-[0.85em] pb-[0.9em]'" :style="{ width: (spec.fw ?? 50) + '%' }">
+      <div class="absolute top-1/2 right-[4%] -translate-y-1/2 bg-white" :class="[frontOnly ? 'r22f border border-[#e6eaf1]' : 'r3-chip', spec.front.phone ? 'rounded-[1.5em] px-[0.75em] pt-[1.3em] pb-[1em] ring-[0.3em] ring-[#2b3445]' : (frontOnly ? 'rounded-[1.1em] px-[0.95em] pt-[0.85em] pb-[0.9em]' : 'rounded-[1em] px-[0.95em] pt-[0.85em] pb-[0.9em]')]" :style="{ width: (spec.fw ?? 50) + '%' }">
         <i v-if="spec.front.phone" class="absolute top-[0.45em] left-1/2 h-[0.35em] w-[2.4em] -translate-x-1/2 rounded-full bg-[#2b3445]" />
         <div class="flex items-center gap-[0.45em]">
-          <UIcon v-if="spec.front.icon" :name="spec.front.icon" class="size-[1.1em] shrink-0 text-[#5b6578]" />
+          <span v-if="spec.front.icon && frontOnly" class="r22f-ic grid size-[1.7em] shrink-0 place-items-center rounded-[0.5em] text-white"><UIcon :name="spec.front.icon" class="size-[0.95em]" /></span>
+          <UIcon v-else-if="spec.front.icon" :name="spec.front.icon" class="size-[1.1em] shrink-0 text-[#5b6578]" />
           <span class="text-[0.8125em] font-semibold whitespace-nowrap text-[#3a4252]">{{ spec.front.title }}</span>
           <span v-if="spec.front.pill" class="ml-auto shrink-0 rounded-full bg-[#e8efff] px-[0.55em] py-[0.1em] text-[0.625em] font-semibold whitespace-nowrap text-primary">{{ spec.front.pill }}</span>
         </div>
@@ -63,5 +64,9 @@ const rows = [[52, 20], [40, 24], [58, 18], [44, 22], [36, 26], [50, 20]]
   </div>
 </template>
 
+<style>
+.r22f { box-shadow: 0 1.1em 2.2em -0.8em rgba(30, 41, 59, 0.22), 0 0.15em 0.5em -0.15em rgba(30, 41, 59, 0.08); }
+.r22f-ic { background: linear-gradient(145deg, #5b8bff 0%, #2962ff 55%, #1e4fd8 100%); box-shadow: 0 0.4em 0.8em -0.3em rgba(41, 98, 255, 0.6), inset 0 1px 0 rgba(255, 255, 255, 0.35); }
+</style>
 <style src="../r15/r15.css"></style>
 <style src="../r18/r18.css"></style>
