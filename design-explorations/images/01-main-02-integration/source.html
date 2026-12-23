@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<title>메인 02 · 연동 편의성 카드 이미지</title>
+<!-- 자리: 화면설계서 v67 p-main / 02 / 가운데 카드. 장면은 '프롬프트 → 코드가 써지는 모습'까지만(호출 결과·AI 도구 이름 없음) -->
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/variable/pretendardvariable.min.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/jetbrains-mono@5/latin-500.css">
+<style>
+*{box-sizing:border-box;margin:0}body{padding:24px;display:flex;gap:24px;align-items:flex-start;background:#fff;font-family:"Pretendard Variable",Pretendard,sans-serif;-webkit-font-smoothing:antialiased}
+.art{position:relative;flex:none;overflow:hidden;background:radial-gradient(90% 80% at 0% 0%,#fff 0%,rgba(255,255,255,0) 60%),linear-gradient(150deg,#f2f6ff 0%,#e5ecff 52%,#c6d5ff 100%)}
+.wide{width:384px;height:320px}.flat{width:440px;height:220px}
+.win{position:absolute;background:linear-gradient(145deg,#fff 42%,#dbe5ff 100%);border-radius:14px 0 0 0;box-shadow:0 0 0 1px rgba(41,98,255,.12),0 24px 48px -16px rgba(18,43,112,.28)}
+.wide .win{left:56px;top:92px;right:0;bottom:0}.flat .win{left:76px;top:66px;right:0;bottom:0}
+.hd{display:flex;align-items:center;gap:6px;height:44px;padding:0 24px 0 18px;border-bottom:1px solid rgba(41,98,255,.1)}.flat .hd{height:42px;padding-top:4px}
+.hd i{width:8px;height:8px;border-radius:50%;background:#dfe3e8}
+.hd b{margin-left:auto;display:flex;align-items:center;gap:5px;height:24px;padding:0 9px 0 7px;border-radius:7px;background:#f2f6ff;color:#2354db;font-size:12px;font-weight:600}
+.hd svg{width:14px;height:14px}
+pre{padding:14px 0 0 18px;font:500 12px/22px "JetBrains Mono",monospace;color:#374150;letter-spacing:-.01em}.flat pre{padding-top:9px;line-height:21px}
+.k{color:#2962ff}.s{color:#0a8a6a}.p{color:#98a2b0}.g{color:#b4bfd0}
+.c{display:inline-block;width:2px;height:15px;margin:0 1px;background:#2962ff;vertical-align:-3px;border-radius:1px}
+.sk{display:block;height:8px;margin:7px 0 14px 14px;border-radius:4px;background:linear-gradient(90deg,#d3dfff,rgba(211,223,255,.35))}
+.ask{position:absolute;display:flex;align-items:center;gap:11px;height:60px;padding:0 13px 0 12px;border-radius:16px;background:#fff;box-shadow:0 0 0 1.5px #2962ff,0 0 0 6px rgba(41,98,255,.1),0 16px 32px -10px rgba(29,69,178,.35)}
+.wide .ask{left:24px;top:46px;width:332px}.flat .ask{left:24px;top:22px;width:332px}
+.ask p{flex:1;font-size:14.5px;font-weight:650;letter-spacing:-.02em;color:#0b1b47;white-space:nowrap}
+.ai,.go{display:grid;place-items:center;flex:none;color:#fff}.ai{width:36px;height:36px;border-radius:11px;background:linear-gradient(140deg,#00aeff,#2962ff 62%)}.go{width:30px;height:30px;border-radius:50%;background:#2962ff}
+.ai svg{width:21px;height:21px}.go svg{width:17px;height:17px}
+svg{fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.wide .win{top:78px}.wide .hd{height:62px;padding-top:28px;align-items:center;height:72px}.flat .win{top:54px}.flat .hd{height:66px;padding-top:28px}
+</style>
+</head>
+<body>
+<div class="art wide" id="wide">
+<div class="win"><div class="hd"><i></i><i></i><i></i><b><svg viewBox="0 0 24 24"><path stroke="none" d="M0 0h24v24H0z" fill="none" /> <path d="M14 3v4a1 1 0 0 0 1 1h4" /> <path d="M17 21h-10a2 2 0 0 1 -2 -2v-14a2 2 0 0 1 2 -2h7l5 5v11a2 2 0 0 1 -2 2" /> <path d="M9 9l1 0" /> <path d="M9 13l6 0" /> <path d="M9 17l6 0" /></svg>llms.txt</b></div>
+<pre><span class="k">const</span> res = <span class="k">await</span> fetch(
+  <span class="s">`${BASE}/taxinvoices/normal/issue`</span>,
+  { method: <span class="s">'POST'</span>,
+    body: JSON.stringify(inv<span class="c"></span><span class="g">oice)</span>
+<span class="sk" style="width:148px"></span><span class="sk" style="width:92px"></span><span class="sk" style="width:120px"></span></pre></div>
+<div class="ask"><span class="ai"><svg viewBox="0 0 24 24"><path stroke="none" d="M0 0h24v24H0z" fill="none" /> <path d="M16 18a2 2 0 0 1 2 2a2 2 0 0 1 2 -2a2 2 0 0 1 -2 -2a2 2 0 0 1 -2 2m0 -12a2 2 0 0 1 2 2a2 2 0 0 1 2 -2a2 2 0 0 1 -2 -2a2 2 0 0 1 -2 2m-7 12a6 6 0 0 1 6 -6a6 6 0 0 1 -6 -6a6 6 0 0 1 -6 6a6 6 0 0 1 6 6" /></svg></span><p>전자세금계산서 발행 코드를 작성해줘</p><span class="go"><svg viewBox="0 0 24 24"><path stroke="none" d="M0 0h24v24H0z" fill="none" /> <path d="M12 5l0 14" /> <path d="M18 11l-6 -6" /> <path d="M6 11l6 -6" /></svg></span></div>
+</div>
+<div class="art flat" id="flat">
+<div class="win"><div class="hd"><i></i><i></i><i></i><b><svg viewBox="0 0 24 24"><path stroke="none" d="M0 0h24v24H0z" fill="none" /> <path d="M14 3v4a1 1 0 0 0 1 1h4" /> <path d="M17 21h-10a2 2 0 0 1 -2 -2v-14a2 2 0 0 1 2 -2h7l5 5v11a2 2 0 0 1 -2 2" /> <path d="M9 9l1 0" /> <path d="M9 13l6 0" /> <path d="M9 17l6 0" /></svg>llms.txt</b></div>
+<pre><span class="k">const</span> res = <span class="k">await</span> fetch(
+  <span class="s">`${BASE}/taxinvoices/normal/issue`</span>,
+  { method: <span class="s">'POST'</span>,
+    body: JSON.stringify(inv<span class="c"></span><span class="g">oice)</span>
+<span class="sk" style="width:148px"></span><span class="sk" style="width:92px"></span><span class="sk" style="width:120px"></span></pre></div>
+<div class="ask"><span class="ai"><svg viewBox="0 0 24 24"><path stroke="none" d="M0 0h24v24H0z" fill="none" /> <path d="M16 18a2 2 0 0 1 2 2a2 2 0 0 1 2 -2a2 2 0 0 1 -2 -2a2 2 0 0 1 -2 2m0 -12a2 2 0 0 1 2 2a2 2 0 0 1 2 -2a2 2 0 0 1 -2 -2a2 2 0 0 1 -2 2m-7 12a6 6 0 0 1 6 -6a6 6 0 0 1 -6 -6a6 6 0 0 1 -6 6a6 6 0 0 1 6 6" /></svg></span><p>전자세금계산서 발행 코드를 작성해줘</p><span class="go"><svg viewBox="0 0 24 24"><path stroke="none" d="M0 0h24v24H0z" fill="none" /> <path d="M12 5l0 14" /> <path d="M18 11l-6 -6" /> <path d="M6 11l6 -6" /></svg></span></div>
+</div>
+</body></html>
