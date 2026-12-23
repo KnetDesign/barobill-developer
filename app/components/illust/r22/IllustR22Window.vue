@@ -1,6 +1,6 @@
 <script setup lang="ts">
 /** r22 · 02 카드 통일 스타일(사용자 시안 2026-12-23): 업무 시스템 창(사이드 메뉴 + 표) · 한 줄이 떠오름 · 처리 단계 카드(아이콘 2개 + 완료 체크). 1em ≈ 카드 폭/40. */
-import type { SceneSpec } from '../r21/IllustR21Scene.vue'
+import type { R22FrontSpec } from './IllustR22Front.vue'
 export interface R22Spec {
   app: string
   menu: string[]
@@ -11,8 +11,7 @@ export interface R22Spec {
   rows: [string, string, string, string?][]
   hi: number
   steps: [{ icon: string, label: string }, { icon: string, label: string }]
-  front?: SceneSpec['front']
-  fw?: number
+  front?: R22FrontSpec
   toast?: string
   calendar?: boolean
 }
@@ -64,11 +63,10 @@ withDefaults(defineProps<{ spec: R22Spec, ratio?: number, units?: number, label?
         </div>
       </div>
       <!-- 설계 레퍼런스의 앞 카드(형태는 화면설계서 그대로) -->
-      <div v-if="spec.front" class="absolute inset-0">
-        <IllustR21Scene :spec="{ back: { icon: '', title: '' }, front: spec.front, fw: spec.fw, toast: spec.toast }" front-only :ratio="ratio" :units="w / 11.6" :label="spec.front.title" />
-      </div>
+      <IllustR22Front v-if="spec.front" :f="spec.front" />
+      <div v-if="spec.toast" class="absolute top-[5%] right-[3.5%] flex items-center gap-[0.6em] rounded-[0.9em] bg-[#1d2433] px-[0.9em] py-[0.6em] shadow-[0_0.8em_1.6em_-0.6em_rgba(16,24,40,0.5)]"><span class="r22-ic grid size-[1.6em] place-items-center rounded-[0.45em] text-white"><UIcon name="i-tabler-api" class="size-[0.9em]" /></span><span class="text-[0.66em] font-semibold whitespace-nowrap text-white">{{ spec.toast }}</span><span class="grid size-[1.2em] place-items-center rounded-full bg-primary text-white"><UIcon name="i-tabler-check" class="size-[0.75em] [&_path]:stroke-[3]" /></span></div>
       <!-- 처리 단계 카드 -->
-      <div v-else class="r22-lift absolute right-[3%] bottom-[4%] w-[42%] rounded-[1.4em] border border-[#e6eaf1] bg-white px-[1.1em] py-[1em]">
+      <div v-if="!spec.front" class="r22-lift absolute right-[3%] bottom-[4%] w-[42%] rounded-[1.4em] border border-[#e6eaf1] bg-white px-[1.1em] py-[1em]">
         <div class="relative space-y-[0.85em]">
           <i class="absolute top-[2.2em] left-[1.1em] h-[1.2em] w-px bg-[#d9dfe8]" />
           <div class="flex items-center gap-[0.8em]"><span class="r22-ic grid size-[2.2em] shrink-0 place-items-center rounded-[0.65em] text-white"><UIcon :name="spec.steps[0].icon" class="size-[1.1em]" /></span><span class="text-[0.8em] font-semibold whitespace-nowrap text-[#1f2633]">{{ spec.steps[0].label }}</span></div>
