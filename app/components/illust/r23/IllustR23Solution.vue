@@ -4,8 +4,8 @@ const props = defineProps<{ kind: 'issue-hero' | 'settle-hero' | 'console' | 'co
 const W = { 'hub-wide-v2': 1120, 'console-resell-wide': 576, 'onprem-diagram-s': 488, 'onprem-diagram': 592, 'onprem-diagram-m': 343, 'onprem-hero': 592, 'hub-wide': 1120, 'issue-wide': 1120, 'settle-wide': 1120, 'saas-wide': 1120, 'resell-wide': 1120, 'si-wide': 1120, 'issue-hero': 576, 'settle-hero': 576, 'console': 576, 'console-multi': 576, 'saas-hero': 576, 'resell-hero': 520, 'si-hero': 576 }
 const H = { 'hub-wide-v2': 467, 'console-resell-wide': 412, 'onprem-diagram-s': 380, 'onprem-diagram': 380, 'onprem-diagram-m': 580, 'onprem-hero': 370, 'hub-wide': 467, 'issue-wide': 467, 'settle-wide': 467, 'saas-wide': 467, 'resell-wide': 467, 'si-wide': 467, 'issue-hero': 432, 'settle-hero': 432, 'console': 640, 'console-multi': 640, 'saas-hero': 432, 'resell-hero': 432, 'si-hero': 432 }
 const calls = computed(() => props.product === 'issue'
-  ? [['POST', '/api/v1/taxinvoices/normal/issue'], ['POST', '/api/v1/cashbills/issue'], ['GET', '/api/v1/taxinvoice-issue-facts']]
-  : [['GET', '/api/v1/bank-accounts/{accountNum}/histories'], ['GET', '/api/v1/bank-accounts'], ['GET', '/api/v1/account-holders']])
+  ? [['POST', '/api/v1/taxinvoices/normal/issue'], ['POST', '/api/v1/cashbills/issue']]
+  : [['GET', '/api/v1/bank-accounts/{accountNum}/histories'], ['GET', '/api/v1/bank-accounts']])
 const callNote = computed(() => props.product === 'issue' ? '// → 주문·결제 정보로 세금계산서·현금영수증 발급' : '// → 계좌 입금 내역을 우리 회사 시스템에 저장')
 const multi = [['A COMPANY', 'GET', '/api/v1/bank-accounts/{accountNum}/histories'], ['B COMPANY', 'GET', '/api/v1/cards/{collectTarget}/{cardNum}/histories'], ['C COMPANY', 'GET', '/api/v1/hometax-taxinvoice/purchases']]
 const grid = Array.from({ length: 30 }, (_, i) => i)
