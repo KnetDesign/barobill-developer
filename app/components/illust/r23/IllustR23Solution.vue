@@ -1,13 +1,15 @@
 <script setup lang="ts">
 /** r23 활용형(2-2~2-6) 이미지 — r22 시안 스타일(흰 카드 · 그라데이션 아이콘 타일 · 연한 파란 배지 · 부드러운 그림자). 구성은 화면설계서 레퍼런스. 배경 투명. */
-const props = defineProps<{ kind: 'issue-hero' | 'settle-hero' | 'console' | 'console-multi' | 'saas-hero' | 'resell-hero' | 'si-hero' | 'issue-wide' | 'settle-wide' | 'saas-wide' | 'resell-wide' | 'si-wide' | 'hub-wide' | 'onprem-hero' | 'onprem-diagram' | 'onprem-diagram-m' | 'onprem-diagram-s' | 'console-resell-wide' | 'hub-wide-v2', product?: 'issue' | 'settle' | 'resell' }>()
-const W = { 'hub-wide-v2': 1120, 'console-resell-wide': 576, 'onprem-diagram-s': 488, 'onprem-diagram': 592, 'onprem-diagram-m': 343, 'onprem-hero': 592, 'hub-wide': 1120, 'issue-wide': 1120, 'settle-wide': 1120, 'saas-wide': 1120, 'resell-wide': 1120, 'si-wide': 1120, 'issue-hero': 576, 'settle-hero': 576, 'console': 576, 'console-multi': 576, 'saas-hero': 576, 'resell-hero': 520, 'si-hero': 576 }
-const H = { 'hub-wide-v2': 467, 'console-resell-wide': 412, 'onprem-diagram-s': 380, 'onprem-diagram': 380, 'onprem-diagram-m': 580, 'onprem-hero': 370, 'hub-wide': 467, 'issue-wide': 467, 'settle-wide': 467, 'saas-wide': 467, 'resell-wide': 467, 'si-wide': 467, 'issue-hero': 432, 'settle-hero': 432, 'console': 640, 'console-multi': 640, 'saas-hero': 432, 'resell-hero': 432, 'si-hero': 432 }
+const props = defineProps<{ kind: 'issue-hero' | 'settle-hero' | 'console' | 'console-multi' | 'saas-hero' | 'resell-hero' | 'si-hero' | 'issue-wide' | 'settle-wide' | 'saas-wide' | 'resell-wide' | 'si-wide' | 'hub-wide' | 'onprem-hero' | 'onprem-diagram' | 'onprem-diagram-m' | 'onprem-diagram-s' | 'console-resell-wide' | 'hub-wide-v2' | 'hub-wide-v3', product?: 'issue' | 'settle' | 'resell' }>()
+const W = { 'hub-wide-v3': 1120, 'hub-wide-v2': 1120, 'console-resell-wide': 576, 'onprem-diagram-s': 488, 'onprem-diagram': 592, 'onprem-diagram-m': 343, 'onprem-hero': 592, 'hub-wide': 1120, 'issue-wide': 1120, 'settle-wide': 1120, 'saas-wide': 1120, 'resell-wide': 1120, 'si-wide': 1120, 'issue-hero': 576, 'settle-hero': 576, 'console': 576, 'console-multi': 576, 'saas-hero': 576, 'resell-hero': 520, 'si-hero': 576 }
+const H = { 'hub-wide-v3': 467, 'hub-wide-v2': 467, 'console-resell-wide': 412, 'onprem-diagram-s': 380, 'onprem-diagram': 380, 'onprem-diagram-m': 580, 'onprem-hero': 370, 'hub-wide': 467, 'issue-wide': 467, 'settle-wide': 467, 'saas-wide': 467, 'resell-wide': 467, 'si-wide': 467, 'issue-hero': 432, 'settle-hero': 432, 'console': 640, 'console-multi': 640, 'saas-hero': 432, 'resell-hero': 432, 'si-hero': 432 }
 const calls = computed(() => props.product === 'issue'
   ? [['POST', '/api/v1/taxinvoices/normal/issue'], ['POST', '/api/v1/cashbills/issue']]
   : [['GET', '/api/v1/bank-accounts/{accountNum}/histories'], ['GET', '/api/v1/bank-accounts']])
 const callNote = computed(() => props.product === 'issue' ? '// → 주문·결제 정보로 세금계산서·현금영수증 발급' : '// → 계좌 입금 내역을 우리 회사 시스템에 저장')
 const multi = [['A COMPANY', 'GET', '/api/v1/bank-accounts/{accountNum}/histories'], ['B COMPANY', 'GET', '/api/v1/cards/{collectTarget}/{cardNum}/histories'], ['C COMPANY', 'GET', '/api/v1/hometax-taxinvoice/purchases']]
+const hubRows = [['홈택스', 'i-tabler-file-invoice', '매입 세금계산서', '(주)한빛물산', '1,100,000'], ['계좌', 'i-tabler-building-bank', '입금', '(주)다온유통', '+880,000'], ['카드', 'i-tabler-credit-card', '승인', '업무용 카드 ••7310', '48,000'], ['홈택스', 'i-tabler-file-invoice', '매출 세금계산서', '새봄상사', '2,200,000'], ['계좌', 'i-tabler-building-bank', '출금', '임대료', '-1,500,000']]
+const hubSrc = [{ t: '홈택스', s: '매입·매출 세금계산서', ic: 'i-tabler-file-invoice', pos: 'top-[22px] left-1/2 -translate-x-1/2', d: 0 }, { t: '계좌', s: '입출금 내역', ic: 'i-tabler-building-bank', pos: 'top-[214px] left-[168px]', d: 1 }, { t: '카드', s: '승인 내역', ic: 'i-tabler-credit-card', pos: 'top-[286px] right-[168px]', d: 2 }]
 const grid = Array.from({ length: 30 }, (_, i) => i)
 const bankPos = [[3, 1], [5, 1], [2, 2], [5, 3], [2, 4]]
 const wideGrid = Array.from({ length: 12 * 5 }, (_, i) => ({ k: i, x: (i % 12) + 1, y: Math.floor(i / 12) + 1, o: Math.max(0.15, 1 - Math.abs((i % 12) - 5.5) / 6.5) }))
@@ -236,6 +238,27 @@ const cells = Array.from({ length: 30 }, (_, i) => ({ k: i, x: (i % 6) + 1, y: M
       <div class="flex items-center gap-[8px] rounded-[14px] border border-dashed border-[#c9d0dc] bg-white px-[12px] py-[8px]" :class="'absolute bottom-[14px] left-1/2 -translate-x-1/2 w-[190px]'"><span class="r23-ic grid size-[24px] place-items-center rounded-[7px] text-white"><UIcon name="i-tabler-code" class="size-[13px]" /></span><div class="leading-[1.25]"><b class="block text-[12px]">바로빌</b><span class="text-[10.5px] whitespace-nowrap text-[#6b7487]">모듈 공급 · 유지보수 지원</span></div></div>
     </template>
     <!-- 2-1 넓은 Hero: 바로빌 가운데 · 위 홈택스 · 왼쪽 계좌 묶음 · 오른쪽 카드 묶음 (REF-128) -->
+    <!-- 2-1 Hero 모션 시안 v3 (레퍼런스: 한 화면에 시선을 모으고 주변 말풍선이 차례로 떠오르는 구성) — 가운데 회계 시스템 하나가 주인공, 홈택스(위)·계좌(왼쪽)·카드(오른쪽)는 가벼운 말풍선 -->
+    <template v-else-if="kind === 'hub-wide-v3'">
+      <i class="absolute top-1/2 left-1/2 h-[420px] w-[760px] -translate-1/2 rounded-full bg-[radial-gradient(closest-side,rgba(41,98,255,0.16),rgba(91,139,255,0.07)_55%,transparent)]" />
+      <i class="absolute top-[58%] left-[34%] h-[260px] w-[360px] -translate-1/2 rounded-full bg-[radial-gradient(closest-side,rgba(120,170,255,0.14),transparent)]" />
+      <div class="absolute top-[86px] left-1/2 w-[420px] -translate-x-1/2 overflow-hidden rounded-[24px] border border-white bg-white shadow-[0_30px_60px_-28px_rgba(30,60,140,0.38),0_4px_12px_-4px_rgba(30,41,59,0.08)]">
+        <div class="flex items-center gap-[6px] border-b border-[#eef1f5] px-[18px] py-[12px]"><i v-for="n in 3" :key="n" class="size-[9px] rounded-full bg-[#e3e7ee]" /><span class="ml-[8px] text-[12px] text-[#8a93a5]">우리 회사 회계 시스템</span></div>
+        <div class="flex items-center px-[20px] pt-[14px] pb-[8px]"><b class="text-[17px]">오늘 수집된 내역</b><span class="ml-auto flex items-center gap-[6px] rounded-full bg-[#eaf0ff] px-[10px] py-[3px] text-[12px] font-semibold text-primary"><i class="r23-pulse size-[7px] rounded-full bg-primary" />자동 수집 중</span></div>
+        <div class="px-[20px] pb-[8px]">
+          <div v-for="(r, i) in hubRows" :key="i" class="r23-row flex items-center gap-[10px] border-t border-[#f1f3f7] py-[8px] text-[13px]" :style="{ '--d': (0.6 + i * 0.55) + 's' }">
+            <span class="flex w-[64px] shrink-0 items-center gap-[4px] rounded-[7px] bg-[#f1f5ff] px-[7px] py-[2px] text-[11px] font-semibold text-primary"><UIcon :name="r[1]" class="size-[13px]" />{{ r[0] }}</span>
+            <span class="w-[96px] shrink-0 font-semibold text-[#2b3445]">{{ r[2] }}</span><span class="truncate text-[#8a93a5]">{{ r[3] }}</span>
+            <b class="ml-auto tabular-nums" :class="r[4].startsWith('+') ? 'text-primary' : 'text-[#1f2633]'">{{ r[4] }}</b>
+          </div>
+        </div>
+        <div class="flex items-center gap-[8px] border-t border-[#eef1f5] bg-[#fafbfd] px-[20px] py-[10px] font-mono text-[11px] text-[#6b7487]"><i class="size-[6px] rounded-full bg-primary" />BAROBILL API<span class="ml-auto rounded-[5px] bg-[#eaf0ff] px-[6px] text-primary">200 OK</span></div>
+      </div>
+      <div v-for="b in hubSrc" :key="b.t" class="r23-pop absolute flex items-center gap-[10px] rounded-[18px] border border-white/90 bg-white/85 py-[10px] pr-[16px] pl-[10px] shadow-[0_18px_36px_-18px_rgba(30,60,140,0.35)] backdrop-blur-md" :class="b.pos" :style="{ '--d': (0.2 + b.d * 0.55) + 's' }">
+        <span class="r23-ic grid size-[34px] place-items-center rounded-[10px] text-white"><UIcon :name="b.ic" class="size-[18px]" /></span>
+        <div><span class="block text-[11px] font-semibold text-primary">{{ b.t }}</span><b class="block text-[13.5px] leading-[1.3] whitespace-nowrap">{{ b.s }}</b></div>
+      </div>
+    </template>
     <!-- 2-1 Hero 고도화 시안(1-1 히어로와 같은 깊이감): 가운데 API 코드 창 + 홈택스(위)·계좌(왼쪽)·카드(오른쪽) 결과 카드 겹침 -->
     <template v-else-if="kind === 'hub-wide-v2'">
       <div class="absolute top-[92px] left-[350px] w-[420px] overflow-hidden rounded-[22px] bg-[#111a2e] shadow-[0_24px_48px_-20px_rgba(16,24,40,0.55)]">
@@ -361,4 +384,12 @@ const cells = Array.from({ length: 30 }, (_, i) => ({ k: i, x: (i % 6) + 1, y: M
 <style scoped>
 .r23-lift { box-shadow: 0 16px 32px -14px rgba(30, 41, 59, 0.22), 0 2px 6px -2px rgba(30, 41, 59, 0.08); }
 .r23-ic { background: linear-gradient(145deg, #5b8bff 0%, #2962ff 55%, #1e4fd8 100%); box-shadow: 0 6px 12px -5px rgba(41, 98, 255, 0.6), inset 0 1px 0 rgba(255, 255, 255, 0.35); }
+.r23-pop, .r23-row { animation: r23-in 7s cubic-bezier(.2, .7, .2, 1) infinite both; animation-delay: var(--d); }
+.r23-pop { --y: 10px; }
+.r23-row { --y: 6px; }
+@keyframes r23-in { 0% { opacity: 0; transform: translateY(var(--y)) } 8%, 86% { opacity: 1; transform: none } 96%, 100% { opacity: 0; transform: none } }
+.r23-pulse { animation: r23-pulse 1.6s ease-in-out infinite; }
+@keyframes r23-pulse { 50% { opacity: .35 } }
+@media (prefers-reduced-motion: reduce) { .r23-pop, .r23-row, .r23-pulse { animation: none; } }
+.r23-still .r23-pop, .r23-still .r23-row, .r23-still .r23-pulse { animation: none; }
 </style>
