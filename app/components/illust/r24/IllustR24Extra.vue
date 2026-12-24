@@ -67,7 +67,7 @@ const isGhost = computed(() => props.kind.startsWith('ghost'))
     <template v-else-if="isGhost">
       <svg class="absolute right-[18px] bottom-[-10px] text-[#2962ff] opacity-[0.22]" width="92" height="104" viewBox="0 0 92 104" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
         <template v-if="kind === 'ghost-doc'"><path d="M10 104V12a8 8 0 0 1 8-8h40l24 24v76" /><path d="M58 4v20a4 4 0 0 0 4 4h20" /><path d="M26 46h40M26 62h40M26 78h24" /></template>
-        <template v-else-if="kind === 'ghost-bank'"><path d="M6 40 46 14l40 26" /><path d="M10 40h72" /><path d="M20 48v40M36 48v40M56 48v40M72 48v40" /><path d="M8 96h76" /></template>
+        <template v-else-if="kind === 'ghost-bank'"><path d="M6 40 46 14l40 26" /><path d="M10 40h72" /><path d="M20 48v56M36 48v56M56 48v56M72 48v56" /></template>
         <template v-else-if="kind === 'ghost-chart'"><path d="M14 104V62a4 4 0 0 1 4-4h8a4 4 0 0 1 4 4v42" /><path d="M40 104V38a4 4 0 0 1 4-4h8a4 4 0 0 1 4 4v66" /><path d="M66 104V16a4 4 0 0 1 4-4h8a4 4 0 0 1 4 4v88" /></template>
         <template v-else><path d="M16 104V14a6 6 0 0 1 6-6h48a6 6 0 0 1 6 6v90" /><path d="M32 28h8M52 28h8M32 46h8M52 46h8M32 64h8M52 64h8" /><path d="M40 104V84h12v20" /></template>
       </svg>
