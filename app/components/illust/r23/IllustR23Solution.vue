@@ -134,7 +134,7 @@ const cells = Array.from({ length: 30 }, (_, i) => ({ k: i, x: (i % 6) + 1, y: M
       <span class="absolute top-[199px] left-[346px] rounded-full bg-[#eaf0ff] px-[6px] py-[2px] text-[9.5px] font-semibold whitespace-nowrap text-primary">회원사 연결</span>
       <div v-for="(m, i) in [['A', 'ERP·회계', 'i-tabler-file-analytics', ['세금계산서', '계좌 조회']], ['B', '커머스·정산', 'i-tabler-shopping-cart', ['현금영수증', '알림톡']], ['C', '맞춤형 업무', 'i-tabler-adjustments', ['홈택스 조회', '팩스']]]" :key="m[0] as string" class="absolute right-[6px] w-[164px] rounded-[16px] border border-[#e6eaf1] bg-white p-[11px] r23-lift" :style="{ top: 64 + i * 98 + 'px' }">
         <div class="flex items-center gap-[8px]"><span class="grid size-[28px] place-items-center rounded-[8px] bg-[#eaf0ff] text-primary"><UIcon :name="m[2] as string" class="size-[15px]" /></span><div><b class="block text-[12px]">회원사 {{ m[0] }}</b><span class="text-[10px] text-[#6b7487]">{{ m[1] }}</span></div></div>
-        <div class="mt-[8px] flex gap-[5px]"><span v-for="t in (m[3] as string[])" :key="t" class="rounded-[5px] bg-[#f1f3f7] px-[6px] py-[1px] text-[10px] font-medium text-[#4a5365]">{{ t }}</span></div>
+        <div class="mt-[8px] flex gap-[5px]"><span v-for="t in (m[3] as readonly string[])" :key="t" class="rounded-[5px] bg-[#f1f3f7] px-[6px] py-[1px] text-[10px] font-medium text-[#4a5365]">{{ t }}</span></div>
       </div>
       <span class="absolute bottom-[22px] left-1/2 -translate-x-1/2 text-[12px] font-semibold whitespace-nowrap text-[#6b7487]">검증된 API를 활용한 효율적인 프로젝트 구축</span>
     </template>
