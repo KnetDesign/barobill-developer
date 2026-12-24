@@ -1,0 +1,147 @@
+<script setup lang="ts">
+/** r23 활용형(2-2~2-6) 이미지 — r22 시안 스타일(흰 카드 · 그라데이션 아이콘 타일 · 연한 파란 배지 · 부드러운 그림자). 구성은 화면설계서 레퍼런스. 배경 투명. */
+const props = defineProps<{ kind: 'issue-hero' | 'settle-hero' | 'console' | 'console-multi' | 'saas-hero' | 'resell-hero' | 'si-hero', product?: 'issue' | 'settle' }>()
+const W = { 'issue-hero': 576, 'settle-hero': 576, 'console': 576, 'console-multi': 576, 'saas-hero': 576, 'resell-hero': 520, 'si-hero': 576 }
+const H = { 'issue-hero': 432, 'settle-hero': 432, 'console': 640, 'console-multi': 640, 'saas-hero': 432, 'resell-hero': 432, 'si-hero': 432 }
+const calls = computed(() => props.product === 'issue'
+  ? [['POST', '/api/v1/taxinvoices/normal/issue'], ['POST', '/api/v1/cashbills/issue'], ['GET', '/api/v1/taxinvoice-issue-facts']]
+  : [['GET', '/api/v1/bank-accounts/{accountNum}/histories'], ['GET', '/api/v1/bank-accounts'], ['GET', '/api/v1/account-holders']])
+const callNote = computed(() => props.product === 'issue' ? '// → 주문·결제 정보로 세금계산서·현금영수증 발급' : '// → 계좌 입금 내역을 우리 회사 시스템에 저장')
+const multi = [['A COMPANY', 'GET', '/api/v1/bank-accounts/{accountNum}/histories'], ['B COMPANY', 'GET', '/api/v1/cards/{collectTarget}/{cardNum}/histories'], ['C COMPANY', 'GET', '/api/v1/hometax-taxinvoice/purchases']]
+const grid = Array.from({ length: 30 }, (_, i) => i)
+const bankPos = [[3, 1], [5, 1], [2, 2], [5, 3], [2, 4]]
+const cells = Array.from({ length: 30 }, (_, i) => ({ k: i, x: (i % 6) + 1, y: Math.floor(i / 6) + 1, o: 1 - Math.abs((i % 6) - 2.5) / 3.6 })).filter(c => !(c.x >= 3 && c.x <= 4 && c.y >= 2 && c.y <= 3) && !bankPos.some(b => b[0] === c.x && b[1] === c.y))
+</script>
+
+<template>
+  <div class="r23 relative overflow-hidden font-sans text-[#1f2633]" :style="{ width: W[kind] + 'px', height: H[kind] + 'px' }">
+    <!-- ===== 2-2 Hero: 바로빌 가운데 → 세금계산서 · 현금영수증 ===== -->
+    <template v-if="kind === 'issue-hero'">
+      <div class="absolute inset-0 grid grid-cols-6 content-center gap-[14px] px-[10px] opacity-70"><i v-for="g in grid" :key="g" class="aspect-square rounded-[16px] bg-[#f3f5f9]" :style="{ opacity: 1 - Math.abs((g % 6) - 2.5) / 4 }" /></div>
+      <div class="absolute top-1/2 left-1/2 grid size-[104px] -translate-x-1/2 -translate-y-1/2 place-items-center rounded-[26px] border border-[#e6eaf1] bg-white r23-lift">
+        <span class="r23-ic grid size-[60px] place-items-center rounded-[18px] text-white"><UIcon name="i-tabler-code" class="size-[30px]" /></span>
+      </div>
+      <span class="absolute top-[calc(50%+64px)] left-1/2 -translate-x-1/2 text-[12px] font-bold tracking-[0.08em] text-primary">BAROBILL API</span>
+      <i class="absolute top-1/2 left-[190px] h-0 w-[52px] border-t-2 border-dashed border-[#9db6ff]" /><i class="absolute top-1/2 right-[190px] h-0 w-[52px] border-t-2 border-dashed border-[#9db6ff]" />
+      <div v-for="(c, k) in [{ t: '세금계산서', ic: 'i-tabler-file-invoice', x: 'left-[22px]', s: '발행 · 국세청 전송' }, { t: '현금영수증', ic: 'i-tabler-receipt', x: 'right-[22px]', s: '발급 · 다음 날 전송' }]" :key="k" class="absolute top-1/2 w-[168px] -translate-y-1/2 rounded-[22px] border border-[#e6eaf1] bg-white p-[14px] r23-lift" :class="c.x">
+        <div class="rounded-[14px] bg-[#f5f7fb] p-[12px]">
+          <template v-if="k === 0"><div class="mb-[8px] flex gap-[6px]"><i class="h-[6px] w-[40px] rounded bg-[#c9d6f7]" /><i class="ml-auto h-[6px] w-[24px] rounded bg-[#e1e6ef]" /></div><div class="grid grid-cols-2 gap-[5px]"><i v-for="n in 6" :key="n" class="h-[12px] rounded-[4px] bg-white ring-1 ring-[#e6eaf1]" /></div><div class="mt-[6px] space-y-[4px]"><i class="block h-[5px] w-full rounded bg-[#e1e6ef]" /><i class="block h-[5px] w-[70%] rounded bg-[#e1e6ef]" /></div></template>
+          <template v-else><div class="mx-auto w-[92px] rounded-[8px] bg-white px-[10px] py-[8px] ring-1 ring-[#e6eaf1]"><i class="mx-auto block h-[6px] w-[44px] rounded bg-[#c9d6f7]" /><i v-for="n in 4" :key="n" class="mt-[5px] block h-[4px] rounded bg-[#e1e6ef]" :style="{ width: [100, 80, 90, 60][n - 1] + '%' }" /><i class="mt-[7px] block h-[6px] w-[50%] rounded bg-[#9db6ff]" /></div></template>
+        </div>
+        <div class="mt-[12px] flex items-center gap-[10px]"><span class="r23-ic grid size-[34px] shrink-0 place-items-center rounded-[10px] text-white"><UIcon :name="c.ic" class="size-[18px]" /></span><div><b class="block text-[15px] leading-[1.2]">{{ c.t }}</b><span class="text-[11px] text-[#6b7487]">{{ c.s }}</span></div></div>
+      </div>
+    </template>
+
+    <!-- ===== 2-3 Hero: 바로빌 가운데 · 은행 타일 격자 ===== -->
+    <template v-else-if="kind === 'settle-hero'">
+      <div class="absolute top-[18px] right-[28px] bottom-[18px] left-[28px] grid grid-cols-6 grid-rows-5 gap-[14px]">
+        <i v-for="c in cells" :key="c.k" class="rounded-[16px] bg-[#f3f5f9]" :style="{ gridColumn: c.x, gridRow: c.y, opacity: c.o }" />
+        <div v-for="(b, k) in bankPos" :key="'b' + k" class="grid place-items-center rounded-[16px] border border-[#e6eaf1] bg-white r23-lift" :style="{ gridColumn: b[0], gridRow: b[1] }"><span class="grid size-[38px] place-items-center rounded-[11px]" :class="k === 0 ? 'r23-ic text-white' : 'bg-[#eaf0ff] text-primary'"><UIcon name="i-tabler-building-bank" class="size-[20px]" /></span></div>
+        <div class="relative grid place-items-center rounded-[26px] border-2 border-dashed border-[#bcd0ff] bg-white r23-lift" style="grid-column: 3 / span 2; grid-row: 2 / span 2"><span class="r23-ic grid size-[64px] place-items-center rounded-[18px] text-white"><UIcon name="i-tabler-code" class="size-[32px]" /></span><span class="absolute bottom-[12px] text-[11px] font-bold tracking-[0.08em] text-primary">BAROBILL API</span></div>
+      </div>
+      <div class="absolute right-[34px] bottom-[26px] flex items-center gap-[10px] rounded-[16px] border border-[#e6eaf1] bg-white px-[14px] py-[10px] r23-lift"><span class="grid size-[30px] place-items-center rounded-full bg-primary text-white"><UIcon name="i-tabler-check" class="size-[16px] [&_path]:stroke-[3]" /></span><div><b class="block text-[13px]">입금 내역 자동 수집</b><span class="text-[11px] text-[#6b7487]">은행 5곳 · 10분마다</span></div></div>
+    </template>
+
+    <!-- ===== 04 연동 구조: 개발자센터 → 회원 사이트 → 파트너 콘솔 → API 호출 ===== -->
+    <template v-else-if="kind === 'console' || kind === 'console-multi'">
+      <div class="absolute top-[14px] left-[14px] w-[318px] rounded-[18px] border border-[#e6eaf1] bg-white r23-lift">
+        <div class="flex items-center gap-[6px] border-b border-[#eef1f5] px-[14px] py-[10px]"><i v-for="n in 3" :key="n" class="size-[8px] rounded-full bg-[#dfe4ec]" /><span class="ml-[8px] rounded-full bg-[#f3f5f9] px-[10px] py-[2px] text-[11px] text-[#6b7487]">바로빌 개발자센터</span></div>
+        <div class="px-[18px] py-[16px]"><b class="block text-[17px]">바로빌 개발자센터</b><span class="text-[12px] text-[#6b7487]">API 연동 문서 · 개발 도구 · 콘솔</span><div class="r23-ic mt-[14px] w-fit rounded-[10px] px-[16px] py-[8px] text-[13px] font-semibold text-white">파트너 등록</div></div>
+      </div>
+      <div class="absolute top-[14px] right-[14px] w-[214px] rounded-[18px] border border-[#e6eaf1] bg-white r23-lift">
+        <div class="flex items-center gap-[6px] border-b border-[#eef1f5] px-[14px] py-[10px]"><i v-for="n in 3" :key="n" class="size-[8px] rounded-full bg-[#dfe4ec]" /><span class="ml-[8px] text-[11px] text-[#6b7487]">회원 사이트</span></div>
+        <div class="space-y-[6px] px-[14px] py-[12px]">
+          <template v-if="kind === 'console'"><div class="flex items-center gap-[8px] rounded-[10px] bg-[#f5f7fb] px-[10px] py-[8px]"><span class="grid size-[24px] place-items-center rounded-full bg-[#eaf0ff] text-primary"><UIcon name="i-tabler-user" class="size-[14px]" /></span><div><b class="block text-[12px]">A COMPANY</b><span class="text-[10px] text-[#6b7487]">회원사 계정</span></div></div><div class="flex items-center justify-center gap-[6px] rounded-[10px] bg-[#eaf0ff] py-[7px] text-[12px] font-semibold text-primary"><UIcon name="i-tabler-link" class="size-[14px]" />파트너와 연결됨</div></template>
+          <template v-else><div v-for="c in ['A', 'B', 'C']" :key="c" class="flex items-center gap-[8px] rounded-[10px] bg-[#f5f7fb] px-[10px] py-[7px]"><span class="grid size-[22px] place-items-center rounded-full bg-[#eaf0ff] text-[11px] font-bold text-primary">{{ c }}</span><b class="text-[12px]">{{ c }} COMPANY</b><UIcon name="i-tabler-link" class="ml-auto size-[14px] text-primary" /></div></template>
+        </div>
+      </div>
+      <i class="absolute top-[146px] left-[34px] h-[46px] w-0 border-l-2 border-dashed border-[#bcd0ff]" />
+      <i class="absolute top-[168px] right-[110px] h-[24px] w-0 border-l-2 border-dashed border-[#bcd0ff]" />
+      <div class="absolute top-[192px] left-[20px] w-[440px] overflow-hidden rounded-[18px] border border-[#e6eaf1] bg-white r23-lift">
+        <div class="flex items-center gap-[10px] border-b border-[#eef1f5] px-[16px] py-[12px]"><span class="r23-ic grid size-[30px] place-items-center rounded-[9px] text-white"><UIcon name="i-tabler-layout-dashboard" class="size-[16px]" /></span><b class="text-[15px]">파트너 콘솔</b><span class="ml-auto rounded-[6px] bg-[#eaf0ff] px-[8px] py-[2px] text-[11px] font-semibold text-primary">등록 완료</span></div>
+        <div class="space-y-[8px] px-[16px] py-[12px]">
+          <span class="text-[11px] text-[#8a93a5]">인증키</span>
+          <div v-for="k in [['테스트', '••••••••3f2a'], ['운영', '••••••••9c1d']]" :key="k[0]" class="flex items-center gap-[10px]"><span class="w-[44px] rounded-[6px] bg-[#f1f3f7] py-[2px] text-center text-[11px] font-semibold text-[#4a5365]">{{ k[0] }}</span><span class="font-mono text-[12px] text-[#2b3445]">{{ k[1] }}</span><UIcon name="i-tabler-copy" class="ml-auto size-[14px] text-[#a3abb9]" /></div>
+          <span class="block pt-[4px] text-[11px] text-[#8a93a5]">회원사</span>
+          <div class="flex items-center gap-[10px] rounded-[12px] bg-[#f2f6ff] px-[12px] py-[9px] ring-1 ring-[#d6e2ff]"><span v-if="kind === 'console'" class="grid size-[26px] place-items-center rounded-full bg-white text-primary ring-1 ring-[#d6e2ff]"><UIcon name="i-tabler-user" class="size-[14px]" /></span><span v-else class="flex -space-x-[6px]"><span v-for="c in ['A', 'B', 'C']" :key="c" class="grid size-[24px] place-items-center rounded-full bg-white text-[11px] font-bold text-primary ring-1 ring-[#d6e2ff]">{{ c }}</span></span><div><b class="block text-[13px]">{{ kind === 'console' ? 'A COMPANY' : '바로빌 회원사 3곳' }}</b><span class="text-[11px] text-[#6b7487]">{{ kind === 'console' ? '바로빌 회원사' : 'A · B · C COMPANY' }}</span></div><span class="ml-auto flex items-center gap-[4px] text-[11px] font-semibold text-primary"><i class="size-[7px] rounded-full bg-primary" />연결됨</span></div>
+        </div>
+      </div>
+      <div class="absolute right-[14px] bottom-[14px] left-[14px] rounded-[18px] bg-[#141a26] px-[18px] py-[14px] shadow-[0_18px_36px_-16px_rgba(16,24,40,0.55)]">
+        <div class="mb-[10px] flex items-center gap-[8px]"><b class="text-[13px] text-white">API 호출</b><span class="rounded-[5px] bg-white/10 px-[6px] py-[1px] text-[10px] font-semibold text-white/70">REST</span><span class="ml-auto font-mono text-[10px] text-white/40">X-Baro-Cert-Key: ••••9c1d</span></div>
+        <div v-for="(c, i) in (kind === 'console' ? calls : multi)" :key="i" class="flex items-center gap-[10px] py-[4px] font-mono text-[11px]">
+          <span v-if="kind === 'console-multi'" class="w-[78px] shrink-0 rounded-[4px] bg-[#2962ff]/25 py-[1px] text-center font-sans text-[10px] font-bold text-[#a9c1ff]">{{ c[0] }}</span>
+          <span class="w-[34px] shrink-0 font-bold text-[#7ea2ff]">{{ kind === 'console' ? c[0] : c[1] }}</span><span class="truncate text-white/85">{{ kind === 'console' ? c[1] : c[2] }}</span><span class="ml-auto rounded-[4px] bg-white/10 px-[6px] text-[10px] text-white/70">200</span>
+        </div>
+        <span class="mt-[6px] block font-mono text-[10px] text-white/40">{{ kind === 'console' ? callNote : '// → 고객사별 기능을 자사 서비스에서 제공' }}</span>
+      </div>
+    </template>
+
+    <!-- ===== 2-4 Hero: SaaS·ERP 대시보드 + 바로빌 API 위젯 ===== -->
+    <template v-else-if="kind === 'saas-hero'">
+      <div class="absolute top-[62px] left-[118px] w-[340px] rounded-[20px] border border-[#e6eaf1] bg-white r23-lift">
+        <div class="flex items-center gap-[6px] px-[14px] pt-[12px]"><i v-for="n in 3" :key="n" class="size-[8px] rounded-full bg-[#dfe4ec]" /></div>
+        <div class="flex items-center gap-[8px] px-[14px] py-[10px]"><span class="grid size-[22px] place-items-center rounded-[6px] bg-[#1f2633] text-white"><UIcon name="i-tabler-layout-grid" class="size-[12px]" /></span><b class="text-[13px]">SaaS·ERP</b><span class="ml-auto text-[11px] text-[#8a93a5]">기능</span></div>
+        <div class="grid grid-cols-3 gap-[8px] px-[12px] pb-[12px]">
+          <div v-for="(c, i) in [['주문 관리', 'i-tabler-shopping-bag', ''], ['전자세금계산서', 'i-tabler-file-invoice', '발행 · 국세청 전송'], ['+', '', ''], ['+', '', ''], ['계좌 조회', 'i-tabler-building-bank', '입금 확인'], ['고객 관리', 'i-tabler-users', '']]" :key="i" class="h-[112px] rounded-[14px] p-[10px]" :class="c[0] === '+' ? 'grid place-items-center border-2 border-dashed border-[#c9d6f7] bg-[#f7f9ff] text-[20px] font-light text-[#9db6ff]' : c[2] ? 'border border-[#e6eaf1] bg-white' : 'bg-[#f3f5f9]'">
+            <template v-if="c[0] !== '+'"><span class="grid size-[30px] place-items-center rounded-[9px]" :class="c[2] ? 'r23-ic text-white' : 'bg-white text-[#8a93a5]'"><UIcon :name="c[1]" class="size-[16px]" /></span><b class="mt-[8px] block text-[12px] leading-[1.25]" :class="c[2] ? '' : 'text-[#6b7487]'">{{ c[0] }}</b><span v-if="c[2]" class="text-[10px] text-[#6b7487]">{{ c[2] }}</span><span v-if="c[2]" class="mt-[6px] block text-[9px] font-bold tracking-[0.06em] text-primary">BAROBILL API</span></template>
+            <template v-else>+</template>
+          </div>
+        </div>
+      </div>
+      <div v-for="(w, i) in [['문자', '문자 발송', 'i-tabler-message-2', 'left-[6px] top-[74px]'], ['홈택스 수집', '매입·매출자료', 'i-tabler-home', 'left-[6px] top-[196px]'], ['카카오 알림톡', '자동 안내 발송', 'i-tabler-message-circle', 'right-[6px] top-[74px]'], ['사업자상태 조회', '휴폐업 확인', 'i-tabler-shield-check', 'right-[6px] top-[196px]']]" :key="i" class="absolute w-[104px] rounded-[16px] border border-[#e6eaf1] bg-white r23-lift" :class="w[3]">
+        <div class="px-[11px] pt-[11px] pb-[9px]"><span class="grid size-[30px] place-items-center rounded-[9px]" :class="i % 3 === 0 ? 'r23-ic text-white' : 'bg-[#eaf0ff] text-primary'"><UIcon :name="w[2]" class="size-[16px]" /></span><b class="mt-[8px] block text-[12px] leading-[1.25] whitespace-nowrap">{{ w[0] }}</b><span class="text-[10px] text-[#6b7487]">{{ w[1] }}</span></div>
+        <div class="border-t border-[#eef1f5] px-[11px] py-[6px] text-[9px] font-bold tracking-[0.06em] text-primary">BAROBILL API</div>
+      </div>
+      <i class="absolute top-[260px] left-[110px] h-0 w-[20px] border-t-2 border-dashed border-[#9db6ff]" />
+      <i class="absolute top-[140px] right-[110px] h-0 w-[20px] border-t-2 border-dashed border-[#9db6ff]" />
+      <div class="absolute bottom-[34px] left-1/2 flex -translate-x-1/2 items-center gap-[8px] rounded-full border border-[#e6eaf1] bg-white px-[14px] py-[7px] r23-lift"><span class="grid size-[20px] place-items-center rounded-full bg-primary text-white"><UIcon name="i-tabler-check" class="size-[12px] [&_path]:stroke-[3]" /></span><span class="text-[12px] font-semibold">필요한 기능만 API로 붙이기</span></div>
+    </template>
+
+    <!-- ===== 2-5 Hero: 바로빌 API → 파트너 서비스 → 고객사 (단가 흐름, 금액 없음) ===== -->
+    <template v-else-if="kind === 'resell-hero'">
+      <div class="absolute top-[118px] left-[6px] grid w-[92px] justify-items-center"><div class="grid size-[78px] place-items-center rounded-[22px] border border-[#e6eaf1] bg-white r23-lift"><span class="r23-ic grid size-[48px] place-items-center rounded-[14px] text-white"><UIcon name="i-tabler-code" class="size-[24px]" /></span></div><b class="mt-[8px] text-[12px]">바로빌 API</b></div>
+      <div class="absolute top-[112px] left-[122px] w-[214px] rounded-[20px] border border-[#e6eaf1] bg-white p-[14px] r23-lift">
+        <div class="flex items-center gap-[8px]"><span class="r23-ic grid size-[30px] place-items-center rounded-[9px] text-white"><UIcon name="i-tabler-building-store" class="size-[16px]" /></span><b class="text-[14px]">파트너 서비스</b><span class="ml-auto rounded-[6px] bg-[#eaf0ff] px-[6px] py-[1px] text-[10px] font-semibold text-primary">직접 설정</span></div>
+        <span class="mt-[12px] block text-[11px] text-[#6b7487]">판매단가</span>
+        <div class="relative mt-[8px] h-[6px] rounded-full bg-[#eef1f5]"><i class="r23-ic absolute inset-y-0 left-0 w-[62%] rounded-full" /><i class="absolute top-1/2 left-[62%] size-[16px] -translate-1/2 rounded-full bg-white ring-[3px] ring-primary" /></div>
+        <div class="mt-[14px] flex items-center justify-between rounded-[12px] bg-[#f2f6ff] px-[10px] py-[8px] text-[11px] ring-1 ring-[#d6e2ff]"><span class="text-[#4a5365]">판매단가</span><span class="text-[#8a93a5]">-</span><span class="text-[#4a5365]">공급단가</span><span class="text-[#8a93a5]">=</span><b class="text-primary">판매수익</b></div>
+      </div>
+      <div class="absolute top-[70px] right-[6px] w-[120px] space-y-[8px]"><span class="block text-center text-[11px] text-[#8a93a5]">파트너의 고객사</span><div v-for="c in ['A', 'B', 'C']" :key="c" class="flex items-center gap-[8px] rounded-[12px] border border-[#e6eaf1] bg-white px-[10px] py-[9px] r23-lift"><span class="grid size-[22px] place-items-center rounded-full bg-[#eaf0ff] text-[11px] font-bold text-primary">{{ c }}</span><b class="text-[11px]">{{ c }} COMPANY</b></div></div>
+      <div class="absolute top-[150px] left-[96px] w-[28px] border-t-2 border-dashed border-[#9db6ff]" /><span class="absolute top-[126px] left-[84px] rounded-[6px] bg-white px-[4px] text-[10px] font-semibold text-primary">공급단가</span>
+      <div class="absolute top-[180px] left-[336px] w-[56px] border-t-2 border-dashed border-[#9db6ff]" /><span class="absolute top-[156px] left-[338px] rounded-[6px] bg-white px-[4px] text-[10px] font-semibold text-primary">판매단가</span>
+      <div class="absolute top-[236px] left-[46px] h-[92px] w-0 border-l-2 border-dashed border-[#c9d6f7]" /><div class="absolute top-[328px] left-[46px] w-[414px] border-t-2 border-dashed border-[#c9d6f7]" /><div class="absolute top-[282px] left-[460px] h-[46px] w-0 border-l-2 border-dashed border-[#c9d6f7]" />
+      <span class="absolute top-[316px] left-[200px] rounded-full border border-[#e6eaf1] bg-white px-[10px] py-[3px] text-[11px] font-semibold text-[#4a5365]">이용료 결제</span>
+      <div class="absolute top-[246px] left-[62px] w-[72px] border-t-2 border-dashed border-[#9db6ff]" /><span class="absolute top-[256px] left-[54px] rounded-full bg-[#eaf0ff] px-[10px] py-[3px] text-[11px] font-semibold text-primary">판매수익 정산</span>
+      <span class="absolute bottom-[38px] left-1/2 -translate-x-1/2 text-[13px] font-semibold whitespace-nowrap text-[#4a5365]">고객의 서비스 이용을 새로운 판매수익으로</span>
+    </template>
+
+    <!-- ===== 2-6 Hero: 바로빌 API → SI·외주 개발사(파트너) → 회원사 A · B · C ===== -->
+    <template v-else-if="kind === 'si-hero'">
+      <div class="absolute top-[104px] left-[6px] w-[176px] rounded-[18px] border border-[#e6eaf1] bg-white p-[12px] r23-lift">
+        <div class="flex items-center gap-[8px]"><span class="r23-ic grid size-[28px] place-items-center rounded-[8px] text-white"><UIcon name="i-tabler-code" class="size-[15px]" /></span><b class="text-[13px]">바로빌 API</b></div>
+        <span class="mt-[4px] block text-[10px] text-[#8a93a5]">연동 기능</span>
+        <div class="mt-[8px] space-y-[5px]"><div v-for="f in [['i-tabler-file-invoice', '세금계산서·현금영수증'], ['i-tabler-credit-card', '계좌·카드 조회'], ['i-tabler-home', '홈택스 매입매출조회'], ['i-tabler-message-2', '문자·알림톡·팩스']]" :key="f[1]" class="flex items-center gap-[6px] rounded-[8px] bg-[#f5f7fb] px-[7px] py-[5px]"><UIcon :name="f[0]" class="size-[13px] shrink-0 text-primary" /><span class="text-[10.5px] whitespace-nowrap text-[#2b3445]">{{ f[1] }}</span></div></div>
+        <span class="mt-[8px] block text-[9px] font-bold tracking-[0.06em] text-primary">BAROBILL API</span>
+      </div>
+      <div class="absolute top-[146px] left-[204px] w-[150px] rounded-[18px] border border-[#d6e2ff] bg-white p-[12px] r23-lift ring-2 ring-[#eaf0ff]">
+        <div class="flex items-center gap-[8px]"><span class="r23-ic grid size-[28px] place-items-center rounded-[8px] text-white"><UIcon name="i-tabler-code-dots" class="size-[15px]" /></span><span class="ml-auto rounded-[6px] bg-[#eaf0ff] px-[6px] py-[1px] text-[10px] font-semibold text-primary">파트너</span></div>
+        <b class="mt-[8px] block text-[13px]">SI·외주 개발사</b><span class="text-[10px] text-[#6b7487]">고객사 시스템 구축</span>
+        <div class="mt-[8px] flex items-center gap-[5px] text-[10px]"><span class="text-[#8a93a5]">인증키</span><span class="rounded-[5px] bg-[#f1f3f7] px-[5px] font-semibold text-[#4a5365]">테스트</span><span class="rounded-[5px] bg-[#eaf0ff] px-[5px] font-semibold text-primary">운영</span></div>
+        <div class="mt-[6px] flex items-center gap-[5px] text-[10px] font-semibold text-primary"><i class="size-[6px] rounded-full bg-primary" />회원사 3곳 연결됨</div>
+      </div>
+      <i class="absolute top-[210px] left-[182px] w-[22px] border-t-2 border-dashed border-[#9db6ff]" />
+      <i class="absolute top-[210px] left-[354px] w-[42px] border-t-2 border-dashed border-[#9db6ff]" /><i class="absolute top-[102px] left-[396px] h-[220px] w-0 border-l-2 border-dashed border-[#9db6ff]" />
+      <span class="absolute top-[199px] left-[346px] rounded-full bg-[#eaf0ff] px-[6px] py-[2px] text-[9.5px] font-semibold whitespace-nowrap text-primary">회원사 연결</span>
+      <div v-for="(m, i) in [['A', 'ERP·회계', 'i-tabler-file-analytics', ['세금계산서', '계좌 조회']], ['B', '커머스·정산', 'i-tabler-shopping-cart', ['현금영수증', '알림톡']], ['C', '맞춤형 업무', 'i-tabler-adjustments', ['홈택스 조회', '팩스']]]" :key="m[0] as string" class="absolute right-[6px] w-[164px] rounded-[16px] border border-[#e6eaf1] bg-white p-[11px] r23-lift" :style="{ top: 64 + i * 98 + 'px' }">
+        <div class="flex items-center gap-[8px]"><span class="grid size-[28px] place-items-center rounded-[8px] bg-[#eaf0ff] text-primary"><UIcon :name="m[2] as string" class="size-[15px]" /></span><div><b class="block text-[12px]">회원사 {{ m[0] }}</b><span class="text-[10px] text-[#6b7487]">{{ m[1] }}</span></div></div>
+        <div class="mt-[8px] flex gap-[5px]"><span v-for="t in (m[3] as string[])" :key="t" class="rounded-[5px] bg-[#f1f3f7] px-[6px] py-[1px] text-[10px] font-medium text-[#4a5365]">{{ t }}</span></div>
+      </div>
+      <span class="absolute bottom-[22px] left-1/2 -translate-x-1/2 text-[12px] font-semibold whitespace-nowrap text-[#6b7487]">검증된 API를 활용한 효율적인 프로젝트 구축</span>
+    </template>
+  </div>
+</template>
+
+<style scoped>
+.r23-lift { box-shadow: 0 16px 32px -14px rgba(30, 41, 59, 0.22), 0 2px 6px -2px rgba(30, 41, 59, 0.08); }
+.r23-ic { background: linear-gradient(145deg, #5b8bff 0%, #2962ff 55%, #1e4fd8 100%); box-shadow: 0 6px 12px -5px rgba(41, 98, 255, 0.6), inset 0 1px 0 rgba(255, 255, 255, 0.35); }
+</style>
