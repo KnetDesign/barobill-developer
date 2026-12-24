@@ -1,8 +1,8 @@
 <script setup lang="ts">
 /** r23 활용형(2-2~2-6) 이미지 — r22 시안 스타일(흰 카드 · 그라데이션 아이콘 타일 · 연한 파란 배지 · 부드러운 그림자). 구성은 화면설계서 레퍼런스. 배경 투명. */
-const props = defineProps<{ kind: 'issue-hero' | 'settle-hero' | 'console' | 'console-multi' | 'saas-hero' | 'resell-hero' | 'si-hero' | 'issue-wide' | 'settle-wide' | 'saas-wide' | 'resell-wide' | 'si-wide' | 'hub-wide', product?: 'issue' | 'settle' | 'resell' }>()
-const W = { 'hub-wide': 1120, 'issue-wide': 1120, 'settle-wide': 1120, 'saas-wide': 1120, 'resell-wide': 1120, 'si-wide': 1120, 'issue-hero': 576, 'settle-hero': 576, 'console': 576, 'console-multi': 576, 'saas-hero': 576, 'resell-hero': 520, 'si-hero': 576 }
-const H = { 'hub-wide': 467, 'issue-wide': 467, 'settle-wide': 467, 'saas-wide': 467, 'resell-wide': 467, 'si-wide': 467, 'issue-hero': 432, 'settle-hero': 432, 'console': 640, 'console-multi': 640, 'saas-hero': 432, 'resell-hero': 432, 'si-hero': 432 }
+const props = defineProps<{ kind: 'issue-hero' | 'settle-hero' | 'console' | 'console-multi' | 'saas-hero' | 'resell-hero' | 'si-hero' | 'issue-wide' | 'settle-wide' | 'saas-wide' | 'resell-wide' | 'si-wide' | 'hub-wide' | 'onprem-hero', product?: 'issue' | 'settle' | 'resell' }>()
+const W = { 'onprem-hero': 592, 'hub-wide': 1120, 'issue-wide': 1120, 'settle-wide': 1120, 'saas-wide': 1120, 'resell-wide': 1120, 'si-wide': 1120, 'issue-hero': 576, 'settle-hero': 576, 'console': 576, 'console-multi': 576, 'saas-hero': 576, 'resell-hero': 520, 'si-hero': 576 }
+const H = { 'onprem-hero': 370, 'hub-wide': 467, 'issue-wide': 467, 'settle-wide': 467, 'saas-wide': 467, 'resell-wide': 467, 'si-wide': 467, 'issue-hero': 432, 'settle-hero': 432, 'console': 640, 'console-multi': 640, 'saas-hero': 432, 'resell-hero': 432, 'si-hero': 432 }
 const calls = computed(() => props.product === 'issue'
   ? [['POST', '/api/v1/taxinvoices/normal/issue'], ['POST', '/api/v1/cashbills/issue'], ['GET', '/api/v1/taxinvoice-issue-facts']]
   : [['GET', '/api/v1/bank-accounts/{accountNum}/histories'], ['GET', '/api/v1/bank-accounts'], ['GET', '/api/v1/account-holders']])
@@ -140,6 +140,24 @@ const cells = Array.from({ length: 30 }, (_, i) => ({ k: i, x: (i % 6) + 1, y: M
         <div class="mt-[8px] flex gap-[5px]"><span v-for="t in (m[3] as readonly string[])" :key="t" class="rounded-[5px] bg-[#f1f3f7] px-[6px] py-[1px] text-[10px] font-medium text-[#4a5365]">{{ t }}</span></div>
       </div>
       <span class="absolute bottom-[22px] left-1/2 -translate-x-1/2 text-[12px] font-semibold whitespace-nowrap text-[#6b7487]">검증된 API를 활용한 효율적인 프로젝트 구축</span>
+    </template>
+    <!-- 1-13 구축형 Hero: 고객사 내부망(점선 경계) 안 ERP → 자사 서버 발행 모듈 → 국세청 직접 전송 (REF-173·174 축소판) -->
+    <template v-else-if="kind === 'onprem-hero'">
+      <div class="absolute top-[22px] bottom-[22px] left-[22px] w-[372px] rounded-[24px] border-2 border-dashed border-[#bcd0ff] bg-[#f7f9ff]/70" />
+      <span class="absolute top-[34px] left-[38px] flex items-center gap-[6px] rounded-full bg-white px-[10px] py-[4px] text-[12px] font-semibold text-primary ring-1 ring-[#d6e2ff]"><UIcon name="i-tabler-lock" class="size-[13px]" />고객사 내부망</span>
+      <div class="absolute top-[72px] left-[46px] w-[324px] rounded-[18px] border border-[#e6eaf1] bg-white r23-lift">
+        <div class="flex items-center gap-[8px] border-b border-[#eef1f5] px-[14px] py-[10px]"><span class="grid size-[24px] place-items-center rounded-[7px] bg-[#1f2633] text-white"><UIcon name="i-tabler-layout-grid" class="size-[13px]" /></span><b class="text-[14px]">ERP</b><span class="text-[11px] text-[#8a93a5]">주문·정산</span></div>
+        <div class="space-y-[7px] px-[14px] py-[10px]"><div v-for="r in [['가나상사', '1,320,000'], ['다온물산', '2,480,000']]" :key="r[0]" class="flex items-center text-[12px]"><span class="text-[#4a5365]">{{ r[0] }}</span><span class="ml-auto font-mono text-[#4a5365]">{{ r[1] }}</span><span class="ml-[10px] rounded-[5px] bg-[#eaf0ff] px-[6px] text-[10.5px] font-semibold text-primary">발행</span></div></div>
+      </div>
+      <i class="absolute top-[178px] left-[208px] h-[24px] w-0 border-l-2 border-dashed border-[#9db6ff]" />
+      <div class="absolute top-[204px] left-[46px] w-[324px] rounded-[18px] border border-[#d6e2ff] bg-white p-[14px] r23-lift ring-2 ring-[#eaf0ff]">
+        <div class="flex items-center gap-[10px]"><span class="r23-ic grid size-[38px] place-items-center rounded-[11px] text-white"><UIcon name="i-tabler-server-2" class="size-[20px]" /></span><div><b class="block text-[15px] leading-[1.25]">자사 서버</b><span class="text-[12px] text-[#6b7487]">전자세금계산서 발행 모듈</span></div><span class="ml-auto rounded-[6px] bg-[#eaf0ff] px-[8px] py-[2px] text-[11px] font-semibold text-primary">구축형</span></div>
+        <div class="mt-[12px] flex gap-[6px]"><span v-for="t in ['발행', '국세청 전송', '데이터 보관']" :key="t" class="flex items-center gap-[4px] rounded-[7px] bg-[#f5f7fb] px-[8px] py-[4px] text-[11.5px] font-medium text-[#2b3445]"><UIcon name="i-tabler-check" class="size-[12px] text-primary" />{{ t }}</span></div>
+      </div>
+      <i class="absolute top-[262px] left-[370px] w-[86px] border-t-2 border-dashed border-[#9db6ff]" />
+      <span class="absolute top-[272px] left-[384px] rounded-full bg-white px-[8px] py-[1px] text-[11px] font-semibold text-primary ring-1 ring-[#d6e2ff]">직접 전송</span>
+      <div class="absolute top-[200px] right-[26px] grid w-[118px] justify-items-center rounded-[20px] border border-[#e6eaf1] bg-white py-[16px] r23-lift"><span class="grid size-[46px] place-items-center rounded-[14px] bg-[#eaf0ff] text-primary"><UIcon name="i-tabler-building-bank" class="size-[24px]" /></span><b class="mt-[8px] text-[14px]">국세청</b><span class="text-[11px] text-[#6b7487]">전자세금계산서</span></div>
+      <div class="absolute top-[60px] right-[12px] flex items-center gap-[8px] rounded-[14px] border border-[#e6eaf1] bg-white px-[12px] py-[9px] r23-lift"><span class="grid size-[26px] place-items-center rounded-full bg-primary text-white"><UIcon name="i-tabler-check" class="size-[14px] [&_path]:stroke-[3]" /></span><div><b class="block text-[12.5px] leading-[1.3]">국세청 전송 완료</b><span class="text-[11px] text-[#6b7487]">발행 데이터는 내부에 보관</span></div></div>
     </template>
     <!-- 2-1 넓은 Hero: 바로빌 가운데 · 위 홈택스 · 왼쪽 계좌 묶음 · 오른쪽 카드 묶음 (REF-128) -->
     <template v-else-if="kind === 'hub-wide'">
