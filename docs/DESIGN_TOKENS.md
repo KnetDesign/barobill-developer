@@ -33,6 +33,8 @@
 | `semantic.color.bg.accented` | 3 - Tokens/--ui-bg-accented | `--ui-bg-accented` | `bg-accented` | {primitive.color.neutral.200}<br>#e5e7eb | {primitive.color.neutral.700}<br>#364153 | 더 진한 면 |
 | `semantic.color.bg.inverted` | 3 - Tokens/--ui-bg-inverted | `--ui-bg-inverted` | `bg-inverted` | {primitive.color.neutral.900}<br>#101828 | {primitive.color.white}<br>#ffffff | 반전 면 |
 | `semantic.color.bg.accentSoft` | 7 - Barobill/color/accent-soft | `--bb-accent-soft` | `bg-accent-soft` | {primitive.color.brand.50}<br>#f2f6ff | #132045<br>#132045 | 브랜드 연한 면(아이콘 배경 등) |
+| `semantic.color.bg.statCardEdge` | 7 - Barobill/color/stat-card-edge | `--bb-stat-card-edge` | — | #e2e9fb<br>#e2e9fb | #1c2333<br>#1c2333 | 운영 안정성 통계 카드 그라데이션 양끝 색(가운데는 --ui-bg) |
+| `semantic.color.bg.heroImageDim` | 7 - Barobill/color/hero-image-dim | `--bb-hero-image-dim` | — | rgba(255, 255, 255, 0)<br>rgba(255, 255, 255, 0) | rgba(23, 23, 23, 0.9)<br>rgba(23, 23, 23, 0.9) | 히어로 배경 이미지 위 덮개. Light 투명, Dark에서 이미지를 --ui-bg 톤으로 누름 |
 | `semantic.color.bg.brandSurface` | 7 - Barobill/color/surface-brand | `--bb-surface-brand` | `bg-brand-surface` | {primitive.color.neutral.900}<br>#101828 | {primitive.color.neutral.950}<br>#030712 | 브랜드 다크 섹션 면(히어로·02-1·하단 CTA). 사이트 다크모드와 별개로 라이트에서도 어두움 |
 | `semantic.color.bg.brandSurfaceRaised` | 7 - Barobill/color/surface-brand-raised | `--bb-surface-brand-raised` | `bg-brand-surface-raised` | {primitive.color.neutral.800}<br>#1e2939 | {primitive.color.neutral.900}<br>#101828 | 브랜드 다크 섹션 안의 패널 |
 | `semantic.color.border.default` | 3 - Tokens/--ui-border | `--ui-border` | `border-default` | {primitive.color.neutral.200}<br>#e5e7eb | {primitive.color.neutral.800}<br>#1e2939 | 기본 테두리·구분선 |

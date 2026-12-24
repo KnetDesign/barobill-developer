@@ -12,7 +12,7 @@
 | 상태 | 개수 |
 |---|---|
 | 확정(와이어프레임·라이브러리) | 35 |
-| 라이브러리 값 채택 · 확정 필요 | 19 |
+| 라이브러리 값 채택 · 확정 필요 | 21 |
 | 디자인 후 확정 | 96 |
 
 ## 확정(와이어프레임·라이브러리)
@@ -70,6 +70,8 @@
 | 시맨틱 컬러 | `semantic.color.bg.elevated` | L #f3f4f6 / D #1e2939 | `--ui-bg-elevated` | 3 - Tokens/--ui-bg-elevated | 3 - Tokens (Light/Dark) = Nuxt UI 기본 매핑 |
 | 시맨틱 컬러 | `semantic.color.bg.accented` | L #e5e7eb / D #364153 | `--ui-bg-accented` | 3 - Tokens/--ui-bg-accented | 3 - Tokens (Light/Dark) = Nuxt UI 기본 매핑 |
 | 시맨틱 컬러 | `semantic.color.bg.inverted` | L #101828 / D #ffffff | `--ui-bg-inverted` | 3 - Tokens/--ui-bg-inverted | 3 - Tokens (Light/Dark) = Nuxt UI 기본 매핑 |
+| 시맨틱 컬러 | `semantic.color.bg.statCardEdge` | L #e2e9fb / D #1c2333 | `--bb-stat-card-edge` | 7 - Barobill/color/stat-card-edge | 다크 대응 신규 · Light는 기존 색 유지 · 라이브러리 게시 대기 |
+| 시맨틱 컬러 | `semantic.color.bg.heroImageDim` | L rgba(255, 255, 255, 0) / D rgba(23, 23, 23, 0.9) | `--bb-hero-image-dim` | 7 - Barobill/color/hero-image-dim | 다크 대응 신규 · 라이브러리 게시 대기 |
 | 시맨틱 컬러 | `semantic.color.border.default` | L #e5e7eb / D #1e2939 | `--ui-border` | 3 - Tokens/--ui-border | 3 - Tokens (Light/Dark) = Nuxt UI 기본 매핑 |
 | 시맨틱 컬러 | `semantic.color.border.muted` | L #e5e7eb / D #364153 | `--ui-border-muted` | 3 - Tokens/--ui-border-muted | 3 - Tokens (Light/Dark) = Nuxt UI 기본 매핑 |
 | 시맨틱 컬러 | `semantic.color.border.accented` | L #d1d5dc / D #364153 | `--ui-border-accented` | 3 - Tokens/--ui-border-accented | 3 - Tokens (Light/Dark) = Nuxt UI 기본 매핑 |

@@ -72,6 +72,8 @@
   --ui-bg-accented: var(--color-neutral-200);
   --ui-bg-inverted: var(--color-neutral-900);
   --bb-accent-soft: var(--color-brand-50);
+  --bb-stat-card-edge: #e2e9fb;
+  --bb-hero-image-dim: rgba(255, 255, 255, 0);
   --bb-surface-brand: var(--color-neutral-900);
   --bb-surface-brand-raised: var(--color-neutral-800);
   --ui-border: var(--color-neutral-200);
@@ -106,6 +108,8 @@
   --ui-bg-accented: var(--color-neutral-700);
   --ui-bg-inverted: var(--color-white);
   --bb-accent-soft: #132045;
+  --bb-stat-card-edge: #1c2333;
+  --bb-hero-image-dim: rgba(23, 23, 23, 0.9);
   --bb-surface-brand: var(--color-neutral-950);
   --bb-surface-brand-raised: var(--color-neutral-900);
   --ui-border: var(--color-neutral-800);
@@ -137,6 +141,8 @@
   --ui-bg-accented: var(--color-neutral-700);
   --ui-bg-inverted: var(--color-white);
   --bb-accent-soft: #132045;
+  --bb-stat-card-edge: #1c2333;
+  --bb-hero-image-dim: rgba(23, 23, 23, 0.9);
   --ui-border: var(--color-neutral-800);
   --ui-border-muted: var(--color-neutral-700);
   --ui-border-accented: var(--color-neutral-700);

@@ -240,6 +240,30 @@
     "description": "브랜드 연한 면(아이콘 배경 등)"
   },
   {
+    "token": "semantic.color.bg.statCardEdge",
+    "figma": "7 - Barobill/color/stat-card-edge",
+    "figmaVariableId": "VariableID:7933:1638",
+    "cssVar": "--bb-stat-card-edge",
+    "tailwind": null,
+    "light": "#e2e9fb",
+    "dark": "#1c2333",
+    "lightAlias": "#e2e9fb",
+    "darkAlias": "#1c2333",
+    "description": "운영 안정성 통계 카드 그라데이션 양끝 색(가운데는 --ui-bg)"
+  },
+  {
+    "token": "semantic.color.bg.heroImageDim",
+    "figma": "7 - Barobill/color/hero-image-dim",
+    "figmaVariableId": "VariableID:7933:1639",
+    "cssVar": "--bb-hero-image-dim",
+    "tailwind": null,
+    "light": "rgba(255, 255, 255, 0)",
+    "dark": "rgba(23, 23, 23, 0.9)",
+    "lightAlias": "rgba(255, 255, 255, 0)",
+    "darkAlias": "rgba(23, 23, 23, 0.9)",
+    "description": "히어로 배경 이미지 위 덮개. Light 투명, Dark에서 이미지를 --ui-bg 톤으로 누름"
+  },
+  {
     "token": "semantic.color.bg.brandSurface",
     "figma": "7 - Barobill/color/surface-brand",
     "figmaVariableId": "VariableID:7598:1540",
