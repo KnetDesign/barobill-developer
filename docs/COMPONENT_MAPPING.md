@@ -103,6 +103,41 @@
 | `DocsShell` | Docs/Shell | UPage · UNavigationMenu · UTabs | — | 문서 2종 |
 | `ConfirmTag` | (검토 전용, 운영 제외) | UTooltip | — | `?clean=1`이면 숨김 |
 
+### 5-1. 라이브러리 Bb 컴포넌트 ↔ Nuxt UI ↔ 코드 대응표 (2026-12-24, 검증된 사실)
+
+라이브러리 `🔵 Barobill` 페이지의 Bb 세트 38개 기준. 「메인」은 시안 `00 메인 · PC 1440 · Light`에 인스턴스로 들어갔는지, 「코드」는 `app/components`에서 쓰는지를 직접 확인한 결과다.
+읽는 법: Nuxt UI로 되는 건 Nuxt 컴포넌트를 그대로 쓰고, Bb는 그걸 감싼 바로빌 패턴이다. 그래서 겹쳐 보여도 개발은 한 번만 만든다.
+
+| Figma (Bb) | 기반 Nuxt UI | 코드 | 상태 |
+|---|---|---|---|
+| Bb/FaqItem · Bb/FaqAccordion | Accordion | `BbFaqSection` (UAccordion) | 메인 적용 |
+| Bb/FeatureAccordion | Accordion | `BbFeatureSplit` (UAccordion) + `Graphic*` | 메인 적용 |
+| Bb/StepItem | Stepper_Item | `BbStartSection` | 메인 적용 |
+| Bb/SolutionCard | — | `home/*` 안 마크업 | 메인 적용 |
+| Bb/InverseButton | Button | UButton + `.bb-surface-dark` (별도 컴포넌트 없음) | 메인 적용 |
+| Bb/Header · NavItem · ThemeToggle · Logo | Button · ColorModeButton | `AppHeader` · `AppLogo` · `UColorModeButton` | 메인 적용 |
+| Bb/GNB · MegaLink · GNBDocsCard | — | `AppHeader` 메가메뉴 | 메인 적용 |
+| Bb/Footer · FooterLink | — | `AppFooter` | 메인 적용 |
+| Bb/MobileMenu | — | `AppHeader` 모바일 | 서브만 적용 |
+| Bb/LinkCard | Badge · Icon | `BbLinkCard` | 서브만 적용 |
+| Bb/IconCard | Icon | `BbIconCard` | 코드만 (시안 미연결) |
+| Bb/SectionHeader | — | `BbSectionHeader` | 코드만 |
+| Bb/ImageBox | Icon | `BbImageBox` | 코드만 |
+| Bb/LogoMarquee | — | `BbLogoMarquee` | 코드만 (메인 로고 띠는 일반 프레임) |
+| Bb/StickyCta | Button | `BbStickyCta` | 코드만 |
+| Bb/CaseCard | — | `HomeCases` 안 마크업(`data-component="BbCaseCard"`) | 코드만 (메인 도입 사례는 일반 프레임) |
+| Bb/Chip | Badge와 비슷하나 별도 | 없음 | 예정 |
+| Bb/MethodBadge | Badge | 없음 | 예정 (개발 문서) |
+| Bb/ConsoleButton · HeaderProfile · Header Auth=True | Button · DropdownMenu | 없음 | 예정 (로그인 상태) |
+| Bb/DocsSubnav · EndpointBar · ParamField · DocsFeedback · SpecRow · SpecTable · CodePanel | Tabs · Badge 등 | `DocsShell` 일부 | 예정 (개발 문서) |
+| Bb/ConfirmModal | Modal | 없음 | 예정 |
+| Bb/WhyCard | — | 그래픽만 `GraphicRetention` · `GraphicCostBars`에 남음 | 예전 작업 (FeatureAccordion으로 대체) |
+| Bb/StartSteps | Stepper | 없음 | 예전 작업 (StepItem 조합으로 대체) |
+| Bb/SceneLinkCard | — | 없음 | 예전 작업 (SolutionCard로 대체) |
+| Icon/Object/* 66 · Icon/Line/* 17 | — | 변수 `--bb-icon-{hue}-{role}` · `--bb-icon-line-{hue}` | 신규 (게시 대기) |
+
+헷갈리기 쉬운 쌍: StepItem↔Stepper_Item, FaqItem↔Accordion, Chip↔Badge, InverseButton↔ButtonNeutral. 앞쪽(Bb)이 뒤쪽(Nuxt)을 감싸거나 다크 배경용으로 바꾼 것이다. 라이브러리 각 세트 설명 첫 줄 「Nuxt UI 관계」에도 같은 내용이 있다.
+
 ## 6. 라이브러리 작업 현황 (2026-12-11 반영)
 
 1. ✓ Barobill 확장 변수 `7 - Barobill` 20개(color 6 · graphic 2 · layout 10 · radius 2), Light/Dark, 스코프·Code syntax 지정.
