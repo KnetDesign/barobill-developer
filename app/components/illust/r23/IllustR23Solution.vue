@@ -1,8 +1,8 @@
 <script setup lang="ts">
 /** r23 활용형(2-2~2-6) 이미지 — r22 시안 스타일(흰 카드 · 그라데이션 아이콘 타일 · 연한 파란 배지 · 부드러운 그림자). 구성은 화면설계서 레퍼런스. 배경 투명. */
-const props = defineProps<{ kind: 'issue-hero' | 'settle-hero' | 'console' | 'console-multi' | 'saas-hero' | 'resell-hero' | 'si-hero' | 'issue-wide' | 'settle-wide' | 'saas-wide' | 'resell-wide' | 'si-wide' | 'hub-wide' | 'onprem-hero' | 'onprem-diagram' | 'onprem-diagram-m' | 'onprem-diagram-s', product?: 'issue' | 'settle' | 'resell' }>()
-const W = { 'onprem-diagram-s': 488, 'onprem-diagram': 592, 'onprem-diagram-m': 343, 'onprem-hero': 592, 'hub-wide': 1120, 'issue-wide': 1120, 'settle-wide': 1120, 'saas-wide': 1120, 'resell-wide': 1120, 'si-wide': 1120, 'issue-hero': 576, 'settle-hero': 576, 'console': 576, 'console-multi': 576, 'saas-hero': 576, 'resell-hero': 520, 'si-hero': 576 }
-const H = { 'onprem-diagram-s': 380, 'onprem-diagram': 380, 'onprem-diagram-m': 580, 'onprem-hero': 370, 'hub-wide': 467, 'issue-wide': 467, 'settle-wide': 467, 'saas-wide': 467, 'resell-wide': 467, 'si-wide': 467, 'issue-hero': 432, 'settle-hero': 432, 'console': 640, 'console-multi': 640, 'saas-hero': 432, 'resell-hero': 432, 'si-hero': 432 }
+const props = defineProps<{ kind: 'issue-hero' | 'settle-hero' | 'console' | 'console-multi' | 'saas-hero' | 'resell-hero' | 'si-hero' | 'issue-wide' | 'settle-wide' | 'saas-wide' | 'resell-wide' | 'si-wide' | 'hub-wide' | 'onprem-hero' | 'onprem-diagram' | 'onprem-diagram-m' | 'onprem-diagram-s' | 'console-resell-wide', product?: 'issue' | 'settle' | 'resell' }>()
+const W = { 'console-resell-wide': 576, 'onprem-diagram-s': 488, 'onprem-diagram': 592, 'onprem-diagram-m': 343, 'onprem-hero': 592, 'hub-wide': 1120, 'issue-wide': 1120, 'settle-wide': 1120, 'saas-wide': 1120, 'resell-wide': 1120, 'si-wide': 1120, 'issue-hero': 576, 'settle-hero': 576, 'console': 576, 'console-multi': 576, 'saas-hero': 576, 'resell-hero': 520, 'si-hero': 576 }
+const H = { 'console-resell-wide': 412, 'onprem-diagram-s': 380, 'onprem-diagram': 380, 'onprem-diagram-m': 580, 'onprem-hero': 370, 'hub-wide': 467, 'issue-wide': 467, 'settle-wide': 467, 'saas-wide': 467, 'resell-wide': 467, 'si-wide': 467, 'issue-hero': 432, 'settle-hero': 432, 'console': 640, 'console-multi': 640, 'saas-hero': 432, 'resell-hero': 432, 'si-hero': 432 }
 const calls = computed(() => props.product === 'issue'
   ? [['POST', '/api/v1/taxinvoices/normal/issue'], ['POST', '/api/v1/cashbills/issue'], ['GET', '/api/v1/taxinvoice-issue-facts']]
   : [['GET', '/api/v1/bank-accounts/{accountNum}/histories'], ['GET', '/api/v1/bank-accounts'], ['GET', '/api/v1/account-holders']])
@@ -77,6 +77,37 @@ const cells = Array.from({ length: 30 }, (_, i) => ({ k: i, x: (i % 6) + 1, y: M
           <span class="w-[34px] shrink-0 font-bold text-[#7ea2ff]">{{ kind === 'console' ? c[0] : c[1] }}</span><span class="truncate text-white/85">{{ kind === 'console' ? c[1] : c[2] }}</span><span class="ml-auto rounded-[4px] bg-white/10 px-[6px] text-[10px] text-white/70">200</span>
         </div>
         <span class="mt-[6px] block font-mono text-[10px] text-white/40">{{ kind === 'console' ? callNote : '// → 고객사별 기능을 자사 서비스에서 제공' }}</span>
+      </div>
+    </template>
+
+    <!-- 2-5 03 연동 구조(576×412 칸 맞춤): 개발자센터 '수익형 파트너 등록' → 계정 연결 → 회원사 1·2·3 → 파트너 콘솔 → API 호출 -->
+    <template v-else-if="kind === 'console-resell-wide'">
+      <div class="absolute top-[10px] left-[10px] w-[284px] rounded-[18px] border border-[#e6eaf1] bg-white r23-lift">
+        <div class="flex items-center gap-[6px] border-b border-[#eef1f5] px-[14px] py-[9px]"><i v-for="n in 3" :key="n" class="size-[8px] rounded-full bg-[#dfe4ec]" /><span class="ml-[8px] rounded-full bg-[#f3f5f9] px-[10px] py-[2px] text-[11px] text-[#6b7487]">바로빌 개발자센터</span></div>
+        <div class="flex items-end px-[16px] py-[13px]"><div><b class="block text-[16px]">바로빌 개발자센터</b><span class="text-[12px] text-[#6b7487]">API 연동 문서 · 개발 도구 · 콘솔</span></div></div>
+        <div class="px-[16px] pb-[14px]"><div class="r23-ic w-fit rounded-[10px] px-[14px] py-[7px] text-[13px] font-semibold text-white">수익형 파트너 등록</div></div>
+      </div>
+      <div class="absolute top-[10px] right-[10px] w-[236px] rounded-[18px] border border-[#e6eaf1] bg-white r23-lift">
+        <div class="flex items-center gap-[6px] border-b border-[#eef1f5] px-[14px] py-[9px]"><i v-for="n in 3" :key="n" class="size-[8px] rounded-full bg-[#dfe4ec]" /><span class="ml-[8px] text-[11px] text-[#6b7487]">바로빌 계정 고객사</span></div>
+        <div class="space-y-[6px] px-[12px] py-[10px]"><div v-for="c in ['1', '2', '3']" :key="c" class="flex items-center gap-[8px] rounded-[10px] bg-[#f5f7fb] px-[10px] py-[6px]"><span class="grid size-[22px] place-items-center rounded-full bg-[#eaf0ff] text-[11px] font-bold text-primary">{{ c }}</span><b class="text-[12px]">고객사 {{ c }}</b><span class="ml-auto flex items-center gap-[3px] text-[10.5px] font-semibold text-primary"><UIcon name="i-tabler-link" class="size-[13px]" />연결</span></div></div>
+      </div>
+      <i class="absolute top-[108px] left-[294px] w-[36px] border-t-2 border-dashed border-[#9db6ff]" />
+      <span class="absolute top-[97px] left-[280px] z-10 rounded-full bg-white px-[7px] py-[1px] text-[10.5px] font-semibold whitespace-nowrap text-primary ring-1 ring-[#d6e2ff]">계정 연결</span>
+      <i class="absolute top-[166px] left-[40px] h-[12px] w-0 border-l-2 border-dashed border-[#bcd0ff]" />
+      <div class="absolute top-[178px] left-[10px] w-[372px] rounded-[18px] border border-[#e6eaf1] bg-white r23-lift">
+        <div class="flex items-center gap-[10px] border-b border-[#eef1f5] px-[14px] py-[9px]"><span class="r23-ic grid size-[28px] place-items-center rounded-[8px] text-white"><UIcon name="i-tabler-layout-dashboard" class="size-[15px]" /></span><b class="text-[14px]">파트너 콘솔</b><span class="ml-auto rounded-[6px] bg-[#eaf0ff] px-[8px] py-[1px] text-[11px] font-semibold text-primary">수익형 · 등록 완료</span></div>
+        <div class="flex items-center gap-[10px] px-[14px] py-[10px]">
+          <div class="flex items-center gap-[6px]"><span class="rounded-[6px] bg-[#f1f3f7] px-[7px] py-[1px] text-[11px] font-semibold text-[#4a5365]">운영 키</span><span class="font-mono text-[12px] text-[#2b3445]">••••9c1d</span></div>
+          <div class="ml-auto flex items-center gap-[8px] rounded-[10px] bg-[#f2f6ff] px-[10px] py-[6px] ring-1 ring-[#d6e2ff]"><span class="flex -space-x-[5px]"><span v-for="c in ['1', '2', '3']" :key="c" class="grid size-[20px] place-items-center rounded-full bg-white text-[10px] font-bold text-primary ring-1 ring-[#d6e2ff]">{{ c }}</span></span><b class="text-[12px]">고객사 3곳</b><span class="flex items-center gap-[3px] text-[10.5px] font-semibold text-primary"><i class="size-[6px] rounded-full bg-primary" />연결됨</span></div>
+        </div>
+      </div>
+      <i class="absolute top-[184px] right-[126px] h-[56px] w-0 border-l-2 border-dashed border-[#bcd0ff]" /><i class="absolute top-[240px] left-[382px] w-[70px] border-t-2 border-dashed border-[#bcd0ff]" />
+      <div class="absolute right-[10px] bottom-[10px] left-[10px] rounded-[18px] bg-[#141a26] px-[16px] py-[12px] shadow-[0_10px_22px_-12px_rgba(16,24,40,0.5)]">
+        <div class="mb-[6px] flex items-center gap-[8px]"><b class="text-[13px] text-white">우리 회사 서비스</b><span class="rounded-[5px] bg-white/10 px-[6px] py-[1px] text-[10px] font-semibold text-white/70">SaaS · ERP · 플랫폼 · 솔루션</span><span class="ml-auto font-mono text-[10px] text-white/40">API 호출</span></div>
+        <div v-for="(c, i) in multi" :key="i" class="flex items-center gap-[10px] py-[3px] font-mono text-[11px]">
+          <span class="w-[60px] shrink-0 rounded-[4px] bg-[#2962ff]/25 py-[1px] text-center font-sans text-[10px] font-bold text-[#a9c1ff]">고객사 {{ i + 1 }}</span>
+          <span class="w-[30px] shrink-0 font-bold text-[#7ea2ff]">{{ c[1] }}</span><span class="truncate text-white/85">{{ c[2] }}</span><span class="ml-auto rounded-[4px] bg-white/10 px-[6px] text-[10px] text-white/70">200</span>
+        </div>
       </div>
     </template>
 
