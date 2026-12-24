@@ -9,7 +9,8 @@ const calls = computed(() => props.product === 'issue'
 const callNote = computed(() => props.product === 'issue' ? '// → 주문·결제 정보로 세금계산서·현금영수증 발급' : '// → 계좌 입금 내역을 우리 회사 시스템에 저장')
 const multi = [['A COMPANY', 'GET', '/api/v1/bank-accounts/{accountNum}/histories'], ['B COMPANY', 'GET', '/api/v1/cards/{collectTarget}/{cardNum}/histories'], ['C COMPANY', 'GET', '/api/v1/hometax-taxinvoice/purchases']]
 const hubRows = [['홈택스', 'i-tabler-file-invoice', '매입 세금계산서', '(주)한빛물산', '1,100,000'], ['계좌', 'i-tabler-building-bank', '입금', '(주)다온유통', '+880,000'], ['카드', 'i-tabler-credit-card', '승인', '업무용 카드 ••7310', '48,000'], ['홈택스', 'i-tabler-file-invoice', '매출 세금계산서', '새봄상사', '2,200,000'], ['계좌', 'i-tabler-building-bank', '출금', '임대료', '-1,500,000']] as const
-const hubSrc = [{ t: '홈택스', s: '매입·매출 세금계산서', ic: 'i-tabler-file-invoice', pos: 'top-[22px] left-1/2 -translate-x-1/2', d: 0 }, { t: '계좌', s: '입출금 내역', ic: 'i-tabler-building-bank', pos: 'top-[214px] left-[168px]', d: 1 }, { t: '카드', s: '승인 내역', ic: 'i-tabler-credit-card', pos: 'top-[286px] right-[168px]', d: 2 }]
+const hubSrc = [{ t: '홈택스', s: '매입·매출 세금계산서', ic: 'i-tabler-file-invoice', n: '+2', pos: 'top-[8px] left-1/2 w-[272px] -translate-x-1/2', d: 0 }, { t: '계좌', s: '입출금 내역', ic: 'i-tabler-building-bank', n: '+2', pos: 'top-[196px] left-[60px] w-[222px]', d: 1 }, { t: '카드', s: '승인 내역', ic: 'i-tabler-credit-card', n: '+1', pos: 'top-[268px] right-[60px] w-[208px]', d: 2 }]
+const hubLinks = [{ id: 't', n: 0, d: 'M560 76 L560 112', end: [560, 112] }, { id: 'l', n: 1, d: 'M282 230 C318 230 318 230 350 230', end: [350, 230] }, { id: 'r', n: 2, d: 'M852 302 C810 302 810 302 770 302', end: [770, 302] }]
 const grid = Array.from({ length: 30 }, (_, i) => i)
 const bankPos = [[3, 1], [5, 1], [2, 2], [5, 3], [2, 4]]
 const wideGrid = Array.from({ length: 12 * 5 }, (_, i) => ({ k: i, x: (i % 12) + 1, y: Math.floor(i / 12) + 1, o: Math.max(0.15, 1 - Math.abs((i % 12) - 5.5) / 6.5) }))
@@ -240,23 +241,33 @@ const cells = Array.from({ length: 30 }, (_, i) => ({ k: i, x: (i % 6) + 1, y: M
     <!-- 2-1 넓은 Hero: 바로빌 가운데 · 위 홈택스 · 왼쪽 계좌 묶음 · 오른쪽 카드 묶음 (REF-128) -->
     <!-- 2-1 Hero 모션 시안 v3 (레퍼런스: 한 화면에 시선을 모으고 주변 말풍선이 차례로 떠오르는 구성) — 가운데 회계 시스템 하나가 주인공, 홈택스(위)·계좌(왼쪽)·카드(오른쪽)는 가벼운 말풍선 -->
     <template v-else-if="kind === 'hub-wide-v3'">
-      <i class="absolute top-1/2 left-1/2 h-[420px] w-[760px] -translate-1/2 rounded-full bg-[radial-gradient(closest-side,rgba(41,98,255,0.16),rgba(91,139,255,0.07)_55%,transparent)]" />
-      <i class="absolute top-[58%] left-[34%] h-[260px] w-[360px] -translate-1/2 rounded-full bg-[radial-gradient(closest-side,rgba(120,170,255,0.14),transparent)]" />
-      <div class="absolute top-[86px] left-1/2 w-[420px] -translate-x-1/2 overflow-hidden rounded-[24px] border border-white bg-white shadow-[0_30px_60px_-28px_rgba(30,60,140,0.38),0_4px_12px_-4px_rgba(30,41,59,0.08)]">
+      <i class="absolute top-1/2 left-1/2 h-[440px] w-[820px] -translate-1/2 rounded-full bg-[radial-gradient(closest-side,rgba(41,98,255,0.18),rgba(91,139,255,0.07)_55%,transparent)]" />
+      <div class="absolute top-[112px] left-1/2 w-[420px] -translate-x-1/2 overflow-hidden rounded-[24px] border border-white bg-white shadow-[0_30px_60px_-28px_rgba(30,60,140,0.38),0_4px_12px_-4px_rgba(30,41,59,0.08)]">
         <div class="flex items-center gap-[6px] border-b border-[#eef1f5] px-[18px] py-[12px]"><i v-for="n in 3" :key="n" class="size-[9px] rounded-full bg-[#e3e7ee]" /><span class="ml-[8px] text-[12px] text-[#8a93a5]">우리 회사 회계 시스템</span></div>
         <div class="flex items-center px-[20px] pt-[14px] pb-[8px]"><b class="text-[17px]">오늘 수집된 내역</b><span class="ml-auto flex items-center gap-[6px] rounded-full bg-[#eaf0ff] px-[10px] py-[3px] text-[12px] font-semibold text-primary"><i class="r23-pulse size-[7px] rounded-full bg-primary" />자동 수집 중</span></div>
-        <div class="px-[20px] pb-[8px]">
-          <div v-for="(r, i) in hubRows" :key="i" class="r23-row flex items-center gap-[10px] border-t border-[#f1f3f7] py-[8px] text-[13px]" :style="{ '--d': (0.6 + i * 0.55) + 's' }">
-            <span class="flex w-[64px] shrink-0 items-center gap-[4px] rounded-[7px] bg-[#f1f5ff] px-[7px] py-[2px] text-[11px] font-semibold text-primary"><UIcon :name="r[1]" class="size-[13px]" />{{ r[0] }}</span>
+        <div class="px-[12px] pb-[8px]">
+          <div v-for="(r, i) in hubRows" :key="i" class="r23-row flex items-center gap-[10px] rounded-[10px] border-t px-[8px] py-[7px] text-[13px]" :class="i === 1 ? 'border-transparent bg-[#f0f4ff] ring-1 ring-[#d6e1ff]' : 'border-[#f1f3f7]'" :style="{ '--d': (0.6 + i * 0.55) + 's' }">
+            <span class="flex w-[64px] shrink-0 items-center gap-[4px] rounded-[7px] bg-[#e8eeff] px-[7px] py-[2px] text-[11px] font-semibold text-primary"><UIcon :name="r[1]" class="size-[13px]" />{{ r[0] }}</span>
             <span class="w-[96px] shrink-0 font-semibold text-[#2b3445]">{{ r[2] }}</span><span class="truncate text-[#8a93a5]">{{ r[3] }}</span>
             <b class="ml-auto tabular-nums" :class="r[4].startsWith('+') ? 'text-primary' : 'text-[#1f2633]'">{{ r[4] }}</b>
           </div>
         </div>
         <div class="flex items-center gap-[8px] border-t border-[#eef1f5] bg-[#fafbfd] px-[20px] py-[10px] font-mono text-[11px] text-[#6b7487]"><i class="size-[6px] rounded-full bg-primary" />BAROBILL API<span class="ml-auto rounded-[5px] bg-[#eaf0ff] px-[6px] text-primary">200 OK</span></div>
       </div>
-      <div v-for="b in hubSrc" :key="b.t" class="r23-pop absolute flex items-center gap-[10px] rounded-[18px] border border-white/90 bg-white/85 py-[10px] pr-[16px] pl-[10px] shadow-[0_18px_36px_-18px_rgba(30,60,140,0.35)] backdrop-blur-md" :class="b.pos" :style="{ '--d': (0.2 + b.d * 0.55) + 's' }">
-        <span class="r23-ic grid size-[34px] place-items-center rounded-[10px] text-white"><UIcon :name="b.ic" class="size-[18px]" /></span>
-        <div><span class="block text-[11px] font-semibold text-primary">{{ b.t }}</span><b class="block text-[13.5px] leading-[1.3] whitespace-nowrap">{{ b.s }}</b></div>
+      <svg class="absolute inset-0" width="1120" height="467" viewBox="0 0 1120 467" fill="none" aria-hidden="true">
+        <defs>
+          <linearGradient id="r23g-t" gradientUnits="userSpaceOnUse" x1="560" y1="76" x2="560" y2="112"><stop offset="0" stop-color="#2962ff" stop-opacity=".25" /><stop offset="1" stop-color="#2962ff" /></linearGradient>
+          <linearGradient id="r23g-l" gradientUnits="userSpaceOnUse" x1="282" y1="0" x2="350" y2="0"><stop offset="0" stop-color="#2962ff" stop-opacity=".25" /><stop offset="1" stop-color="#2962ff" /></linearGradient>
+          <linearGradient id="r23g-r" gradientUnits="userSpaceOnUse" x1="852" y1="0" x2="770" y2="0"><stop offset="0" stop-color="#2962ff" stop-opacity=".25" /><stop offset="1" stop-color="#2962ff" /></linearGradient>
+        </defs>
+        <path v-for="c in hubLinks" :key="c.id" :d="c.d" :stroke="`url(#r23g-${c.id})`" stroke-width="2.5" stroke-linecap="round" class="r23-pop" :style="{ '--d': (0.2 + c.n * 0.55) + 's' }" />
+        <circle v-for="c in hubLinks" :key="'e' + c.id" :cx="c.end[0]" :cy="c.end[1]" r="5" fill="#2962ff" stroke="#fff" stroke-width="2.5" class="r23-pop" :style="{ '--d': (0.2 + c.n * 0.55) + 's' }" />
+        <circle v-for="c in hubLinks" :key="'m' + c.id" r="4" fill="#2962ff" class="r23-flow" :style="{ offsetPath: `path('${c.d}')`, '--d': (0.2 + c.n * 0.55) + 's' }" />
+      </svg>
+      <div v-for="b in hubSrc" :key="b.t" class="r23-pop absolute flex items-center gap-[12px] rounded-[20px] border border-[#dbe4ff] bg-white py-[12px] pr-[16px] pl-[12px] shadow-[0_20px_40px_-20px_rgba(30,60,140,0.45),0_2px_6px_-2px_rgba(30,41,59,0.08)]" :class="b.pos" :style="{ '--d': (0.2 + b.d * 0.55) + 's' }">
+        <span class="r23-ic grid size-[44px] shrink-0 place-items-center rounded-[13px] text-white"><UIcon :name="b.ic" class="size-[22px]" /></span>
+        <div class="min-w-0"><span class="block text-[12px] font-semibold text-primary">{{ b.t }}</span><b class="block text-[15px] leading-[1.35] whitespace-nowrap">{{ b.s }}</b></div>
+        <span class="ml-auto rounded-full bg-primary px-[8px] py-[2px] text-[11px] font-bold text-white tabular-nums">{{ b.n }}</span>
       </div>
     </template>
     <!-- 2-1 Hero 고도화 시안(1-1 히어로와 같은 깊이감): 가운데 API 코드 창 + 홈택스(위)·계좌(왼쪽)·카드(오른쪽) 결과 카드 겹침 -->
@@ -388,8 +399,11 @@ const cells = Array.from({ length: 30 }, (_, i) => ({ k: i, x: (i % 6) + 1, y: M
 .r23-pop { --y: 10px; }
 .r23-row { --y: 6px; }
 @keyframes r23-in { 0% { opacity: 0; transform: translateY(var(--y)) } 8%, 86% { opacity: 1; transform: none } 96%, 100% { opacity: 0; transform: none } }
+
+.r23-flow { offset-rotate: 0deg; animation: r23-flow 7s ease-in infinite both; animation-delay: var(--d); }
+@keyframes r23-flow { 0% { offset-distance: 0%; opacity: 0 } 3% { opacity: 1 } 12% { offset-distance: 100%; opacity: 1 } 14%, 100% { offset-distance: 100%; opacity: 0 } }
 .r23-pulse { animation: r23-pulse 1.6s ease-in-out infinite; }
 @keyframes r23-pulse { 50% { opacity: .35 } }
-@media (prefers-reduced-motion: reduce) { .r23-pop, .r23-row, .r23-pulse { animation: none; } }
+@media (prefers-reduced-motion: reduce) { .r23-flow { display: none; } .r23-pop, .r23-row, .r23-pulse { animation: none; } }
 .r23-still .r23-pop, .r23-still .r23-row, .r23-still .r23-pulse { animation: none; }
 </style>
