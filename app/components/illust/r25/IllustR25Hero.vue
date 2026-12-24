@@ -51,13 +51,13 @@ const cards = computed(() => [{ c: sc.value.left, x: 'left-[30px]', t: 0.2 }, { 
 
 <template>
   <div class="relative overflow-hidden font-sans text-[#1f2633]" :class="{ 'r25-mo': motion }" style="width: 1120px; height: 467px">
-    <div class="absolute top-[64px] left-[350px] w-[420px] overflow-hidden rounded-[22px] bg-[#111a2e] shadow-[0_24px_48px_-20px_rgba(16,24,40,0.55)]">
+    <div class="absolute top-[37px] left-[350px] w-[420px] overflow-hidden rounded-[22px] bg-[#111a2e] shadow-[0_24px_48px_-20px_rgba(16,24,40,0.55)]">
       <div class="flex items-center gap-[7px] border-b border-white/8 px-[18px] py-[13px]"><i v-for="n in 3" :key="n" class="size-[10px] rounded-full bg-white/18" /><span class="ml-[10px] font-mono text-[13px] tracking-[0.04em] text-white/75">BAROBILL API</span><span class="r25-pop ml-auto rounded-[6px] bg-[#1f3b2f] px-[8px] py-[2px] font-mono text-[12px] text-[#5fe0c1]" :style="md(2.9)">200 OK</span></div>
       <div class="space-y-[7px] pt-[16px] pr-[40px] pb-[26px] pl-[60px] font-mono text-[15px] leading-[1.5] whitespace-pre text-white/80">
         <div v-for="(ln, i) in sc.code" :key="i" class="r25-row" :style="md(1.4 + i * 0.3)"><span v-for="(g, j) in ln" :key="j" :class="g[1]">{{ g[0] }}</span></div>
       </div>
     </div>
-    <div v-for="(o, k) in cards" :key="k" class="r25-lift r25-pop absolute top-[166px] w-[340px] rounded-[22px] border border-[#e6eaf1] bg-white" :class="o.x" :style="md(o.t)">
+    <div v-for="(o, k) in cards" :key="k" class="r25-lift r25-pop absolute top-[147px] w-[340px] rounded-[22px] border border-[#e6eaf1] bg-white" :class="o.x" :style="md(o.t)">
       <div class="flex items-center gap-[12px] border-b border-[#eef1f5] px-[20px] py-[16px]"><span class="r25-ic grid size-[40px] place-items-center rounded-[11px] text-white"><UIcon :name="o.c.ic" class="size-[20px]" /></span><div class="min-w-0"><b class="block text-[17px] leading-[1.3]">{{ o.c.t }}</b><span class="text-[13px] text-[#6b7487]">{{ o.c.s }}</span></div><span class="ml-auto shrink-0 rounded-full bg-[#eaf0ff] px-[10px] py-[3px] text-[12px] font-semibold text-primary">{{ o.c.tag }}</span></div>
       <div class="px-[20px] py-[10px]">
         <div v-for="(r, i) in o.c.rows" :key="i" class="r25-row flex items-center gap-[10px] py-[7px] text-[14px]" :class="i ? 'border-t border-[#f1f3f7]' : ''" :style="md(o.t + 0.25 + i * 0.2)">
@@ -67,7 +67,7 @@ const cards = computed(() => [{ c: sc.value.left, x: 'left-[30px]', t: 0.2 }, { 
         </div>
       </div>
     </div>
-    <div class="r25-pop absolute bottom-[34px] left-1/2 flex -translate-x-1/2 items-center gap-[10px] rounded-full bg-primary px-[18px] py-[10px] text-white shadow-[0_10px_20px_-10px_rgba(41,98,255,0.7)]" :style="md(4.4)"><UIcon name="i-tabler-circle-check" class="size-[18px]" /><b class="text-[14px] whitespace-nowrap">{{ sc.pill }}</b></div>
+    <div class="r25-pop absolute bottom-[50px] left-1/2 flex -translate-x-1/2 items-center gap-[10px] rounded-full bg-primary px-[18px] py-[10px] text-white shadow-[0_10px_20px_-10px_rgba(41,98,255,0.7)]" :style="md(4.4)"><UIcon name="i-tabler-circle-check" class="size-[18px]" /><b class="text-[14px] whitespace-nowrap">{{ sc.pill }}</b></div>
   </div>
 </template>
 
