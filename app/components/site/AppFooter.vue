@@ -15,12 +15,12 @@ const open = ref<Record<string, boolean>>({})
 
 <template>
   <footer class="border-t border-default bg-muted text-toned">
-    <div class="bb-container divide-y divide-default py-12 md:py-16 [&>*]:py-8 [&>*:first-child]:pt-0 [&>*:last-child]:pb-0 md:[&>*]:py-12">
+    <div class="bb-container divide-y divide-muted py-12 md:py-16 [&>*]:py-8 [&>*:first-child]:pt-0 [&>*:last-child]:pb-0 md:[&>*]:py-12">
       <!-- 1 라인업 -->
       <div>
         <p class="text-title text-highlighted">바로빌 API 라인업</p>
         <div class="mt-4 grid md:mt-6 md:grid-cols-3 md:gap-8 lg:grid-cols-4">
-          <div v-for="g in productGroups" :key="g.label" class="max-md:border-b max-md:border-default">
+          <div v-for="g in productGroups" :key="g.label" class="max-md:border-b max-md:border-muted">
             <button type="button" class="flex h-12 w-full items-center justify-between text-body font-semibold text-highlighted md:pointer-events-none md:h-auto md:text-small md:font-bold" :aria-expanded="!!open[g.label]" @click="open[g.label] = !open[g.label]">
               {{ g.label }}<UIcon name="i-tabler-chevron-down" class="size-4 md:hidden" :class="open[g.label] && 'rotate-180'" />
             </button>
@@ -34,7 +34,7 @@ const open = ref<Record<string, boolean>>({})
       <div>
         <p class="text-title text-highlighted">사이트맵</p>
         <div class="mt-4 grid md:mt-6 md:grid-cols-2 md:gap-8 lg:grid-cols-4">
-          <div v-for="g in sitemap" :key="g.label" class="max-md:border-b max-md:border-default">
+          <div v-for="g in sitemap" :key="g.label" class="max-md:border-b max-md:border-muted">
             <button type="button" class="flex h-12 w-full items-center justify-between text-body font-semibold text-highlighted md:pointer-events-none md:h-auto md:text-small md:font-bold" :aria-expanded="!!open[g.label]" @click="open[g.label] = !open[g.label]">
               {{ g.label }}<UIcon name="i-tabler-chevron-down" class="size-4 md:hidden" :class="open[g.label] && 'rotate-180'" />
             </button>
@@ -55,7 +55,7 @@ const open = ref<Record<string, boolean>>({})
             <a href="#" target="_blank" rel="noopener" class="rounded-full border border-accented px-3 py-1 text-small font-semibold text-default hover:border-accented">유튜브</a>
           </div>
         </div>
-        <div class="rounded-xl bg-default p-6 ring-1 ring-default lg:col-span-5 lg:p-8">
+        <div class="rounded-xl bg-default p-6 ring-1 ring-muted lg:col-span-5 lg:p-8">
           <p class="text-small font-bold text-muted">고객센터</p>
           <a :href="`tel:${contact.phone}`" class="mt-1 block text-h2 tabular-nums text-highlighted">{{ contact.phone }}</a>
           <dl class="mt-4 grid grid-cols-[64px_1fr] gap-y-1 text-small">
