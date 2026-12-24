@@ -8,7 +8,7 @@ const calls = computed(() => props.product === 'issue'
   : [['GET', '/api/v1/bank-accounts/{accountNum}/histories'], ['GET', '/api/v1/bank-accounts']])
 const callNote = computed(() => props.product === 'issue' ? '// → 주문·결제 정보로 세금계산서·현금영수증 발급' : '// → 계좌 입금 내역을 우리 회사 시스템에 저장')
 const multi = [['A COMPANY', 'GET', '/api/v1/bank-accounts/{accountNum}/histories'], ['B COMPANY', 'GET', '/api/v1/cards/{collectTarget}/{cardNum}/histories'], ['C COMPANY', 'GET', '/api/v1/hometax-taxinvoice/purchases']]
-const hubRows = [['홈택스', 'i-tabler-file-invoice', '매입 세금계산서', '(주)한빛물산', '1,100,000'], ['계좌', 'i-tabler-building-bank', '입금', '(주)다온유통', '+880,000'], ['카드', 'i-tabler-credit-card', '승인', '업무용 카드 ••7310', '48,000'], ['홈택스', 'i-tabler-file-invoice', '매출 세금계산서', '새봄상사', '2,200,000'], ['계좌', 'i-tabler-building-bank', '출금', '임대료', '-1,500,000']]
+const hubRows = [['홈택스', 'i-tabler-file-invoice', '매입 세금계산서', '(주)한빛물산', '1,100,000'], ['계좌', 'i-tabler-building-bank', '입금', '(주)다온유통', '+880,000'], ['카드', 'i-tabler-credit-card', '승인', '업무용 카드 ••7310', '48,000'], ['홈택스', 'i-tabler-file-invoice', '매출 세금계산서', '새봄상사', '2,200,000'], ['계좌', 'i-tabler-building-bank', '출금', '임대료', '-1,500,000']] as const
 const hubSrc = [{ t: '홈택스', s: '매입·매출 세금계산서', ic: 'i-tabler-file-invoice', pos: 'top-[22px] left-1/2 -translate-x-1/2', d: 0 }, { t: '계좌', s: '입출금 내역', ic: 'i-tabler-building-bank', pos: 'top-[214px] left-[168px]', d: 1 }, { t: '카드', s: '승인 내역', ic: 'i-tabler-credit-card', pos: 'top-[286px] right-[168px]', d: 2 }]
 const grid = Array.from({ length: 30 }, (_, i) => i)
 const bankPos = [[3, 1], [5, 1], [2, 2], [5, 3], [2, 4]]
