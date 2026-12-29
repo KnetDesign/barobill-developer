@@ -110,10 +110,10 @@ const d = (t: number) => (props.motion ? { '--d': t + 's' } : undefined)
     </div>
 
     <svg viewBox="0 0 100 100" preserveAspectRatio="none" class="absolute inset-0 size-full text-primary" fill="none" aria-hidden="true">
-      <path d="M 17 82 H 30" stroke="currentColor" stroke-width="1.5" vector-effect="non-scaling-stroke" />
+      <path d="M 26 82 H 30" stroke="currentColor" stroke-width="1.5" vector-effect="non-scaling-stroke" />
     </svg>
-    <div class="illust-float absolute bottom-[11%] left-[4%] flex items-center gap-[0.4em] rounded-[0.75em] bg-primary px-[0.8em] py-[0.55em] text-white">
-      <UIcon name="i-tabler-code" class="size-[1.1em]" /><span class="text-[0.75em] font-bold">API</span>
+    <div class="r26-grad absolute bottom-[11%] left-[4%] flex items-center gap-[0.5em] rounded-[0.75em] px-[0.9em] py-[0.6em] text-white">
+      <UIcon name="i-tabler-code" class="size-[1.1em]" /><span class="text-[0.8125em] font-bold">BAROBILL API</span>
     </div>
 
     <!-- 앞: 결과 화면 카드 + 결과 배지 -->
@@ -151,7 +151,7 @@ const d = (t: number) => (props.motion ? { '--d': t + 's' } : undefined)
           <span v-if="h.front.btn" class="mt-[0.6em] block rounded-[0.5em] bg-primary py-[0.5em] text-center text-[0.625em] font-bold text-white">{{ h.front.btn }}</span>
         </div>
 
-        <span class="r26-pop absolute -top-[1em] right-[1em]" :style="d(1.9)"><IllustChip :label="h.stamp" icon="i-tabler-circle-check-filled" /></span>
+        <span class="r26-pop r26-grad absolute -top-[2.2em] right-[1em] flex items-center gap-[0.5em] rounded-[0.75em] py-[0.6em] pr-[1em] pl-[0.7em] text-white" :style="d(1.9)"><UIcon name="i-tabler-circle-check-filled" class="size-[1.25em]" /><span class="text-[0.875em] font-bold whitespace-nowrap">{{ h.stamp }}</span></span>
       </div>
       <div v-if="h.seal" class="pointer-events-none absolute top-[36%] right-[5%] aspect-square w-[19%] opacity-70"><IllustSeal faint class="size-full text-[0.85em]" /></div>
     </div>
@@ -159,6 +159,7 @@ const d = (t: number) => (props.motion ? { '--d': t + 's' } : undefined)
 </template>
 
 <style scoped>
+.r26-grad { background: linear-gradient(90deg, #4b5bf6 0%, #6f8dff 55%, #8fb9ff 100%); box-shadow: 0 0.6em 1.4em -0.5em rgb(75 91 246 / .55); }
 .r26-mo .r26-line { animation: r26-line 7s cubic-bezier(.2, .7, .2, 1) infinite both; animation-delay: var(--d); }
 .r26-mo .r26-pop { animation: r26-pop 7s cubic-bezier(.3, 1.4, .5, 1) infinite both; animation-delay: var(--d); }
 .r26-mo .r26-float { animation: r26-float 6s ease-in-out infinite; }
