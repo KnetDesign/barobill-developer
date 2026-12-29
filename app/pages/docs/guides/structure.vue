@@ -21,7 +21,7 @@ const stuck = [
 </script>
 
 <template>
-  <DocsShell :crumb="['가이드', '시작하기', '기본구조']" :toc="toc" :next="{ label: '시작 3단계', to: '/docs/guides/quickstart' }">
+  <DocsShell :crumb="['가이드', '시작하기', '기본구조']" :toc="toc" :prev="{ label: '빠른 시작', to: '/docs/guides/quickstart' }" :next="{ label: '계정 준비하기', to: '/docs/guides/accounts' }">
     <h1>바로빌 연동 기본구조</h1>
     <p class="lead">파트너, 회원사, 인증키가 무엇이고 어떻게 이어지는지 한 장으로 설명합니다.</p>
     <div class="mt-6 flex flex-wrap gap-2">

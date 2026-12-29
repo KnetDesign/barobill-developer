@@ -12,7 +12,13 @@ let closeTimer: ReturnType<typeof setTimeout> | undefined
 const megaPanel = ref<HTMLElement>()
 const megaTrigger = ref<HTMLElement>()
 
-function openMega() { clearTimeout(closeTimer); megaOpen.value = true }
+let hoverOpenedAt = 0
+function openMega() { clearTimeout(closeTimer); if (!megaOpen.value) hoverOpenedAt = Date.now(); megaOpen.value = true }
+/* 마우스를 올려 막 열린 직후의 클릭은 닫지 않는다(올리자마자 누르면 메뉴가 바로 닫히던 문제) */
+function toggleMega() {
+  if (megaOpen.value && Date.now() - hoverOpenedAt < 600) return
+  megaOpen.value = !megaOpen.value
+}
 function scheduleClose() { clearTimeout(closeTimer); closeTimer = setTimeout(() => (megaOpen.value = false), 120) }
 function closeMega(focusTrigger = false) {
   megaOpen.value = false
@@ -102,7 +108,7 @@ const solid = computed(() => !props.transparent || y.value >= solidAfter.value |
             aria-controls="mega-panel"
             aria-haspopup="true"
             @keydown="onTriggerKey"
-            @click="megaOpen = !megaOpen"
+            @click="toggleMega"
           >
             API 소개
             <UIcon name="i-tabler-chevron-down" class="size-4 transition-transform duration-200" :class="megaOpen && 'rotate-180'" />

@@ -92,10 +92,10 @@ const faq = [
             </li>
           </ul>
           <UIcon name="i-tabler-arrow-right" class="mx-auto size-8 text-dimmed max-lg:rotate-90" />
-          <div class="rounded-2xl bg-inverted p-6 text-center">
-            <p class="type-h3 text-inverted">우리 ERP</p>
+          <div class="rounded-2xl bg-inverted p-6 text-center dark:bg-elevated dark:ring dark:ring-default">
+            <p class="type-h3 text-inverted dark:text-highlighted">우리 ERP</p>
             <ul class="mt-4 flex flex-wrap justify-center gap-2">
-              <li v-for="e in erp" :key="e" class="rounded-md bg-white/10 px-3 py-1 type-small text-inverted dark:bg-black/10">{{ e }}</li>
+              <li v-for="e in erp" :key="e" class="rounded-md bg-white/10 px-3 py-1 type-small text-inverted dark:bg-accented dark:text-default">{{ e }}</li>
             </ul>
           </div>
         </div>

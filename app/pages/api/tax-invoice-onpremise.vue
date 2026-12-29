@@ -61,7 +61,7 @@ const steps = d.steps.items.map((s, i) => ({ ...s, value: i }))
           <div class="rounded-2xl bg-muted p-5 sm:p-8">
             <div class="rounded-xl border-2 border-dashed border-accented bg-default p-5">
               <p class="type-caption font-semibold text-muted">{{ d.scope.diagram.inside.label }}</p>
-              <div class="mt-4 flex items-center justify-center rounded-lg bg-inverted px-4 py-3 type-small font-semibold text-inverted">{{ d.scope.diagram.inside.system }}</div>
+              <div class="mt-4 flex items-center justify-center rounded-lg bg-inverted px-4 py-3 type-small font-semibold text-inverted dark:bg-accented dark:text-highlighted">{{ d.scope.diagram.inside.system }}</div>
               <div class="mx-auto h-5 w-0.5 bg-accented" />
               <ul class="grid grid-cols-2 gap-2">
                 <li v-for="m in d.scope.diagram.inside.modules" :key="m" class="rounded-lg bg-accent-soft px-3 py-3 text-center type-small font-semibold text-accent" :class="m.includes('선택') && 'border border-dashed border-accent-line bg-transparent'">{{ m }}</li>
