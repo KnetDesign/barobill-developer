@@ -104,7 +104,7 @@ const files = [['PDF', '#e5484d'], ['HWP', '#2f6fed'], ['JPG', '#8b5cf6'], ['DOC
         <div class="illust-float relative rounded-[0.875em] bg-white p-[0.9em] ring-1 ring-default">
           <p class="text-[0.75em] font-bold text-highlighted">매입·매출 내역</p><p class="text-[0.5em] text-muted">2026.12 · 자동 수집</p>
           <div class="mt-[0.5em] border-t border-default pt-[0.2em]">
-            <div v-for="(r, i) in [['A COMPANY', '매출'], ['B COMPANY', '매입'], ['C COMPANY', '매출'], ['D COMPANY', '매입']]" :key="i" class="flex items-center justify-between py-[0.32em] text-[0.5625em]" :class="i && 'border-t border-muted'"><span class="font-semibold text-highlighted">{{ r[0] }}</span><span class="rounded-full px-[0.6em] text-[0.9em] font-semibold" :class="r[1] === '매출' ? 'bg-accent-soft text-accent' : 'bg-muted text-toned'">{{ r[1] }}</span></div>
+            <div v-for="(r, i) in [['A COMPANY', '매출'], ['B COMPANY', '매입'], ['C COMPANY', '매출'], ['D COMPANY', '매입']]" :key="i" class="flex items-center justify-between py-[0.32em] text-[0.5625em]" :class="i ? 'border-t border-muted' : ''"><span class="font-semibold text-highlighted">{{ r[0] }}</span><span class="rounded-full px-[0.6em] text-[0.9em] font-semibold" :class="r[1] === '매출' ? 'bg-accent-soft text-accent' : 'bg-muted text-toned'">{{ r[1] }}</span></div>
           </div>
           <span class="r26-pop r26-grad r26-badge absolute -top-[1.6em] -right-[0.6em]" :style="d(1.7)"><UIcon name="i-tabler-circle-check-filled" class="size-[1.25em]" /><span>{{ stamps[s] }}</span></span>
         </div>
