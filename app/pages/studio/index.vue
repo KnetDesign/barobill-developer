@@ -72,7 +72,7 @@ const figmaUrl = computed(() => entry.value?.figma?.fileKey ? `https://www.figma
 <template>
   <div class="flex h-full flex-col">
     <!-- ===== Studio top bar ===== -->
-    <header v-show="!fullscreen" class="z-10 shrink-0 border-b border-ink-800 bg-ink-950 text-white">
+    <header v-show="!fullscreen" class="z-10 shrink-0 border-b border-neutral-800 bg-neutral-950 text-white">
       <div class="flex h-12 items-center gap-3 px-4">
         <span class="grid size-6 place-items-center rounded bg-brand-600 text-[11px] font-black">B</span>
         <div class="flex min-w-0 items-baseline gap-2">
@@ -112,10 +112,10 @@ const figmaUrl = computed(() => entry.value?.figma?.fileKey ? `https://www.figma
         <div class="flex items-center gap-1.5">
           <span class="text-caption text-white/50">컨셉</span>
           <div class="flex rounded-md bg-white/10 p-0.5" role="radiogroup" aria-label="디자인 컨셉">
-            <button v-for="c in (['a','b'] as const)" :key="c" type="button" role="radio" :aria-checked="!compare && concept === c" class="h-7 rounded px-3 text-caption font-bold transition-colors" :class="!compare && concept === c ? 'bg-white text-ink-950' : 'text-white/70 hover:text-white'" @click="concept = c; compare = false">
+            <button v-for="c in (['a','b'] as const)" :key="c" type="button" role="radio" :aria-checked="!compare && concept === c" class="h-7 rounded px-3 text-caption font-bold transition-colors" :class="!compare && concept === c ? 'bg-white text-neutral-950' : 'text-white/70 hover:text-white'" @click="concept = c; compare = false">
               {{ c.toUpperCase() }}
             </button>
-            <button type="button" role="radio" :aria-checked="compare" class="h-7 rounded px-3 text-caption font-bold transition-colors" :class="compare ? 'bg-white text-ink-950' : 'text-white/70 hover:text-white'" @click="compare = true">A | B 비교</button>
+            <button type="button" role="radio" :aria-checked="compare" class="h-7 rounded px-3 text-caption font-bold transition-colors" :class="compare ? 'bg-white text-neutral-950' : 'text-white/70 hover:text-white'" @click="compare = true">A | B 비교</button>
           </div>
         </div>
 
@@ -123,8 +123,8 @@ const figmaUrl = computed(() => entry.value?.figma?.fileKey ? `https://www.figma
         <div class="flex items-center gap-1.5">
           <span class="text-caption text-white/50">화면 폭</span>
           <div class="flex flex-wrap rounded-md bg-white/10 p-0.5">
-            <button v-for="w in WIDTHS" :key="w" type="button" class="h-7 rounded px-2 text-caption font-semibold tabular-nums transition-colors" :class="width === w ? 'bg-white text-ink-950' : 'text-white/70 hover:text-white'" :aria-pressed="width === w" @click="width = w">{{ w }}</button>
-            <button type="button" class="h-7 rounded px-2 text-caption font-semibold transition-colors" :class="width === 'fit' ? 'bg-white text-ink-950' : 'text-white/70 hover:text-white'" :aria-pressed="width === 'fit'" @click="width = 'fit'">창 맞춤</button>
+            <button v-for="w in WIDTHS" :key="w" type="button" class="h-7 rounded px-2 text-caption font-semibold tabular-nums transition-colors" :class="width === w ? 'bg-white text-neutral-950' : 'text-white/70 hover:text-white'" :aria-pressed="width === w" @click="width = w">{{ w }}</button>
+            <button type="button" class="h-7 rounded px-2 text-caption font-semibold transition-colors" :class="width === 'fit' ? 'bg-white text-neutral-950' : 'text-white/70 hover:text-white'" :aria-pressed="width === 'fit'" @click="width = 'fit'">창 맞춤</button>
           </div>
         </div>
 
@@ -132,7 +132,7 @@ const figmaUrl = computed(() => entry.value?.figma?.fileKey ? `https://www.figma
         <div class="flex items-center gap-1.5">
           <span class="text-caption text-white/50">모드</span>
           <div class="flex rounded-md bg-white/10 p-0.5">
-            <button v-for="m in ([['light','Light','i-tabler-sun'],['dark','Dark','i-tabler-moon'],['system','System','i-tabler-device-desktop']] as const)" :key="m[0]" type="button" class="flex h-7 items-center gap-1 rounded px-2 text-caption font-semibold transition-colors" :class="theme === m[0] ? 'bg-white text-ink-950' : 'text-white/70 hover:text-white'" :aria-pressed="theme === m[0]" @click="theme = m[0]"><UIcon :name="m[2]" class="size-3.5" />{{ m[1] }}</button>
+            <button v-for="m in ([['light','Light','i-tabler-sun'],['dark','Dark','i-tabler-moon'],['system','System','i-tabler-device-desktop']] as const)" :key="m[0]" type="button" class="flex h-7 items-center gap-1 rounded px-2 text-caption font-semibold transition-colors" :class="theme === m[0] ? 'bg-white text-neutral-950' : 'text-white/70 hover:text-white'" :aria-pressed="theme === m[0]" @click="theme = m[0]"><UIcon :name="m[2]" class="size-3.5" />{{ m[1] }}</button>
           </div>
         </div>
 
@@ -147,27 +147,27 @@ const figmaUrl = computed(() => entry.value?.figma?.fileKey ? `https://www.figma
 
     <!-- ===== Stage ===== -->
     <div ref="stage" class="relative flex-1 overflow-auto p-6">
-      <div v-if="entry" class="mb-3 flex flex-wrap items-center gap-x-4 gap-y-2 rounded-md bg-white px-3 py-2 text-caption text-ink-700 ring-1 ring-ink-200">
-        <b class="text-small text-ink-950">{{ entry.name }}</b>
-        <span class="font-mono text-ink-500">{{ entry.route }}</span>
+      <div v-if="entry" class="mb-3 flex flex-wrap items-center gap-x-4 gap-y-2 rounded-md bg-white px-3 py-2 text-caption text-neutral-700 ring-1 ring-neutral-200">
+        <b class="text-small text-neutral-950">{{ entry.name }}</b>
+        <span class="font-mono text-neutral-500">{{ entry.route }}</span>
         <span class="flex items-center gap-1">기획 <UBadge size="sm" variant="subtle" :color="statusColor(entry.status.plan)">{{ entry.status.plan }}</UBadge></span>
         <span class="flex items-center gap-1">디자인 <UBadge size="sm" variant="subtle" :color="statusColor(entry.status.design)">{{ entry.status.design }}</UBadge></span>
         <span class="flex items-center gap-1">개발 <UBadge size="sm" variant="subtle" :color="statusColor(entry.status.dev)">{{ entry.status.dev }}</UBadge></span>
-        <span class="text-ink-500">승인 버전 {{ entry.approvedVersion ?? '—' }} · 갱신 {{ entry.updated }}</span>
+        <span class="text-neutral-500">승인 버전 {{ entry.approvedVersion ?? '—' }} · 갱신 {{ entry.updated }}</span>
         <span class="ml-auto flex items-center gap-3">
           <a v-if="entry.wireframe.url" :href="entry.wireframe.url" target="_blank" rel="noopener" class="flex items-center gap-1 font-semibold text-brand-700 hover:underline"><UIcon name="i-tabler-layout" class="size-3.5" />화면설계서</a>
           <a v-if="figmaUrl" :href="figmaUrl" target="_blank" rel="noopener" class="flex items-center gap-1 font-semibold text-brand-700 hover:underline"><UIcon name="i-tabler-brand-figma" class="size-3.5" />Figma</a>
-          <span v-else class="text-ink-400">Figma 미연결</span>
+          <span v-else class="text-neutral-400">Figma 미연결</span>
         </span>
-        <p v-if="entry.notes" class="basis-full text-ink-500">{{ entry.notes }}</p>
+        <p v-if="entry.notes" class="basis-full text-neutral-500">{{ entry.notes }}</p>
       </div>
       <div v-if="current && !current.ready" class="mb-3 flex items-center gap-2 rounded-md border border-amber-300 bg-amber-50 px-3 py-2 text-small text-amber-900">
         <UIcon name="i-tabler-info-circle" class="size-4" /> '{{ current.label }}'는 아직 시안 제작 전입니다. 공통 골격만 표시됩니다.
       </div>
       <div class="flex justify-center gap-6">
         <div v-for="c in (compare ? (['a','b'] as const) : [concept])" :key="c + frameKey" class="shrink-0" :style="{ width: `${frameW * scale}px` }">
-          <div class="mb-2 flex items-center justify-between text-caption text-ink-600">
-            <span class="font-bold">컨셉 {{ c.toUpperCase() }} <span class="font-normal text-ink-500">· {{ c === 'a' ? 'Dark · 확정 v2' : 'Light 버전' }}</span></span>
+          <div class="mb-2 flex items-center justify-between text-caption text-neutral-600">
+            <span class="font-bold">컨셉 {{ c.toUpperCase() }} <span class="font-normal text-neutral-500">· {{ c === 'a' ? 'Dark · 확정 v2' : 'Light 버전' }}</span></span>
             <span class="tabular-nums">{{ Math.round(frameW) }}px<template v-if="scale < 1"> · {{ Math.round(scale * 100) }}%</template></span>
           </div>
           <div class="overflow-hidden rounded-md bg-white shadow-[0_0_0_1px_rgba(10,15,24,.08),0_8px_24px_rgba(10,15,24,.08)]" :style="{ height: `${frameH * scale}px` }">
@@ -189,12 +189,12 @@ const figmaUrl = computed(() => entry.value?.figma?.fileKey ? `https://www.figma
       <template #body>
         <div class="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
           <div v-for="g in studioPages" :key="g.label">
-            <p class="mb-2 text-caption font-bold text-ink-500">{{ g.label }}</p>
+            <p class="mb-2 text-caption font-bold text-neutral-500">{{ g.label }}</p>
             <ul class="space-y-0.5">
               <li v-for="i in g.items" :key="i.to">
-                <button type="button" class="flex w-full items-center justify-between rounded px-2 py-1.5 text-left text-small hover:bg-ink-50" :class="page === i.to && 'bg-brand-50 text-brand-800'" @click="go(i.to)">
+                <button type="button" class="flex w-full items-center justify-between rounded px-2 py-1.5 text-left text-small hover:bg-neutral-50" :class="page === i.to && 'bg-brand-50 text-brand-800'" @click="go(i.to)">
                   <span>{{ i.label }}</span>
-                  <span class="size-2 rounded-full" :class="i.ready ? 'bg-emerald-500' : 'bg-ink-300'" :aria-label="i.ready ? '시안' : '준비 중'" />
+                  <span class="size-2 rounded-full" :class="i.ready ? 'bg-emerald-500' : 'bg-neutral-300'" :aria-label="i.ready ? '시안' : '준비 중'" />
                 </button>
               </li>
             </ul>

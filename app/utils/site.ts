@@ -28,7 +28,7 @@ export const productGroups: NavGroup[] = [
       { label: '카드 통합 조회', to: '/api/card', icon: 'i-tabler-credit-card' },
       { label: '홈택스 매입매출조회', to: '/api/hometax', icon: 'i-tabler-report-search' },
       { label: '사업자등록상태조회', to: '/api/business-status', icon: 'i-tabler-id-badge-2' },
-      { label: '예금주 성명·실명 조회', to: '/api/account-holder', icon: 'i-tabler-user-check' },
+      { label: '예금주 성명 조회', to: '/api/account-holder', icon: 'i-tabler-user-check' },
       { label: '제3자세금계산서발급사실조회', to: '/api/third-party-issuance', icon: 'i-tabler-file-search' }
     ]
   },
@@ -44,7 +44,7 @@ export const productGroups: NavGroup[] = [
 
 export const solutionGroups: NavGroup[] = [
   {
-    label: '업무 자동화',
+    label: '기업 내부 업무 효율화',
     items: [
       { label: '회계·경비 데이터 수집', to: '/solutions/accounting-data', desc: '은행사, 카드사, 홈택스 개별 접속 없이 우리 시스템에 자동 수집', icon: 'i-tabler-database-import' },
       { label: '매출증빙 발행', to: '/solutions/sales-evidence', desc: '주문·청구 시스템에서 바로 발행', icon: 'i-tabler-file-export' },
@@ -52,10 +52,10 @@ export const solutionGroups: NavGroup[] = [
     ]
   },
   {
-    label: '고객·거래처 서비스 제공',
+    label: '고객 서비스 확대·사업 확장',
     items: [
       { label: 'SaaS·플랫폼에 탑재', to: '/solutions/platform', desc: 'SaaS·플랫폼 안에서 고객사가 발행·조회', icon: 'i-tabler-apps' },
-      { label: '재판매로 수익화', to: '/solutions/resell', desc: '판매가는 직접 정하고 매월 정산', icon: 'i-tabler-chart-arrows-vertical' },
+      { label: '재판매로 수익 내기', to: '/solutions/resell', desc: '판매가를 정하거나 요율로 매월 정산', icon: 'i-tabler-chart-arrows-vertical' },
       { label: 'SI·외주 구축', to: '/solutions/si', desc: 'SI·외주로 납품하고 고객사에 이관', icon: 'i-tabler-tool' }
     ]
   }

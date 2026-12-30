@@ -29,27 +29,24 @@
         "dev": "개발 구현"
       },
       "approvedVersion": "v2026-12-09-4a034ad",
-      "concepts": [
-        "a",
-        "b"
-      ],
+      "concepts": [],
       "components": [
         "HomeHero",
         "HomeWhy",
         "HomeStability",
         "HomeIntegration",
         "HomeCost",
-        "HomeStart",
+        "BbStartSection",
         "HomeSolutions",
         "HomeCases",
         "HomeFaq",
         "HomeCta",
-        "SplitFeature",
-        "MeshPanel",
-        "GlassCard"
+        "BbSectionHeader",
+        "BbFeatureSplit",
+        "Graphic*"
       ],
-      "updated": "2026-12-09",
-      "notes": "확정 v2(44:3268) → v3 Dark(52:3454)·Light(58:3774) 프로토타입. 코드 = v3 (concept a=Dark, b=Light). 라운드 축소(base 6px)."
+      "updated": "2026-12-10",
+      "notes": "12-10 토스페이먼츠 레퍼런스 + 와이어프레임 고정 기준으로 재구성(단일안, 컨셉 토글 없음). 이전 확정본 v2026-12-09는 이력. Figma 작업 파일 BwnalgNTmqhpjy9uGIZGt8 / 00 메인"
     },
     {
       "id": "api-rules",
@@ -90,14 +87,25 @@
       },
       "status": {
         "plan": "기획 검토",
-        "design": "기획 대기",
-        "dev": "미착수"
+        "design": "디자인 검토",
+        "dev": "개발 구현"
       },
       "approvedVersion": null,
       "concepts": [],
-      "components": [],
-      "updated": "2026-11-27",
-      "notes": "Phase 3 우선 제작 대상"
+      "components": [
+        "ProductHero",
+        "ProductProof",
+        "ProductUseCases",
+        "ProductFeatures",
+        "ProductSecurity",
+        "BbStartSection",
+        "ProductRelated",
+        "ProductFaq",
+        "ProductCta",
+        "BbImageBox"
+      ],
+      "updated": "2026-12-10",
+      "notes": "상품 상세 공통 템플릿(pages/api/[slug].vue + data/products/*.ts)의 기준 페이지. 이미지 박스는 자리 표시."
     },
     {
       "id": "cashbill",
@@ -114,14 +122,14 @@
       },
       "status": {
         "plan": "기획 검토",
-        "design": "기획 대기",
-        "dev": "미착수"
+        "design": "디자인 검토",
+        "dev": "개발 구현"
       },
       "approvedVersion": null,
       "concepts": [],
       "components": [],
-      "updated": "2026-11-27",
-      "notes": ""
+      "updated": "2026-12-10",
+      "notes": " · 12-10 시안 제작(1-1 기준 디자인 시스템)"
     },
     {
       "id": "hometax",
@@ -138,14 +146,14 @@
       },
       "status": {
         "plan": "기획 검토",
-        "design": "기획 대기",
-        "dev": "미착수"
+        "design": "디자인 검토",
+        "dev": "개발 구현"
       },
       "approvedVersion": null,
       "concepts": [],
       "components": [],
-      "updated": "2026-11-27",
-      "notes": ""
+      "updated": "2026-12-10",
+      "notes": " · 12-10 시안 제작(1-1 기준 디자인 시스템)"
     },
     {
       "id": "card",
@@ -162,14 +170,14 @@
       },
       "status": {
         "plan": "기획 검토",
-        "design": "기획 대기",
-        "dev": "미착수"
+        "design": "디자인 검토",
+        "dev": "개발 구현"
       },
       "approvedVersion": null,
       "concepts": [],
       "components": [],
-      "updated": "2026-11-27",
-      "notes": "Phase 3 우선 제작 대상"
+      "updated": "2026-12-10",
+      "notes": "Phase 3 우선 제작 대상 · 12-10 시안 제작(1-1 기준 디자인 시스템)"
     },
     {
       "id": "bank",
@@ -186,14 +194,14 @@
       },
       "status": {
         "plan": "기획 검토",
-        "design": "기획 대기",
-        "dev": "미착수"
+        "design": "디자인 검토",
+        "dev": "개발 구현"
       },
       "approvedVersion": null,
       "concepts": [],
       "components": [],
-      "updated": "2026-11-27",
-      "notes": "Phase 3 우선 제작 대상"
+      "updated": "2026-12-10",
+      "notes": "Phase 3 우선 제작 대상 · 12-10 시안 제작(1-1 기준 디자인 시스템)"
     },
     {
       "id": "corp",
@@ -210,14 +218,14 @@
       },
       "status": {
         "plan": "기획 검토",
-        "design": "기획 대기",
-        "dev": "미착수"
+        "design": "디자인 검토",
+        "dev": "개발 구현"
       },
       "approvedVersion": null,
       "concepts": [],
       "components": [],
-      "updated": "2026-11-27",
-      "notes": ""
+      "updated": "2026-12-10",
+      "notes": " · 12-10 시안 제작(1-1 기준 디자인 시스템)"
     },
     {
       "id": "sms",
@@ -234,14 +242,14 @@
       },
       "status": {
         "plan": "기획 검토",
-        "design": "기획 대기",
-        "dev": "미착수"
+        "design": "디자인 검토",
+        "dev": "개발 구현"
       },
       "approvedVersion": null,
       "concepts": [],
       "components": [],
-      "updated": "2026-11-27",
-      "notes": "화면설계: 내용 채우기 전 게시 불가"
+      "updated": "2026-12-10",
+      "notes": "화면설계: 내용 채우기 전 게시 불가 · 12-10 시안 제작(1-1 기준 디자인 시스템)"
     },
     {
       "id": "kakao",
@@ -258,14 +266,14 @@
       },
       "status": {
         "plan": "기획 검토",
-        "design": "기획 대기",
-        "dev": "미착수"
+        "design": "디자인 검토",
+        "dev": "개발 구현"
       },
       "approvedVersion": null,
       "concepts": [],
       "components": [],
-      "updated": "2026-11-27",
-      "notes": ""
+      "updated": "2026-12-10",
+      "notes": " · 12-10 시안 제작(1-1 기준 디자인 시스템)"
     },
     {
       "id": "fax",
@@ -282,18 +290,18 @@
       },
       "status": {
         "plan": "기획 검토",
-        "design": "기획 대기",
-        "dev": "미착수"
+        "design": "디자인 검토",
+        "dev": "개발 구현"
       },
       "approvedVersion": null,
       "concepts": [],
       "components": [],
-      "updated": "2026-11-27",
-      "notes": ""
+      "updated": "2026-12-10",
+      "notes": " · 12-10 시안 제작(1-1 기준 디자인 시스템)"
     },
     {
       "id": "holder",
-      "name": "1-10 예금주 성명·실명 조회",
+      "name": "1-10 예금주 성명 조회",
       "route": "/api/account-holder",
       "group": "API 상품",
       "wireframe": {
@@ -306,14 +314,14 @@
       },
       "status": {
         "plan": "기획 검토",
-        "design": "기획 대기",
-        "dev": "미착수"
+        "design": "디자인 검토",
+        "dev": "개발 구현"
       },
       "approvedVersion": null,
       "concepts": [],
       "components": [],
-      "updated": "2026-11-27",
-      "notes": ""
+      "updated": "2026-12-10",
+      "notes": " · 12-10 시안 제작(1-1 기준 디자인 시스템)"
     },
     {
       "id": "third",
@@ -330,14 +338,14 @@
       },
       "status": {
         "plan": "기획 검토",
-        "design": "기획 대기",
-        "dev": "미착수"
+        "design": "디자인 검토",
+        "dev": "개발 구현"
       },
       "approvedVersion": null,
       "concepts": [],
       "components": [],
-      "updated": "2026-11-27",
-      "notes": ""
+      "updated": "2026-12-10",
+      "notes": " · 12-10 시안 제작(1-1 기준 디자인 시스템)"
     },
     {
       "id": "edoc",
@@ -354,14 +362,14 @@
       },
       "status": {
         "plan": "기획 검토",
-        "design": "기획 대기",
-        "dev": "미착수"
+        "design": "디자인 검토",
+        "dev": "개발 구현"
       },
       "approvedVersion": null,
       "concepts": [],
       "components": [],
-      "updated": "2026-11-27",
-      "notes": "화면설계: 내용 채우기 전 게시 불가"
+      "updated": "2026-12-10",
+      "notes": "화면설계: 내용 채우기 전 게시 불가 · 12-10 시안 제작(1-1 기준 디자인 시스템)"
     },
     {
       "id": "onprem",
@@ -378,14 +386,14 @@
       },
       "status": {
         "plan": "기획 검토",
-        "design": "기획 대기",
-        "dev": "미착수"
+        "design": "디자인 검토",
+        "dev": "개발 구현"
       },
       "approvedVersion": null,
       "concepts": [],
       "components": [],
-      "updated": "2026-11-27",
-      "notes": ""
+      "updated": "2026-12-10",
+      "notes": " · 12-10 시안 제작(1-1 기준 디자인 시스템)"
     },
     {
       "id": "sol-work",
@@ -402,14 +410,14 @@
       },
       "status": {
         "plan": "기획 검토",
-        "design": "기획 대기",
-        "dev": "미착수"
+        "design": "디자인 검토",
+        "dev": "개발 구현"
       },
       "approvedVersion": null,
       "concepts": [],
       "components": [],
-      "updated": "2026-11-27",
-      "notes": ""
+      "updated": "2026-12-10",
+      "notes": " · 12-10 시안 제작(1-1 기준 디자인 시스템)"
     },
     {
       "id": "sol-sales",
@@ -474,14 +482,14 @@
       },
       "status": {
         "plan": "기획 검토",
-        "design": "기획 대기",
-        "dev": "미착수"
+        "design": "디자인 검토",
+        "dev": "개발 구현"
       },
       "approvedVersion": null,
       "concepts": [],
       "components": [],
-      "updated": "2026-11-27",
-      "notes": ""
+      "updated": "2026-12-10",
+      "notes": " · 12-10 시안 제작(1-1 기준 디자인 시스템)"
     },
     {
       "id": "resell",
@@ -498,14 +506,14 @@
       },
       "status": {
         "plan": "기획 검토",
-        "design": "기획 대기",
-        "dev": "미착수"
+        "design": "디자인 검토",
+        "dev": "개발 구현"
       },
       "approvedVersion": null,
       "concepts": [],
       "components": [],
-      "updated": "2026-11-27",
-      "notes": ""
+      "updated": "2026-12-10",
+      "notes": " · 12-10 시안 제작(1-1 기준 디자인 시스템)"
     },
     {
       "id": "sol-si",
@@ -534,7 +542,7 @@
     {
       "id": "docs",
       "name": "API 개발 문서",
-      "route": "/docs/guides/structure",
+      "route": "/docs",
       "group": "문서 · 요금",
       "wireframe": {
         "anchor": "p-docs",
@@ -546,14 +554,19 @@
       },
       "status": {
         "plan": "기획 검토",
-        "design": "기획 대기",
-        "dev": "미착수"
+        "design": "디자인 검토",
+        "dev": "개발 구현"
       },
       "approvedVersion": null,
       "concepts": [],
-      "components": [],
-      "updated": "2026-11-27",
-      "notes": ""
+      "components": [
+        "DocsShell",
+        "DocsSearch",
+        "ApiParamList",
+        "ApiCodePanel"
+      ],
+      "updated": "2026-12-10",
+      "notes": " · 12-10 시안 제작(1-1 기준 디자인 시스템) · 12-10 문서 영역 확장: 문서 홈·가이드 34·REST 325·SOAP 252 목차(dev2 기준, 토스 개발자센터 구성 참고), 상세 명세는 대표 2건만 이관"
     },
     {
       "id": "mcp",
@@ -570,14 +583,14 @@
       },
       "status": {
         "plan": "기획 검토",
-        "design": "기획 대기",
-        "dev": "미착수"
+        "design": "디자인 검토",
+        "dev": "개발 구현"
       },
       "approvedVersion": null,
       "concepts": [],
       "components": [],
-      "updated": "2026-11-27",
-      "notes": ""
+      "updated": "2026-12-10",
+      "notes": " · 12-10 시안 제작(1-1 기준 디자인 시스템)"
     },
     {
       "id": "pricing",
@@ -594,14 +607,14 @@
       },
       "status": {
         "plan": "기획 검토",
-        "design": "기획 대기",
-        "dev": "미착수"
+        "design": "디자인 검토",
+        "dev": "개발 구현"
       },
       "approvedVersion": null,
       "concepts": [],
       "components": [],
-      "updated": "2026-11-27",
-      "notes": ""
+      "updated": "2026-12-10",
+      "notes": " · 12-10 시안 제작(1-1 기준 디자인 시스템)"
     },
     {
       "id": "support",
@@ -618,14 +631,14 @@
       },
       "status": {
         "plan": "기획 검토",
-        "design": "기획 대기",
-        "dev": "미착수"
+        "design": "디자인 검토",
+        "dev": "개발 구현"
       },
       "approvedVersion": null,
       "concepts": [],
       "components": [],
-      "updated": "2026-11-27",
-      "notes": ""
+      "updated": "2026-12-10",
+      "notes": " · 12-10 시안 제작(1-1 기준 디자인 시스템)"
     },
     {
       "id": "contact",
@@ -642,14 +655,14 @@
       },
       "status": {
         "plan": "기획 검토",
-        "design": "기획 대기",
-        "dev": "미착수"
+        "design": "디자인 검토",
+        "dev": "개발 구현"
       },
       "approvedVersion": null,
       "concepts": [],
       "components": [],
-      "updated": "2026-11-27",
-      "notes": ""
+      "updated": "2026-12-10",
+      "notes": " · 12-10 시안 제작(1-1 기준 디자인 시스템)"
     },
     {
       "id": "proposal",
@@ -666,14 +679,14 @@
       },
       "status": {
         "plan": "기획 검토",
-        "design": "기획 대기",
-        "dev": "미착수"
+        "design": "디자인 검토",
+        "dev": "개발 구현"
       },
       "approvedVersion": null,
       "concepts": [],
       "components": [],
-      "updated": "2026-11-27",
-      "notes": ""
+      "updated": "2026-12-10",
+      "notes": " · 12-10 시안 제작(1-1 기준 디자인 시스템)"
     },
     {
       "id": "notice",
@@ -690,14 +703,14 @@
       },
       "status": {
         "plan": "기획 검토",
-        "design": "기획 대기",
-        "dev": "미착수"
+        "design": "디자인 검토",
+        "dev": "개발 구현"
       },
       "approvedVersion": null,
       "concepts": [],
       "components": [],
-      "updated": "2026-11-27",
-      "notes": ""
+      "updated": "2026-12-10",
+      "notes": " · 12-10 시안 제작(1-1 기준 디자인 시스템)"
     },
     {
       "id": "signup",
@@ -714,14 +727,14 @@
       },
       "status": {
         "plan": "기획 검토",
-        "design": "기획 대기",
-        "dev": "미착수"
+        "design": "디자인 검토",
+        "dev": "개발 구현"
       },
       "approvedVersion": null,
       "concepts": [],
       "components": [],
-      "updated": "2026-11-27",
-      "notes": ""
+      "updated": "2026-12-10",
+      "notes": " · 12-10 시안 제작(1-1 기준 디자인 시스템)"
     },
     {
       "id": "leave",
@@ -738,14 +751,70 @@
       },
       "status": {
         "plan": "기획 검토",
-        "design": "기획 대기",
-        "dev": "미착수"
+        "design": "디자인 검토",
+        "dev": "개발 구현"
       },
       "approvedVersion": null,
       "concepts": [],
       "components": [],
-      "updated": "2026-11-27",
-      "notes": ""
+      "updated": "2026-12-11",
+      "notes": " · 12-10 시안 제작(1-1 기준 디자인 시스템) · 12-11 동의 체크·확인창·탈퇴 후 로그아웃 동작"
+    },
+    {
+      "id": "account",
+      "name": "정보수정",
+      "route": "/account",
+      "group": "고객지원 · 계정",
+      "wireframe": {
+        "anchor": null,
+        "url": null
+      },
+      "figma": {
+        "fileKey": null,
+        "nodeId": null
+      },
+      "status": {
+        "plan": "기획 검토",
+        "design": "디자인 검토",
+        "dev": "개발 구현"
+      },
+      "approvedVersion": null,
+      "concepts": [],
+      "components": [
+        "UForm",
+        "UButton",
+        "UAlert"
+      ],
+      "updated": "2026-12-11",
+      "notes": "12-11 화면설계서에 없음 — 프로필 메뉴 '정보수정' 대상(시안 Mock). 항목 확인 필요"
+    },
+    {
+      "id": "login",
+      "name": "로그인",
+      "route": "/login",
+      "group": "고객지원 · 계정",
+      "wireframe": {
+        "anchor": null,
+        "url": null
+      },
+      "figma": {
+        "fileKey": null,
+        "nodeId": null
+      },
+      "status": {
+        "plan": "기획 검토",
+        "design": "디자인 검토",
+        "dev": "개발 구현"
+      },
+      "approvedVersion": null,
+      "concepts": [],
+      "components": [
+        "UForm",
+        "UButton",
+        "UAlert"
+      ],
+      "updated": "2026-12-11",
+      "notes": "12-11 화면설계서에 없음 — SSO 중간 화면(시안 Mock). SSO 연결 방식 확인 필요"
     }
   ]
 }

@@ -1,41 +1,47 @@
 <script setup lang="ts">
-// [재동의 필요] 고객사 실명·인용·사진 — 게재 동의 및 도입 연도 확인 전
-const feature = { q: '“…당사가 사용하고있는 사이트와 연동되어 사이트에서 바로 세금계산서 발행되어 수 천 건에 해당하는 세금계산서를 편리하게 발행하고 있습니다.”', c: '㈜더블유컨셉코리아', i: '이커머스(패션 플랫폼)', y: '2012년' }
-const smalls = [
-  { q: '“API연동 경험이 없더라도 바로빌 개발자센터를 통한다면 어렵지 않게, 문제없이 구현이 가능할 것 입니다.”', c: '㈜비락', i: '식음료 제조(유제품·음료)', y: '2022년' },
-  { q: '“…월 마감 후 계산서 맞추는 작업 시간을 대폭 감소시켜 업무 효율을 향상 시켰습니다.”', c: '학교법인 인제학원', i: '교육·의료(인제대·백병원)', y: '2020년' }
-]
+/** 04 고객 사례 — 시안 00 메인(328): 왼쪽 정렬 머리말 · 블루 피처 카드 1 + 인터뷰 카드 2 · 가운데 '레퍼런스 더보기' 버튼.
+ * 카드 3장 모두 카드 전체 링크. hover: 피처 카드 배경 1.03배 확대(카드 밖 자름) · 작은 카드 테두리 한 단계 진하게 + 그림자 · 0.25초.
+ * 로고는 고객사 게재 재동의 전이라 워드마크(PM-D-12). */
+import { cases as s } from '~/data/home'
 </script>
 
 <template>
-  <section class="bb-section bg-default" aria-labelledby="m04-title">
+  <section class="bb-section bg-default" aria-labelledby="m04-title" data-section="cases">
     <div class="bb-container">
-      <div class="text-center">
-        <p class="eyebrow-mono">고객 사례</p>
-        <h2 id="m04-title" class="mt-3 text-h2">고객이 직접 경험한 효과를<br>도입 사례로 확인하세요<ConfirmTag label="고객사 게재 동의 · 도입 연도 · 사진 사용 동의 확인" /></h2>
-      </div>
-      <div class="mt-12 grid gap-6 lg:grid-cols-12 lg:gap-8">
-        <NuxtLink data-reveal to="/support/customers" class="group flex flex-col overflow-hidden rounded-xl border border-default bg-muted lg:col-span-7">
-          <!-- 고객 이미지 자리: 사진 수급 전에도 완성된 면으로 보이도록 (사진이 들어오면 img로 교체) -->
-          <div class="relative aspect-[16/7] overflow-hidden">
-            <div class="absolute inset-0 bg-[radial-gradient(at_80%_20%,#6d94ff_0,transparent_50%),radial-gradient(at_10%_90%,#122b70_0,transparent_55%),linear-gradient(140deg,#2354db,#0b1b47)] transition-transform duration-700 ease-out-soft group-hover:scale-[1.04]" />
-            <span class="absolute left-8 top-1/2 -translate-y-1/2 select-none text-[120px] font-black leading-none text-white/10" aria-hidden="true">“</span>
-            <span class="absolute bottom-6 right-8 text-[28px] font-black tracking-[.18em] text-white/85">W CONCEPT</span>
-            <span class="absolute left-6 top-5 rounded-full bg-white/15 px-3 py-1 text-[12px] font-semibold text-white backdrop-blur">이커머스 · 패션 플랫폼</span>
-          </div>
-          <div class="flex flex-1 flex-col p-6 lg:p-8">
-            <p class="text-[18px] font-bold leading-[28px] text-highlighted lg:text-[20px] lg:leading-[30px]">{{ feature.q }}</p>
-            <p class="mt-auto pt-6 text-[13px] text-muted">{{ feature.c }} · {{ feature.i }}<br>도입 시기 {{ feature.y }}</p>
+      <BbSectionHeader id="m04-title" scale="main" :eyebrow="s.eyebrow" :title="s.title" />
+      <p class="mt-2"><ConfirmTag :label="s.review" /></p>
+      <div class="mt-10 grid gap-6 lg:mt-[84px] lg:grid-cols-[696fr_488fr] lg:gap-8">
+        <NuxtLink :to="s.link.to" class="group relative isolate flex min-h-[420px] flex-col overflow-hidden rounded-[20px] p-7 text-white sm:p-10 lg:min-h-[502px] lg:px-[50px] lg:pt-[110px] lg:pb-[58px]" data-component="BbCaseFeature">
+          <span class="absolute inset-0 -z-10 bg-[linear-gradient(180deg,#05306f_0%,#0e4fad_45%,#0f4fae_60%,#0a2f5e_100%)] transition-transform duration-250 ease-out group-hover:scale-[1.03] motion-reduce:group-hover:scale-100" aria-hidden="true" />
+          <span class="block text-center text-[30px] font-extrabold tracking-[.22em] sm:text-[42px]" role="img" :aria-label="`${s.feature.company} 로고 자리`">{{ s.feature.mark }}</span>
+          <p class="mt-auto pt-12 text-[18px]/[30px] font-bold tracking-[-0.01em] sm:text-[22px]/[38px]">{{ s.feature.quote }}</p>
+          <div class="mt-8 flex flex-wrap items-center gap-5">
+            <span class="grid h-[50px] place-items-center rounded-[10px] bg-white/10 px-5 text-[17px] font-extrabold tracking-[.18em]" aria-hidden="true">{{ s.feature.mark }}</span>
+            <div>
+              <p class="text-[14px]/[20px] text-white/80"><b class="font-bold text-white">{{ s.feature.company.split(' · ')[0] }}</b> · {{ s.feature.company.split(' · ').slice(1).join(' · ') }}</p>
+              <p class="mt-2 flex flex-wrap items-center gap-2 text-[13px]/[20px] text-white/80">
+                <span v-for="c in s.feature.chips" :key="c" class="rounded-[3px] px-2 py-0.5 ring-1 ring-white/30">{{ c }}</span>
+                <span>{{ s.feature.since }}</span>
+              </p>
+            </div>
           </div>
         </NuxtLink>
-        <div data-reveal data-reveal-delay="1" class="grid gap-6 lg:col-span-5 lg:gap-8">
-          <NuxtLink v-for="c in smalls" :key="c.c" to="/support/customers" class="flex flex-col rounded-xl border border-default bg-default p-6 transition-[border-color,box-shadow] hover:border-accented hover:shadow-[0_8px_24px_-16px_rgba(18,43,112,.3)] lg:p-8">
-            <UIcon name="i-tabler-quote" class="size-6 text-accent" /><p class="mt-3 text-[16px] font-semibold leading-[25px] text-highlighted">{{ c.q }}</p>
-            <p class="mt-auto pt-6 text-[13px] text-muted">{{ c.c }} · {{ c.i }}<br>도입 시기 {{ c.y }}</p>
+        <div class="grid gap-6 lg:gap-8">
+          <NuxtLink v-for="c in s.items" :key="c.company" :to="s.link.to" class="flex flex-col rounded-[20px] bg-muted p-6 ring ring-transparent transition-[box-shadow] duration-250 hover:shadow-[0_8px_24px_-12px_rgb(0_0_0/0.15)] hover:ring-accented sm:p-8" data-component="BbCaseCard">
+            <p class="text-[15px]/[24px] font-semibold text-highlighted lg:mt-4 lg:text-[16px]/[24px]">{{ c.quote }}</p>
+            <div class="mt-auto flex items-center gap-6 pt-8 lg:gap-2.5 lg:pt-6">
+              <span class="flex h-[50px] w-[92px] shrink-0 items-center text-[13px] lg:w-[127px] font-extrabold tracking-tight text-toned" aria-hidden="true">{{ c.company.split(' · ')[0] }}</span>
+              <p>
+                <b class="block text-[14px]/[20px] font-bold text-highlighted">{{ c.company }}</b>
+                <span class="block text-[12px]/[18px] text-muted">{{ c.since }}</span>
+              </p>
+            </div>
           </NuxtLink>
         </div>
       </div>
-      <div class="mt-10 text-center"><ULink to="/support/customers" class="group inline-flex items-center gap-1 text-[15px] font-bold text-highlighted hover:text-accent">고객사 레퍼런스 더보기<UIcon name="i-tabler-arrow-right" class="size-4 transition-transform group-hover:translate-x-1" /></ULink></div>
+      <div class="mt-10 text-center lg:mt-[50px] lg:-mb-4">
+        <UButton :to="s.link.to" :label="s.link.label" trailing-icon="i-lucide-arrow-right" variant="outline" color="neutral" size="xl" class="rounded-[10px] px-8 py-3.5 text-[16px]/[24px]" />
+      </div>
     </div>
   </section>
 </template>

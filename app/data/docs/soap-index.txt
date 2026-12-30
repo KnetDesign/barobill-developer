@@ -1,0 +1,262 @@
+## standard
+CheckCorpIsMember|회원사 가입여부 확인
+RegistCorp|회원사 가입
+AddUserToCorp|회원사 계정 추가
+UpdateCorpInfo|회원사 수정
+UpdateUserInfo|회원사 계정 수정
+UpdateUserPWD|회원사 계정 비밀번호 변경
+ChangeCorpManager|회원사 관리자 계정 변경
+GetCorpMemberContacts|회원사 계정 목록 조회
+GetBalanceCostAmountEx|회원사 충전잔액 조회
+GetBalanceCostAmountOfInterOPEx|연동사 충전잔액 조회
+GetChargeUnitCostEx|단가 조회
+GetCashChargeURL|포인트 충전 URL 반환
+GetCertificateRegistDate|등록한 공동인증서 등록일시 조회
+GetCertificateExpireDate|등록한 공동인증서 만료일 조회
+CheckCERTIsValid|등록한 공동인증서 상태 조회
+GetCertificateRegistURL|공동인증서 등록 URL 반환
+GetBaroBillURL|바로빌 URL 반환
+GetLoginURL|바로빌 메인화면 URL 반환
+GetSMSAuthURL|문자 권한 관리 URL 반환
+GetSMSAuthState|문자 권한 상태 조회
+GetSMSRestrictURL|문자 시간대/아이피 제한 URL 반환
+GetSMSConfirmURL|문자 사후승인 URL 반환
+CheckSMSFromNumber|문자 발신번호 등록여부 확인
+GetSMSFromNumbers|문자 발신번호 목록 조회
+GetSMSFromNumberURL|문자 발신번호 관리 URL 반환
+CheckFaxFromNumber|팩스 발신번호 등록여부 확인
+GetFaxFromNumbers|팩스 발신번호 목록 조회
+GetFaxFromNumberURL|팩스 발신번호 관리 URL 반환
+GetErrString|오류코드 상세내용 조회
+## ti
+RegistTaxInvoiceEX|일반세금계산서 저장
+RegistTaxInvoiceReverseEX|일반세금계산서 역발행 저장
+RegistBrokerTaxInvoiceEX|위수탁세금계산서 저장
+UpdateTaxInvoiceEX|일반세금계산서 수정
+UpdateBrokerTaxInvoiceEX|위수탁세금계산서 수정
+UpdateTaxInvoiceFooterString|세금계산서 하단 문구 등록/수정
+DeleteTaxInvoice|세금계산서 삭제
+IssueTaxInvoiceEx|세금계산서 발급
+ReverseIssueTaxInvoiceEx|세금계산서 역발행 요청
+PreIssueTaxInvoiceEx|세금계산서 발급예정
+ProcTaxInvoice|세금계산서 승인/거부/취소 처리
+RegistAndIssueTaxInvoice|일반(수정)세금계산서 저장 + 발급
+RegistAndPreIssueTaxInvoice|일반(수정)세금계산서 저장 + 발급예정
+RegistAndIssueBrokerTaxInvoice|위수탁 일반(수정)세금계산서 저장 + 발급
+RegistAndPreIssueBrokerTaxInvoice|위수탁 일반(수정)세금계산서 저장 + 발급예정
+RegistAndReverseIssueTaxInvoice|일반(수정)세금계산서 저장 + 역발행
+RegistAndReverseIssueTaxInvoiceEx|일반(수정)세금계산서 저장 + 역발행 (과금 방향 지정)
+RegistAndIssueTaxInvoiceBulk|일반(수정)세금계산서 저장 + 발급 (대량)
+RegistAndPreIssueTaxInvoiceBulk|일반(수정)세금계산서 저장 + 발급예정 (대량)
+RegistAndIssueBrokerTaxInvoiceBulk|위수탁 일반(수정)세금계산서 저장 + 발급 (대량)
+RegistAndPreIssueBrokerTaxInvoiceBulk|위수탁 일반(수정)세금계산서 저장 + 발급예정 (대량)
+RegistAndReverseIssueTaxInvoiceBulk|일반(수정)세금계산서 저장 + 역발행 (대량)
+SendToNTS|세금계산서 국세청 전송
+GetNTSSendOption|국세청 전송설정 조회
+ChangeNTSSendOption|국세청 전송설정 변경
+AttachFileByFTP|세금계산서에 파일 첨부 (FTP에 업로드한 후 호출)
+AttachFilesByFTP|세금계산서에 여러 파일 첨부 (FTP에 업로드한 후 호출)
+DeleteAttachFile|세금계산서에 첨부된 모든 파일 삭제
+DeleteAttachFileWithFileIndex|세금계산서에 첨부된 특정 파일 삭제
+GetAttachedFileListEx|세금계산서에 첨부된 파일 목록 조회
+SendEmailEx|이메일 전송
+SendEmailToTruster|이메일 전송 (위탁자에게)
+SendMessageEx|문자 전송
+SendFaxEx|팩스 전송
+GetTaxInvoice|세금계산서 내용 조회
+GetTaxInvoiceNK|세금계산서 내용 조회 (국세청승인번호 사용)
+GetTaxInvoiceStateEX|세금계산서 상태 조회
+GetTaxInvoiceStatesEX|세금계산서 상태 대량 조회
+GetTaxInvoiceLog|세금계산서 처리 이력 조회
+GetTaxInvoicePopUpURL|세금계산서 조회 URL 반환
+GetTaxInvoicePopUpURLReadonly|세금계산서 조회 URL 반환 (읽기전용)
+GetTaxInvoicePopUpURLNK|세금계산서 조회 URL 반환 (국세청승인번호 사용)
+GetTaxInvoicePopUpURLNKReadonly|세금계산서 조회 URL 반환 (국세청승인번호 사용, 읽기전용)
+GetTaxInvoicePrintURL|세금계산서 인쇄 URL 반환
+GetTaxInvoicePrintURLNK|세금계산서 인쇄 URL 반환 (국세청승인번호 사용)
+GetTaxInvoicesPrintURL|세금계산서 대량 인쇄 URL 반환
+GetTaxInvoicesPrintURLNK|세금계산서 대량 인쇄 URL 반환 (국세청승인번호 사용)
+GetTaxinvoiceMailURL|세금계산서 조회 URL 반환 (이메일 수신자 관점)
+GetTaxInvoiceMailURLNK|세금계산서 조회 URL 반환 (이메일 수신자 관점, 국세청승인번호 사용)
+GetDailyTaxInvoiceSalesListEx|일별 매출 세금계산서 조회 (국세청 전송완료 건만)
+GetDailyTaxInvoicePurchaseListEx|일별 매입 세금계산서 조회 (국세청 전송완료 건만)
+GetMonthlyTaxInvoiceSalesListEx|월별 매출 세금계산서 조회 (국세청 전송완료 건만)
+GetMonthlyTaxInvoicePurchaseListEx|월별 매입 세금계산서 조회 (국세청 전송완료 건만)
+GetPeriodTaxInvoiceSalesListEx|기간별 매출 세금계산서 조회 (국세청 전송완료 건만)
+GetPeriodTaxInvoicePurchaseListEx|기간별 매입 세금계산서 조회 (국세청 전송완료 건만)
+RegistTaxInvoiceScrapEx|홈택스 연동 신청
+UpdateTaxInvoiceScrapEx|홈택스 연동 신청정보 수정
+StopTaxInvoiceScrap|홈택스 연동 해지
+CancelStopTaxInvoiceScrap|홈택스 연동 해지취소 (해지 당월에만 가능)
+ReRegistTaxInvoiceScrap|홈택스 연동 재신청 (해지 월이 지난 후)
+GetTaxInvoiceScrapRequestURL|홈택스 연동 신청 URL 반환
+GetTaxinvoiceIssuedExist|제3자 발급사실 조회
+MakeDocLinkage|문서 연결
+RemoveDocLinkage|문서 연결 해제
+GetLinkedDocs|연결된 문서 목록 조회
+GetJicInRegistURL|직인 등록 URL 반환
+GetBusinessLicenseRegistURL|사업자등록증 사본 등록 URL 반환
+GetBankBookRegistURL|통장 사본 등록 URL 반환
+## cashbill
+RegistCashBillEx|현금영수증 저장
+UpdateCashBillEx|현금영수증 수정
+DeleteCashBill|현금영수증 삭제
+IssueCashBill|현금영수증 발급
+CancelCashBillEx|현금영수증 취소 (국세청 전송 후)
+CancelCashBillPartialEx|현금영수증 부분취소 (국세청 전송 후)
+GetCancelableAmount|현금영수증 취소 가능 금액 조회
+RegistAndIssueCashBill|현금영수증 저장 + 발급
+GetCashBillEx|현금영수증 내용 조회
+GetCashBillExNK|현금영수증 내용 조회 (거래일자, 국세청승인번호 사용)
+GetCashBillState|현금영수증 상태 조회
+GetCashBillStates|현금영수증 상태 대량 조회
+GetCashBillLog|현금영수증 처리 이력 조회
+GetCancelCashBills|현금영수증 취소거래 내용 조회
+SendEmailEx|이메일 전송
+SendMessageEx|문자 전송
+SendFaxEx|팩스 전송
+GetCashBillPopUpURL|현금영수증 조회 URL 반환
+GetCashBillPopUpURLReadonly|현금영수증 조회 URL 반환 (읽기전용)
+GetCashBillPopUpURLNK|현금영수증 조회 URL 반환 (거래일자, 국세청승인번호 사용)
+GetCashBillPopUpURLNKReadonly|현금영수증 조회 URL 반환 (거래일자, 국세청승인번호 사용, 읽기전용)
+GetCashBillPrintURL|현금영수증 인쇄 URL 반환 (바로빌 키 사용)
+GetCashBillPrintURLNK|현금영수증 인쇄 URL 반환 (거래일자, 국세청승인번호 사용)
+GetCashBillsPrintURL|현금영수증 대량 인쇄 URL 반환 (바로빌 키 사용)
+GetCashBillMailURL|현금영수증 조회 URL 반환 (이메일 수신자 관점)
+GetCashBillMailURLNK|현금영수증 조회 URL 반환 (이메일 수신자 관점, 거래일자, 국세청승인번호 사용)
+GetDailyCashBillSalesListEx|일별 현금영수증 발급분 조회 (국세청 전송완료 건만)
+GetDailyCashBillPurchaseListEx|일별 현금영수증 수취분 조회 (국세청 전송완료 건만)
+GetMonthlyCashBillSalesListEx|월별 현금영수증 발급분 조회 (국세청 전송완료 건만)
+GetMonthlyCashBillPurchaseListEx|월별 현금영수증 수취분 조회 (국세청 전송완료 건만)
+GetPeriodCashBillSalesListEx|기간별 현금영수증 발급분 조회 (국세청 전송완료 건만)
+GetPeriodCashBillPurchaseListEx|기간별 현금영수증 수취분 조회 (국세청 전송완료 건만)
+RegistCashBillScrapEx|홈택스 연동 신청
+UpdateCashBillScrapEx|홈택스 연동 신청정보 수정
+StopCashBillScrap|홈택스 연동 해지
+CancelStopCashBillScrap|홈택스 연동 해지취소 (해지 당월에만 가능)
+ReRegistCashBillScrap|홈택스 연동 재신청 (해지 월이 지난 후)
+GetCashBillScrapRequestURL|홈택스 연동 신청 URL 반환
+MakeDocLinkage|문서 연결
+RemoveDocLinkage|문서 연결 해제
+GetLinkedDocs|연결된 문서 목록 조회
+GetJicInRegistURL|직인 등록 URL 반환
+GetBusinessLicenseRegistURL|사업자등록증 사본 등록 URL 반환
+GetBankBookRegistURL|통장 사본 등록 URL 반환
+## edoc
+RegistEDoc|전자문서 저장
+UpdateEDoc|전자문서 수정
+DeleteEDoc|전자문서 삭제
+IssueEDoc|전자문서 발급
+CancelEDoc|전자문서 취소
+RegistAndIssueEDoc|전자문서 저장 + 발급
+GetEDoc|전자문서 내용 조회
+GetEDocState|전자문서 상태 조회
+GetEDocStates|전자문서 상태 대량 조회
+GetEDocLog|전자문서 처리 이력 조회
+AttachFileByFTP|전자문서에 파일 첨부 (FTP에 업로드한 후 호출)
+AttachFilesByFTP|전자문서에 여러 파일 첨부 (FTP에 업로드한 후 호출)
+DeleteAttachFile|전자문서에 첨부된 모든 파일 삭제
+DeleteAttachFileWithFileIndex|전자문서에 첨부된 특정 파일 삭제
+GetAttachedFileList|전자문서에 첨부된 파일 목록 조회
+SendEmailEx|이메일 전송
+SendMessageEx|문자 전송
+SendFaxEx|팩스 전송
+GetEDocPopUpURL|전자문서 조회 URL 반환
+GetEDocPopUpURLReadonly|전자문서 조회 URL 반환 (읽기전용)
+GetEDocPrintURL|전자문서 인쇄 URL 반환
+GetEDocsPrintURL|전자문서 대량 인쇄 URL 반환
+GetEDocMailURL|전자문서 조회 URL 반환 (이메일 수신자 관점)
+MakeDocLinkage|문서 연결
+RemoveDocLinkage|문서 연결 해제
+GetLinkedDocs|연결된 문서 목록 조회
+GetJicInRegistURL|직인 등록 URL 반환
+GetBusinessLicenseRegistURL|사업자등록증 사본 등록 URL 반환
+GetBankBookRegistURL|통장 사본 등록 URL 반환
+## card
+Register|카드 등록
+RegisterBulk|카드 대량 등록
+Update|카드 수정
+Stop|카드 해지
+CancelStop|카드 해지취소 (해지 당월에만 가능)
+ReRegister|카드 재신청 (해지 월이 지난 후)
+GetCards|카드 목록 조회
+GetCardAuthIDs|조회 권한이 있는 계정 목록 조회
+UpdateCardAuthIDs|계정 조회 권한 변경
+GetCardsByAuthID|조회 권한이 있는 카드 목록 조회
+GetApprovalHistories|카드 승인내역 조회
+GetDailyApprovalHistories|일별 카드 승인내역 조회
+GetMonthlyApprovalHistories|월별 카드 승인내역 조회
+GetPurchaseHistories|카드 매입내역 조회
+GetDailyPurchaseHistories|일별 카드 매입내역 조회
+GetMonthlyPurchaseHistories|월별 카드 매입내역 조회
+UpdateHistoryMemo|카드 승인/매입내역 메모 등록
+GetApprovalHistoryURL|카드 승인내역 조회 URL 반환
+GetPurchaseHistoryURL|카드 매입내역 조회 URL 반환
+GetCardScrapRequestURL|카드조회 서비스 신청 URL 반환
+GetCardManagementURL|카드 관리 URL 반환
+## bankaccount
+RegistBankAccountEx|계좌 등록
+RegistBankAccountsEx|계좌 대량 등록
+UpdateBankAccountEx|계좌 수정
+StopBankAccount|계좌 해지
+CancelStopBankAccount|계좌 해지취소 (해지 당월에만 가능)
+ReRegistBankAccount|계좌 재신청 (해지 월이 지난 후)
+RegistBankAccountLogMemo|계좌 입출금내역 메모 등록
+GetBankAccountEx|계좌 목록 조회 (사용/해지 상태별)
+GetBankAccountEx2|계좌 정보 목록 조회 (사용/해지 상태별)
+GetBankAccountAuthIDs|조회 권한이 있는 계정 목록 조회
+UpdateBankAccountAuthIDs|계정 조회 권한 변경
+GetBankAccountsByAuthID|조회 권한이 있는 계좌 목록 조회
+GetDailyBankAccountTransLog|일별 계좌 입출금내역 조회
+GetMonthlyBankAccountTransLog|월별 계좌 입출금내역 조회
+GetPeriodBankAccountTransLog|기간별 계좌 입출금내역 조회
+GetBankAccountManagementURL|계좌 관리 URL 반환
+GetBankAccountLogURL|계좌 입출금내역 URL 반환
+## corpstate
+GetCorpStateEx|사업자등록 상태조회 (단건)
+GetCorpStatesEx|사업자등록 상태조회 (대량)
+## sms
+SendMessage|SMS/LMS 전송
+SendMessages|SMS/LMS 대량전송
+SendSMSMessage|SMS 전송
+SendLMSMessage|LMS 전송
+SendMMSMessage|MMS 전송
+SendMMSMessageFromFTP|MMS 전송 (바로빌 FTP 사용)
+CancelReservedSMSMessage|예약 전송 취소
+CancelReservedSMSMessageByReceiptNum|대량전송 접수번호로 예약 전송 취소
+GetSMSSendState|문자 전송 상태 조회
+GetSMSSendMessage|문자 전송 메시지 조회
+GetSMSSendMessages|문자 전송 메시지 대량 조회
+GetMessagesByReceiptNum|대량전송 접수번호로 문자 전송 메시지 조회
+GetSMSSendMessagesByPaging|문자 전송 메시지 목록 조회
+GetSMSHistoryURL|SMS 전송내역 조회 URL 반환
+## fax
+SendFaxFromFTP|팩스 전송 (단일 파일)
+SendFaxesFromFTP|팩스 대량 전송 (단일 파일)
+SendFaxFromFTPEx|팩스 전송 (여러 파일)
+SendFaxesFromFTPEx|팩스 대량 전송 (여러 파일)
+ReSendFaxEx|팩스 재전송
+CancelReservedFaxMessage|예약 전송 취소
+GetFaxSendState|팩스 전송 상태 조회
+GetFaxMessageEx2|팩스 전송 메시지 조회
+GetFaxMessagesEx2|팩스 전송 메시지 대량 조회
+GetFaxSendMessagesByPaging|팩스 전송 메시지 목록 조회
+GetFaxHistoryURL|팩스 전송내역 조회 URL 반환
+GetFaxFileURL|팩스 파일 다운로드 URL 반환
+## kakaotalk
+GetKakaotalkChannels|채널 목록 조회
+GetKakaotalkChannelManagementURL|채널 관리 URL 반환
+GetKakaotalkTemplates|템플릿 목록 조회
+GetKakaotalkTemplateManagementURL|템플릿 관리 URL 반환
+SendATKakaotalkEx|알림톡 단건 전송
+SendATKakaotalksEx|알림톡 대량 전송
+SendFTKakaotalk|친구톡(텍스트) 단건 전송
+SendFTKakaotalks|친구톡(텍스트) 대량 전송
+SendFIKakaotalk|친구톡(이미지) 단건 전송
+SendFIKakaotalks|친구톡(이미지) 대량 전송
+SendFWKakaotalk|친구톡(와이드) 단건 전송
+SendFWKakaotalks|친구톡(와이드) 대량 전송
+CancelReservedKakaotalk|카카오톡 예약전송 취소
+GetSendKakaotalkEx|카카오톡 전송 메시지 조회
+GetSendKakaotalksEx|카카오톡 전송 메시지 대량 조회
+GetKakaotalkHistoryURL|카카오톡 전송내역 조회 URL 반환

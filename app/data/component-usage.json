@@ -1,0 +1,960 @@
+{
+ "$note": "자동 생성(scripts/components/scan.mjs) — 손으로 고치지 않는다",
+ "scanned": 63,
+ "nuxtUi": {
+  "UButton": {
+   "count": 67,
+   "kinds": {
+    "as-is": 1,
+    "variant": 59,
+    "override": 7
+   },
+   "combos": {
+    "link / neutral / · / ·": 10,
+    "· / · / xl / ·": 12,
+    "soft / primary / xs / ·": 1,
+    "link / · / · / ·": 4,
+    "b.primary ? 'solid' : 'outline' / b.primary ? 'primary' : 'neutral' / xl / ·": 1,
+    "outline / neutral / xl / ·": 3,
+    "outline / neutral / lg / ·": 4,
+    "soft / neutral / xl / ·": 2,
+    "ghost / solid ? 'neutral' : 'neutral' / lg / ·": 1,
+    "· / · / lg / ·": 5,
+    "ghost / 'neutral' / lg / ·": 1,
+    "ghost / neutral / lg / ·": 1,
+    "outline / neutral / sm / ·": 3,
+    "· / · / · / ·": 1,
+    "outline / neutral / xs / ·": 2,
+    "link / · / sm / ·": 3,
+    "outline / neutral / · / ·": 7,
+    "· / error / lg / ·": 1,
+    "picked.includes(a) ? 'soft' : 'outline' / picked.includes(a) ? 'primary' : 'neutral' / sm / ·": 1,
+    "link / neutral / sm / ·": 2,
+    "ghost / neutral / · / ·": 2
+   },
+   "overrides": [
+    {
+     "file": "app/components/product/ProductCta.vue",
+     "ui": false,
+     "classes": "text-toned hover:text-highlighted"
+    },
+    {
+     "file": "app/components/site/AppHeader.vue",
+     "ui": true,
+     "classes": ""
+    },
+    {
+     "file": "app/components/site/AppHeader.vue",
+     "ui": true,
+     "classes": ""
+    },
+    {
+     "file": "app/components/sub/SubCta.vue",
+     "ui": false,
+     "classes": "text-toned hover:text-highlighted"
+    },
+    {
+     "file": "app/pages/support/faq.vue",
+     "ui": false,
+     "classes": "bg-default"
+    },
+    {
+     "file": "app/pages/support/faq.vue",
+     "ui": false,
+     "classes": "bg-default"
+    },
+    {
+     "file": "app/pages/support/faq.vue",
+     "ui": false,
+     "classes": "bg-default"
+    }
+   ],
+   "files": [
+    "app/components/bb/BbFaqSection.vue",
+    "app/components/bb/BbStartSection.vue",
+    "app/components/graphic/GraphicDocsTerminal.vue",
+    "app/components/home/HomeCases.vue",
+    "app/components/home/HomeCost.vue",
+    "app/components/home/HomeCta.vue",
+    "app/components/home/HomeHero.vue",
+    "app/components/home/HomeIntegration.vue",
+    "app/components/product/ProductCta.vue",
+    "app/components/product/ProductFeatures.vue",
+    "app/components/product/ProductHero.vue",
+    "app/components/product/ProductSecurity.vue",
+    "app/components/site/AppHeader.vue",
+    "app/components/sub/DocsShell.vue",
+    "app/components/sub/SubCta.vue",
+    "app/components/sub/SubHero.vue",
+    "app/pages/[...slug].vue",
+    "app/pages/account/leave.vue",
+    "app/pages/api/[slug].vue",
+    "app/pages/api/tax-invoice-onpremise.vue",
+    "app/pages/docs/guides/structure.vue",
+    "app/pages/pricing.vue",
+    "app/pages/signup.vue",
+    "app/pages/solutions/accounting-data.vue",
+    "app/pages/solutions/resell.vue",
+    "app/pages/support/contact.vue",
+    "app/pages/support/customers.vue",
+    "app/pages/support/faq.vue",
+    "app/pages/support/notices/[id].vue",
+    "app/pages/support/proposal.vue"
+   ]
+  },
+  "UIcon": {
+   "count": 45,
+   "kinds": {
+    "as-is": 45,
+    "variant": 0,
+    "override": 0
+   },
+   "combos": {
+    "· / · / · / ·": 45
+   },
+   "overrides": [],
+   "files": [
+    "app/components/bb/BbIconCard.vue",
+    "app/components/bb/BbImageBox.vue",
+    "app/components/bb/BbLinkCard.vue",
+    "app/components/graphic/GraphicHeroConnect.vue",
+    "app/components/graphic/GraphicInfraTree.vue",
+    "app/components/home/HomeCases.vue",
+    "app/components/home/HomeIntegration.vue",
+    "app/components/home/HomeSolutions.vue",
+    "app/components/home/HomeWhy.vue",
+    "app/components/product/ProductCta.vue",
+    "app/components/product/ProductFeatures.vue",
+    "app/components/product/ProductSecurity.vue",
+    "app/components/product/ProductUseCases.vue",
+    "app/components/site/AppFooter.vue",
+    "app/components/site/AppHeader.vue",
+    "app/pages/api/tax-invoice-onpremise.vue",
+    "app/pages/docs/guides/ai-tools.vue",
+    "app/pages/pricing.vue",
+    "app/pages/solutions/accounting-data.vue",
+    "app/pages/solutions/platform.vue"
+   ]
+  },
+  "UBadge": {
+   "count": 18,
+   "kinds": {
+    "as-is": 0,
+    "variant": 15,
+    "override": 3
+   },
+   "combos": {
+    "subtle / neutral / sm / ·": 2,
+    "outline / neutral / · / ·": 7,
+    "outline / neutral / lg / ·": 1,
+    "soft / neutral / lg / ·": 2,
+    "outline / neutral / md / ·": 1,
+    "soft / primary / · / ·": 2,
+    "soft / neutral / sm / ·": 1,
+    "soft / warning / · / ·": 1,
+    "soft / color(n.tag) / · / ·": 1
+   },
+   "overrides": [
+    {
+     "file": "app/components/home/HomeHero.vue",
+     "ui": false,
+     "classes": "rounded-full"
+    },
+    {
+     "file": "app/components/home/HomeSolutions.vue",
+     "ui": false,
+     "classes": "bg-default"
+    },
+    {
+     "file": "app/components/product/ProductHero.vue",
+     "ui": false,
+     "classes": "rounded-full bg-muted text-default"
+    }
+   ],
+   "files": [
+    "app/components/bb/BbLinkCard.vue",
+    "app/components/home/HomeCases.vue",
+    "app/components/home/HomeHero.vue",
+    "app/components/home/HomeSolutions.vue",
+    "app/components/product/ProductHero.vue",
+    "app/components/product/ProductSecurity.vue",
+    "app/components/sub/SubPartnerDiagram.vue",
+    "app/pages/api/tax-invoice-onpremise.vue",
+    "app/pages/pricing.vue",
+    "app/pages/solutions/accounting-data.vue",
+    "app/pages/solutions/platform.vue",
+    "app/pages/solutions/resell.vue",
+    "app/pages/support/customers.vue",
+    "app/pages/support/faq.vue",
+    "app/pages/support/notices/[id].vue",
+    "app/pages/support/notices/index.vue"
+   ]
+  },
+  "UFormField": {
+   "count": 14,
+   "kinds": {
+    "as-is": 14,
+    "variant": 0,
+    "override": 0
+   },
+   "combos": {
+    "· / · / · / ·": 14
+   },
+   "overrides": [],
+   "files": [
+    "app/pages/account/leave.vue",
+    "app/pages/signup.vue",
+    "app/pages/support/contact.vue",
+    "app/pages/support/proposal.vue"
+   ]
+  },
+  "UInput": {
+   "count": 11,
+   "kinds": {
+    "as-is": 10,
+    "variant": 0,
+    "override": 1
+   },
+   "combos": {
+    "· / · / · / ·": 10,
+    "· / · / xl / ·": 1
+   },
+   "overrides": [
+    {
+     "file": "app/pages/support/faq.vue",
+     "ui": true,
+     "classes": ""
+    }
+   ],
+   "files": [
+    "app/pages/signup.vue",
+    "app/pages/support/contact.vue",
+    "app/pages/support/faq.vue",
+    "app/pages/support/notices/index.vue",
+    "app/pages/support/proposal.vue"
+   ]
+  },
+  "UBreadcrumb": {
+   "count": 9,
+   "kinds": {
+    "as-is": 9,
+    "variant": 0,
+    "override": 0
+   },
+   "combos": {
+    "· / · / · / ·": 9
+   },
+   "overrides": [],
+   "files": [
+    "app/components/sub/DocsShell.vue",
+    "app/components/sub/SubHero.vue",
+    "app/pages/[...slug].vue",
+    "app/pages/account/leave.vue",
+    "app/pages/api/[slug].vue",
+    "app/pages/support/contact.vue",
+    "app/pages/support/notices/[id].vue",
+    "app/pages/support/notices/index.vue",
+    "app/pages/support/proposal.vue"
+   ]
+  },
+  "UCheckbox": {
+   "count": 6,
+   "kinds": {
+    "as-is": 6,
+    "variant": 0,
+    "override": 0
+   },
+   "combos": {
+    "· / · / · / ·": 6
+   },
+   "overrides": [],
+   "files": [
+    "app/pages/account/leave.vue",
+    "app/pages/signup.vue",
+    "app/pages/support/contact.vue",
+    "app/pages/support/proposal.vue"
+   ]
+  },
+  "UStepper": {
+   "count": 5,
+   "kinds": {
+    "as-is": 2,
+    "variant": 2,
+    "override": 1
+   },
+   "combos": {
+    "· / · / · / ·": 3,
+    "· / · / md / vertical": 2
+   },
+   "overrides": [
+    {
+     "file": "app/pages/signup.vue",
+     "ui": true,
+     "classes": ""
+    }
+   ],
+   "files": [
+    "app/components/bb/BbStartSection.vue",
+    "app/pages/api/tax-invoice-onpremise.vue",
+    "app/pages/signup.vue"
+   ]
+  },
+  "UAccordion": {
+   "count": 4,
+   "kinds": {
+    "as-is": 3,
+    "variant": 0,
+    "override": 1
+   },
+   "combos": {
+    "· / · / · / ·": 4
+   },
+   "overrides": [
+    {
+     "file": "app/components/bb/BbFeatureSplit.vue",
+     "ui": true,
+     "classes": ""
+    }
+   ],
+   "files": [
+    "app/components/bb/BbFaqSection.vue",
+    "app/components/bb/BbFeatureSplit.vue",
+    "app/pages/docs/guides/structure.vue",
+    "app/pages/support/faq.vue"
+   ]
+  },
+  "UTabs": {
+   "count": 4,
+   "kinds": {
+    "as-is": 2,
+    "variant": 2,
+    "override": 0
+   },
+   "combos": {
+    "link / · / · / ·": 2,
+    "· / · / · / ·": 2
+   },
+   "overrides": [],
+   "files": [
+    "app/pages/docs/guides/ai-tools.vue",
+    "app/pages/support/customers.vue",
+    "app/pages/support/faq.vue",
+    "app/pages/support/notices/index.vue"
+   ]
+  },
+  "UDropdownMenu": {
+   "count": 3,
+   "kinds": {
+    "as-is": 1,
+    "variant": 0,
+    "override": 2
+   },
+   "combos": {
+    "· / · / · / ·": 3
+   },
+   "overrides": [
+    {
+     "file": "app/components/site/AppHeader.vue",
+     "ui": true,
+     "classes": ""
+    },
+    {
+     "file": "app/components/site/AppHeader.vue",
+     "ui": true,
+     "classes": ""
+    }
+   ],
+   "files": [
+    "app/components/site/AppHeader.vue"
+   ]
+  },
+  "UAvatar": {
+   "count": 2,
+   "kinds": {
+    "as-is": 0,
+    "variant": 0,
+    "override": 2
+   },
+   "combos": {
+    "· / · / sm / ·": 1,
+    "· / · / · / ·": 1
+   },
+   "overrides": [
+    {
+     "file": "app/components/site/AppHeader.vue",
+     "ui": false,
+     "classes": "bg-accent-soft text-accent"
+    },
+    {
+     "file": "app/components/site/AppHeader.vue",
+     "ui": false,
+     "classes": "bg-accent-soft text-accent"
+    }
+   ],
+   "files": [
+    "app/components/site/AppHeader.vue"
+   ]
+  },
+  "UAlert": {
+   "count": 2,
+   "kinds": {
+    "as-is": 0,
+    "variant": 2,
+    "override": 0
+   },
+   "combos": {
+    "subtle / error / · / ·": 1,
+    "subtle / warning / · / ·": 1
+   },
+   "overrides": [],
+   "files": [
+    "app/pages/account/leave.vue",
+    "app/pages/docs/guides/ai-tools.vue"
+   ]
+  },
+  "UTextarea": {
+   "count": 2,
+   "kinds": {
+    "as-is": 2,
+    "variant": 0,
+    "override": 0
+   },
+   "combos": {
+    "· / · / · / ·": 2
+   },
+   "overrides": [],
+   "files": [
+    "app/pages/support/contact.vue"
+   ]
+  },
+  "UApp": {
+   "count": 1,
+   "kinds": {
+    "as-is": 1,
+    "variant": 0,
+    "override": 0
+   },
+   "combos": {
+    "· / · / · / ·": 1
+   },
+   "overrides": [],
+   "files": [
+    "app/app.vue"
+   ]
+  },
+  "UPageGrid": {
+   "count": 1,
+   "kinds": {
+    "as-is": 1,
+    "variant": 0,
+    "override": 0
+   },
+   "combos": {
+    "· / · / · / ·": 1
+   },
+   "overrides": [],
+   "files": [
+    "app/components/home/HomeSolutions.vue"
+   ]
+  },
+  "UPageCard": {
+   "count": 1,
+   "kinds": {
+    "as-is": 0,
+    "variant": 0,
+    "override": 1
+   },
+   "combos": {
+    "· / · / · / ·": 1
+   },
+   "overrides": [
+    {
+     "file": "app/components/home/HomeSolutions.vue",
+     "ui": true,
+     "classes": ""
+    }
+   ],
+   "files": [
+    "app/components/home/HomeSolutions.vue"
+   ]
+  },
+  "USlideover": {
+   "count": 1,
+   "kinds": {
+    "as-is": 0,
+    "variant": 0,
+    "override": 1
+   },
+   "combos": {
+    "· / · / · / ·": 1
+   },
+   "overrides": [
+    {
+     "file": "app/components/site/AppHeader.vue",
+     "ui": true,
+     "classes": ""
+    }
+   ],
+   "files": [
+    "app/components/site/AppHeader.vue"
+   ]
+  },
+  "UKbd": {
+   "count": 1,
+   "kinds": {
+    "as-is": 1,
+    "variant": 0,
+    "override": 0
+   },
+   "combos": {
+    "· / · / · / ·": 1
+   },
+   "overrides": [],
+   "files": [
+    "app/components/sub/DocsShell.vue"
+   ]
+  },
+  "UPage": {
+   "count": 1,
+   "kinds": {
+    "as-is": 1,
+    "variant": 0,
+    "override": 0
+   },
+   "combos": {
+    "· / · / · / ·": 1
+   },
+   "overrides": [],
+   "files": [
+    "app/components/sub/DocsShell.vue"
+   ]
+  },
+  "UPageAside": {
+   "count": 1,
+   "kinds": {
+    "as-is": 1,
+    "variant": 0,
+    "override": 0
+   },
+   "combos": {
+    "· / · / · / ·": 1
+   },
+   "overrides": [],
+   "files": [
+    "app/components/sub/DocsShell.vue"
+   ]
+  },
+  "UNavigationMenu": {
+   "count": 1,
+   "kinds": {
+    "as-is": 0,
+    "variant": 0,
+    "override": 1
+   },
+   "combos": {
+    "· / · / · / vertical": 1
+   },
+   "overrides": [
+    {
+     "file": "app/components/sub/DocsShell.vue",
+     "ui": true,
+     "classes": ""
+    }
+   ],
+   "files": [
+    "app/components/sub/DocsShell.vue"
+   ]
+  },
+  "UPageBody": {
+   "count": 1,
+   "kinds": {
+    "as-is": 1,
+    "variant": 0,
+    "override": 0
+   },
+   "combos": {
+    "· / · / · / ·": 1
+   },
+   "overrides": [],
+   "files": [
+    "app/components/sub/DocsShell.vue"
+   ]
+  },
+  "UTooltip": {
+   "count": 1,
+   "kinds": {
+    "as-is": 1,
+    "variant": 0,
+    "override": 0
+   },
+   "combos": {
+    "· / · / · / ·": 1
+   },
+   "overrides": [],
+   "files": [
+    "app/components/ui-kit/ConfirmTag.vue"
+   ]
+  },
+  "USelect": {
+   "count": 1,
+   "kinds": {
+    "as-is": 1,
+    "variant": 0,
+    "override": 0
+   },
+   "combos": {
+    "· / · / · / ·": 1
+   },
+   "overrides": [],
+   "files": [
+    "app/pages/account/leave.vue"
+   ]
+  },
+  "URadioGroup": {
+   "count": 1,
+   "kinds": {
+    "as-is": 0,
+    "variant": 1,
+    "override": 0
+   },
+   "combos": {
+    "card / · / · / horizontal": 1
+   },
+   "overrides": [],
+   "files": [
+    "app/pages/signup.vue"
+   ]
+  },
+  "UPagination": {
+   "count": 1,
+   "kinds": {
+    "as-is": 1,
+    "variant": 0,
+    "override": 0
+   },
+   "combos": {
+    "· / · / · / ·": 1
+   },
+   "overrides": [],
+   "files": [
+    "app/pages/support/notices/index.vue"
+   ]
+  }
+ },
+ "own": {
+  "ConfirmTag": {
+   "count": 31,
+   "files": [
+    "app/components/bb/BbFaqSection.vue",
+    "app/components/bb/BbFeatureSplit.vue",
+    "app/components/home/HomeCases.vue",
+    "app/components/home/HomeHero.vue",
+    "app/components/home/HomeIntegration.vue",
+    "app/components/home/HomeWhy.vue",
+    "app/components/product/ProductProof.vue",
+    "app/components/product/ProductSecurity.vue",
+    "app/components/product/ProductUseCases.vue",
+    "app/components/site/AppFooter.vue",
+    "app/pages/account/leave.vue",
+    "app/pages/docs/guides/ai-tools.vue",
+    "app/pages/docs/guides/structure.vue",
+    "app/pages/pricing.vue",
+    "app/pages/signup.vue",
+    "app/pages/solutions/resell.vue",
+    "app/pages/support/contact.vue",
+    "app/pages/support/customers.vue",
+    "app/pages/support/faq.vue",
+    "app/pages/support/proposal.vue"
+   ]
+  },
+  "BbSectionHeader": {
+   "count": 30,
+   "files": [
+    "app/components/bb/BbFaqSection.vue",
+    "app/components/bb/BbFeatureSplit.vue",
+    "app/components/bb/BbStartSection.vue",
+    "app/components/home/HomeCases.vue",
+    "app/components/home/HomeSolutions.vue",
+    "app/components/home/HomeWhy.vue",
+    "app/components/product/ProductFeatures.vue",
+    "app/components/product/ProductRelated.vue",
+    "app/components/product/ProductSecurity.vue",
+    "app/components/product/ProductUseCases.vue",
+    "app/components/sub/SubSteps.vue",
+    "app/pages/api/tax-invoice-onpremise.vue",
+    "app/pages/pricing.vue",
+    "app/pages/solutions/accounting-data.vue",
+    "app/pages/solutions/platform.vue",
+    "app/pages/solutions/resell.vue"
+   ]
+  },
+  "BbImageBox": {
+   "count": 9,
+   "files": [
+    "app/components/product/ProductHero.vue",
+    "app/components/product/ProductSecurity.vue",
+    "app/components/product/ProductUseCases.vue",
+    "app/components/sub/SubHero.vue",
+    "app/pages/api/tax-invoice-onpremise.vue",
+    "app/pages/solutions/accounting-data.vue",
+    "app/pages/support/customers.vue",
+    "app/pages/support/proposal.vue"
+   ]
+  },
+  "BbFaqSection": {
+   "count": 6,
+   "files": [
+    "app/components/home/HomeFaq.vue",
+    "app/components/product/ProductFaq.vue",
+    "app/pages/pricing.vue",
+    "app/pages/solutions/accounting-data.vue",
+    "app/pages/solutions/platform.vue",
+    "app/pages/solutions/resell.vue"
+   ]
+  },
+  "SubHero": {
+   "count": 5,
+   "files": [
+    "app/pages/pricing.vue",
+    "app/pages/solutions/accounting-data.vue",
+    "app/pages/solutions/platform.vue",
+    "app/pages/solutions/resell.vue",
+    "app/pages/support/customers.vue"
+   ]
+  },
+  "BbIconCard": {
+   "count": 4,
+   "files": [
+    "app/components/product/ProductFeatures.vue",
+    "app/pages/api/tax-invoice-onpremise.vue",
+    "app/pages/solutions/platform.vue",
+    "app/pages/solutions/resell.vue"
+   ]
+  },
+  "SubCta": {
+   "count": 4,
+   "files": [
+    "app/pages/pricing.vue",
+    "app/pages/solutions/accounting-data.vue",
+    "app/pages/solutions/platform.vue",
+    "app/pages/solutions/resell.vue"
+   ]
+  },
+  "SubPartnerDiagram": {
+   "count": 4,
+   "files": [
+    "app/pages/solutions/accounting-data.vue",
+    "app/pages/solutions/platform.vue",
+    "app/pages/solutions/resell.vue"
+   ]
+  },
+  "SubSteps": {
+   "count": 4,
+   "files": [
+    "app/pages/solutions/accounting-data.vue",
+    "app/pages/solutions/platform.vue",
+    "app/pages/solutions/resell.vue"
+   ]
+  },
+  "BbFeatureSplit": {
+   "count": 3,
+   "files": [
+    "app/components/home/HomeCost.vue",
+    "app/components/home/HomeIntegration.vue",
+    "app/components/home/HomeStability.vue"
+   ]
+  },
+  "AppLogo": {
+   "count": 3,
+   "files": [
+    "app/components/site/AppFooter.vue",
+    "app/components/site/AppHeader.vue"
+   ]
+  },
+  "ProductFeatures": {
+   "count": 3,
+   "files": [
+    "app/pages/api/[slug].vue",
+    "app/pages/api/tax-invoice-onpremise.vue"
+   ]
+  },
+  "BbStartSection": {
+   "count": 2,
+   "files": [
+    "app/pages/api/[slug].vue",
+    "app/pages/index.vue"
+   ]
+  },
+  "ProductFaq": {
+   "count": 2,
+   "files": [
+    "app/pages/api/[slug].vue",
+    "app/pages/api/tax-invoice-onpremise.vue"
+   ]
+  },
+  "ProductCta": {
+   "count": 2,
+   "files": [
+    "app/pages/api/[slug].vue",
+    "app/pages/api/tax-invoice-onpremise.vue"
+   ]
+  },
+  "DocsShell": {
+   "count": 2,
+   "files": [
+    "app/pages/docs/guides/ai-tools.vue",
+    "app/pages/docs/guides/structure.vue"
+   ]
+  },
+  "CapsuleSymbol": {
+   "count": 1,
+   "files": [
+    "app/components/graphic/GraphicHeroConnect.vue"
+   ]
+  },
+  "GraphicSurvey": {
+   "count": 1,
+   "files": [
+    "app/components/home/HomeCost.vue"
+   ]
+  },
+  "GraphicHeroConnect": {
+   "count": 1,
+   "files": [
+    "app/components/home/HomeHero.vue"
+   ]
+  },
+  "GraphicDocsTerminal": {
+   "count": 1,
+   "files": [
+    "app/components/home/HomeIntegration.vue"
+   ]
+  },
+  "GraphicInfraTree": {
+   "count": 1,
+   "files": [
+    "app/components/home/HomeStability.vue"
+   ]
+  },
+  "GraphicRetention": {
+   "count": 1,
+   "files": [
+    "app/components/home/HomeWhy.vue"
+   ]
+  },
+  "GraphicDocsNodes": {
+   "count": 1,
+   "files": [
+    "app/components/home/HomeWhy.vue"
+   ]
+  },
+  "GraphicCostBars": {
+   "count": 1,
+   "files": [
+    "app/components/home/HomeWhy.vue"
+   ]
+  },
+  "BbLinkCard": {
+   "count": 1,
+   "files": [
+    "app/components/product/ProductRelated.vue"
+   ]
+  },
+  "AppHeader": {
+   "count": 1,
+   "files": [
+    "app/layouts/default.vue"
+   ]
+  },
+  "AppFooter": {
+   "count": 1,
+   "files": [
+    "app/layouts/default.vue"
+   ]
+  },
+  "ProductHero": {
+   "count": 1,
+   "files": [
+    "app/pages/api/[slug].vue"
+   ]
+  },
+  "ProductProof": {
+   "count": 1,
+   "files": [
+    "app/pages/api/[slug].vue"
+   ]
+  },
+  "ProductUseCases": {
+   "count": 1,
+   "files": [
+    "app/pages/api/[slug].vue"
+   ]
+  },
+  "ProductSecurity": {
+   "count": 1,
+   "files": [
+    "app/pages/api/[slug].vue"
+   ]
+  },
+  "ProductRelated": {
+   "count": 1,
+   "files": [
+    "app/pages/api/[slug].vue"
+   ]
+  },
+  "HomeHero": {
+   "count": 1,
+   "files": [
+    "app/pages/index.vue"
+   ]
+  },
+  "HomeWhy": {
+   "count": 1,
+   "files": [
+    "app/pages/index.vue"
+   ]
+  },
+  "HomeStability": {
+   "count": 1,
+   "files": [
+    "app/pages/index.vue"
+   ]
+  },
+  "HomeIntegration": {
+   "count": 1,
+   "files": [
+    "app/pages/index.vue"
+   ]
+  },
+  "HomeCost": {
+   "count": 1,
+   "files": [
+    "app/pages/index.vue"
+   ]
+  },
+  "HomeSolutions": {
+   "count": 1,
+   "files": [
+    "app/pages/index.vue"
+   ]
+  },
+  "HomeCases": {
+   "count": 1,
+   "files": [
+    "app/pages/index.vue"
+   ]
+  },
+  "HomeFaq": {
+   "count": 1,
+   "files": [
+    "app/pages/index.vue"
+   ]
+  },
+  "HomeCta": {
+   "count": 1,
+   "files": [
+    "app/pages/index.vue"
+   ]
+  }
+ }
+}

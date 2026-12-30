@@ -9,9 +9,10 @@ const transparent = computed(() => route.meta.headerTransparent === true)
     <a href="#main" class="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[60] focus:rounded-md focus:bg-default focus:px-4 focus:py-2 focus:shadow">본문 바로가기</a>
     <ReviewMockBadge />
     <AppHeader :transparent="transparent" />
-    <main id="main" class="flex-1" :class="transparent && '-mt-16'">
+    <main id="main" class="flex-1" :class="transparent && '-mt-[65px]'">
       <slot />
     </main>
-    <AppFooter />
+    <AppFooter v-if="$route.meta.footer !== false" />
+    <ClientOnly><ScrollTopButton /></ClientOnly>
   </div>
 </template>

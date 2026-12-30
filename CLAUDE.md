@@ -19,6 +19,12 @@
 4. 필요 시: `docs/PROJECT.md`(사업·전략), `docs/wireframe/MAIN.md`·`PRODUCT.md`·`SUBPAGES.md`(화면설계 빌드 스펙), `docs/DESIGN_TOKENS.md`, `docs/COMPONENT_MAPPING.md`, `docs/FIGMA_LINKS.md`, `docs/DEPLOYMENT_GUIDE.md`, `docs/CHANGELOG.md`
 - 화면설계 원본: `docs/wireframe/source.html`(브라우저로 열어 확인), `source.md`, 레퍼런스 이미지 `docs/wireframe/ref/`. 최신 Artifact: https://claude.ai/artifact/Pmisymx82VPD4n1Xt8pcBW
 
+## 공통 라이브러리 (매 작업 적용)
+- 공통 라이브러리는 Figma **Nuxt UI x Barobill**(YL3VrIHkmk8NhhXthd7PIH). Nuxt UI로 되는 요소는 라이브러리 컴포넌트 그대로, 바로빌 전용 패턴만 `🔵 Barobill` 페이지의 `Bb/*` ↔ `app/components/bb/*`.
+- 변수 `7 - Barobill`(Light/Dark) · 텍스트 스타일 `Barobill/*` ↔ `design-tokens/tokens.json`. 스냅샷 `design-tokens/figma-library.json`.
+- 작업 시작 때 `sync-library`로 최신 라이브러리를 확인하고, 바뀐 것은 코드와 라이브러리를 함께 갱신한다.
+- **공통 변경**(라이브러리·토큰·Bb 컴포넌트)과 **화면 예외**(그 페이지 안에서만, `docs/EXCEPTIONS.md` 기록)를 구분해 다른 화면에 영향이 번지지 않게 한다. 라이브러리 게시는 사용자가 한다.
+
 ## 기술 스택 / 규칙
 - Nuxt 4 · Vue 3 · Nuxt UI v4 · Tailwind CSS v4 · TypeScript · Pretendard(로컬 패키지). 다른 프레임워크로 바꾸지 않는다. Figma MCP/Claude Design이 주는 React 코드는 의도만 살려 Vue로 변환.
 - **토큰 원본은 `design-tokens/tokens.json`**. `app/assets/css/tokens.generated.css`는 생성물(직접 수정 금지) → `npm run tokens`.
@@ -36,6 +42,7 @@
 ## 자연어 → 작업 (Skills: `.claude/skills/`)
 | 사용자가 이렇게 말하면 | Skill |
 |---|---|
+| **모든 디자인·화면 작업 시작 시(자동)** · "라이브러리 반영" | `sync-library` |
 | "이 화면설계서로 업데이트해 줘" | `sync-wireframe` |
 | "피그마 수정한 거 반영해 줘" | `sync-figma` |
 | "토큰 동기화" / "피그마 변수 반영" | `sync-tokens` |

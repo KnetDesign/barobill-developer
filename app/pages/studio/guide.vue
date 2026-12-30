@@ -66,14 +66,14 @@ const acc = [{ label: '아코디언 항목', content: '한 번에 하나만 펼�
         <p class="text-small font-bold text-muted">UButton</p>
         <div class="mt-4 flex flex-wrap gap-3">
           <UButton size="xl">테스트 시작하기</UButton>
-          <UButton size="xl" color="neutral" variant="outline">견적 문의</UButton>
+          <UButton size="xl" color="secondary">견적 문의 · 보조</UButton>
           <UButton size="xl" variant="soft">Soft</UButton>
           <UButton size="xl" loading>Loading</UButton>
           <UButton size="xl" disabled>Disabled</UButton>
         </div>
-        <div class="mt-4 flex flex-wrap gap-3 rounded-lg bg-brand-surface p-4">
+        <div class="mt-4 flex flex-wrap gap-3 rounded-lg bg-brand-surface bb-surface-dark p-4">
           <UButton size="xl">다크 면 · 주</UButton>
-          <UButton size="xl" color="neutral" variant="outline" class="bg-transparent text-white ring-white/40 hover:bg-white/10">다크 면 · 보조</UButton>
+          <UButton size="xl" color="secondary">다크 면 · 보조</UButton>
         </div>
       </div>
       <div class="rounded-xl border border-default p-6">
