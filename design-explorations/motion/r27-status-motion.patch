@@ -1,0 +1,448 @@
+diff --git a/app/components/illust/r22/IllustR22Front.vue b/app/components/illust/r22/IllustR22Front.vue
+index 3a0ed31..a7c8468 100644
+--- a/app/components/illust/r22/IllustR22Front.vue
++++ b/app/components/illust/r22/IllustR22Front.vue
+@@ -14,7 +14,9 @@ export type R22Item =
+   | { t: 'file', kind: string, name: string, meta?: string }
+   | { t: 'note', text: string }
+ export interface R22FrontSpec { icon: string, title: string, badge?: string, items: R22Item[], button?: string, w?: number, phone?: boolean, top?: number }
+-defineProps<{ f: R22FrontSpec }>()
++const props = defineProps<{ f: R22FrontSpec, motion?: boolean }>()
++/** 모션: 카드는 그대로 두고 상태(배지 · 체크 · 토글 · 단계 · 입력값)만 위에서 아래로 차례로 바뀐 뒤 버튼이 눌린다. 7초 반복. */
++const mo = (kind: string, i: number, k = 0) => (props.motion ? { class: `r22m-${kind}`, style: { '--d': (0.6 + i * 0.55 + k * 0.35).toFixed(2) + 's' } } : {})
+ const DONUT = ['#2962ff', '#6f95ff', '#a9c1ff', '#dfe6f3']
+ </script>
+ 
+@@ -24,38 +26,58 @@ const DONUT = ['#2962ff', '#6f95ff', '#a9c1ff', '#dfe6f3']
+     <div class="flex items-center gap-[0.7em]">
+       <span class="r22-ic grid size-[2.2em] shrink-0 place-items-center rounded-[0.65em] text-white"><UIcon :name="f.icon" class="size-[1.1em]" /></span>
+       <span class="text-[0.92em] font-bold whitespace-nowrap text-[#1f2633]">{{ f.title }}</span>
+-      <span v-if="f.badge" class="ml-auto shrink-0 rounded-[0.4em] bg-[#eaf0ff] px-[0.5em] py-[0.15em] text-[0.64em] font-semibold whitespace-nowrap text-primary">{{ f.badge }}</span>
++      <span v-if="f.badge" v-bind="mo('pop', -0.6)" class="ml-auto shrink-0 rounded-[0.4em] bg-[#eaf0ff] px-[0.5em] py-[0.15em] text-[0.64em] font-semibold whitespace-nowrap text-primary">{{ f.badge }}</span>
+     </div>
+     <div class="mt-[0.85em] space-y-[0.45em]">
+       <template v-for="(it, i) in f.items" :key="i">
+         <div v-if="it.t === 'row'" class="flex items-center gap-[0.6em] rounded-[0.6em] px-[0.55em] py-[0.4em] text-[0.76em]" :class="it.hi ? 'bg-[#f2f6ff] ring-1 ring-[#d6e2ff]' : ''">
+           <span class="whitespace-nowrap" :class="[it.hi ? 'font-semibold text-[#1f2633]' : 'text-[#4a5365]', it.mono ? 'font-mono' : '']">{{ it.a }}</span>
+-          <span v-if="it.b" class="ml-auto font-mono whitespace-nowrap" :class="it.hi ? 'font-bold text-[#111827]' : 'text-[#4a5365]'">{{ it.b }}</span>
+-          <span v-if="it.badge" class="shrink-0 rounded-[0.4em] px-[0.5em] py-[0.1em] text-[0.9em] font-semibold whitespace-nowrap" :class="[it.b ? '' : 'ml-auto', it.hi ? 'bg-primary text-white' : 'bg-[#eaf0ff] text-primary']">{{ it.badge }}</span>
++          <span v-if="it.b" v-bind="mo('in', i)" class="ml-auto font-mono whitespace-nowrap" :class="it.hi ? 'font-bold text-[#111827]' : 'text-[#4a5365]'">{{ it.b }}</span>
++          <span v-if="it.badge" v-bind="mo('pop', i, it.b ? 1 : 0)" class="shrink-0 rounded-[0.4em] px-[0.5em] py-[0.1em] text-[0.9em] font-semibold whitespace-nowrap" :class="[it.b ? '' : 'ml-auto', it.hi ? 'bg-primary text-white' : 'bg-[#eaf0ff] text-primary']">{{ it.badge }}</span>
+         </div>
+         <div v-else-if="it.t === 'step'" class="relative flex items-center gap-[0.7em]">
+           <i v-if="i > 0 && f.items[i - 1]?.t === 'step'" class="absolute -top-[0.75em] left-[1.1em] h-[0.8em] w-px bg-[#d9dfe8]" />
+           <span class="grid size-[2.2em] shrink-0 place-items-center rounded-[0.65em]" :class="it.active ? 'r22-ic text-white' : 'bg-[#f1f3f7] text-[#5b6578]'"><UIcon :name="it.icon" class="size-[1.1em]" /></span>
+           <span class="text-[0.8em] font-semibold whitespace-nowrap text-[#1f2633]">{{ it.label }}</span>
+-          <span v-if="it.done" class="ml-auto grid size-[1.3em] shrink-0 place-items-center rounded-full bg-primary text-white"><UIcon name="i-tabler-check" class="size-[0.8em] [&_path]:stroke-[3]" /></span>
++          <span v-if="it.done" v-bind="mo('pop', i)" class="ml-auto grid size-[1.3em] shrink-0 place-items-center rounded-full bg-primary text-white"><UIcon name="i-tabler-check" class="size-[0.8em] [&_path]:stroke-[3]" /></span>
+         </div>
+-        <div v-else-if="it.t === 'toggle'" class="flex items-center px-[0.2em] py-[0.15em]"><span class="text-[0.78em] font-medium whitespace-nowrap text-[#2b3445]">{{ it.label }}</span><span class="ml-auto h-[1.15em] w-[2.05em] shrink-0 rounded-full p-[0.15em]" :class="it.on === false ? 'bg-[#e4e8ef]' : 'bg-primary'"><i class="block size-[0.85em] rounded-full bg-white shadow-sm" :class="it.on === false ? '' : 'ml-auto'" /></span></div>
+-        <div v-else-if="it.t === 'field'"><span class="text-[0.64em] text-[#9aa2b1]">{{ it.label }}</span><div class="mt-[0.2em] rounded-[0.55em] px-[0.65em] py-[0.4em] text-[0.76em] whitespace-nowrap" :class="it.focus ? 'bg-white font-semibold text-primary ring-[0.12em] ring-primary' : 'bg-[#f5f6f9] text-[#2b3445] ring-1 ring-[#e6eaf1]'">{{ it.value }}</div></div>
+-        <div v-else-if="it.t === 'radio'" class="flex items-center gap-[0.55em] rounded-[0.6em] px-[0.55em] py-[0.42em]" :class="it.on ? 'bg-[#f2f6ff] ring-1 ring-[#bcd0ff]' : ''"><span class="size-[0.95em] shrink-0 rounded-full" :class="it.on ? 'bg-white ring-[0.28em] ring-primary ring-inset' : 'ring-[0.1em] ring-[#c9d2e0] ring-inset'" /><span class="text-[0.76em] font-medium" :class="it.on ? 'text-primary' : 'text-[#4a5365]'">{{ it.label }}</span></div>
+-        <div v-else-if="it.t === 'stats'" class="grid gap-[0.4em]" :style="{ gridTemplateColumns: `repeat(${it.items.length}, minmax(0, 1fr))` }"><div v-for="(s, k) in it.items" :key="k" class="rounded-[0.6em] px-[0.55em] py-[0.45em]" :class="k === it.hi ? 'bg-[#f2f6ff] ring-1 ring-[#d6e2ff]' : 'bg-[#f5f6f9]'"><span class="block text-[0.64em] text-[#8a93a5]">{{ s[0] }}</span><span class="block font-mono text-[0.76em] font-bold whitespace-nowrap" :class="k === it.hi ? 'text-primary' : 'text-[#1f2633]'">{{ s[1] }}</span></div></div>
+-        <div v-else-if="it.t === 'donut'" class="flex items-center gap-[0.9em] pt-[0.1em]"><span class="relative size-[4.4em] shrink-0 rounded-full" style="background: conic-gradient(#2962ff 0 36%, #6f95ff 36% 65%, #a9c1ff 65% 86%, #dfe6f3 86% 100%)"><i class="absolute inset-[0.95em] rounded-full bg-white" /></span><div class="min-w-0 flex-1 space-y-[0.35em]"><div v-for="(d, k) in it.items" :key="k" class="flex items-center gap-[0.45em] text-[0.7em]"><i class="size-[0.65em] shrink-0 rounded-full" :style="{ background: DONUT[k] }" /><span class="whitespace-nowrap text-[#2b3445]">{{ d[0] }}</span><span class="ml-auto font-mono whitespace-nowrap text-[#4a5365]">{{ d[1] }}</span></div></div></div>
+-        <div v-else-if="it.t === 'progress'"><div class="flex text-[0.7em] text-[#4a5365]"><span>{{ it.label }}</span><span class="ml-auto font-mono font-bold text-[#1f2633]">{{ it.value }}</span></div><div class="mt-[0.35em] h-[0.55em] rounded-full bg-[#eef1f5]"><i class="r22-ic block h-full w-full rounded-full" /></div></div>
+-        <div v-else-if="it.t === 'stepper'" class="flex items-start px-[0.2em] pt-[0.2em]"><div v-for="(s, k) in it.items" :key="k" class="relative grid flex-1 justify-items-center gap-[0.3em]"><i v-if="k" class="absolute top-[0.45em] right-1/2 left-[-50%] h-[0.12em]" :class="k < it.done ? 'bg-primary' : 'bg-[#dfe4ec]'" /><span class="relative size-[1em] rounded-full ring-[0.22em] ring-white" :class="k < it.done ? 'bg-primary' : 'bg-[#dfe4ec]'" /><span class="text-[0.64em] font-semibold whitespace-nowrap" :class="k < it.done ? 'text-[#2b3445]' : 'text-[#a3abb9]'">{{ s }}</span></div></div>
+-        <div v-else-if="it.t === 'coupon'" class="r22-ic relative overflow-hidden rounded-[0.9em] px-[0.9em] py-[0.85em]"><span class="block text-[0.66em] font-semibold text-white/80">{{ it.tag }}</span><span class="mt-[0.1em] block text-[1.15em] leading-[1.15] font-bold whitespace-nowrap text-white">{{ it.text }}</span><i class="absolute -right-[1em] -bottom-[1.2em] size-[4em] rounded-full bg-white/15" /></div>
+-        <div v-else-if="it.t === 'file'" class="flex items-center gap-[0.6em] rounded-[0.6em] bg-[#f7f8fa] px-[0.55em] py-[0.4em]"><span class="shrink-0 rounded-[0.35em] bg-white px-[0.4em] py-[0.12em] text-[0.6em] font-bold text-primary ring-1 ring-[#dfe6f3]">{{ it.kind }}</span><span class="text-[0.74em] whitespace-nowrap text-[#2b3445]">{{ it.name }}</span><span v-if="it.meta" class="ml-auto text-[0.66em] whitespace-nowrap text-[#9aa2b1]">{{ it.meta }}</span></div>
+-        <div v-else-if="it.t === 'note'" class="text-[0.7em] leading-[1.45] text-[#4a5365]">{{ it.text }}</div>
++        <div v-else-if="it.t === 'toggle'" class="flex items-center px-[0.2em] py-[0.15em]"><span class="text-[0.78em] font-medium whitespace-nowrap text-[#2b3445]">{{ it.label }}</span><span v-bind="it.on === false ? {} : mo('track', i)" class="ml-auto h-[1.15em] w-[2.05em] shrink-0 rounded-full p-[0.15em]" :class="it.on === false ? 'bg-[#e4e8ef]' : 'bg-primary'"><i v-bind="it.on === false ? {} : mo('knob', i)" class="block size-[0.85em] rounded-full bg-white shadow-sm" :class="it.on === false ? '' : 'ml-auto'" /></span></div>
++        <div v-else-if="it.t === 'field'"><span class="text-[0.64em] text-[#9aa2b1]">{{ it.label }}</span><div class="mt-[0.2em] rounded-[0.55em] px-[0.65em] py-[0.4em] text-[0.76em] whitespace-nowrap" :class="it.focus ? 'bg-white font-semibold text-primary ring-[0.12em] ring-primary' : 'bg-[#f5f6f9] text-[#2b3445] ring-1 ring-[#e6eaf1]'"><span class="inline-block" v-bind="mo('type', i)">{{ it.value }}</span></div></div>
++        <div v-else-if="it.t === 'radio'" class="flex items-center gap-[0.55em] rounded-[0.6em] px-[0.55em] py-[0.42em]" :class="it.on ? 'bg-[#f2f6ff] ring-1 ring-[#bcd0ff]' : ''"><span v-bind="it.on ? mo('pop', i) : {}" class="size-[0.95em] shrink-0 rounded-full" :class="it.on ? 'bg-white ring-[0.28em] ring-primary ring-inset' : 'ring-[0.1em] ring-[#c9d2e0] ring-inset'" /><span class="text-[0.76em] font-medium" :class="it.on ? 'text-primary' : 'text-[#4a5365]'">{{ it.label }}</span></div>
++        <div v-else-if="it.t === 'stats'" class="grid gap-[0.4em]" :style="{ gridTemplateColumns: `repeat(${it.items.length}, minmax(0, 1fr))` }"><div v-for="(s, k) in it.items" :key="k" class="rounded-[0.6em] px-[0.55em] py-[0.45em]" :class="k === it.hi ? 'bg-[#f2f6ff] ring-1 ring-[#d6e2ff]' : 'bg-[#f5f6f9]'"><span class="block text-[0.64em] text-[#8a93a5]">{{ s[0] }}</span><span v-bind="mo('in', i, k)" class="block font-mono text-[0.76em] font-bold whitespace-nowrap" :class="k === it.hi ? 'text-primary' : 'text-[#1f2633]'">{{ s[1] }}</span></div></div>
++        <div v-else-if="it.t === 'donut'" class="flex items-center gap-[0.9em] pt-[0.1em]"><span class="relative size-[4.4em] shrink-0 rounded-full" style="background: conic-gradient(#2962ff 0 36%, #6f95ff 36% 65%, #a9c1ff 65% 86%, #dfe6f3 86% 100%)"><i class="absolute inset-[0.95em] rounded-full bg-white" /></span><div class="min-w-0 flex-1 space-y-[0.35em]"><div v-for="(d, k) in it.items" :key="k" class="flex items-center gap-[0.45em] text-[0.7em]"><i class="size-[0.65em] shrink-0 rounded-full" :style="{ background: DONUT[k] }" /><span class="whitespace-nowrap text-[#2b3445]">{{ d[0] }}</span><span v-bind="mo('in', i, k)" class="ml-auto font-mono whitespace-nowrap text-[#4a5365]">{{ d[1] }}</span></div></div></div>
++        <div v-else-if="it.t === 'progress'"><div class="flex text-[0.7em] text-[#4a5365]"><span>{{ it.label }}</span><span class="ml-auto font-mono font-bold text-[#1f2633]">{{ it.value }}</span></div><div class="mt-[0.35em] h-[0.55em] rounded-full bg-[#eef1f5]"><i v-bind="mo('bar', i)" class="r22-ic block h-full w-full rounded-full" /></div></div>
++        <div v-else-if="it.t === 'stepper'" class="flex items-start px-[0.2em] pt-[0.2em]"><div v-for="(s, k) in it.items" :key="k" class="relative grid flex-1 justify-items-center gap-[0.3em]"><i v-if="k" v-bind="k < it.done ? mo('dot', i, k) : {}" class="absolute top-[0.45em] right-1/2 left-[-50%] h-[0.12em]" :class="k < it.done ? 'bg-primary' : 'bg-[#dfe4ec]'" /><span v-bind="k < it.done ? mo('dot', i, k) : {}" class="relative size-[1em] rounded-full ring-[0.22em] ring-white" :class="k < it.done ? 'bg-primary' : 'bg-[#dfe4ec]'" /><span class="text-[0.64em] font-semibold whitespace-nowrap" :class="k < it.done ? 'text-[#2b3445]' : 'text-[#a3abb9]'">{{ s }}</span></div></div>
++        <div v-else-if="it.t === 'coupon'" v-bind="mo('pop', i)" class="r22-ic relative overflow-hidden rounded-[0.9em] px-[0.9em] py-[0.85em]"><span class="block text-[0.66em] font-semibold text-white/80">{{ it.tag }}</span><span class="mt-[0.1em] block text-[1.15em] leading-[1.15] font-bold whitespace-nowrap text-white">{{ it.text }}</span><i class="absolute -right-[1em] -bottom-[1.2em] size-[4em] rounded-full bg-white/15" /></div>
++        <div v-else-if="it.t === 'file'" v-bind="mo('in', i)" class="flex items-center gap-[0.6em] rounded-[0.6em] bg-[#f7f8fa] px-[0.55em] py-[0.4em]"><span class="shrink-0 rounded-[0.35em] bg-white px-[0.4em] py-[0.12em] text-[0.6em] font-bold text-primary ring-1 ring-[#dfe6f3]">{{ it.kind }}</span><span class="text-[0.74em] whitespace-nowrap text-[#2b3445]">{{ it.name }}</span><span v-if="it.meta" class="ml-auto text-[0.66em] whitespace-nowrap text-[#9aa2b1]">{{ it.meta }}</span></div>
++        <div v-else-if="it.t === 'note'" v-bind="mo('in', i)" class="text-[0.7em] leading-[1.45] text-[#4a5365]">{{ it.text }}</div>
+       </template>
+     </div>
+-    <div v-if="f.button" class="r22-ic mt-[0.85em] rounded-[0.7em] py-[0.6em] text-center text-[0.8em] font-semibold whitespace-nowrap text-white">{{ f.button }}</div>
++    <div v-if="f.button" v-bind="mo('press', f.items.length + 0.6)" class="r22-ic mt-[0.85em] rounded-[0.7em] py-[0.6em] text-center text-[0.8em] font-semibold whitespace-nowrap text-white">{{ f.button }}</div>
+   </div>
+ </template>
+ 
+ <style scoped>
+ .r22-lift { box-shadow: 0 1.4em 2.8em -1em rgba(30, 41, 59, 0.22), 0 0.2em 0.6em -0.2em rgba(30, 41, 59, 0.08); }
+ .r22-ic { background: linear-gradient(145deg, #5b8bff 0%, #2962ff 55%, #1e4fd8 100%); box-shadow: 0 0.5em 1em -0.4em rgba(41, 98, 255, 0.6), inset 0 1px 0 rgba(255, 255, 255, 0.35); }
++.r22m-in, .r22m-pop, .r22m-type, .r22m-track, .r22m-knob, .r22m-bar, .r22m-dot, .r22m-press, .r22m-lift { animation: 7s cubic-bezier(.2, .7, .2, 1) var(--d) infinite both; }
++.r22m-in { animation-name: r22m-in; }
++.r22m-pop { animation-name: r22m-pop; }
++.r22m-type { animation-name: r22m-type; }
++.r22m-track { animation-name: r22m-track; }
++.r22m-knob { animation-name: r22m-knob; }
++.r22m-bar { animation-name: r22m-bar; transform-origin: left; }
++.r22m-dot { animation-name: r22m-dot; }
++.r22m-press { animation-name: r22m-press; }
++.r22m-lift { animation-name: r22m-lift; }
++@keyframes r22m-in { 0% { opacity: 0; transform: translateY(0.35em) } 6%, 84% { opacity: 1; transform: none } 90%, 100% { opacity: 0; transform: none } }
++@keyframes r22m-pop { 0% { opacity: 0; transform: scale(.6) } 4% { opacity: 1; transform: scale(1.08) } 7%, 84% { opacity: 1; transform: none } 90%, 100% { opacity: 0; transform: none } }
++@keyframes r22m-type { 0% { opacity: 1; clip-path: inset(-10% 100% -10% 0) } 14%, 84% { opacity: 1; clip-path: inset(-10% 0 -10% 0) } 90%, 100% { opacity: 0; clip-path: inset(-10% 0 -10% 0) } }
++@keyframes r22m-track { 0%, 90%, 100% { background-color: #e4e8ef } 4%, 84% { background-color: #2962ff } }
++@keyframes r22m-knob { 0%, 90%, 100% { transform: translateX(-0.9em) } 5%, 84% { transform: none } }
++@keyframes r22m-bar { 0% { opacity: 1; transform: scaleX(0) } 22%, 84% { opacity: 1; transform: none } 90%, 100% { opacity: 0; transform: none } }
++@keyframes r22m-dot { 0%, 90%, 100% { background-color: #dfe4ec } 5%, 84% { background-color: #2962ff } }
++@keyframes r22m-press { 0%, 8%, 100% { transform: none; filter: none } 3% { transform: scale(.965); filter: brightness(.9) } }
++@keyframes r22m-lift { 0%, 94%, 100% { transform: none } 6%, 86% { transform: translateY(-0.35em) } }
++@media (prefers-reduced-motion: reduce) { [class*='r22m-'] { animation: none; } }
+ </style>
+diff --git a/app/components/illust/r22/IllustR22Window.vue b/app/components/illust/r22/IllustR22Window.vue
+index 93501b2..3502cd3 100644
+--- a/app/components/illust/r22/IllustR22Window.vue
++++ b/app/components/illust/r22/IllustR22Window.vue
+@@ -15,7 +15,8 @@ export interface R22Spec {
+   toast?: string
+   calendar?: boolean
+ }
+-withDefaults(defineProps<{ spec: R22Spec, ratio?: number, units?: number, label?: string, w?: number }>(), { ratio: 310 / 194, units: 40, label: '', w: 310 })
++const props = withDefaults(defineProps<{ spec: R22Spec, motion?: boolean, ratio?: number, units?: number, label?: string, w?: number }>(), { ratio: 310 / 194, units: 40, label: '', w: 310, motion: false })
++const mo = (kind: string, t: number) => (props.motion ? { class: `r22m-${kind}`, style: { '--d': t + 's' } } : {})
+ </script>
+ 
+ <template>
+@@ -42,14 +43,14 @@ withDefaults(defineProps<{ spec: R22Spec, ratio?: number, units?: number, label?
+               <span v-for="d in ['일', '월', '화', '수', '목', '금', '토']" :key="d" class="text-center text-[0.6em] text-[#a3abb9]">{{ d }}</span>
+               <div v-for="d in 21" :key="d" class="relative h-[2.6em] rounded-[0.55em]" :class="d === 11 ? 'bg-white ring-[0.14em] ring-primary shadow-[0_0.5em_1em_-0.4em_rgba(41,98,255,0.5)]' : 'bg-[#f6f7fa]'">
+                 <span class="absolute top-[0.3em] left-[0.45em] text-[0.6em] font-semibold" :class="d === 11 ? 'text-primary' : 'text-[#9aa2b1]'">{{ 13 + d }}</span>
+-                <span v-if="d === 11" class="r22-ic absolute right-[0.3em] bottom-[0.3em] left-[0.3em] rounded-[0.3em] text-center text-[0.5em] leading-[1.6em] font-semibold text-white">예약 확정</span>
++                <span v-if="d === 11" v-bind="mo('pop', 0.6)" class="r22-ic absolute right-[0.3em] bottom-[0.3em] left-[0.3em] rounded-[0.3em] text-center text-[0.5em] leading-[1.6em] font-semibold text-white">예약 확정</span>
+                 <i v-else-if="d % 5 === 2" class="absolute right-[0.4em] bottom-[0.45em] left-[0.4em] h-[0.35em] rounded-full bg-[#dfe5ee]" />
+               </div>
+             </div>
+             <div v-else class="r22-tbl mt-[0.8em] text-[0.68em]">
+               <div class="r22-row border-b border-[#eef1f5] pb-[0.6em] text-[0.92em] text-[#a3abb9]"><span>{{ spec.cols[0] }}</span><span>{{ spec.cols[1] }}</span><span class="text-right">{{ spec.cols[2] }}</span><span class="text-center">{{ spec.cols[3] }}</span></div>
+               <template v-for="(r, i) in spec.rows" :key="i">
+-                <div v-if="i === spec.hi" class="r22-row r22-lift relative z-10 -mx-[2.4em] my-[-0.1em] rounded-[1.1em] border border-[#e6eaf1] bg-white px-[2.4em] py-[1.5em]">
++                <div v-if="i === spec.hi" v-bind="mo('lift', 0.2)" class="r22-row r22-lift relative z-10 -mx-[2.4em] my-[-0.1em] rounded-[1.1em] border border-[#e6eaf1] bg-white px-[2.4em] py-[1.5em]">
+                   <span class="font-mono font-medium text-[#1f2633]">{{ r[0] }}</span><span class="font-semibold text-[#1f2633]">{{ r[1] }}</span><span class="text-right font-mono text-[1.3em] leading-none font-bold text-[#111827]">{{ r[2] }}</span>
+                   <span class="text-center"><span v-if="r[3]" class="rounded-[0.4em] bg-[#eaf0ff] px-[0.5em] py-[0.15em] text-[0.85em] font-semibold whitespace-nowrap text-primary">{{ r[3] }}</span></span>
+                 </div>
+@@ -63,14 +64,14 @@ withDefaults(defineProps<{ spec: R22Spec, ratio?: number, units?: number, label?
+         </div>
+       </div>
+       <!-- 설계 레퍼런스의 앞 카드(형태는 화면설계서 그대로) -->
+-      <IllustR22Front v-if="spec.front" :f="spec.front" />
+-      <div v-if="spec.toast" class="absolute top-[5%] right-[3.5%] flex items-center gap-[0.6em] rounded-[0.9em] bg-[#1d2433] px-[0.9em] py-[0.6em] shadow-[0_0.8em_1.6em_-0.6em_rgba(16,24,40,0.5)]"><span class="r22-ic grid size-[1.6em] place-items-center rounded-[0.45em] text-white"><UIcon name="i-tabler-api" class="size-[0.9em]" /></span><span class="text-[0.66em] font-semibold whitespace-nowrap text-white">{{ spec.toast }}</span><span class="grid size-[1.2em] place-items-center rounded-full bg-primary text-white"><UIcon name="i-tabler-check" class="size-[0.75em] [&_path]:stroke-[3]" /></span></div>
++      <IllustR22Front v-if="spec.front" :f="spec.front" :motion="motion" />
++      <div v-if="spec.toast" v-bind="mo('pop', 0.3)" class="absolute top-[5%] right-[3.5%] flex items-center gap-[0.6em] rounded-[0.9em] bg-[#1d2433] px-[0.9em] py-[0.6em] shadow-[0_0.8em_1.6em_-0.6em_rgba(16,24,40,0.5)]"><span class="r22-ic grid size-[1.6em] place-items-center rounded-[0.45em] text-white"><UIcon name="i-tabler-api" class="size-[0.9em]" /></span><span class="text-[0.66em] font-semibold whitespace-nowrap text-white">{{ spec.toast }}</span><span class="grid size-[1.2em] place-items-center rounded-full bg-primary text-white"><UIcon name="i-tabler-check" class="size-[0.75em] [&_path]:stroke-[3]" /></span></div>
+       <!-- 처리 단계 카드 -->
+       <div v-if="!spec.front" class="r22-lift absolute right-[3%] bottom-[4%] w-[42%] rounded-[1.4em] border border-[#e6eaf1] bg-white px-[1.1em] py-[1em]">
+         <div class="relative space-y-[0.85em]">
+           <i class="absolute top-[2.2em] left-[1.1em] h-[1.2em] w-px bg-[#d9dfe8]" />
+-          <div class="flex items-center gap-[0.8em]"><span class="r22-ic grid size-[2.2em] shrink-0 place-items-center rounded-[0.65em] text-white"><UIcon :name="spec.steps[0].icon" class="size-[1.1em]" /></span><span class="text-[0.8em] font-semibold whitespace-nowrap text-[#1f2633]">{{ spec.steps[0].label }}</span></div>
+-          <div class="flex items-center gap-[0.8em]"><span class="grid size-[2.2em] shrink-0 place-items-center rounded-[0.65em] bg-[#f1f3f7] text-[#5b6578]"><UIcon :name="spec.steps[1].icon" class="size-[1.1em]" /></span><span class="text-[0.8em] font-semibold whitespace-nowrap text-[#1f2633]">{{ spec.steps[1].label }}</span><span class="ml-auto grid size-[1.3em] shrink-0 place-items-center rounded-full bg-primary text-white"><UIcon name="i-tabler-check" class="size-[0.8em] [&_path]:stroke-[3]" /></span></div>
++          <div class="flex items-center gap-[0.8em]"><span v-bind="mo('press', 0.9)" class="r22-ic grid size-[2.2em] shrink-0 place-items-center rounded-[0.65em] text-white"><UIcon :name="spec.steps[0].icon" class="size-[1.1em]" /></span><span class="text-[0.8em] font-semibold whitespace-nowrap text-[#1f2633]">{{ spec.steps[0].label }}</span></div>
++          <div class="flex items-center gap-[0.8em]"><span class="grid size-[2.2em] shrink-0 place-items-center rounded-[0.65em] bg-[#f1f3f7] text-[#5b6578]"><UIcon :name="spec.steps[1].icon" class="size-[1.1em]" /></span><span class="text-[0.8em] font-semibold whitespace-nowrap text-[#1f2633]">{{ spec.steps[1].label }}</span><span v-bind="mo('pop', 1.8)" class="ml-auto grid size-[1.3em] shrink-0 place-items-center rounded-full bg-primary text-white"><UIcon name="i-tabler-check" class="size-[0.8em] [&_path]:stroke-[3]" /></span></div>
+         </div>
+       </div>
+     </IllustStage>
+@@ -82,4 +83,12 @@ withDefaults(defineProps<{ spec: R22Spec, ratio?: number, units?: number, label?
+ .r22-row { display: grid; grid-template-columns: 1.25fr 1fr 1fr 0.9fr; align-items: center; gap: 0.6em; white-space: nowrap; }
+ .r22-lift { box-shadow: 0 1.4em 2.8em -1em rgba(30, 41, 59, 0.22), 0 0.2em 0.6em -0.2em rgba(30, 41, 59, 0.08); }
+ .r22-ic { background: linear-gradient(145deg, #5b8bff 0%, #2962ff 55%, #1e4fd8 100%); box-shadow: 0 0.5em 1em -0.4em rgba(41, 98, 255, 0.6), inset 0 1px 0 rgba(255, 255, 255, 0.35); }
++.r22m-in, .r22m-pop, .r22m-type, .r22m-track, .r22m-knob, .r22m-bar, .r22m-dot, .r22m-press, .r22m-lift { animation: 7s cubic-bezier(.2, .7, .2, 1) var(--d) infinite both; }
++.r22m-pop { animation-name: r22m-pop; }
++.r22m-press { animation-name: r22m-press; }
++.r22m-lift { animation-name: r22m-lift; }
++@keyframes r22m-pop { 0% { opacity: 0; transform: scale(.6) } 4% { opacity: 1; transform: scale(1.08) } 7%, 84% { opacity: 1; transform: none } 90%, 100% { opacity: 0; transform: none } }
++@keyframes r22m-press { 0%, 8%, 100% { transform: none; filter: none } 3% { transform: scale(.965); filter: brightness(.9) } }
++@keyframes r22m-lift { 0%, 94%, 100% { transform: none } 6%, 86% { transform: translateY(-0.35em) } }
++@media (prefers-reduced-motion: reduce) { [class*='r22m-'] { animation: none; } }
+ </style>
+diff --git a/app/components/illust/r23/IllustR23Solution.vue b/app/components/illust/r23/IllustR23Solution.vue
+index 3e706b9..533056f 100644
+--- a/app/components/illust/r23/IllustR23Solution.vue
++++ b/app/components/illust/r23/IllustR23Solution.vue
+@@ -1,6 +1,6 @@
+ <script setup lang="ts">
+ /** r23 활용형(2-2~2-6) 이미지 — r22 시안 스타일(흰 카드 · 그라데이션 아이콘 타일 · 연한 파란 배지 · 부드러운 그림자). 구성은 화면설계서 레퍼런스. 배경 투명. */
+-const props = defineProps<{ kind: 'issue-hero' | 'settle-hero' | 'console' | 'console-multi' | 'saas-hero' | 'resell-hero' | 'si-hero' | 'issue-wide' | 'settle-wide' | 'saas-wide' | 'resell-wide' | 'si-wide' | 'hub-wide' | 'onprem-hero' | 'onprem-diagram' | 'onprem-diagram-m' | 'onprem-diagram-s' | 'console-resell-wide' | 'hub-wide-v2' | 'hub-wide-v2m' | 'hub-wide-v3', product?: 'issue' | 'settle' | 'resell' }>()
++const props = defineProps<{ kind: 'issue-hero' | 'settle-hero' | 'console' | 'console-multi' | 'saas-hero' | 'resell-hero' | 'si-hero' | 'issue-wide' | 'settle-wide' | 'saas-wide' | 'resell-wide' | 'si-wide' | 'hub-wide' | 'onprem-hero' | 'onprem-diagram' | 'onprem-diagram-m' | 'onprem-diagram-s' | 'console-resell-wide' | 'hub-wide-v2' | 'hub-wide-v2m' | 'hub-wide-v3', product?: 'issue' | 'settle' | 'resell', motion?: boolean }>()
+ const W = { 'hub-wide-v2m': 1120, 'hub-wide-v3': 1120, 'hub-wide-v2': 1120, 'console-resell-wide': 576, 'onprem-diagram-s': 488, 'onprem-diagram': 592, 'onprem-diagram-m': 343, 'onprem-hero': 592, 'hub-wide': 1120, 'issue-wide': 1120, 'settle-wide': 1120, 'saas-wide': 1120, 'resell-wide': 1120, 'si-wide': 1120, 'issue-hero': 576, 'settle-hero': 576, 'console': 576, 'console-multi': 576, 'saas-hero': 576, 'resell-hero': 520, 'si-hero': 576 }
+ const H = { 'hub-wide-v2m': 467, 'hub-wide-v3': 467, 'hub-wide-v2': 467, 'console-resell-wide': 412, 'onprem-diagram-s': 380, 'onprem-diagram': 380, 'onprem-diagram-m': 580, 'onprem-hero': 370, 'hub-wide': 467, 'issue-wide': 467, 'settle-wide': 467, 'saas-wide': 467, 'resell-wide': 467, 'si-wide': 467, 'issue-hero': 432, 'settle-hero': 432, 'console': 640, 'console-multi': 640, 'saas-hero': 432, 'resell-hero': 432, 'si-hero': 432 }
+ const calls = computed(() => props.product === 'issue'
+@@ -9,6 +9,16 @@ const calls = computed(() => props.product === 'issue'
+ const callNote = computed(() => props.product === 'issue' ? '// → 주문·결제 정보로 세금계산서·현금영수증 발급' : '// → 계좌 입금 내역을 우리 회사 시스템에 저장')
+ const multi = [['A COMPANY', 'GET', '/api/v1/bank-accounts/{accountNum}/histories'], ['B COMPANY', 'GET', '/api/v1/cards/{collectTarget}/{cardNum}/histories'], ['C COMPANY', 'GET', '/api/v1/hometax-taxinvoice/purchases']]
+ const mo = computed(() => props.kind === 'hub-wide-v2m')
++/** motion=true(콘솔 · 구축형): 카드는 그대로, 상태 배지 · 키 · 호출 줄만 차례로 나타나고 점이 연결선을 따라간다. */
++const st = (t: number, kind: 'tag' | 'line' | 'press' = 'tag') => (props.motion ? { class: `r23m-${kind}`, style: { '--d': t.toFixed(2) + 's' } } : {})
++const dots = computed(() => !props.motion ? [] : ({
++  'console': [['M34 146 V192', 0.6], ['M465 168 V192', 2]], 'console-multi': [['M34 146 V192', 0.6], ['M465 168 V192', 2]],
++  'console-resell-wide': [['M40 164 V178', 0.6], ['M449 184 V240 H382', 1.9]],
++  'onprem-hero': [['M208 178 V202', 1.1], ['M370 262 H456', 2.6]],
++  'onprem-diagram': [['M196 120 V142', 0.4], ['M352 257 H392 V150 H430', 1.7], ['M432 282 H408 V303 H356', 3.2]],
++  'onprem-diagram-s': [['M166 120 V142', 0.4], ['M300 257 H322 V150 H342', 1.7], ['M344 282 H330 V303 H304', 3.2]],
++  'onprem-diagram-m': [['M171 116 V136', 0.4], ['M95 334 V376', 1.7], ['M248 376 V334', 3.2]]
++} as Record<string, [string, number][]>)[props.kind] ?? [])
+ const md = (t: number) => (mo.value ? { '--d': t + 's' } : undefined)
+ const hubRows = [['홈택스', 'i-tabler-file-invoice', '매입 세금계산서', '(주)한빛물산', '1,100,000'], ['계좌', 'i-tabler-building-bank', '입금', '(주)다온유통', '+880,000'], ['카드', 'i-tabler-credit-card', '승인', '업무용 카드 ••7310', '48,000'], ['홈택스', 'i-tabler-file-invoice', '매출 세금계산서', '새봄상사', '2,200,000'], ['계좌', 'i-tabler-building-bank', '출금', '임대료', '-1,500,000']] as const
+ const hubSrc = [{ t: '홈택스', s: '매입·매출 세금계산서', ic: 'i-tabler-file-invoice', n: '+2', pos: 'top-[8px] left-1/2 w-[272px] -translate-x-1/2', d: 0 }, { t: '계좌', s: '입출금 내역', ic: 'i-tabler-building-bank', n: '+2', pos: 'top-[196px] left-[60px] w-[222px]', d: 1 }, { t: '카드', s: '승인 내역', ic: 'i-tabler-credit-card', n: '+1', pos: 'top-[268px] right-[60px] w-[208px]', d: 2 }]
+@@ -24,6 +34,7 @@ const cells = Array.from({ length: 30 }, (_, i) => ({ k: i, x: (i % 6) + 1, y: M
+ 
+ <template>
+   <div class="r23 relative overflow-hidden font-sans text-[#1f2633]" :style="{ width: W[kind] + 'px', height: H[kind] + 'px' }">
++    <i v-for="(d, i) in dots" :key="'dot' + i" class="r23-flow absolute top-0 left-0 z-20 size-[10px] rounded-full bg-primary ring-[4px] ring-primary/20" :style="{ offsetPath: `path('${d[0]}')`, '--d': d[1] + 's' }" aria-hidden="true" />
+     <!-- ===== 2-2 Hero: 바로빌 가운데 → 세금계산서 · 현금영수증 ===== -->
+     <template v-if="kind === 'issue-hero'">
+       <div class="absolute inset-0 grid grid-cols-6 content-center gap-[14px] px-[10px] opacity-70"><i v-for="g in grid" :key="g" class="aspect-square rounded-[16px] bg-[#f3f5f9]" :style="{ opacity: 1 - Math.abs((g % 6) - 2.5) / 4 }" /></div>
+@@ -55,31 +66,31 @@ const cells = Array.from({ length: 30 }, (_, i) => ({ k: i, x: (i % 6) + 1, y: M
+     <template v-else-if="kind === 'console' || kind === 'console-multi'">
+       <div class="absolute top-[14px] left-[14px] w-[318px] rounded-[18px] border border-[#e6eaf1] bg-white r23-lift">
+         <div class="flex items-center gap-[6px] border-b border-[#eef1f5] px-[14px] py-[10px]"><i v-for="n in 3" :key="n" class="size-[8px] rounded-full bg-[#dfe4ec]" /><span class="ml-[8px] rounded-full bg-[#f3f5f9] px-[10px] py-[2px] text-[11px] text-[#6b7487]">바로빌 개발자센터</span></div>
+-        <div class="px-[18px] py-[16px]"><b class="block text-[17px]">바로빌 개발자센터</b><span class="text-[12px] text-[#6b7487]">API 연동 문서 · 개발 도구 · 콘솔</span><div class="r23-ic mt-[14px] w-fit rounded-[10px] px-[16px] py-[8px] text-[13px] font-semibold text-white">{{ product === 'resell' ? '수익형 파트너 등록' : '파트너 등록' }}</div></div>
++        <div class="px-[18px] py-[16px]"><b class="block text-[17px]">바로빌 개발자센터</b><span class="text-[12px] text-[#6b7487]">API 연동 문서 · 개발 도구 · 콘솔</span><div v-bind="st(0.3, 'press')" class="r23-ic mt-[14px] w-fit rounded-[10px] px-[16px] py-[8px] text-[13px] font-semibold text-white">{{ product === 'resell' ? '수익형 파트너 등록' : '파트너 등록' }}</div></div>
+       </div>
+       <div class="absolute top-[14px] right-[14px] w-[214px] rounded-[18px] border border-[#e6eaf1] bg-white r23-lift">
+         <div class="flex items-center gap-[6px] border-b border-[#eef1f5] px-[14px] py-[10px]"><i v-for="n in 3" :key="n" class="size-[8px] rounded-full bg-[#dfe4ec]" /><span class="ml-[8px] text-[11px] text-[#6b7487]">회원 사이트</span></div>
+         <div class="space-y-[6px] px-[14px] py-[12px]">
+-          <template v-if="kind === 'console'"><div class="flex items-center gap-[8px] rounded-[10px] bg-[#f5f7fb] px-[10px] py-[8px]"><span class="grid size-[24px] place-items-center rounded-full bg-[#eaf0ff] text-primary"><UIcon name="i-tabler-user" class="size-[14px]" /></span><div><b class="block text-[12px]">A COMPANY</b><span class="text-[10px] text-[#6b7487]">회원사 계정</span></div></div><div class="flex items-center justify-center gap-[6px] rounded-[10px] bg-[#eaf0ff] py-[7px] text-[12px] font-semibold text-primary"><UIcon name="i-tabler-link" class="size-[14px]" />파트너와 연결됨</div></template>
+-          <template v-else><div v-for="c in ['A', 'B', 'C']" :key="c" class="flex items-center gap-[8px] rounded-[10px] bg-[#f5f7fb] px-[10px] py-[7px]"><span class="grid size-[22px] place-items-center rounded-full bg-[#eaf0ff] text-[11px] font-bold text-primary">{{ c }}</span><b class="text-[12px]">{{ c }} COMPANY</b><UIcon name="i-tabler-link" class="ml-auto size-[14px] text-primary" /></div></template>
++          <template v-if="kind === 'console'"><div class="flex items-center gap-[8px] rounded-[10px] bg-[#f5f7fb] px-[10px] py-[8px]"><span class="grid size-[24px] place-items-center rounded-full bg-[#eaf0ff] text-primary"><UIcon name="i-tabler-user" class="size-[14px]" /></span><div><b class="block text-[12px]">A COMPANY</b><span class="text-[10px] text-[#6b7487]">회원사 계정</span></div></div><div v-bind="st(1.8)" class="flex items-center justify-center gap-[6px] rounded-[10px] bg-[#eaf0ff] py-[7px] text-[12px] font-semibold text-primary"><UIcon name="i-tabler-link" class="size-[14px]" />파트너와 연결됨</div></template>
++          <template v-else><div v-for="c in ['A', 'B', 'C']" :key="c" class="flex items-center gap-[8px] rounded-[10px] bg-[#f5f7fb] px-[10px] py-[7px]"><span class="grid size-[22px] place-items-center rounded-full bg-[#eaf0ff] text-[11px] font-bold text-primary">{{ c }}</span><b class="text-[12px]">{{ c }} COMPANY</b><span v-bind="st(1.8 + 'ABC'.indexOf(c) * 0.2)" class="ml-auto grid"><UIcon name="i-tabler-link" class="size-[14px] text-primary" /></span></div></template>
+         </div>
+       </div>
+       <i class="absolute top-[146px] left-[34px] h-[46px] w-0 border-l-2 border-dashed border-[#bcd0ff]" />
+       <i class="absolute top-[168px] right-[110px] h-[24px] w-0 border-l-2 border-dashed border-[#bcd0ff]" />
+       <div class="absolute top-[192px] left-[20px] w-[440px] overflow-hidden rounded-[18px] border border-[#e6eaf1] bg-white r23-lift">
+-        <div class="flex items-center gap-[10px] border-b border-[#eef1f5] px-[16px] py-[12px]"><span class="r23-ic grid size-[30px] place-items-center rounded-[9px] text-white"><UIcon name="i-tabler-layout-dashboard" class="size-[16px]" /></span><b class="text-[15px]">파트너 콘솔</b><span class="ml-auto rounded-[6px] bg-[#eaf0ff] px-[8px] py-[2px] text-[11px] font-semibold text-primary">등록 완료</span></div>
++        <div class="flex items-center gap-[10px] border-b border-[#eef1f5] px-[16px] py-[12px]"><span class="r23-ic grid size-[30px] place-items-center rounded-[9px] text-white"><UIcon name="i-tabler-layout-dashboard" class="size-[16px]" /></span><b class="text-[15px]">파트너 콘솔</b><span v-bind="st(1.1)" class="ml-auto rounded-[6px] bg-[#eaf0ff] px-[8px] py-[2px] text-[11px] font-semibold text-primary">등록 완료</span></div>
+         <div class="space-y-[8px] px-[16px] py-[12px]">
+           <span class="text-[11px] text-[#8a93a5]">인증키</span>
+-          <div v-for="k in [['테스트', '••••••••3f2a'], ['운영', '••••••••9c1d']]" :key="k[0]" class="flex items-center gap-[10px]"><span class="w-[44px] rounded-[6px] bg-[#f1f3f7] py-[2px] text-center text-[11px] font-semibold text-[#4a5365]">{{ k[0] }}</span><span class="font-mono text-[12px] text-[#2b3445]">{{ k[1] }}</span><UIcon name="i-tabler-copy" class="ml-auto size-[14px] text-[#a3abb9]" /></div>
++          <div v-for="k in [['테스트', '••••••••3f2a'], ['운영', '••••••••9c1d']]" :key="k[0]" class="flex items-center gap-[10px]"><span class="w-[44px] rounded-[6px] bg-[#f1f3f7] py-[2px] text-center text-[11px] font-semibold text-[#4a5365]">{{ k[0] }}</span><span v-bind="st(k[0] === '운영' ? 1.7 : 1.4, 'line')" class="font-mono text-[12px] text-[#2b3445]">{{ k[1] }}</span><UIcon name="i-tabler-copy" class="ml-auto size-[14px] text-[#a3abb9]" /></div>
+           <span class="block pt-[4px] text-[11px] text-[#8a93a5]">회원사</span>
+-          <div class="flex items-center gap-[10px] rounded-[12px] bg-[#f2f6ff] px-[12px] py-[9px] ring-1 ring-[#d6e2ff]"><span v-if="kind === 'console'" class="grid size-[26px] place-items-center rounded-full bg-white text-primary ring-1 ring-[#d6e2ff]"><UIcon name="i-tabler-user" class="size-[14px]" /></span><span v-else class="flex -space-x-[6px]"><span v-for="c in ['A', 'B', 'C']" :key="c" class="grid size-[24px] place-items-center rounded-full bg-white text-[11px] font-bold text-primary ring-1 ring-[#d6e2ff]">{{ c }}</span></span><div><b class="block text-[13px]">{{ kind === 'console' ? 'A COMPANY' : '바로빌 회원사 3곳' }}</b><span class="text-[11px] text-[#6b7487]">{{ kind === 'console' ? '바로빌 회원사' : 'A · B · C COMPANY' }}</span></div><span class="ml-auto flex items-center gap-[4px] text-[11px] font-semibold text-primary"><i class="size-[7px] rounded-full bg-primary" />연결됨</span></div>
++          <div class="flex items-center gap-[10px] rounded-[12px] bg-[#f2f6ff] px-[12px] py-[9px] ring-1 ring-[#d6e2ff]"><span v-if="kind === 'console'" class="grid size-[26px] place-items-center rounded-full bg-white text-primary ring-1 ring-[#d6e2ff]"><UIcon name="i-tabler-user" class="size-[14px]" /></span><span v-else class="flex -space-x-[6px]"><span v-for="c in ['A', 'B', 'C']" :key="c" class="grid size-[24px] place-items-center rounded-full bg-white text-[11px] font-bold text-primary ring-1 ring-[#d6e2ff]">{{ c }}</span></span><div><b class="block text-[13px]">{{ kind === 'console' ? 'A COMPANY' : '바로빌 회원사 3곳' }}</b><span class="text-[11px] text-[#6b7487]">{{ kind === 'console' ? '바로빌 회원사' : 'A · B · C COMPANY' }}</span></div><span v-bind="st(2.7)" class="ml-auto flex items-center gap-[4px] text-[11px] font-semibold text-primary"><i class="size-[7px] rounded-full bg-primary" />연결됨</span></div>
+         </div>
+       </div>
+       <div class="absolute right-[14px] bottom-[14px] left-[14px] rounded-[18px] bg-[#141a26] px-[18px] py-[14px] shadow-[0_18px_36px_-16px_rgba(16,24,40,0.55)]">
+         <div class="mb-[10px] flex items-center gap-[8px]"><b class="text-[13px] text-white">API 호출</b><span class="rounded-[5px] bg-white/10 px-[6px] py-[1px] text-[10px] font-semibold text-white/70">REST</span><span class="ml-auto font-mono text-[10px] text-white/40">X-Baro-Cert-Key: ••••9c1d</span></div>
+         <div v-for="(c, i) in (kind === 'console' ? calls : multi)" :key="i" class="flex items-center gap-[10px] py-[4px] font-mono text-[11px]">
+           <span v-if="kind === 'console-multi'" class="w-[78px] shrink-0 rounded-[4px] bg-[#2962ff]/25 py-[1px] text-center font-sans text-[10px] font-bold text-[#a9c1ff]">{{ c[0] }}</span>
+-          <span class="w-[34px] shrink-0 font-bold text-[#7ea2ff]">{{ kind === 'console' ? c[0] : c[1] }}</span><span class="truncate text-white/85">{{ kind === 'console' ? c[1] : c[2] }}</span><span class="ml-auto rounded-[4px] bg-white/10 px-[6px] text-[10px] text-white/70">200</span>
++          <span class="w-[34px] shrink-0 font-bold text-[#7ea2ff]">{{ kind === 'console' ? c[0] : c[1] }}</span><span v-bind="st(3.1 + i * 0.4, 'line')" class="truncate text-white/85">{{ kind === 'console' ? c[1] : c[2] }}</span><span v-bind="st(3.4 + i * 0.4)" class="ml-auto rounded-[4px] bg-white/10 px-[6px] text-[10px] text-white/70">200</span>
+         </div>
+         <span class="mt-[6px] block font-mono text-[10px] text-white/40">{{ kind === 'console' ? callNote : '// → 고객사별 기능을 자사 서비스에서 제공' }}</span>
+       </div>
+@@ -90,20 +101,20 @@ const cells = Array.from({ length: 30 }, (_, i) => ({ k: i, x: (i % 6) + 1, y: M
+       <div class="absolute top-[10px] left-[10px] w-[284px] rounded-[18px] border border-[#e6eaf1] bg-white r23-lift">
+         <div class="flex items-center gap-[6px] border-b border-[#eef1f5] px-[14px] py-[9px]"><i v-for="n in 3" :key="n" class="size-[8px] rounded-full bg-[#dfe4ec]" /><span class="ml-[8px] rounded-full bg-[#f3f5f9] px-[10px] py-[2px] text-[11px] text-[#6b7487]">바로빌 개발자센터</span></div>
+         <div class="flex items-end px-[16px] py-[13px]"><div><b class="block text-[16px]">바로빌 개발자센터</b><span class="text-[12px] text-[#6b7487]">API 연동 문서 · 개발 도구 · 콘솔</span></div></div>
+-        <div class="px-[16px] pb-[14px]"><div class="r23-ic w-fit rounded-[10px] px-[14px] py-[7px] text-[13px] font-semibold text-white">수익형 파트너 등록</div></div>
++        <div class="px-[16px] pb-[14px]"><div v-bind="st(0.3, 'press')" class="r23-ic w-fit rounded-[10px] px-[14px] py-[7px] text-[13px] font-semibold text-white">수익형 파트너 등록</div></div>
+       </div>
+       <div class="absolute top-[10px] right-[10px] w-[236px] rounded-[18px] border border-[#e6eaf1] bg-white r23-lift">
+         <div class="flex items-center gap-[6px] border-b border-[#eef1f5] px-[14px] py-[9px]"><i v-for="n in 3" :key="n" class="size-[8px] rounded-full bg-[#dfe4ec]" /><span class="ml-[8px] text-[11px] text-[#6b7487]">바로빌 계정 고객사</span></div>
+-        <div class="space-y-[6px] px-[12px] py-[10px]"><div v-for="c in ['1', '2', '3']" :key="c" class="flex items-center gap-[8px] rounded-[10px] bg-[#f5f7fb] px-[10px] py-[6px]"><span class="grid size-[22px] place-items-center rounded-full bg-[#eaf0ff] text-[11px] font-bold text-primary">{{ c }}</span><b class="text-[12px]">고객사 {{ c }}</b><span class="ml-auto flex items-center gap-[3px] text-[10.5px] font-semibold text-primary"><UIcon name="i-tabler-link" class="size-[13px]" />연결</span></div></div>
++        <div class="space-y-[6px] px-[12px] py-[10px]"><div v-for="c in ['1', '2', '3']" :key="c" class="flex items-center gap-[8px] rounded-[10px] bg-[#f5f7fb] px-[10px] py-[6px]"><span class="grid size-[22px] place-items-center rounded-full bg-[#eaf0ff] text-[11px] font-bold text-primary">{{ c }}</span><b class="text-[12px]">고객사 {{ c }}</b><span v-bind="st(1.4 + (+c - 1) * 0.2)" class="ml-auto flex items-center gap-[3px] text-[10.5px] font-semibold text-primary"><UIcon name="i-tabler-link" class="size-[13px]" />연결</span></div></div>
+       </div>
+       <i class="absolute top-[108px] left-[294px] w-[36px] border-t-2 border-dashed border-[#9db6ff]" />
+       <span class="absolute top-[97px] left-[280px] z-10 rounded-full bg-white px-[7px] py-[1px] text-[10.5px] font-semibold whitespace-nowrap text-primary ring-1 ring-[#d6e2ff]">계정 연결</span>
+       <i class="absolute top-[166px] left-[40px] h-[12px] w-0 border-l-2 border-dashed border-[#bcd0ff]" />
+       <div class="absolute top-[178px] left-[10px] w-[372px] rounded-[18px] border border-[#e6eaf1] bg-white r23-lift">
+-        <div class="flex items-center gap-[10px] border-b border-[#eef1f5] px-[14px] py-[9px]"><span class="r23-ic grid size-[28px] place-items-center rounded-[8px] text-white"><UIcon name="i-tabler-layout-dashboard" class="size-[15px]" /></span><b class="text-[14px]">파트너 콘솔</b><span class="ml-auto rounded-[6px] bg-[#eaf0ff] px-[8px] py-[1px] text-[11px] font-semibold text-primary">수익형 · 등록 완료</span></div>
++        <div class="flex items-center gap-[10px] border-b border-[#eef1f5] px-[14px] py-[9px]"><span class="r23-ic grid size-[28px] place-items-center rounded-[8px] text-white"><UIcon name="i-tabler-layout-dashboard" class="size-[15px]" /></span><b class="text-[14px]">파트너 콘솔</b><span v-bind="st(1.1)" class="ml-auto rounded-[6px] bg-[#eaf0ff] px-[8px] py-[1px] text-[11px] font-semibold text-primary">수익형 · 등록 완료</span></div>
+         <div class="flex items-center gap-[10px] px-[14px] py-[10px]">
+           <div class="flex items-center gap-[6px]"><span class="rounded-[6px] bg-[#f1f3f7] px-[7px] py-[1px] text-[11px] font-semibold text-[#4a5365]">운영 키</span><span class="font-mono text-[12px] text-[#2b3445]">••••9c1d</span></div>
+-          <div class="ml-auto flex items-center gap-[8px] rounded-[10px] bg-[#f2f6ff] px-[10px] py-[6px] ring-1 ring-[#d6e2ff]"><span class="flex -space-x-[5px]"><span v-for="c in ['1', '2', '3']" :key="c" class="grid size-[20px] place-items-center rounded-full bg-white text-[10px] font-bold text-primary ring-1 ring-[#d6e2ff]">{{ c }}</span></span><b class="text-[12px]">고객사 3곳</b><span class="flex items-center gap-[3px] text-[10.5px] font-semibold text-primary"><i class="size-[6px] rounded-full bg-primary" />연결됨</span></div>
++          <div class="ml-auto flex items-center gap-[8px] rounded-[10px] bg-[#f2f6ff] px-[10px] py-[6px] ring-1 ring-[#d6e2ff]"><span class="flex -space-x-[5px]"><span v-for="c in ['1', '2', '3']" :key="c" class="grid size-[20px] place-items-center rounded-full bg-white text-[10px] font-bold text-primary ring-1 ring-[#d6e2ff]">{{ c }}</span></span><b class="text-[12px]">고객사 3곳</b><span v-bind="st(2.7)" class="flex items-center gap-[3px] text-[10.5px] font-semibold text-primary"><i class="size-[6px] rounded-full bg-primary" />연결됨</span></div>
+         </div>
+       </div>
+       <i class="absolute top-[184px] right-[126px] h-[56px] w-0 border-l-2 border-dashed border-[#bcd0ff]" /><i class="absolute top-[240px] left-[382px] w-[70px] border-t-2 border-dashed border-[#bcd0ff]" />
+@@ -111,7 +122,7 @@ const cells = Array.from({ length: 30 }, (_, i) => ({ k: i, x: (i % 6) + 1, y: M
+         <div class="mb-[6px] flex items-center gap-[8px]"><b class="text-[13px] text-white">우리 회사 서비스</b><span class="rounded-[5px] bg-white/10 px-[6px] py-[1px] text-[10px] font-semibold text-white/70">SaaS · ERP · 플랫폼 · 솔루션</span><span class="ml-auto font-mono text-[10px] text-white/40">API 호출</span></div>
+         <div v-for="(c, i) in multi" :key="i" class="flex items-center gap-[10px] py-[3px] font-mono text-[11px]">
+           <span class="w-[60px] shrink-0 rounded-[4px] bg-[#2962ff]/25 py-[1px] text-center font-sans text-[10px] font-bold text-[#a9c1ff]">고객사 {{ i + 1 }}</span>
+-          <span class="w-[30px] shrink-0 font-bold text-[#7ea2ff]">{{ c[1] }}</span><span class="truncate text-white/85">{{ c[2] }}</span><span class="ml-auto rounded-[4px] bg-white/10 px-[6px] text-[10px] text-white/70">200</span>
++          <span class="w-[30px] shrink-0 font-bold text-[#7ea2ff]">{{ c[1] }}</span><span v-bind="st(3.1 + i * 0.4, 'line')" class="truncate text-white/85">{{ c[2] }}</span><span v-bind="st(3.4 + i * 0.4)" class="ml-auto rounded-[4px] bg-white/10 px-[6px] text-[10px] text-white/70">200</span>
+         </div>
+       </div>
+     </template>
+@@ -184,17 +195,17 @@ const cells = Array.from({ length: 30 }, (_, i) => ({ k: i, x: (i % 6) + 1, y: M
+       <span class="absolute top-[34px] left-[38px] flex items-center gap-[6px] rounded-full bg-white px-[10px] py-[4px] text-[12px] font-semibold text-primary ring-1 ring-[#d6e2ff]"><UIcon name="i-tabler-lock" class="size-[13px]" />고객사 내부망</span>
+       <div class="absolute top-[72px] left-[46px] w-[324px] rounded-[18px] border border-[#e6eaf1] bg-white r23-lift">
+         <div class="flex items-center gap-[8px] border-b border-[#eef1f5] px-[14px] py-[10px]"><span class="grid size-[24px] place-items-center rounded-[7px] bg-[#1f2633] text-white"><UIcon name="i-tabler-layout-grid" class="size-[13px]" /></span><b class="text-[14px]">ERP</b><span class="text-[11px] text-[#8a93a5]">주문·정산</span></div>
+-        <div class="space-y-[7px] px-[14px] py-[10px]"><div v-for="r in [['가나상사', '1,320,000'], ['다온물산', '2,480,000']]" :key="r[0]" class="flex items-center text-[12px]"><span class="text-[#4a5365]">{{ r[0] }}</span><span class="ml-auto font-mono text-[#4a5365]">{{ r[1] }}</span><span class="ml-[10px] rounded-[5px] bg-[#eaf0ff] px-[6px] text-[10.5px] font-semibold text-primary">발행</span></div></div>
++        <div class="space-y-[7px] px-[14px] py-[10px]"><div v-for="r in [['가나상사', '1,320,000'], ['다온물산', '2,480,000']]" :key="r[0]" class="flex items-center text-[12px]"><span class="text-[#4a5365]">{{ r[0] }}</span><span class="ml-auto font-mono text-[#4a5365]">{{ r[1] }}</span><span v-bind="st(r[0] === '가나상사' ? 0.3 : 0.7)" class="ml-[10px] rounded-[5px] bg-[#eaf0ff] px-[6px] text-[10.5px] font-semibold text-primary">발행</span></div></div>
+       </div>
+       <i class="absolute top-[178px] left-[208px] h-[24px] w-0 border-l-2 border-dashed border-[#9db6ff]" />
+       <div class="absolute top-[204px] left-[46px] w-[324px] rounded-[18px] border border-[#d6e2ff] bg-white p-[14px] r23-lift ring-2 ring-[#eaf0ff]">
+         <div class="flex items-center gap-[10px]"><span class="r23-ic grid size-[38px] place-items-center rounded-[11px] text-white"><UIcon name="i-tabler-server-2" class="size-[20px]" /></span><div><b class="block text-[15px] leading-[1.25]">자사 서버</b><span class="text-[12px] text-[#6b7487]">전자세금계산서 발행 모듈</span></div><span class="ml-auto rounded-[6px] bg-[#eaf0ff] px-[8px] py-[2px] text-[11px] font-semibold text-primary">구축형</span></div>
+-        <div class="mt-[12px] flex gap-[6px]"><span v-for="t in ['발행', '국세청 전송', '데이터 보관']" :key="t" class="flex items-center gap-[4px] rounded-[7px] bg-[#f5f7fb] px-[8px] py-[4px] text-[11.5px] font-medium text-[#2b3445]"><UIcon name="i-tabler-check" class="size-[12px] text-primary" />{{ t }}</span></div>
++        <div class="mt-[12px] flex gap-[6px]"><span v-for="(t, i) in ['발행', '국세청 전송', '데이터 보관']" :key="t" class="flex items-center gap-[4px] rounded-[7px] bg-[#f5f7fb] px-[8px] py-[4px] text-[11.5px] font-medium text-[#2b3445]"><span v-bind="st([1.9, 2.4, 4][i]!)" class="grid"><UIcon name="i-tabler-check" class="size-[12px] text-primary" /></span>{{ t }}</span></div>
+       </div>
+       <i class="absolute top-[262px] left-[370px] w-[86px] border-t-2 border-dashed border-[#9db6ff]" />
+       <span class="absolute top-[272px] left-[384px] rounded-full bg-white px-[8px] py-[1px] text-[11px] font-semibold text-primary ring-1 ring-[#d6e2ff]">직접 전송</span>
+       <div class="absolute top-[200px] right-[26px] grid w-[118px] justify-items-center rounded-[20px] border border-[#e6eaf1] bg-white py-[16px] r23-lift"><span class="grid size-[46px] place-items-center rounded-[14px] bg-[#eaf0ff] text-primary"><UIcon name="i-tabler-building-bank" class="size-[24px]" /></span><b class="mt-[8px] text-[14px]">국세청</b><span class="text-[11px] text-[#6b7487]">전자세금계산서</span></div>
+-      <div class="absolute top-[60px] right-[12px] flex items-center gap-[8px] rounded-[14px] border border-[#e6eaf1] bg-white px-[12px] py-[9px] r23-lift"><span class="grid size-[26px] place-items-center rounded-full bg-primary text-white"><UIcon name="i-tabler-check" class="size-[14px] [&_path]:stroke-[3]" /></span><div><b class="block text-[12.5px] leading-[1.3]">국세청 전송 완료</b><span class="text-[11px] text-[#6b7487]">발행 데이터는 내부에 보관</span></div></div>
++      <div class="absolute top-[60px] right-[12px] flex items-center gap-[8px] rounded-[14px] border border-[#e6eaf1] bg-white px-[12px] py-[9px] r23-lift"><span v-bind="st(3.6)" class="grid size-[26px] place-items-center rounded-full bg-primary text-white"><UIcon name="i-tabler-check" class="size-[14px] [&_path]:stroke-[3]" /></span><div><b class="block text-[12.5px] leading-[1.3]">국세청 전송 완료</b><span class="text-[11px] text-[#6b7487]">발행 데이터는 내부에 보관</span></div></div>
+     </template>
+     <!-- 1-13 02 구성도(가로 592×380): 내부망 안 자사 시스템 → 자사 서버(발행 모듈 · 전송엔진 · 수집 모듈 선택) / 밖 국세청 · 홈택스 / 바로빌은 점선 작은 상자 -->
+     <template v-else-if="kind === 'onprem-diagram'">
+@@ -204,11 +215,11 @@ const cells = Array.from({ length: 30 }, (_, i) => ({ k: i, x: (i % 6) + 1, y: M
+       <i class="absolute top-[120px] left-[196px] h-[22px] w-0 border-l-2 border-dashed border-[#9db6ff]" />
+       <div class="rounded-[18px] border border-[#d6e2ff] bg-white r23-lift ring-2 ring-[#eaf0ff]" :class="'absolute top-[144px] left-[40px] w-[312px]'">
+         <div class="flex items-center gap-[8px] border-b border-[#eef1f5] px-[14px] py-[9px]"><span class="r23-ic grid size-[26px] place-items-center rounded-[8px] text-white"><UIcon name="i-tabler-server-2" class="size-[14px]" /></span><b class="text-[13.5px]">자사 서버</b><span class="ml-auto rounded-[6px] bg-[#eaf0ff] px-[7px] py-[1px] text-[10.5px] font-semibold text-primary">구축형</span></div>
+-        <div v-for="m in opMods" :key="m.n" class="flex h-[46px] items-center gap-[10px] px-[14px]" :class="m.opt ? 'opacity-60' : ''"><span class="grid size-[28px] shrink-0 place-items-center rounded-[8px] bg-[#eaf0ff] text-primary"><UIcon :name="m.ic" class="size-[15px]" /></span><div class="leading-[1.25]"><b class="block text-[13px]">{{ m.n }}</b><span class="text-[11px] text-[#6b7487]">{{ m.s }}</span></div><span v-if="m.opt" class="ml-auto rounded-[6px] border border-[#d5dae3] px-[6px] text-[10.5px] text-[#6b7487]">선택</span></div>
++        <div v-for="(m, i) in opMods" :key="m.n" class="flex h-[46px] items-center gap-[10px] px-[14px]" :class="m.opt ? 'opacity-60' : ''"><span v-bind="st([1.2, 1.6, 4][i]!, 'press')" class="grid size-[28px] shrink-0 place-items-center rounded-[8px] bg-[#eaf0ff] text-primary"><UIcon :name="m.ic" class="size-[15px]" /></span><div class="leading-[1.25]"><b class="block text-[13px]">{{ m.n }}</b><span class="text-[11px] text-[#6b7487]">{{ m.s }}</span></div><span v-if="m.opt" class="ml-auto rounded-[6px] border border-[#d5dae3] px-[6px] text-[10.5px] text-[#6b7487]">선택</span></div>
+       </div>
+       <svg viewBox="0 0 592 380" class="absolute inset-0 size-full" fill="none" aria-hidden="true"><g stroke="#7fa0ff" stroke-width="2" stroke-dasharray="4 4"><path d="M352 257 H392 V150 H426" /><path d="M432 282 H408 V303 H358" /><path d="M376 46 H398" stroke="#c9d0dc" /></g><path d="M426 145 l8 5 -8 5" fill="#7fa0ff" /><path d="M360 298 l-8 5 8 5" fill="#7fa0ff" /></svg>
+-      <div class="grid justify-items-center rounded-[18px] border border-[#e6eaf1] bg-white px-[10px] py-[14px] text-center r23-lift" :class="'absolute top-[98px] left-[434px] w-[146px]'"><span class="grid size-[36px] place-items-center rounded-[11px] bg-[#eaf0ff] text-primary"><UIcon name="i-tabler-building-bank" class="size-[19px]" /></span><b class="mt-[7px] block text-[14px] leading-[1.3]">국세청</b><span class="text-[11px] whitespace-nowrap text-[#6b7487]"><b class="mr-[3px] text-primary">①</b>전자세금계산서 전송</span></div>
+-      <div class="grid justify-items-center rounded-[18px] border border-[#e6eaf1] bg-white px-[10px] py-[14px] text-center r23-lift" :class="'absolute top-[230px] left-[434px] w-[146px]'"><span class="grid size-[36px] place-items-center rounded-[11px] bg-[#eaf0ff] text-primary"><UIcon name="i-tabler-home" class="size-[19px]" /></span><b class="mt-[7px] block text-[14px] leading-[1.3]">홈택스</b><span class="text-[11px] whitespace-nowrap text-[#6b7487]"><b class="mr-[3px] text-primary">②</b>매입·매출 수집</span></div>
++      <div class="grid justify-items-center rounded-[18px] border border-[#e6eaf1] bg-white px-[10px] py-[14px] text-center r23-lift" :class="'absolute top-[98px] left-[434px] w-[146px]'"><span class="grid size-[36px] place-items-center rounded-[11px] bg-[#eaf0ff] text-primary"><UIcon name="i-tabler-building-bank" class="size-[19px]" /></span><b class="mt-[7px] block text-[14px] leading-[1.3]">국세청</b><span class="text-[11px] whitespace-nowrap text-[#6b7487]"><b v-bind="st(2.5)" class="mr-[3px] inline-block text-primary">①</b>전자세금계산서 전송</span></div>
++      <div class="grid justify-items-center rounded-[18px] border border-[#e6eaf1] bg-white px-[10px] py-[14px] text-center r23-lift" :class="'absolute top-[230px] left-[434px] w-[146px]'"><span class="grid size-[36px] place-items-center rounded-[11px] bg-[#eaf0ff] text-primary"><UIcon name="i-tabler-home" class="size-[19px]" /></span><b class="mt-[7px] block text-[14px] leading-[1.3]">홈택스</b><span class="text-[11px] whitespace-nowrap text-[#6b7487]"><b v-bind="st(3)" class="mr-[3px] inline-block text-primary">②</b>매입·매출 수집</span></div>
+       <div class="flex items-center gap-[8px] rounded-[14px] border border-dashed border-[#c9d0dc] bg-white px-[12px] py-[8px]" :class="'absolute top-[24px] left-[398px] w-[182px]'"><span class="r23-ic grid size-[24px] place-items-center rounded-[7px] text-white"><UIcon name="i-tabler-code" class="size-[13px]" /></span><div class="leading-[1.25]"><b class="block text-[12px]">바로빌</b><span class="text-[10.5px] whitespace-nowrap text-[#6b7487]">모듈 공급 · 유지보수 지원</span></div></div>
+     </template>
+     <template v-else-if="kind === 'onprem-diagram-s'">
+@@ -218,11 +229,11 @@ const cells = Array.from({ length: 30 }, (_, i) => ({ k: i, x: (i % 6) + 1, y: M
+       <i class="absolute top-[120px] left-[166px] h-[22px] w-0 border-l-2 border-dashed border-[#9db6ff]" />
+       <div class="rounded-[18px] border border-[#d6e2ff] bg-white r23-lift ring-2 ring-[#eaf0ff]" :class="'absolute top-[144px] left-[32px] w-[268px]'">
+         <div class="flex items-center gap-[8px] border-b border-[#eef1f5] px-[14px] py-[9px]"><span class="r23-ic grid size-[26px] place-items-center rounded-[8px] text-white"><UIcon name="i-tabler-server-2" class="size-[14px]" /></span><b class="text-[13.5px]">자사 서버</b><span class="ml-auto rounded-[6px] bg-[#eaf0ff] px-[7px] py-[1px] text-[10.5px] font-semibold text-primary">구축형</span></div>
+-        <div v-for="m in opMods" :key="m.n" class="flex h-[46px] items-center gap-[10px] px-[14px]" :class="m.opt ? 'opacity-60' : ''"><span class="grid size-[28px] shrink-0 place-items-center rounded-[8px] bg-[#eaf0ff] text-primary"><UIcon :name="m.ic" class="size-[15px]" /></span><div class="leading-[1.25]"><b class="block text-[13px]">{{ m.n }}</b><span class="text-[11px] text-[#6b7487]">{{ m.s }}</span></div><span v-if="m.opt" class="ml-auto rounded-[6px] border border-[#d5dae3] px-[6px] text-[10.5px] text-[#6b7487]">선택</span></div>
++        <div v-for="(m, i) in opMods" :key="m.n" class="flex h-[46px] items-center gap-[10px] px-[14px]" :class="m.opt ? 'opacity-60' : ''"><span v-bind="st([1.2, 1.6, 4][i]!, 'press')" class="grid size-[28px] shrink-0 place-items-center rounded-[8px] bg-[#eaf0ff] text-primary"><UIcon :name="m.ic" class="size-[15px]" /></span><div class="leading-[1.25]"><b class="block text-[13px]">{{ m.n }}</b><span class="text-[11px] text-[#6b7487]">{{ m.s }}</span></div><span v-if="m.opt" class="ml-auto rounded-[6px] border border-[#d5dae3] px-[6px] text-[10.5px] text-[#6b7487]">선택</span></div>
+       </div>
+       <svg viewBox="0 0 488 380" class="absolute inset-0 size-full" fill="none" aria-hidden="true"><g stroke="#7fa0ff" stroke-width="2" stroke-dasharray="4 4"><path d="M300 257 H322 V150 H338" /><path d="M344 282 H330 V303 H306" /><path d="M316 46 H334" stroke="#c9d0dc" /></g><path d="M338 145 l8 5 -8 5" fill="#7fa0ff" /><path d="M308 298 l-8 5 8 5" fill="#7fa0ff" /></svg>
+-      <div class="grid justify-items-center rounded-[18px] border border-[#e6eaf1] bg-white px-[10px] py-[14px] text-center r23-lift" :class="'absolute top-[98px] left-[346px] w-[128px]'"><span class="grid size-[36px] place-items-center rounded-[11px] bg-[#eaf0ff] text-primary"><UIcon name="i-tabler-building-bank" class="size-[19px]" /></span><b class="mt-[7px] block text-[14px] leading-[1.3]">국세청</b><span class="text-[11px] whitespace-nowrap text-[#6b7487]"><b class="mr-[3px] text-primary">①</b>세금계산서 전송</span></div>
+-      <div class="grid justify-items-center rounded-[18px] border border-[#e6eaf1] bg-white px-[10px] py-[14px] text-center r23-lift" :class="'absolute top-[230px] left-[346px] w-[128px]'"><span class="grid size-[36px] place-items-center rounded-[11px] bg-[#eaf0ff] text-primary"><UIcon name="i-tabler-home" class="size-[19px]" /></span><b class="mt-[7px] block text-[14px] leading-[1.3]">홈택스</b><span class="text-[11px] whitespace-nowrap text-[#6b7487]"><b class="mr-[3px] text-primary">②</b>매입·매출 수집</span></div>
++      <div class="grid justify-items-center rounded-[18px] border border-[#e6eaf1] bg-white px-[10px] py-[14px] text-center r23-lift" :class="'absolute top-[98px] left-[346px] w-[128px]'"><span class="grid size-[36px] place-items-center rounded-[11px] bg-[#eaf0ff] text-primary"><UIcon name="i-tabler-building-bank" class="size-[19px]" /></span><b class="mt-[7px] block text-[14px] leading-[1.3]">국세청</b><span class="text-[11px] whitespace-nowrap text-[#6b7487]"><b v-bind="st(2.5)" class="mr-[3px] inline-block text-primary">①</b>세금계산서 전송</span></div>
++      <div class="grid justify-items-center rounded-[18px] border border-[#e6eaf1] bg-white px-[10px] py-[14px] text-center r23-lift" :class="'absolute top-[230px] left-[346px] w-[128px]'"><span class="grid size-[36px] place-items-center rounded-[11px] bg-[#eaf0ff] text-primary"><UIcon name="i-tabler-home" class="size-[19px]" /></span><b class="mt-[7px] block text-[14px] leading-[1.3]">홈택스</b><span class="text-[11px] whitespace-nowrap text-[#6b7487]"><b v-bind="st(3)" class="mr-[3px] inline-block text-primary">②</b>매입·매출 수집</span></div>
+       <div class="flex items-center gap-[8px] rounded-[14px] border border-dashed border-[#c9d0dc] bg-white px-[12px] py-[8px]" :class="'absolute top-[18px] left-[334px] w-[144px]'"><span class="r23-ic grid size-[24px] place-items-center rounded-[7px] text-white"><UIcon name="i-tabler-code" class="size-[13px]" /></span><div class="leading-[1.25]"><b class="block text-[12px]">바로빌</b><span class="block text-[10.5px] whitespace-nowrap text-[#6b7487]">모듈 공급 ·</span><span class="block text-[10.5px] whitespace-nowrap text-[#6b7487]">유지보수 지원</span></div></div>
+     </template>
+     <!-- 1-13 02 구성도(세로 343×540, 1024 미만): 위 내부망 → 아래 국세청 · 홈택스 -->
+@@ -233,11 +244,11 @@ const cells = Array.from({ length: 30 }, (_, i) => ({ k: i, x: (i % 6) + 1, y: M
+       <i class="absolute top-[116px] left-1/2 h-[20px] w-0 border-l-2 border-dashed border-[#9db6ff]" />
+       <div class="rounded-[18px] border border-[#d6e2ff] bg-white r23-lift ring-2 ring-[#eaf0ff]" :class="'absolute top-[138px] left-[30px] right-[30px]'">
+         <div class="flex items-center gap-[8px] border-b border-[#eef1f5] px-[14px] py-[9px]"><span class="r23-ic grid size-[26px] place-items-center rounded-[8px] text-white"><UIcon name="i-tabler-server-2" class="size-[14px]" /></span><b class="text-[13.5px]">자사 서버</b><span class="ml-auto rounded-[6px] bg-[#eaf0ff] px-[7px] py-[1px] text-[10.5px] font-semibold text-primary">구축형</span></div>
+-        <div v-for="m in opMods" :key="m.n" class="flex h-[46px] items-center gap-[10px] px-[14px]" :class="m.opt ? 'opacity-60' : ''"><span class="grid size-[28px] shrink-0 place-items-center rounded-[8px] bg-[#eaf0ff] text-primary"><UIcon :name="m.ic" class="size-[15px]" /></span><div class="leading-[1.25]"><b class="block text-[13px]">{{ m.n }}</b><span class="text-[11px] text-[#6b7487]">{{ m.s }}</span></div><span v-if="m.opt" class="ml-auto rounded-[6px] border border-[#d5dae3] px-[6px] text-[10.5px] text-[#6b7487]">선택</span></div>
++        <div v-for="(m, i) in opMods" :key="m.n" class="flex h-[46px] items-center gap-[10px] px-[14px]" :class="m.opt ? 'opacity-60' : ''"><span v-bind="st([1.2, 1.6, 4][i]!, 'press')" class="grid size-[28px] shrink-0 place-items-center rounded-[8px] bg-[#eaf0ff] text-primary"><UIcon :name="m.ic" class="size-[15px]" /></span><div class="leading-[1.25]"><b class="block text-[13px]">{{ m.n }}</b><span class="text-[11px] text-[#6b7487]">{{ m.s }}</span></div><span v-if="m.opt" class="ml-auto rounded-[6px] border border-[#d5dae3] px-[6px] text-[10.5px] text-[#6b7487]">선택</span></div>
+       </div>
+       <svg viewBox="0 0 343 580" class="absolute inset-0 size-full" fill="none" aria-hidden="true"><g stroke="#7fa0ff" stroke-width="2" stroke-dasharray="4 4"><path d="M95 334 V376" /><path d="M248 376 V334" /></g><path d="M90 372 l5 8 5 -8" fill="#7fa0ff" /><path d="M243 338 l5 -8 5 8" fill="#7fa0ff" /></svg>
+-      <div class="grid justify-items-center rounded-[18px] border border-[#e6eaf1] bg-white px-[10px] py-[14px] text-center r23-lift" :class="'absolute top-[382px] left-[12px] w-[154px]'"><span class="grid size-[36px] place-items-center rounded-[11px] bg-[#eaf0ff] text-primary"><UIcon name="i-tabler-building-bank" class="size-[19px]" /></span><b class="mt-[7px] block text-[14px] leading-[1.3]">국세청</b><span class="text-[11px] whitespace-nowrap text-[#6b7487]"><b class="mr-[3px] text-primary">①</b>세금계산서 전송</span></div>
+-      <div class="grid justify-items-center rounded-[18px] border border-[#e6eaf1] bg-white px-[10px] py-[14px] text-center r23-lift" :class="'absolute top-[382px] right-[12px] w-[154px]'"><span class="grid size-[36px] place-items-center rounded-[11px] bg-[#eaf0ff] text-primary"><UIcon name="i-tabler-home" class="size-[19px]" /></span><b class="mt-[7px] block text-[14px] leading-[1.3]">홈택스</b><span class="text-[11px] whitespace-nowrap text-[#6b7487]"><b class="mr-[3px] text-primary">②</b>매입·매출 수집</span></div>
++      <div class="grid justify-items-center rounded-[18px] border border-[#e6eaf1] bg-white px-[10px] py-[14px] text-center r23-lift" :class="'absolute top-[382px] left-[12px] w-[154px]'"><span class="grid size-[36px] place-items-center rounded-[11px] bg-[#eaf0ff] text-primary"><UIcon name="i-tabler-building-bank" class="size-[19px]" /></span><b class="mt-[7px] block text-[14px] leading-[1.3]">국세청</b><span class="text-[11px] whitespace-nowrap text-[#6b7487]"><b v-bind="st(2.5)" class="mr-[3px] inline-block text-primary">①</b>세금계산서 전송</span></div>
++      <div class="grid justify-items-center rounded-[18px] border border-[#e6eaf1] bg-white px-[10px] py-[14px] text-center r23-lift" :class="'absolute top-[382px] right-[12px] w-[154px]'"><span class="grid size-[36px] place-items-center rounded-[11px] bg-[#eaf0ff] text-primary"><UIcon name="i-tabler-home" class="size-[19px]" /></span><b class="mt-[7px] block text-[14px] leading-[1.3]">홈택스</b><span class="text-[11px] whitespace-nowrap text-[#6b7487]"><b v-bind="st(3)" class="mr-[3px] inline-block text-primary">②</b>매입·매출 수집</span></div>
+       <div class="flex items-center gap-[8px] rounded-[14px] border border-dashed border-[#c9d0dc] bg-white px-[12px] py-[8px]" :class="'absolute bottom-[14px] left-1/2 -translate-x-1/2 w-[190px]'"><span class="r23-ic grid size-[24px] place-items-center rounded-[7px] text-white"><UIcon name="i-tabler-code" class="size-[13px]" /></span><div class="leading-[1.25]"><b class="block text-[12px]">바로빌</b><span class="text-[10.5px] whitespace-nowrap text-[#6b7487]">모듈 공급 · 유지보수 지원</span></div></div>
+     </template>
+     <!-- 2-1 넓은 Hero: 바로빌 가운데 · 위 홈택스 · 왼쪽 계좌 묶음 · 오른쪽 카드 묶음 (REF-128) -->
+@@ -408,4 +419,12 @@ const cells = Array.from({ length: 30 }, (_, i) => ({ k: i, x: (i % 6) + 1, y: M
+ @keyframes r23-pulse { 50% { opacity: .35 } }
+ @media (prefers-reduced-motion: reduce) { .r23-flow { display: none; } .r23-pop, .r23-row, .r23-pulse { animation: none; } }
+ .r23-still .r23-pop, .r23-still .r23-row, .r23-still .r23-pulse { animation: none; }
++.r23m-tag, .r23m-line, .r23m-press { animation: 7s cubic-bezier(.2, .7, .2, 1) var(--d) infinite both; }
++.r23m-tag { animation-name: r23m-tag; }
++.r23m-line { animation-name: r23m-line; }
++.r23m-press { animation-name: r23m-press; }
++@keyframes r23m-tag { 0% { opacity: 0; transform: scale(.6) } 4% { opacity: 1; transform: scale(1.08) } 7%, 84% { opacity: 1; transform: none } 90%, 100% { opacity: 0; transform: none } }
++@keyframes r23m-line { 0% { opacity: 0; clip-path: inset(0 100% 0 0) } 1% { opacity: 1 } 10%, 84% { opacity: 1; clip-path: inset(0) } 90%, 100% { opacity: 0; clip-path: inset(0) } }
++@keyframes r23m-press { 0%, 10%, 100% { transform: none; filter: none } 4% { transform: scale(.94); filter: brightness(.88) } }
++@media (prefers-reduced-motion: reduce) { [class*='r23m-'] { animation: none; } }
+ </style>
+diff --git a/app/components/illust/r24/IllustR24Extra.vue b/app/components/illust/r24/IllustR24Extra.vue
+index d2d46c8..3eaf7d4 100644
+--- a/app/components/illust/r24/IllustR24Extra.vue
++++ b/app/components/illust/r24/IllustR24Extra.vue
+@@ -4,7 +4,9 @@
+  * sec-ai / sec-guard: 03-2 연동·보안 카드(전 상품 공통, 어두운 카드 위) · ghost-*: 05 함께 활용하는 API 현재 카드 아래 옅은 그림
+  * docs-structure: API 문서 › 기본구조 '한눈에 보는 구조' · pay-flow: 요금 안내 › 결제 흐름
+  */
+-const props = defineProps<{ kind: 'sec-ai' | 'sec-guard' | 'ghost-doc' | 'ghost-bank' | 'ghost-chart' | 'ghost-building' | 'docs-structure' | 'pay-flow', w?: number, h?: number }>()
++const props = defineProps<{ kind: 'sec-ai' | 'sec-guard' | 'ghost-doc' | 'ghost-bank' | 'ghost-chart' | 'ghost-building' | 'docs-structure' | 'pay-flow', w?: number, h?: number, motion?: boolean }>()
++/** motion=true: 문서 → 코드 순서, 암호화 4가지, 흐름 단계가 차례로. 배경 장식(ghost-*)은 움직이지 않는다. */
++const st = (t: number, kind: 'tag' | 'line' | 'press' | 'spin' = 'tag') => (props.motion ? { class: `r24m-${kind}`, style: { '--d': t.toFixed(2) + 's' } } : {})
+ const W = { 'sec-ai': 400, 'sec-guard': 400, 'ghost-doc': 307, 'ghost-bank': 307, 'ghost-chart': 307, 'ghost-building': 307, 'docs-structure': 784, 'pay-flow': 592 }
+ const H = { 'sec-ai': 344, 'sec-guard': 344, 'ghost-doc': 176, 'ghost-bank': 176, 'ghost-chart': 176, 'ghost-building': 176, 'docs-structure': 200, 'pay-flow': 90 }
+ const guard = [
+@@ -38,27 +40,27 @@ const isGhost = computed(() => props.kind.startsWith('ghost'))
+         <div class="px-[16px] pt-[14px] pb-[16px]">
+           <span class="text-[11px] font-semibold text-primary">REST API · 세금계산서</span>
+           <b class="mt-[2px] block text-[17px] leading-[1.3]">세금계산서 발행</b>
+-          <div class="mt-[12px] flex flex-wrap gap-[6px]"><span class="r24-ic flex items-center gap-[4px] rounded-[8px] px-[10px] py-[5px] text-[12px] font-semibold text-white"><UIcon name="i-tabler-sparkles" class="size-[14px]" />AI 도구에서 열기</span><span v-for="c in ['OpenAPI', 'llms.txt']" :key="c" class="rounded-[8px] bg-[#f1f4f9] px-[9px] py-[5px] text-[12px] font-semibold text-[#4a5365]">{{ c }}</span></div>
++          <div class="mt-[12px] flex flex-wrap gap-[6px]"><span v-bind="st(0.3, 'press')" class="r24-ic flex items-center gap-[4px] rounded-[8px] px-[10px] py-[5px] text-[12px] font-semibold text-white"><UIcon name="i-tabler-sparkles" class="size-[14px]" />AI 도구에서 열기</span><span v-for="c in ['OpenAPI', 'llms.txt']" :key="c" class="rounded-[8px] bg-[#f1f4f9] px-[9px] py-[5px] text-[12px] font-semibold text-[#4a5365]">{{ c }}</span></div>
+           <div class="mt-[14px] space-y-[8px]"><div v-for="(r, i) in ['공급자 정보', '공급받는자 정보']" :key="i" class="flex items-center border-t border-[#f1f3f7] pt-[8px] text-[12px]"><span class="text-[#4a5365]">{{ r }}</span><span class="ml-auto text-[11px] font-semibold text-primary">필수</span></div></div>
+         </div>
+       </div>
+       <div class="absolute right-[20px] bottom-[26px] w-[252px] overflow-hidden rounded-[18px] bg-[#111a2e] shadow-[0_20px_40px_-18px_rgba(0,0,0,0.7)] ring-1 ring-white/10">
+         <div class="flex items-center gap-[8px] border-b border-white/8 px-[14px] py-[10px]"><UIcon name="i-tabler-file-code" class="size-[15px] text-[#9db6ff]" /><b class="text-[12px] text-white/85">문서를 읽고 작성한 코드</b></div>
+         <div class="space-y-[4px] px-[14px] pt-[10px] pb-[14px] font-mono text-[12px] leading-[1.55] text-white/80">
+-          <div><span class="font-bold text-[#7ea2ff]">발행</span>(세금계산서, {</div>
+-          <div class="pl-[14px]">공급자: <span class="text-[#5fe0c1]">"(주)바로상사"</span></div>
+-          <div class="pl-[14px]">합계금액: <span class="text-[#c7b3ff]">1100000</span></div>
+-          <div>})</div>
++          <div v-bind="st(1, 'line')"><span class="font-bold text-[#7ea2ff]">발행</span>(세금계산서, {</div>
++          <div v-bind="st(1.5, 'line')" class="pl-[14px]">공급자: <span class="text-[#5fe0c1]">"(주)바로상사"</span></div>
++          <div v-bind="st(2, 'line')" class="pl-[14px]">합계금액: <span class="text-[#c7b3ff]">1100000</span></div>
++          <div v-bind="st(2.5, 'line')">})</div>
+         </div>
+       </div>
+     </template>
+ 
+     <!-- ===== 03-2 카드: 민감한 데이터까지 안전한 보호 — 가운데 방패 + 암호화 4가지 ===== -->
+     <template v-else-if="kind === 'sec-guard'">
+-      <i class="absolute top-1/2 left-1/2 size-[188px] -translate-1/2 rounded-full border-2 border-dashed border-[#5b7bd6]/45" />
++      <i v-bind="st(0, 'spin')" class="absolute top-1/2 left-1/2 size-[188px] -translate-1/2 rounded-full border-2 border-dashed border-[#5b7bd6]/45" />
+       <i class="absolute top-1/2 left-1/2 size-[124px] -translate-1/2 rounded-full bg-white/6" />
+       <div class="absolute top-1/2 left-1/2 grid size-[92px] -translate-1/2 place-items-center rounded-[26px] bg-white r24-lift"><span class="r24-ic grid size-[58px] place-items-center rounded-[17px] text-white"><UIcon name="i-tabler-shield-lock" class="size-[30px]" /></span></div>
+-      <div v-for="g in guard" :key="g.t" class="absolute flex items-center gap-[8px] rounded-[14px] bg-white px-[11px] py-[9px] r24-lift" :class="g.pos">
++      <div v-for="(g, i) in guard" :key="g.t" v-bind="st(0.4 + [0, 1, 3, 2][i]! * 0.5)" class="absolute flex items-center gap-[8px] rounded-[14px] bg-white px-[11px] py-[9px] r24-lift" :class="g.pos">
+         <span class="grid size-[28px] place-items-center rounded-[8px] bg-[#eaf0ff] text-primary"><UIcon :name="g.ic" class="size-[16px]" /></span><b class="text-[12.5px] whitespace-nowrap">{{ g.t }}</b>
+       </div>
+     </template>
+@@ -78,11 +80,11 @@ const isGhost = computed(() => props.kind.startsWith('ghost'))
+       <div class="absolute inset-x-[8px] top-1/2 flex -translate-y-1/2 items-center">
+         <template v-for="(c, i) in chain" :key="c.t">
+           <div class="relative w-[136px] shrink-0 rounded-[18px] border bg-white px-[12px] pt-[16px] pb-[14px] text-center r24-lift" :class="c.hi ? 'border-primary ring-2 ring-primary/15' : 'border-[#e6eaf1]'">
+-            <span class="mx-auto grid size-[42px] place-items-center rounded-[12px]" :class="c.api || c.hi ? 'r24-ic text-white' : 'bg-[#eaf0ff] text-primary'"><UIcon :name="c.ic" class="size-[21px]" /></span>
++            <span v-bind="st(0.3 + i * 0.6, 'press')" class="mx-auto grid size-[42px] place-items-center rounded-[12px]" :class="c.api || c.hi ? 'r24-ic text-white' : 'bg-[#eaf0ff] text-primary'"><UIcon :name="c.ic" class="size-[21px]" /></span>
+             <b class="mt-[10px] block text-[14px] leading-[1.3] whitespace-nowrap">{{ c.t }}</b>
+             <span class="mt-[2px] block text-[11.5px] whitespace-nowrap text-[#6b7487]">{{ c.s }}</span>
+           </div>
+-          <span v-if="i < chain.length - 1" class="flex flex-1 items-center text-[#9db6ff]"><i class="h-0 flex-1 border-t-2 border-[#bcd0ff]" /><UIcon name="i-tabler-chevron-right" class="-ml-[6px] size-[16px] [&_path]:stroke-[2.5]" /></span>
++          <span v-if="i < chain.length - 1" v-bind="st(0.6 + i * 0.6, 'line')" class="flex flex-1 items-center text-[#9db6ff]"><i class="h-0 flex-1 border-t-2 border-[#bcd0ff]" /><UIcon name="i-tabler-chevron-right" class="-ml-[6px] size-[16px] [&_path]:stroke-[2.5]" /></span>
+         </template>
+       </div>
+     </template>
+@@ -92,10 +94,10 @@ const isGhost = computed(() => props.kind.startsWith('ghost'))
+       <div class="absolute inset-x-[4px] top-1/2 flex -translate-y-1/2 items-center">
+         <template v-for="(p, i) in pay" :key="p.t">
+           <div class="flex w-[172px] shrink-0 items-center gap-[10px] rounded-[16px] border border-[#e6eaf1] bg-white px-[12px] py-[11px] r24-lift">
+-            <span class="grid size-[38px] shrink-0 place-items-center rounded-[11px]" :class="i === 1 ? 'r24-ic text-white' : 'bg-[#eaf0ff] text-primary'"><UIcon :name="p.ic" class="size-[19px]" /></span>
++            <span v-bind="st(0.3 + i * 0.9, 'press')" class="grid size-[38px] shrink-0 place-items-center rounded-[11px]" :class="i === 1 ? 'r24-ic text-white' : 'bg-[#eaf0ff] text-primary'"><UIcon :name="p.ic" class="size-[19px]" /></span>
+             <div class="min-w-0"><b class="block text-[14px] leading-[1.3]">{{ p.t }}</b><span class="block text-[11.5px] whitespace-nowrap text-[#6b7487]">{{ p.s }}</span></div>
+           </div>
+-          <span v-if="i < pay.length - 1" class="flex flex-1 items-center text-[#9db6ff]"><i class="h-0 flex-1 border-t-2 border-[#bcd0ff]" /><UIcon name="i-tabler-chevron-right" class="-ml-[6px] size-[16px] [&_path]:stroke-[2.5]" /></span>
++          <span v-if="i < pay.length - 1" v-bind="st(0.7 + i * 0.9, 'line')" class="flex flex-1 items-center text-[#9db6ff]"><i class="h-0 flex-1 border-t-2 border-[#bcd0ff]" /><UIcon name="i-tabler-chevron-right" class="-ml-[6px] size-[16px] [&_path]:stroke-[2.5]" /></span>
+         </template>
+       </div>
+     </template>
+@@ -106,4 +108,14 @@ const isGhost = computed(() => props.kind.startsWith('ghost'))
+ <style scoped>
+ .r24-lift { box-shadow: 0 16px 32px -14px rgba(30, 41, 59, 0.22), 0 2px 6px -2px rgba(30, 41, 59, 0.08); }
+ .r24-ic { background: linear-gradient(145deg, #5b8bff 0%, #2962ff 55%, #1e4fd8 100%); box-shadow: 0 6px 12px -5px rgba(41, 98, 255, 0.6), inset 0 1px 0 rgba(255, 255, 255, 0.35); }
++.r24m-tag, .r24m-line, .r24m-press { animation: 7s cubic-bezier(.2, .7, .2, 1) var(--d) infinite both; }
++.r24m-tag { animation-name: r24m-tag; }
++.r24m-line { animation-name: r24m-line; }
++.r24m-press { animation-name: r24m-press; }
++@keyframes r24m-tag { 0% { opacity: 0; transform: scale(.6) } 4% { opacity: 1; transform: scale(1.08) } 7%, 84% { opacity: 1; transform: none } 90%, 100% { opacity: 0; transform: none } }
++@keyframes r24m-line { 0% { opacity: 0; clip-path: inset(0 100% 0 0) } 1% { opacity: 1 } 10%, 84% { opacity: 1; clip-path: inset(0) } 90%, 100% { opacity: 0; clip-path: inset(0) } }
++@keyframes r24m-press { 0%, 10%, 100% { transform: none; filter: none } 4% { transform: scale(.94); filter: brightness(.88) } }
++@keyframes r24m-spin { to { rotate: 360deg } }
++.r24m-spin { animation: r24m-spin 28s linear infinite; }
++@media (prefers-reduced-motion: reduce) { [class*='r24m-'] { animation: none; } }
+ </style>
+diff --git a/app/pages/studio/illustrations.vue b/app/pages/studio/illustrations.vue
+index d504fb5..e59f1f7 100644
+--- a/app/pages/studio/illustrations.vue
++++ b/app/pages/studio/illustrations.vue
+@@ -169,6 +169,10 @@ const figmaSlots = [
+   ...([['p-sol-issue-001', 'issue-hero', undefined, 576, 432], ['p-sol-issue-002', 'console', 'issue', 576, 640], ['p-sol-settle-001', 'settle-hero', undefined, 576, 432], ['p-sol-settle-002', 'console', 'settle', 576, 640], ['p-sol-saas-001', 'saas-hero', undefined, 576, 432], ['p-sol-saas-002', 'console-multi', undefined, 576, 640], ['p-resell-001', 'resell-hero', undefined, 520, 432], ['p-sol-si-001', 'si-hero', undefined, 576, 432], ['p-resell-002', 'console-multi', 'resell', 576, 640], ['w-issue', 'issue-wide', undefined, 1120, 467], ['w-settle', 'settle-wide', undefined, 1120, 467], ['w-saas', 'saas-wide', undefined, 1120, 467], ['w-resell', 'resell-wide', undefined, 1120, 467], ['w-si', 'si-wide', undefined, 1120, 467], ['w-hub', 'hub-wide', undefined, 1120, 467], ['onprem-hero', 'onprem-hero', undefined, 592, 370], ['onprem-diagram', 'onprem-diagram', undefined, 592, 380], ['onprem-diagram-m', 'onprem-diagram-m', undefined, 343, 580], ['onprem-diagram-s', 'onprem-diagram-s', undefined, 488, 380], ['resell-002w', 'console-resell-wide', 'resell', 576, 412], ['w-hub2', 'hub-wide-v2', undefined, 1120, 467], ['w-hub3', 'hub-wide-v3', undefined, 1120, 467], ['w-hub2m', 'hub-wide-v2m', undefined, 1120, 467]] as const).map(([id, kind, product, w, h]) => ({ id: `c23-${id}`, where: `r23 ${id}`, comp: IllustR23Solution, props: { kind, product }, w, h, surface: undefined as string | undefined })),
+   ...([['sec-ai', 'sec-ai', 401, 421, 'brand'], ['sec-ai-399', 'sec-ai', 399, 419, undefined], ['sec-guard-399', 'sec-guard', 399, 419, undefined], ['sec-ai-325', 'sec-ai', 401, 325, 'brand'], ['sec-guard', 'sec-guard', 401, 421, 'brand'], ['sec-guard-320', 'sec-guard', 401, 320, 'brand'], ['ghost-doc', 'ghost-doc', 307, 176, undefined], ['ghost-bank', 'ghost-bank', 307, 176, undefined], ['ghost-chart', 'ghost-chart', 307, 176, undefined], ['ghost-building', 'ghost-building', 307, 176, undefined], ['docs-structure', 'docs-structure', 784, 200, undefined], ['pay-flow', 'pay-flow', 592, 90, undefined]] as const).map(([id, kind, w, h, surface]) => ({ id: `c24-${id}`, where: `r24 ${id}`, comp: IllustR24Extra, props: { kind, w, h }, w, h, surface: surface as string | undefined })),
+   ...Object.entries(R22).map(([k, spec]) => { const w = k.endsWith('-2') ? 335 : k.endsWith('-3') ? 310 : (k === '1-1-1' ? 341 : 287); return { id: `c22-${k}`, where: `r22 ${k}`, comp: IllustR22Window, props: { spec, ratio: w / 194, units: 40, w }, w, h: 194, surface: undefined as string | undefined } }),
++  // 모션판(2026-12-30): 정지판과 같은 그림에 motion만 켠 것
++  ...Object.entries(R22).map(([k, spec]) => { const w = k.endsWith('-2') ? 335 : k.endsWith('-3') ? 310 : (k === '1-1-1' ? 341 : 287); return { id: `c22m-${k}`, where: `r22 ${k} 모션`, comp: IllustR22Window, props: { spec, ratio: w / 194, units: 40, w, motion: true }, w, h: 194, surface: undefined as string | undefined } }),
++  ...([['issue-002', 'console', 'issue', 576, 640], ['settle-002', 'console', 'settle', 576, 640], ['saas-002', 'console-multi', undefined, 576, 640], ['resell-002w', 'console-resell-wide', 'resell', 576, 412], ['onprem-hero', 'onprem-hero', undefined, 592, 370], ['onprem-diagram', 'onprem-diagram', undefined, 592, 380], ['onprem-diagram-s', 'onprem-diagram-s', undefined, 488, 380], ['onprem-diagram-m', 'onprem-diagram-m', undefined, 343, 580]] as const).map(([id, kind, product, w, h]) => ({ id: `c23m-${id}`, where: `r23 ${id} 모션`, comp: IllustR23Solution, props: { kind, product, motion: true }, w, h, surface: undefined as string | undefined })),
++  ...([['sec-ai', 401, 421, 'brand'], ['sec-guard', 401, 421, 'brand'], ['docs-structure', 784, 200, undefined], ['pay-flow', 592, 90, undefined]] as const).map(([kind, w, h, surface]) => ({ id: `c24m-${kind}`, where: `r24 ${kind} 모션`, comp: IllustR24Extra, props: { kind, w, h, motion: true }, w, h, surface: surface as string | undefined })),
+   { id: 'c21-resell', where: 'r21 common resell', comp: IllustR21CommonResell, props: {}, w: 273, h: 194 },
+   { id: 'fs-r9', where: '1-1 Hero r9 노트북+국세청', comp: IllustR9TaxLaptop, props: {}, w: 592, h: 375 },
+   { id: 'fs-r9-m', where: 'r9 모바일', comp: IllustR9TaxLaptop, props: { ratio: 350 / 219 }, w: 350, h: 219 },
