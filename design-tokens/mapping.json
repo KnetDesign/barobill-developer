@@ -397,7 +397,7 @@
   },
   {
     "token": "component.radius.cardMd",
-    "figma": null,
+    "figma": "radius/card-md",
     "figmaVariableId": null,
     "cssVar": "--bb-radius-card-md",
     "tailwind": null,
@@ -405,7 +405,7 @@
     "dark": null,
     "lightAlias": "20px",
     "darkAlias": null,
-    "description": "중간 카드(1-1 사례 카드 등 결정된 예외) — rounded-card-md"
+    "description": "중간 카드 20 — rounded-card-md"
   },
   {
     "token": "component.radius.cardSm",

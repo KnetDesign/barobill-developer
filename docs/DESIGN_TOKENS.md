@@ -46,7 +46,7 @@
 | `component.focusRing` | 7 - Barobill/color/focus-ring | `--bb-focus-ring` | — | {primitive.color.brand.500}<br>#2962ff | {primitive.color.brand.400}<br>#6d94ff | 키보드 포커스 링 |
 | `component.radius.default` | 7 - Barobill/radius/control | `--ui-radius` | — | 6px<br>6px | —<br> | Nuxt UI --ui-radius. rounded-xs(×0.5)·sm(×1)·md(×1.5)·lg(×2)·xl(×3)·2xl(×4)·3xl(×6)이 모두 여기서 파생 |
 | `component.radius.cardLg` | — | `--bb-radius-card-lg` | — | 24px<br>24px | —<br> | 큰 카드(폭 360 이상·높이 200 이상) — rounded-card-lg |
-| `component.radius.cardMd` | — | `--bb-radius-card-md` | — | 20px<br>20px | —<br> | 중간 카드(1-1 사례 카드 등 결정된 예외) — rounded-card-md |
+| `component.radius.cardMd` | radius/card-md | `--bb-radius-card-md` | — | 20px<br>20px | —<br> | 중간 카드 20 — rounded-card-md |
 | `component.radius.cardSm` | — | `--bb-radius-card-sm` | — | 16px<br>16px | —<br> | 작은 카드(문제 칸·효과 띠·배너·높이 200 미만) — rounded-card-sm |
 | `component.header.height` | 7 - Barobill/layout/header-height | `--ui-header-height` | — | 64px<br>64px | —<br> |  |
 

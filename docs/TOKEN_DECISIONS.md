@@ -20,7 +20,7 @@
 |---|---|---|---|---|---|
 | 컬러 팔레트 | `primitive.color.brand` | 50 #f2f6ff · 100 #e5ecff · 200 #ccd9ff · 300 #a5bdff · 400 #6d94ff · 500 #2962ff · 600 #2354db · 700 #1d45b2 · 800 #17378f · 900 #122b70 · 950 #0b1b47 | `--color-brand-*` | 1 - Primary/primary-* | 1 - Primary · Barobill 모드 primary-50~950 |
 | 컴포넌트 | `component.radius.cardLg` | 24px | `--bb-radius-card-lg` | — | 2026-12-24 사용자 결정 카드: 크기로 나누기, 큰 24 · 작은 16 |
-| 컴포넌트 | `component.radius.cardMd` | 20px | `--bb-radius-card-md` | — | 2026-12-24 1-1 사례 카드 20 예외 유지 · 2026-12-30 20 단계 추가 |
+| 컴포넌트 | `component.radius.cardMd` | 20px | `--bb-radius-card-md` | radius/card-md | 2026-12-30 사용자 요청으로 라이브러리 radius/card-md(20) 추가 |
 | 컴포넌트 | `component.radius.cardSm` | 16px | `--bb-radius-card-sm` | — | 2026-12-24 사용자 결정 카드: 크기로 나누기, 큰 24 · 작은 16 |
 | 컴포넌트 | `component.header.height` | 64px | `--ui-header-height` | 7 - Barobill/layout/header-height | 와이어프레임 GNB 높이 64 |
 | 글꼴 | `font.sans` | "Pretendard Variable" | `--font-sans` | 4 - Font/font-family | Pretendard (라이브러리 4 - Font · Pretendard 모드) |
