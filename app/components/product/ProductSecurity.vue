@@ -10,7 +10,7 @@ const secIl = (ref?: string) => productIllust('', { at: 'security', ref })
 </script>
 
 <template>
-  <section class="bb-section bg-brand-surface bb-surface-dark" aria-labelledby="p032-title" data-section="product-security">
+  <section class="bb-section bg-brand-surface bg-linear-to-b from-brand-surface to-brand-surface-deep bb-surface-dark" aria-labelledby="p032-title" data-section="product-security">
     <div class="bb-container">
       <BbSectionHeader id="p032-title" :eyebrow="data.eyebrow" :title="data.title" :lead="data.lead" layout="center">
         <p v-if="data.review" class="mt-3"><ConfirmTag :label="data.review" /></p>

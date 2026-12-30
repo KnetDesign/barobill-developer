@@ -19,6 +19,7 @@
   --color-navy-700: #1a2e7a;
   --color-navy-800: #111c4a;
   --color-navy-900: #0a1236;
+  --color-navy-950: #061226;
   --color-sky-500: #00aeff;
   --color-neutral-50: #f9fafb;
   --color-neutral-100: #f3f4f6;
@@ -42,6 +43,10 @@
   --color-accent-line: var(--bb-accent-line);
   --color-brand-surface: var(--bb-surface-brand);
   --color-brand-surface-raised: var(--bb-surface-brand-raised);
+  --color-brand-surface-deep: var(--bb-surface-brand-deep);
+  --radius-card-lg: var(--bb-radius-card-lg);
+  --radius-card-md: var(--bb-radius-card-md);
+  --radius-card-sm: var(--bb-radius-card-sm);
   --color-focus: var(--bb-focus-ring);
   --color-secondary-foreground: var(--bb-secondary-foreground);
   --color-secondary-hover: var(--bb-secondary-hover);
@@ -76,6 +81,7 @@
   --bb-hero-image-dim: rgba(255, 255, 255, 0);
   --bb-surface-brand: var(--color-neutral-900);
   --bb-surface-brand-raised: var(--color-neutral-800);
+  --bb-surface-brand-deep: var(--color-navy-950);
   --ui-border: var(--color-neutral-200);
   --ui-border-muted: var(--color-neutral-200);
   --ui-border-accented: var(--color-neutral-300);
@@ -83,6 +89,9 @@
   --bb-accent-line: var(--color-brand-300);
   --bb-focus-ring: var(--color-brand-500);
   --ui-radius: 6px;
+  --bb-radius-card-lg: 24px;
+  --bb-radius-card-md: 20px;
+  --bb-radius-card-sm: 16px;
   --ui-header-height: 64px;
 }
 
@@ -112,6 +121,7 @@
   --bb-hero-image-dim: rgba(23, 23, 23, 0.9);
   --bb-surface-brand: var(--color-neutral-950);
   --bb-surface-brand-raised: var(--color-neutral-900);
+  --bb-surface-brand-deep: var(--color-navy-950);
   --ui-border: var(--color-neutral-800);
   --ui-border-muted: var(--color-neutral-700);
   --ui-border-accented: var(--color-neutral-700);

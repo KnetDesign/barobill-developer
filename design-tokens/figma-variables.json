@@ -157,6 +157,16 @@
           }
         },
         {
+          "name": "Color/navy/950",
+          "type": "COLOR",
+          "values": {
+            "Value": "#061226"
+          },
+          "codeSyntax": {
+            "WEB": "var(--color-navy-950)"
+          }
+        },
+        {
           "name": "Color/sky/500",
           "type": "COLOR",
           "values": {
@@ -702,6 +712,23 @@
             "WEB": "var(--bb-surface-brand-raised)"
           },
           "description": "브랜드 다크 섹션 안의 패널"
+        },
+        {
+          "name": "7 - Barobill/color/surface-brand-deep",
+          "token": "semantic.color.bg.brandSurfaceDeep",
+          "type": "COLOR",
+          "values": {
+            "Light": {
+              "alias": "Color/navy/950"
+            },
+            "Dark": {
+              "alias": "Color/navy/950"
+            }
+          },
+          "codeSyntax": {
+            "WEB": "var(--bb-surface-brand-deep)"
+          },
+          "description": "브랜드 다크 면 그라데이션 끝색. bg-linear-to-b from-brand-surface to-brand-surface-deep"
         },
         {
           "name": "3 - Tokens/--ui-border",

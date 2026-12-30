@@ -37,6 +37,7 @@
 | `semantic.color.bg.heroImageDim` | 7 - Barobill/color/hero-image-dim | `--bb-hero-image-dim` | — | rgba(255, 255, 255, 0)<br>rgba(255, 255, 255, 0) | rgba(23, 23, 23, 0.9)<br>rgba(23, 23, 23, 0.9) | 히어로 배경 이미지 위 덮개. Light 투명, Dark에서 이미지를 --ui-bg 톤으로 누름 |
 | `semantic.color.bg.brandSurface` | 7 - Barobill/color/surface-brand | `--bb-surface-brand` | `bg-brand-surface` | {primitive.color.neutral.900}<br>#101828 | {primitive.color.neutral.950}<br>#030712 | 브랜드 다크 섹션 면(히어로·02-1·하단 CTA). 사이트 다크모드와 별개로 라이트에서도 어두움 |
 | `semantic.color.bg.brandSurfaceRaised` | 7 - Barobill/color/surface-brand-raised | `--bb-surface-brand-raised` | `bg-brand-surface-raised` | {primitive.color.neutral.800}<br>#1e2939 | {primitive.color.neutral.900}<br>#101828 | 브랜드 다크 섹션 안의 패널 |
+| `semantic.color.bg.brandSurfaceDeep` | 7 - Barobill/color/surface-brand-deep | `--bb-surface-brand-deep` | `to-brand-surface-deep` | {primitive.color.navy.950}<br>#061226 | {primitive.color.navy.950}<br>#061226 | 브랜드 다크 면 그라데이션 끝색. bg-linear-to-b from-brand-surface to-brand-surface-deep |
 | `semantic.color.border.default` | 3 - Tokens/--ui-border | `--ui-border` | `border-default` | {primitive.color.neutral.200}<br>#e5e7eb | {primitive.color.neutral.800}<br>#1e2939 | 기본 테두리·구분선 |
 | `semantic.color.border.muted` | 3 - Tokens/--ui-border-muted | `--ui-border-muted` | `border-muted` | {primitive.color.neutral.200}<br>#e5e7eb | {primitive.color.neutral.700}<br>#364153 | 약한 구분선 |
 | `semantic.color.border.accented` | 3 - Tokens/--ui-border-accented | `--ui-border-accented` | `border-accented` | {primitive.color.neutral.300}<br>#d1d5dc | {primitive.color.neutral.700}<br>#364153 | 강한 테두리·hover |
@@ -44,6 +45,9 @@
 | `semantic.color.border.accent` | 7 - Barobill/color/accent-line | `--bb-accent-line` | `border-accent-line` | {primitive.color.brand.300}<br>#a5bdff | {primitive.color.brand.700}<br>#1d45b2 | 브랜드 테두리(hover·선택) |
 | `component.focusRing` | 7 - Barobill/color/focus-ring | `--bb-focus-ring` | — | {primitive.color.brand.500}<br>#2962ff | {primitive.color.brand.400}<br>#6d94ff | 키보드 포커스 링 |
 | `component.radius.default` | 7 - Barobill/radius/control | `--ui-radius` | — | 6px<br>6px | —<br> | Nuxt UI --ui-radius. rounded-xs(×0.5)·sm(×1)·md(×1.5)·lg(×2)·xl(×3)·2xl(×4)·3xl(×6)이 모두 여기서 파생 |
+| `component.radius.cardLg` | — | `--bb-radius-card-lg` | — | 24px<br>24px | —<br> | 큰 카드(폭 360 이상·높이 200 이상) — rounded-card-lg |
+| `component.radius.cardMd` | — | `--bb-radius-card-md` | — | 20px<br>20px | —<br> | 중간 카드(1-1 사례 카드 등 결정된 예외) — rounded-card-md |
+| `component.radius.cardSm` | — | `--bb-radius-card-sm` | — | 16px<br>16px | —<br> | 작은 카드(문제 칸·효과 띠·배너·높이 200 미만) — rounded-card-sm |
 | `component.header.height` | 7 - Barobill/layout/header-height | `--ui-header-height` | — | 64px<br>64px | —<br> |  |
 
 ## Primitive
@@ -64,6 +68,7 @@
 | `primitive.color.navy.700` | #1a2e7a |
 | `primitive.color.navy.800` | #111c4a |
 | `primitive.color.navy.900` | #0a1236 |
+| `primitive.color.navy.950` | #061226 |
 | `primitive.color.sky.500` | #00aeff |
 | `primitive.color.neutral.50` | #f9fafb |
 | `primitive.color.neutral.100` | #f3f4f6 |

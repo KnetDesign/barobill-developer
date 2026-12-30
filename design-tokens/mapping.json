@@ -288,6 +288,18 @@
     "description": "브랜드 다크 섹션 안의 패널"
   },
   {
+    "token": "semantic.color.bg.brandSurfaceDeep",
+    "figma": "7 - Barobill/color/surface-brand-deep",
+    "figmaVariableId": null,
+    "cssVar": "--bb-surface-brand-deep",
+    "tailwind": "to-brand-surface-deep",
+    "light": "#061226",
+    "dark": "#061226",
+    "lightAlias": "{primitive.color.navy.950}",
+    "darkAlias": "{primitive.color.navy.950}",
+    "description": "브랜드 다크 면 그라데이션 끝색. bg-linear-to-b from-brand-surface to-brand-surface-deep"
+  },
+  {
     "token": "semantic.color.border.default",
     "figma": "3 - Tokens/--ui-border",
     "figmaVariableId": "VariableID:1858:68644",
@@ -370,6 +382,42 @@
     "lightAlias": "6px",
     "darkAlias": null,
     "description": "Nuxt UI --ui-radius. rounded-xs(×0.5)·sm(×1)·md(×1.5)·lg(×2)·xl(×3)·2xl(×4)·3xl(×6)이 모두 여기서 파생"
+  },
+  {
+    "token": "component.radius.cardLg",
+    "figma": null,
+    "figmaVariableId": null,
+    "cssVar": "--bb-radius-card-lg",
+    "tailwind": null,
+    "light": "24px",
+    "dark": null,
+    "lightAlias": "24px",
+    "darkAlias": null,
+    "description": "큰 카드(폭 360 이상·높이 200 이상) — rounded-card-lg"
+  },
+  {
+    "token": "component.radius.cardMd",
+    "figma": null,
+    "figmaVariableId": null,
+    "cssVar": "--bb-radius-card-md",
+    "tailwind": null,
+    "light": "20px",
+    "dark": null,
+    "lightAlias": "20px",
+    "darkAlias": null,
+    "description": "중간 카드(1-1 사례 카드 등 결정된 예외) — rounded-card-md"
+  },
+  {
+    "token": "component.radius.cardSm",
+    "figma": null,
+    "figmaVariableId": null,
+    "cssVar": "--bb-radius-card-sm",
+    "tailwind": null,
+    "light": "16px",
+    "dark": null,
+    "lightAlias": "16px",
+    "darkAlias": null,
+    "description": "작은 카드(문제 칸·효과 띠·배너·높이 200 미만) — rounded-card-sm"
   },
   {
     "token": "component.header.height",

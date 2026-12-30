@@ -11,14 +11,17 @@
 ## 요약
 | 상태 | 개수 |
 |---|---|
-| 확정(와이어프레임·라이브러리) | 35 |
+| 확정(와이어프레임·라이브러리) | 38 |
 | 라이브러리 값 채택 · 확정 필요 | 21 |
-| 디자인 후 확정 | 96 |
+| 디자인 후 확정 | 97 |
 
 ## 확정(와이어프레임·라이브러리)
 | 그룹 | 토큰 | 현재 값 | CSS 변수 | Figma 변수 | 근거 |
 |---|---|---|---|---|---|
 | 컬러 팔레트 | `primitive.color.brand` | 50 #f2f6ff · 100 #e5ecff · 200 #ccd9ff · 300 #a5bdff · 400 #6d94ff · 500 #2962ff · 600 #2354db · 700 #1d45b2 · 800 #17378f · 900 #122b70 · 950 #0b1b47 | `--color-brand-*` | 1 - Primary/primary-* | 1 - Primary · Barobill 모드 primary-50~950 |
+| 컴포넌트 | `component.radius.cardLg` | 24px | `--bb-radius-card-lg` | — | 2026-12-24 사용자 결정 카드: 크기로 나누기, 큰 24 · 작은 16 |
+| 컴포넌트 | `component.radius.cardMd` | 20px | `--bb-radius-card-md` | — | 2026-12-24 1-1 사례 카드 20 예외 유지 · 2026-12-30 20 단계 추가 |
+| 컴포넌트 | `component.radius.cardSm` | 16px | `--bb-radius-card-sm` | — | 2026-12-24 사용자 결정 카드: 크기로 나누기, 큰 24 · 작은 16 |
 | 컴포넌트 | `component.header.height` | 64px | `--ui-header-height` | 7 - Barobill/layout/header-height | 와이어프레임 GNB 높이 64 |
 | 글꼴 | `font.sans` | "Pretendard Variable" | `--font-sans` | 4 - Font/font-family | Pretendard (라이브러리 4 - Font · Pretendard 모드) |
 | 레이아웃 | `layout.content` | 1216px | `--bb-content` | — | 와이어프레임 0. 공통 규칙 |
@@ -82,12 +85,13 @@
 ## 디자인 후 확정
 | 그룹 | 토큰 | 현재 값 | CSS 변수 | Figma 변수 | 근거 |
 |---|---|---|---|---|---|
-| 컬러 팔레트 | `primitive.color.navy` | 700 #1a2e7a · 800 #111c4a · 900 #0a1236 | `--color-navy-*` | — | 브랜드 다크 섹션 면(히어로·CTA). 라이브러리에 없음 — 디자인 후 확정 |
+| 컬러 팔레트 | `primitive.color.navy` | 700 #1a2e7a · 800 #111c4a · 900 #0a1236 · 950 #061226 | `--color-navy-*` | — | 브랜드 다크 섹션 면(히어로·CTA). 라이브러리에 없음 — 디자인 후 확정 |
 | 컬러 팔레트 | `primitive.color.sky` | 500 #00aeff | `--color-sky-*` | — | 로고 심볼 스카이. 그래픽 포인트 전용 |
 | 시맨틱 컬러 | `semantic.color.text.accent` | L #2354db / D #a5bdff | `--bb-accent` | 7 - Barobill/color/accent | 바로빌 확장(--bb-*) · 라이브러리에 없음 |
 | 시맨틱 컬러 | `semantic.color.bg.accentSoft` | L #f2f6ff / D #132045 | `--bb-accent-soft` | 7 - Barobill/color/accent-soft | 바로빌 확장(--bb-*) · 라이브러리에 없음 |
 | 시맨틱 컬러 | `semantic.color.bg.brandSurface` | L #101828 / D #030712 | `--bb-surface-brand` | 7 - Barobill/color/surface-brand | DARK 섹션 면(히어로·02-1·CTA). 레퍼런스 다크 면(#191F28)에 맞춰 gray-900 단색 — 그라데이션 없음 |
 | 시맨틱 컬러 | `semantic.color.bg.brandSurfaceRaised` | L #1e2939 / D #101828 | `--bb-surface-brand-raised` | 7 - Barobill/color/surface-brand-raised | DARK 섹션 안 패널 면 |
+| 시맨틱 컬러 | `semantic.color.bg.brandSurfaceDeep` | L #061226 / D #061226 | `--bb-surface-brand-deep` | 7 - Barobill/color/surface-brand-deep | Figma 1-1 연동·보안 다크 면 #101828→#061226 (2026-12-30 시안 대조). 라이브러리 변수는 아직 없음 — 다음 라이브러리 작업 때 추가 |
 | 시맨틱 컬러 | `semantic.color.border.accent` | L #a5bdff / D #1d45b2 | `--bb-accent-line` | 7 - Barobill/color/accent-line | 바로빌 확장(--bb-*) · 라이브러리에 없음 |
 | 글꼴 | `font.mono` | "JetBrains Mono" | `--font-mono` | 4 - Font/font-family | 코드 블록 글꼴 — 라이브러리에 없음 |
 | 타이포 | `typography.display.weight` | 700 | `--bb-type-display-weight` | — | 레퍼런스(토스페이먼츠) 실측: 제목 700 · 리드 500 · 자간 거의 없음 |
